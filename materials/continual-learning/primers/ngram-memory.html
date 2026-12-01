@@ -72,9 +72,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-fea1bb27f40a1b54b8c8e97916eede26.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../site_libs/bootstrap/bootstrap-dark-19480955466190ed2a5d7976f09e89ab.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../site_libs/bootstrap/bootstrap-fea1bb27f40a1b54b8c8e97916eede26.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dcc51e9db8367cb9c20ef17282e4a1ca.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-e629e545cb5abb2d8625694bc070e693.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-dcc51e9db8367cb9c20ef17282e4a1ca.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -412,7 +412,7 @@ window.Quarto = {
 <figcaption>Open In Colab</figcaption>
 </figure>
 </div>
-<p><em>What an N-gram is, how multi-head hashing compresses trillions of token combinations into a fixed lookup table, and why Zipfian word frequencies create hot-row collisions — each with a runnable demo. Optional: read it when a module points here.</em></p>
+<p><em>What an N-gram is, how multi-head hashing compresses trillions of token combinations into a fixed lookup table, and why <abbr title="Following Zipf's law: a steep power-law frequency distribution where the r-th most common item appears ~1/r as often as the #1 item — so a tiny handful of frequent tokens/bigrams account for a huge share of all occurrences, while most others are rare.">Zipfian</abbr> word frequencies create hot-row collisions — each with a runnable demo. Optional: read it when a module points here.</em></p>
 <section id="what-is-an-n-gram" class="level2">
 <h2 data-anchor-id="what-is-an-n-gram">1. What is an N-gram?</h2>
 <p>An <strong>N-gram</strong> is simply a contiguous window of <span class="math inline">\(N\)</span> consecutive tokens (words or subword pieces) in a sequence:</p>
@@ -514,7 +514,7 @@ H = 8 hash head(s) | unique addresses: 2000 / 2000 | exact collisions:    0</cod
 </tr>
 </tbody>
 </table>
-<p>That last row is the whole story of <strong>Delta N-gram</strong> (<a href="https://arxiv.org/abs/2610.31125">Wu, Oct 2026</a>): - Writing into a sparse patch <span class="math inline">\(\mathbf{T} = \mathbf{T}^0 + \Delta\)</span> avoids the dense <span class="math inline">\(d\times d\)</span> rank ceiling cleanly and lets you retrofit a frozen LLM with a tiny 4.1M-parameter writer. - <strong>Two structural catches</strong> follow directly from discrete token hashing: 1. <strong>Zipfian hot rows:</strong> frequent structural bigrams like <code>(":", "\n")</code> or <code>("of", "the")</code> appear thousands of times across every document. Every write touching them piles onto the <em>exact same</em> rows, causing massive relative drift (<code>4.4–11.7× ||T^0||</code>) on general prompts. 2. <strong>Exact-match addressing mismatch:</strong> if you write <em>“Alice moved to Paris”</em> and later ask <em>“Where does Alice live?”</em>, the question contains different local bigrams than the stored sentence — so the N-gram lookup never hits the updated rows!</p>
+<p>That last row is the whole story of <strong>Delta N-gram</strong> (<a href="https://arxiv.org/abs/2610.31125">Wu, Oct 2026</a>): - Writing into a sparse patch <span class="math inline">\(\mathbf{T} = \mathbf{T}^0 + \Delta\)</span> avoids the dense <span class="math inline">\(d\times d\)</span> rank ceiling cleanly and lets you retrofit a frozen LLM with a tiny 4.1M-parameter writer. - <strong>Two structural catches</strong> follow directly from discrete token hashing: 1. <strong><abbr title="Following Zipf's law: a steep power-law frequency distribution where the r-th most common item appears ~1/r as often as the #1 item — so a tiny handful of frequent tokens/bigrams account for a huge share of all occurrences, while most others are rare.">Zipfian</abbr> hot rows:</strong> frequent structural bigrams like <code>(":", "\n")</code> or <code>("of", "the")</code> appear thousands of times across every document. Every write touching them piles onto the <em>exact same</em> rows, causing massive relative drift (<code>4.4–11.7× ||T^0||</code>) on general prompts. 2. <strong>Exact-match addressing mismatch:</strong> if you write <em>“Alice moved to Paris”</em> and later ask <em>“Where does Alice live?”</em>, the question contains different local bigrams than the stored sentence — so the N-gram lookup never hits the updated rows!</p>
 <div id="23307e17" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-01T17:52:53.363886Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T17:52:53.363783Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T17:52:53.366014Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T17:52:53.365647Z&quot;}}" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Mini demonstration of the two catches: exact-match addressing &amp; Zipfian hot rows</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>doc_tokens   <span class="op">=</span> [<span class="st">"alice"</span>, <span class="st">"moved"</span>, <span class="st">"to"</span>, <span class="st">"paris"</span>, <span class="st">"."</span>]</span>
@@ -538,7 +538,7 @@ Shared bigrams     : set()  -&gt; 0 exact hits! The query never reads the writte
 <section id="where-these-come-back" class="level2">
 <h2 data-anchor-id="where-these-come-back">Where these come back</h2>
 <ul>
-<li><strong><a href="../../../materials/continual-learning/tracks/delta-memory/dm3-beyond-2d-matrices.html">Modern Delta Memory · DM-3 — Breaking the 2D matrix ceiling</a></strong> — §2 uses hashed N-gram tables, convex row updates, and Zipfian hot-row collisions to unpack <strong>Delta N-gram</strong> (<a href="https://arxiv.org/abs/2610.31125">Wu, 2026</a>) alongside Triadic 3D states, Log-Linear Attention, and HOLA.</li>
+<li><strong><a href="../../../materials/continual-learning/tracks/delta-memory/dm3-beyond-2d-matrices.html">Modern Delta Memory · DM-3 — Breaking the 2D matrix ceiling</a></strong> — §2 uses hashed N-gram tables, convex row updates, and <abbr title="Following Zipf's law: a steep power-law frequency distribution where the r-th most common item appears ~1/r as often as the #1 item — so a tiny handful of frequent tokens/bigrams account for a huge share of all occurrences, while most others are rare.">Zipfian</abbr> hot-row collisions to unpack <strong>Delta N-gram</strong> (<a href="https://arxiv.org/abs/2610.31125">Wu, 2026</a>) alongside Triadic 3D states, Log-Linear Attention, and HOLA.</li>
 </ul>
 
 

@@ -72,9 +72,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../../site_libs/bootstrap/bootstrap-fea1bb27f40a1b54b8c8e97916eede26.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../../site_libs/bootstrap/bootstrap-dark-19480955466190ed2a5d7976f09e89ab.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../../site_libs/bootstrap/bootstrap-fea1bb27f40a1b54b8c8e97916eede26.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-dcc51e9db8367cb9c20ef17282e4a1ca.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-dark-e629e545cb5abb2d8625694bc070e693.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../../site_libs/bootstrap/bootstrap-dcc51e9db8367cb9c20ef17282e4a1ca.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -434,7 +434,9 @@ window.Quarto = {
 <section id="why-it-exists-the-role-it-plays" class="level2">
 <h2 data-anchor-id="why-it-exists-the-role-it-plays">Why it exists (the role it plays)</h2>
 <p>Standard deep learning assumes a <strong>one-shot</strong> lifecycle: start from a clean random initialization <span class="math inline">\(W_0\)</span> (small weights, full-rank features, half the ReLUs active), train once on a stationary dataset, and stop. Backprop was never asked to keep <span class="math inline">\(W_t\)</span> as easy to optimize at step <span class="math inline">\(t = 100{,}000\)</span> as <span class="math inline">\(W_0\)</span> was at step <span class="math inline">\(0\)</span>.</p>
-<p>When the data distribution keeps shifting, three slow drifts accumulate inside the weights: 1. <strong>Weight norms grow:</strong> gradients push weights further from zero, making pre-activations large and pushing nonlinearities into flat/saturated regions. 2. <strong>Units go dormant:</strong> ReLU neurons whose pre-activation stays negative on all inputs output zero and receive zero gradient forever — shrinking the network’s usable width. 3. <strong>Effective rank collapses:</strong> surviving hidden features align onto a low-dimensional subspace, leaving few independent directions to fit a new target function.</p>
+<p>When the data distribution keeps shifting, three slow drifts accumulate inside the weights: 1. <strong>Weight norms grow:</strong> gradients push weights further from zero, making pre-activations large and pushing nonlinearities into flat/saturated regions. 2. <strong>Units go dormant:</strong> ReLU neurons whose pre-activation stays negative on all inputs output zero and receive zero gradient forever — shrinking the network’s usable width. 3. <strong>Effective rank collapses:</strong> surviving hidden features align onto a low-dimensional subspace, leaving few independent directions to fit a new target function. Formally, for a centered hidden-activation matrix <span class="math inline">\(H\)</span> with singular values <span class="math inline">\(\sigma_1, \dots, \sigma_r\)</span>:</p>
+<p><span class="math display">\[p_k = \frac{\sigma_k}{\sum_j \sigma_j}, \qquad \operatorname{erank}(H) = \exp\!\left(-\sum_{k=1}^r p_k \log p_k\right).\]</span></p>
+<p>Here <span class="math inline">\(p_k\)</span> turns the singular values into a probability distribution over orthogonal feature directions, <span class="math inline">\(-\sum p_k \log p_k\)</span> is its Shannon entropy, and taking <span class="math inline">\(\exp(\cdot)\)</span> converts that entropy into an <strong>effective number of active dimensions</strong> (equal to <span class="math inline">\(r\)</span> when all singular values are equal, and <span class="math inline">\(1\)</span> when a single direction dominates).</p>
 <section id="reading" class="level3">
 <h3 data-anchor-id="reading">Reading</h3>
 <ul>
