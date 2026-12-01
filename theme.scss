@@ -71,6 +71,10 @@ main.content .card h3::before { content: none; }
 .navbar .quarto-navbar-tools { order: 30; margin: 0 !important; padding: 0; }
 .navbar .quarto-color-scheme-toggle { color: var(--dim) !important; padding: 0; }
 .navbar .quarto-color-scheme-toggle:hover { color: var(--blue) !important; }
+/* the icon is the current mode, set on <html> by _theme-switch.html */
+.navbar .quarto-color-scheme-toggle .bi::before { width: auto; height: auto; background-image: none !important; font-size: 1rem; vertical-align: -.125em; content: "\f288" !important; }
+[data-theme-mode="light"] .navbar .quarto-color-scheme-toggle .bi::before { content: "\f5a2" !important; }
+[data-theme-mode="dark"] .navbar .quarto-color-scheme-toggle .bi::before { content: "\f496" !important; }
 
 /* footer: same voice as the navbar */
 .nav-footer { background: var(--paper); border-top: 1px solid var(--rule); font-family: var(--mono); font-size: .78rem; color: var(--dim); }
