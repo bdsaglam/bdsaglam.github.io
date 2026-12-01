@@ -1,0 +1,53 @@
+---
+title: "Track — Modern Delta Memory"
+subtitle: "From Gated DeltaNet to 2026 fast-weight layers: stability, conditioning, 3D states, and chunk-boundary feedback."
+aliases:
+  - /courses/continual-learning/tracks/delta-memory/index.html
+---
+
+[M4](../../foundations/m4-delta-rule.ipynb) built the bare delta rule — an error-correcting write with no forget gate ($\alpha_t=1$) and a single scalar step size $\beta_t$. Between late 2024 and late 2026, a fast-moving line of papers pushed that single recurrence to its architectural limits: adding scalar and channel-wise forgetting, decoupling erase from write, discovering and fixing non-normal state explosions, preconditioning the inner step, expanding past 2D matrices, and sneaking state feedback back in at chunk boundaries.
+
+## The dial setting
+
+[M7](../../foundations/m7-three-dials.ipynb) §3 puts every foundations module on one recurrence,
+
+$$\mathbf{S}_t=\alpha_t\,\mathbf{S}_{t-1}+\beta_t\,(\text{write}_t)\,\phi(\mathbf{k}_t)^\top,\qquad \mathbf{o}_t\propto\mathbf{S}_t\,\phi(\mathbf{q}_t).$$
+
+This track holds the **optimizer** dial at a single closed-form (or local) step per token — never turning the memory into a deep neural network trained by multi-step backprop inside the forward pass — and sweeps the **gate**, **write rule**, and **state geometry** across the 2024–2026 delta-rule lineage:
+
+- **Gate $\alpha_t$:** from none ($\alpha_t=1$, DeltaNet) to input-dependent scalar (**Gated DeltaNet**), to input-dependent channel-wise (**KDA**), to **chunk-boundary state-dependent** (**SDG**, reacting to $\Delta\mathbf{S}_{[n]}$ without breaking intra-chunk parallelism).
+- **Write rule:** from coupled scalar $\beta_t$ to decoupled channel-wise erase/write (**GDN-2** and **Stable GDN-2**), to key-norm-normalized and preconditioned steps (**KLA**, **OSDN**, **MesaNet**), to decoupled erase/write addresses (**EDA**) and two-sided key+value correction (**Oja's rule** / **GSA2**).
+- **State shape:** from a single 2D matrix $\mathbf{S}\in\mathbb{R}^{d\times d}$ to 3D tensors (**Triadic Linear Attention**), logarithmic hierarchies (**Log-Linear / Bilateral**), recurrent-plus-exact-KV hybrids (**HOLA**), and sparse hashed tables (**Delta N-gram**).
+
+This track fills the remaining open dashes in M7 §5's write-rule zoo — **gated delta**, **channel-wise gated delta**, and **Oja's rule** — and extends the map through late 2026.
+
+**Prerequisites.** Foundations only: [M1](../../foundations/m1-associative-memory.ipynb), [M3](../../foundations/m3-linear-attention.ipynb), [M4](../../foundations/m4-delta-rule.ipynb), and [M7](../../foundations/m7-three-dials.ipynb) (plus the [linear algebra primer](../../primers/linear-algebra.ipynb) if eigenvalues, operator norms, or effective rank feel rusty). No other track — tracks are siblings, never a sequence.
+
+**The papers.** In roughly chronological order, each paper repairing a concrete failure the previous one exposed:
+
+| Date | Paper | Who | What it added |
+|---|---|---|---|
+| Dec 2024 | [Gated DeltaNet](https://arxiv.org/abs/2412.06464) | Yang, Kautz & Hatamizadeh | adds a scalar forget gate $\alpha_t$ to DeltaNet so stale memory can clear |
+| Jun 2025 | [Log-Linear Attention](https://arxiv.org/abs/2506.04761) | Guo et al. | replaces one fixed matrix with $O(\log T)$ hierarchical states |
+| Jun 2025 | [MesaNet](https://arxiv.org/abs/2506.05233) | von Oswald, Scherrer et al. | replaces one SGD step with an exact regularized least-squares solve via CG |
+| Oct 2025 | [Kimi Linear (KDA)](https://arxiv.org/abs/2510.26692) | Kimi Team | turns GDN's scalar decay into a channel-wise diagonal gate $\mathrm{diag}(\boldsymbol\alpha_t)$ |
+| May 2026 | [KLA](https://arxiv.org/abs/2605.08587) & [OSDN](https://arxiv.org/abs/2605.13473) | Zou et al. / Zhou et al. | key-norm-normalized Kaczmarz step & online diagonal preconditioning |
+| May 2026 | [Gated DeltaNet-2](https://arxiv.org/abs/2605.22791) | Hatamizadeh, Choi & Kautz | decouples channel-wise key erase $\mathbf{b}_t$ from value write $\mathbf{w}_t$ |
+| Jun 2026 | [EDA](https://arxiv.org/abs/2606.26560) | Li et al. | decouples the erase *address* from the write *address* |
+| Jul 2026 | [HOLA](https://arxiv.org/abs/2607.02303) | Cui | pairs a compressive delta state with a bounded exact KV hippocampus |
+| Sep 2026 | [How LA Remembers](https://arxiv.org/abs/2609.33093) | Lee et al. | decomposes $\mathbf{S}_t=\sum_i \mathbf{C}_i^{(t)}$ to trace individual token writes |
+| Sep 2026 | [Triadic Linear Attention](https://arxiv.org/abs/2609.36529) | Sieberling et al. | lifts 2D outer products $\mathbf{k}\mathbf{v}^\top$ to 3D tensor states $\mathbf{k}\otimes\mathbf{k}'\otimes\mathbf{v}$ |
+| Oct 2026 | [GSA2](https://arxiv.org/abs/2610.02816) | Li et al. | two-sided latent-slot correction: Gated Oja Rule-2 (keys) + Gated Delta Rule-2 (values) |
+| Oct 2026 | [Delta N-gram](https://arxiv.org/abs/2610.31125) | Wu | forward-only sparse hashed N-gram writes with state-dependent row gates |
+| Oct/Nov 2026 | [SDG](https://arxiv.org/abs/2611.26637) | Deng et al. | element-wise state-dependent gating at chunk boundaries, keeping intra-chunk parallelism |
+| Nov 2026 | [Bilateral Log-Linear](https://arxiv.org/abs/2611.18974) | Islam & Cong | pairs query-anchored and origin-anchored logarithmic state hierarchies |
+| Nov 2026 | [Stable GDN-2](https://arxiv.org/abs/2611.34051) | Zhang et al. | diagnoses GDN-2's non-normal erase blow-up and fixes it with symmetric erasure |
+
+## The modules
+
+| # | Module | The question it answers |
+|---|---|---|
+| DM-1 | [Gated DeltaNet to Stable GDN-2](dm1-gated-deltanet-to-stable-gdn2.ipynb) | How do you add forgetting and decoupled erase/write to DeltaNet — and why did decoupling make the state explode? |
+| DM-2 | [Preconditioned & two-sided writes](dm2-preconditioned-and-two-sided.ipynb) | One plain SGD step per token is slow and one-sided. How do KLA, OSDN, MesaNet, EDA, and GSA2 (Oja + Delta) fix it? |
+| DM-3 | [Breaking the 2D matrix ceiling](dm3-beyond-2d-matrices.ipynb) | A $d\times d$ matrix saturates at rank $d$. What are the four ways 2025–2026 layers escape it? |
+| DM-4 | [State-dependent gating & memory forensics](dm4-state-dependent-gating.ipynb) | How do you let the forget gate see the memory state without destroying chunkwise parallelism — and how do you inspect what survived inside $\mathbf{S}_t$? |

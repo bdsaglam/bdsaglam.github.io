@@ -232,6 +232,22 @@ Two independent bits set the gate: input-dependent or not, scalar or channel-wis
 - Endpoints are exact identities: gate $1$ = M3 linear attention; a scalar gate = SSM-3's masked attention. A channel-wise gate is a memory neither can express (fade one channel, hold another).
 - Two of M7's three dials (write × gate). The **optimizer** dial is the one this track never turns — every cell here is a single plain step; turn it and the memory becomes a network trained at test time (another track's departure).
 
+## DM-1..DM-4 — Modern Delta Memory (2024–2026)
+
+- **Gated DeltaNet (GDN) / KDA (DM-1):** $\mathbf{S}_t=\mathbf{S}_{t-1}\mathbf{D}_t(\mathbf{I}-\beta_t\mathbf{k}_t\mathbf{k}_t^\top)+\beta_t\mathbf{v}_t\mathbf{k}_t^\top$ (scalar $\mathbf{D}_t=\alpha_t\mathbf{I}$ for GDN; channel-wise $\mathrm{diag}(\boldsymbol\alpha_t)$ for KDA).
+- **Stable GDN-2 (DM-1):** decouples key erase $\mathbf{b}_t$ and value write $\mathbf{w}_t$, then **symmetrizes** erasure $\tilde{\mathbf{k}}_t=\sqrt{\mathbf{b}_t}\odot\mathbf{k}_t$ so $(\mathbf{I}-\tilde{\mathbf{k}}_t\tilde{\mathbf{k}}_t^\top)$ is non-expansive (fixing GDN-2's non-normal shear blow-up, $O(\sqrt{T})$ state bound).
+- **KLA / OSDN / MesaNet (DM-2):** KLA normalizes $\beta_t=\eta_t/(\lVert\mathbf{k}_t\rVert_2^2+\varepsilon)$; OSDN maintains an online diagonal preconditioner $\mathbf{d}_t$; MesaNet stores $\mathbf{G}_t,\mathbf{H}_t$ and solves $\mathbf{o}_t=\mathbf{G}_t(\mathbf{H}_t+\Lambda)^{-1}\mathbf{q}_t$ via Conjugate Gradient.
+- **Two-sided & address-decoupled (DM-2):** EDA decouples erase address from write address; GSA2 pairs **Gated Oja Rule-2** (key-side slot correction) with **Gated Delta Rule-2** (value-side slot correction).
+- **Beyond 2D matrices (DM-3):** Triadic 3D state $\mathbf{S}_t\mathrel{+}=\mathbf{k}_t\otimes\mathbf{k}'_t\otimes\mathbf{v}_t$ ($E\times$ rank); Log-Linear / Bilateral ($O(\log T)$ Fenwick hierarchies); HOLA ($\mathbf{o}_t=\mathbf{q}_t^\top\mathbf{S}_t+\lambda_t g_{\text{attn},t}(\mathbf{q}_t)$); Delta N-gram (sparse hashed rows with state-dependent gate, exposed to Zipfian hot-row drift).
+- **SDG & Memory Forensics (DM-4):** SDG applies an element-wise boundary gate $\mathbf{S}_{[n+1]}^+=\boldsymbol\Lambda_{[n]}\odot\mathbf{S}_{[n+1]}^-$ computed from $\Delta\mathbf{S}_{[n]}$ (element-wise ridge proximal step, preserving intra-chunk parallelism); *How Linear Attention Remembers* tracks exact per-token survival $\mathbf{S}_t=\sum_{i=1}^t\mathbf{C}_i^{(t)}$.
+
+## PC-1..PC-4 — Plasticity, Capacity & Consolidation
+
+- **Plasticity vs. forgetting (PC-1):** retroactive stability $P(1,t)$ vs. proactive plasticity $P(t,t)$; slow-weight correlates are norm growth, dormant units, and representation effective-rank collapse; uniform L2 hits a Pareto ceiling.
+- **Utility-guided renewal & spectral floors (PC-2):** CBP replaces low-utility mature units (zero outgoing weights); **UPGD-W** scales updates + noise by $(1-\bar{U}_{ij})$; **SWR** uses entry-wise reinitialization and **reparameterized LayerNorm** $y=\hat{x}(1+\gamma)+\beta$ to prevent L2 $\gamma$-shrinkage; **L2-ER** adds amortized activation $\operatorname{erank}(H)$ regularization.
+- **LLMs & fast weights (PC-3):** pretraining-optimal $\lambda$ under-serves LLM plasticity (Bordt et al.); onset scales sublinearly $T=1.3\times10^{-5}P^{0.8269}$ even on stationary data (Hernandez-Garcia et al.); in linear $\mathbf{S}_t$, isotropic noise hurts, while **read-utility-selective decay** breaks the uniform-$\gamma$ Pareto curve.
+- **Sleep & diagnostics (PC-4):** interleaved CLS sleep preserves old tasks where recent-only replay destroys them; LM-Sleep runs $N$ depth-recurrent passes before KV eviction; **MemTrace** splits Reach ($R=1$) vs. Use ($U=1$) and Boundary abstention vs. Conflict resolution.
+
 ---
 
 ## The unifying view

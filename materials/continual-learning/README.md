@@ -6,7 +6,7 @@ A course of runnable Jupyter notebooks. It teaches the **mechanism family** behi
 
 **Published at:** <https://barisdeniz.is-a.dev/materials/continual-learning/>
 
-This directory is the source. The rendered site is the same content with the notebooks' stored outputs — read it there, run it here.
+The website renders the notebooks with their stored outputs. You can run the same notebooks in Colab or locally.
 
 ## Layout
 
