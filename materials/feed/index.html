@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Reading Links · Barış Deniz Sağlam</title>
   <link rel="stylesheet" href="../../fonts/fonts.css">
+  <script src="/site-theme.js"></script>
   <style>
-    :root { color-scheme: light; --bg: #fefbf4; --fg: #1c1e21; --muted: #5e636a; --line: #e4dfd3; --accent: #2346a0; --card: #faf6ec; }
+    :root { color-scheme: light; --bg: #fefbf4; --fg: #1c1e21; --muted: #5e636a; --line: #e4dfd3; --accent: #2346a0; --card: #faf6ec; --raised: #fff; --edge: #c8c0ae; }
+    :root[data-theme="dark"] { color-scheme: dark; --bg: #16181c; --fg: #dcd9d1; --muted: #9a9da4; --line: #30343b; --accent: #93b1f5; --card: #1c1f24; --raised: #262a31; --edge: #565b64; }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body { margin: 0; font: 1rem/1.65 "Fira Sans", system-ui, sans-serif; background: var(--bg); color: var(--fg); }
@@ -18,12 +20,12 @@
     h1 { margin: 0 0 .5rem; font-size: 1.85rem; }
     .lede { margin: 0 0 1.4rem; color: var(--muted); font-size: 1.02rem; }
     .toc { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 0 0 2.2rem; padding: 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
-    .toc a { font-size: .84rem; color: var(--accent); text-decoration: none; padding: 2px 8px; border-radius: 6px; background: #fff; border: 1px solid var(--line); }
+    .toc a { font-size: .84rem; color: var(--accent); text-decoration: none; padding: 2px 8px; border-radius: 6px; background: var(--raised); border: 1px solid var(--line); }
     .toc a:hover { border-color: var(--accent); }
     h2 { margin: 2.6rem 0 .9rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 1.15rem; scroll-margin-top: 16px; }
     .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
     .card { position: relative; cursor: pointer; display: flex; flex-direction: column; gap: 7px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; transition: border-color .15s ease, background-color .15s ease; }
-    .card:hover { border-color: #c8c0ae; background: #fff; }
+    .card:hover { border-color: var(--edge); background: var(--raised); }
     .card-head { display: flex; align-items: center; gap: 10px; }
     .card-head img.fav { width: 22px; height: 22px; border-radius: 5px; flex-shrink: 0; object-fit: contain; background: #fff; }
     .card-link { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
@@ -33,6 +35,9 @@
     .tier-s { background: #e3f2e8; color: #166534; }
     .tier-a { background: #fef0c7; color: #92400e; }
     .tier-b { background: #ece8de; color: #52504a; }
+    [data-theme="dark"] .tier-s { background: #17382a; color: #8fd6a8; }
+    [data-theme="dark"] .tier-a { background: #40300f; color: #f0c674; }
+    [data-theme="dark"] .tier-b { background: #2c2f35; color: #b5b2aa; }
     .card-covers { margin: 0; font-size: .88rem; line-height: 1.5; color: var(--fg); }
     .card-meta { margin: 0; font-size: .82rem; line-height: 1.45; color: var(--muted); }
     .card-also { position: relative; z-index: 2; margin: 2px 0 0; font-size: .82rem; color: var(--muted); }
