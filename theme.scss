@@ -16,10 +16,10 @@ $headings-font-weight: 500;
 $callout-color-note: #2346a0;
 
 /*-- scss:rules --*/
-:root { --paper: #fefbf4; --ink: #1c1e21; --dim: #62666d; --rule: #e4dfd3; --mark: #c9c3b4; --blue: #2346a0; --code: #f3f0e8;
+:root { --paper: #fefbf4; --ink: #1c1e21; --soft: #3d4046; --dim: #62666d; --rule: #e4dfd3; --mark: #c9c3b4; --blue: #2346a0; --underline: rgba(35,70,160,.35); --code: #f3f0e8;
         --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; }
 body { background: var(--paper); -webkit-font-smoothing: antialiased; }
-a { color: var(--blue); text-decoration: underline; text-decoration-color: rgba(35,70,160,.35); text-underline-offset: 3px; }
+a { color: var(--blue); text-decoration: underline; text-decoration-color: var(--underline); text-underline-offset: 3px; }
 a:hover { text-decoration-color: var(--blue); }
 strong { font-weight: 600; }
 code { background: var(--code); padding: .1em .3em; border-radius: 3px; font-size: .88em; }
@@ -67,6 +67,11 @@ main.content .card h3::before { content: none; }
   .navbar .navbar-container > .navbar-nav { column-gap: .9rem; } .navbar .nav-link { font-size: .8rem; }
 }
 
+/* light/dark switch: sits after the links, in their color */
+.navbar .quarto-navbar-tools { order: 30; margin: 0 !important; padding: 0; }
+.navbar .quarto-color-scheme-toggle { color: var(--dim) !important; padding: 0; }
+.navbar .quarto-color-scheme-toggle:hover { color: var(--blue) !important; }
+
 /* footer: same voice as the navbar */
 .nav-footer { background: var(--paper); border-top: 1px solid var(--rule); font-family: var(--mono); font-size: .78rem; color: var(--dim); }
 .nav-footer a { color: var(--dim); text-decoration: none; } .nav-footer a:hover { color: var(--blue); }
@@ -96,7 +101,7 @@ details.tldr > summary::-webkit-details-marker { display: none; }
 details.tldr > summary::before { content: "\25B8\00a0"; }
 details.tldr[open] > summary::before { content: "\25BE\00a0"; }
 details.tldr[open] > summary { margin-bottom: 0.6rem; }
-details.tldr > p { margin: 0; color: #3d4046; font-size: 0.94rem; line-height: 1.6; }
+details.tldr > p { margin: 0; color: var(--soft); font-size: 0.94rem; line-height: 1.6; }
 
 /* tables + figure captions: smaller than body, distinct from it.
    Manual "**Figure N.**" caption paragraphs sit right after the image
@@ -172,7 +177,7 @@ figure + p, p:has(> img.img-fluid) + p {
 .card .links { display: block; margin-top: .2rem; font-family: var(--mono); font-size: 0.8rem; color: var(--dim); }
 
 /* ---- inner pages ---- */
-.pagelead { color: #3d4046; font-size: 1.06rem; margin: 0 0 0.6rem; max-width: 62ch; }
+.pagelead { color: var(--soft); font-size: 1.06rem; margin: 0 0 0.6rem; max-width: 62ch; }
 
 /* writing page: publications + post list */
 .pub { margin: 0 0 1.1rem; }
@@ -189,7 +194,7 @@ figure + p, p:has(> img.img-fluid) + p {
 .postlist .pt { order: 1; font-weight: 500; color: var(--ink); text-decoration: none; }
 .postlist .pt:hover { color: var(--blue); }
 .postlist .pdesc { order: 2; color: var(--dim); font-size: .9rem; line-height: 1.5; margin: 0; }
-.postlist .pd { order: 3; margin-top: .1rem; font-family: var(--mono); font-size: .8rem; color: var(--dim); }
+.postlist .pd { order: 30; margin-top: .1rem; font-family: var(--mono); font-size: .8rem; color: var(--dim); }
 .dlcv { display: inline-flex; align-items: center; gap: 0.35rem; font-family: var(--mono); font-size: 0.82rem;
         color: var(--blue); margin: 0.4rem 0 0.9rem; }
 .cvhead { position: relative; }
@@ -211,6 +216,6 @@ figure + p, p:has(> img.img-fluid) + p {
 .eduitem { margin: 0 0 0.8rem; }
 .eduitem .eh { font-weight: 500; color: var(--ink); }
 .eduitem .emeta { font-family: var(--mono); font-size: 0.78rem; color: var(--dim); }
-.eduitem .edesc { display: block; color: #3d4046; font-size: 0.96rem; }
+.eduitem .edesc { display: block; color: var(--soft); font-size: 0.96rem; }
 
 @media (max-width: 600px) { .hero .bio { grid-template-columns: 1fr 72px; gap: 1rem; } .hero .avatar { width: 72px; height: 86px; } }

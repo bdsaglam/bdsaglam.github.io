@@ -10,6 +10,7 @@ project:
     - cv.pdf
     - cv-research.pdf
     - fonts/**
+    - site-theme.js
     - papers/**
     - slides/**
     - fluid/**
@@ -41,7 +42,10 @@ website:
 
 format:
   html:
-    theme: theme.scss
+    theme:
+      light: theme.scss
+      dark: [theme-dark.scss, theme.scss]
+    respect-user-color-scheme: true
     include-in-header: _analytics.html
     toc: false
     grid:

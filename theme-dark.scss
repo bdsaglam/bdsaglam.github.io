@@ -1,0 +1,22 @@
+/*-- scss:defaults --*/
+// Layered on theme.scss: only colors change. Listed first in _quarto.yml so
+// these defaults win; its rules then come first too, hence `html:root`.
+$body-bg:    #16181c;
+$body-color: #dcd9d1;
+$link-color: #93b1f5;
+$code-block-bg: #202329;
+$code-color: #dcd9d1;
+$callout-color-note: #93b1f5;
+$navbar-fg: #9a9da4;  // the switch icon is drawn in this color
+
+/*-- scss:rules --*/
+html:root { color-scheme: dark; --paper: #16181c; --ink: #dcd9d1; --soft: #c2c0ba; --dim: #9a9da4; --rule: #30343b; --mark: #565b64;
+        --blue: #93b1f5; --underline: rgba(147,177,245,.4); --code: #202329; }
+/* Figures are drawn for a light page: show them on a light plate. The Colab
+   badge is a button, and the avatar a photo, so both stay bare. */
+main.content img:not(.avatar):not([src*="colab.research.google.com"]) { background: #fefbf4; padding: .5rem; border-radius: 4px; }
+/* Bootstrap fixes plain output blocks to black, and github-dark's comments fall
+   below 4.5:1 on the code background. */
+html pre { color: var(--ink); }
+html code span.co { color: #9198a1; }
+html .quarto-title .quarto-categories .quarto-category { opacity: 1; }

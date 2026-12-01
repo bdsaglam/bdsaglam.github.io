@@ -11,13 +11,20 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://barisdeniz.is-a.dev/papers/language-of-learning/">
 <link rel="stylesheet" href="/fonts/fonts.css">
+<script src="/site-theme.js"></script>
 <style>
   :root{
+    color-scheme:light; --surface:#fff; --band:#f6f3ec; --on-accent:#fff; --axis:#b9b4a8; --tick:#b5b0a6; --faint:#7a7d83; --learning:rgba(200,64,28,.06);
     --bg:#fefbf4; --ink:#1c1e21; --ink-strong:#111317; --muted:#62666d; --mark:#c9c3b4;
     --accent:#2346a0; --headline:#c8401c; --accent-soft:rgba(35,70,160,.35); --rule:#e4dfd3; --world:#6b6f76; --code:#f3f0e8;
     --sans:"Fira Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
     --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
     --fs1:clamp(2.3rem,5vw,3.1rem); --fs2:1.25rem; --fs3:1rem; --fs4:.8rem;
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark; --surface:#1c1f24; --band:#1a1d21; --on-accent:#16181c; --axis:#565b64; --tick:#656a73; --faint:#8b8e95; --learning:rgba(240,138,104,.1);
+    --bg:#16181c; --ink:#dcd9d1; --ink-strong:#efece4; --muted:#9a9da4; --mark:#565b64;
+    --accent:#93b1f5; --headline:#f08a68; --accent-soft:rgba(147,177,245,.4); --rule:#30343b; --world:#9a9da4; --code:#202329;
   }
   *{box-sizing:border-box}
   html{font-size:100%}
@@ -43,7 +50,7 @@
   .title-easter-egg{position:relative; display:inline-block; cursor:help; outline:none;}
   .title-easter-quote{position:absolute; z-index:10; top:calc(100% + .65rem); left:50%;
      width:min(28rem,88vw); padding:.65rem .85rem; border:1px solid var(--rule); border-radius:7px;
-     background:#fff; box-shadow:0 10px 28px -18px rgba(0,0,0,.45);
+     background:var(--surface); box-shadow:0 10px 28px -18px rgba(0,0,0,.45);
      color:var(--ink); font-family:var(--sans); font-size:var(--fs4); font-weight:400;
      line-height:1.45; text-align:center; opacity:0; visibility:hidden; pointer-events:none;
      transform:translate(-50%,-.25rem); transition:opacity .16s ease,transform .16s ease;}
@@ -60,14 +67,14 @@
   .btns{display:flex; flex-wrap:wrap; gap:.6rem; font-family:var(--sans);}
   .btns a{display:inline-flex; align-items:center; gap:.45rem; padding:.34rem .9rem;
      border-radius:4px; font-family:var(--mono); font-size:.88rem; font-weight:500; text-decoration:none; border:1.5px solid var(--accent); color:var(--accent);}
-  .btns a:hover{background:var(--accent); color:#fff;}
+  .btns a:hover{background:var(--accent); color:var(--on-accent);}
   /* ladder */
   .ladder{margin-top:1.8rem; overflow-x:auto;}
   .ladder:focus-visible{outline:1px solid var(--accent); outline-offset:4px;}
   .ladder svg{width:100%; min-width:720px; height:auto; display:block;}
   /* episode card */
   .figblock{margin-top:1.6rem;}
-  .ep{background:#fff; border:1px solid var(--rule); border-radius:4px;
+  .ep{background:var(--surface); border:1px solid var(--rule); border-radius:4px;
      overflow:hidden; box-shadow:0 10px 30px -24px rgba(0,0,0,.35);}
   .ep-phase{padding:.42rem 1.2rem .32rem; background:var(--code); border-top:1px solid var(--rule);
      font-family:var(--mono); font-size:var(--fs4); font-weight:400; color:var(--muted);}
@@ -79,7 +86,7 @@
   .ep-row.world b{color:var(--world);}
   .ep-row.agent b{color:var(--accent);}
   .ep-action{font-style:italic;}
-  .ep-row.learning{background:rgba(200,64,28,.06); padding-top:.55rem; padding-bottom:.55rem;}
+  .ep-row.learning{background:var(--learning); padding-top:.55rem; padding-bottom:.55rem;}
   .ep-row code{font-family:var(--mono);
      font-size:.86em; color:var(--headline);}
   @media (max-width:560px){
@@ -94,7 +101,7 @@
   .sp-title{font-family:var(--mono); font-size:var(--fs4); font-weight:500; color:var(--muted); margin-bottom:.2rem;}
   .sp.accent .sp-title{color:var(--headline);}
   .sp svg{width:100%; height:auto;}
-  .sp .ax{stroke:#b9b4a8; stroke-width:1.4;}
+  .sp .ax{stroke:var(--axis); stroke-width:1.4;}
   .sp .cv{fill:none; stroke:var(--ink); stroke-width:2.4;}
   .sp .cv.pred{stroke:var(--headline); stroke-dasharray:6 4;}
   .sp text{font-size:11px; fill:var(--muted); text-anchor:middle; font-family:var(--sans);}
@@ -102,7 +109,7 @@
   .sp-cap{font-family:var(--mono); font-size:var(--fs4); color:var(--muted); margin-top:.15rem;}
   .sp-cap.accent{color:var(--headline); font-weight:600;}
   /* cards */
-  .card{background:#fff; border:1px solid var(--rule); border-radius:4px; padding:1rem 1.2rem; line-height:1.5;}
+  .card{background:var(--surface); border:1px solid var(--rule); border-radius:4px; padding:1rem 1.2rem; line-height:1.5;}
   .card b{display:block; font-family:var(--mono); font-size:.86rem; font-weight:500;
      color:var(--accent); margin-bottom:.35rem;}
   .card .refs{display:block; font-family:var(--sans); font-size:var(--fs4); color:var(--muted); margin-top:.4rem;}
@@ -134,7 +141,7 @@
 
   /* variant B: every section the same two-column rail */
   section{padding:3rem clamp(1.2rem,4vw,3rem);}
-  .band{background:#f6f3ec; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);}
+  .band{background:var(--band); border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);}
   .rail{display:grid; grid-template-columns:minmax(15rem,1fr) 2.3fr;
      gap:clamp(2rem,5vw,4rem); max-width:1100px; margin:0 auto; align-items:start;}
   .rail .right{min-width:0;}
@@ -219,60 +226,60 @@
       generated text replacing task-specific heads in 2019, adaptation from prompts in 2020–21,
       and reasoning through generated tokens in 2024–25. A proposed fifth transition would turn
       learning decisions now made by training procedures into model-generated learning tokens.</desc>
-    <rect x="0" y="0"  width="486" height="23" fill="#2346a0" fill-opacity="0.10"/>
-    <rect x="0" y="60" width="486" height="28" fill="#6b6f76" fill-opacity="0.085"/>
+    <rect x="0" y="0"  width="486" height="23" fill="var(--accent)" fill-opacity="0.10"/>
+    <rect x="0" y="60" width="486" height="28" fill="var(--world)" fill-opacity="0.085"/>
     <g transform="translate(11.8,4) scale(1.3)">
-      <g fill="none" stroke="#2346a0" stroke-width=".8"><rect x="0.9" y="2.9" width="6.2" height="5.9" rx="1.1"/><line x1="4" y1="2.9" x2="4" y2="1.4"/></g>
-      <g fill="#2346a0"><circle cx="4" cy="1" r=".8"/><circle cx="2.7" cy="5.5" r=".75"/><circle cx="5.3" cy="5.5" r=".75"/></g>
+      <g fill="none" stroke="var(--accent)" stroke-width=".8"><rect x="0.9" y="2.9" width="6.2" height="5.9" rx="1.1"/><line x1="4" y1="2.9" x2="4" y2="1.4"/></g>
+      <g fill="var(--accent)"><circle cx="4" cy="1" r=".8"/><circle cx="2.7" cy="5.5" r=".75"/><circle cx="5.3" cy="5.5" r=".75"/></g>
     </g>
-    <g fill="#6b6f76" transform="translate(11.8,65) scale(1.3)">
+    <g fill="var(--world)" transform="translate(11.8,65) scale(1.3)">
       <circle cx="4" cy="2.1" r="1.9"/><path d="M0.6,9.3 L0.6,6.4 Q0.6,4.5 2.5,4.5 L5.5,4.5 Q7.4,4.5 7.4,6.4 L7.4,9.3 Z"/>
     </g>
-    <g stroke="#b5b0a6" stroke-width=".7">
+    <g stroke="var(--tick)" stroke-width=".7">
       <line x1="75"  y1="61" x2="75"  y2="26"/><line x1="163" y1="61" x2="163" y2="26"/>
       <line x1="251" y1="61" x2="251" y2="26"/><line x1="339" y1="61" x2="339" y2="26"/>
     </g>
-    <line x1="427" y1="61" x2="427" y2="26" stroke="#c8401c" stroke-width=".8" stroke-dasharray="2.6 2"/>
-    <g fill="#b5b0a6">
+    <line x1="427" y1="61" x2="427" y2="26" stroke="var(--headline)" stroke-width=".8" stroke-dasharray="2.6 2"/>
+    <g fill="var(--tick)">
       <path d="M75,23  l-3,5.2 l6,0 z"/><path d="M163,23 l-3,5.2 l6,0 z"/>
       <path d="M251,23 l-3,5.2 l6,0 z"/><path d="M339,23 l-3,5.2 l6,0 z"/>
     </g>
-    <path d="M427,23 l-3,5.2 l6,0 z" fill="#c8401c"/>
-    <g font-size="7.5" text-anchor="middle" fill="#1c1e21">
+    <path d="M427,23 l-3,5.2 l6,0 z" fill="var(--headline)"/>
+    <g font-size="7.5" text-anchor="middle" fill="var(--ink)">
       <text x="75"  y="8">representations from</text><text x="75"  y="17">language modeling</text>
       <text x="163" y="8">outputs as</text><text x="163" y="17">generated text</text>
       <text x="251" y="8">adaptation from</text><text x="251" y="17">prompts</text>
       <text x="339" y="8">reasoning by</text><text x="339" y="17">generating tokens</text>
-      <text x="427" y="8"  fill="#c8401c" font-style="italic">learning by</text>
-      <text x="427" y="17" fill="#c8401c" font-style="italic">generating tokens</text>
+      <text x="427" y="8"  fill="var(--headline)" font-style="italic">learning by</text>
+      <text x="427" y="17" fill="var(--headline)" font-style="italic">generating tokens</text>
     </g>
-    <line x1="12" y1="38" x2="476" y2="38" stroke="#1c1e21" stroke-width=".9"/>
-    <path d="M482,38 l-6,-2.7 l0,5.4 z" fill="#1c1e21"/>
-    <g fill="#fefbf4">
+    <line x1="12" y1="38" x2="476" y2="38" stroke="var(--ink)" stroke-width=".9"/>
+    <path d="M482,38 l-6,-2.7 l0,5.4 z" fill="var(--ink)"/>
+    <g fill="var(--bg)">
       <rect x="34"  y="31" width="82" height="27"/><rect x="122" y="31" width="82" height="27"/>
       <rect x="210" y="31" width="82" height="27"/><rect x="298" y="31" width="82" height="27"/>
       <rect x="386" y="31" width="82" height="27"/>
     </g>
-    <g font-size="8" text-anchor="middle" fill="#1c1e21">
+    <g font-size="8" text-anchor="middle" fill="var(--ink)">
       <text x="75" y="40.5">2018</text><text x="163" y="40.5">2019</text>
       <text x="251" y="40.5">2020–21</text><text x="339" y="40.5">2024–25</text>
-      <text x="427" y="40.5" fill="#c8401c">?</text>
+      <text x="427" y="40.5" fill="var(--headline)">?</text>
     </g>
-    <g font-size="6.2" font-style="italic" text-anchor="middle" fill="#62666d">
+    <g font-size="6.2" font-style="italic" text-anchor="middle" fill="var(--muted)">
       <text x="75"  y="48">pretraining</text><text x="163" y="48">text-to-text</text>
       <text x="251" y="48">pretraining / tuning</text><text x="339" y="48">reinforcement learning</text>
-      <text x="427" y="48" fill="#c8401c">open</text>
+      <text x="427" y="48" fill="var(--headline)">open</text>
     </g>
-    <g font-size="6.2" text-anchor="middle" fill="#7a7d83">
+    <g font-size="6.2" text-anchor="middle" fill="var(--faint)">
       <text x="75"  y="55.5">ULMFiT, GPT-1</text><text x="163" y="55.5">GPT-2, T5</text>
       <text x="251" y="55.5">GPT-3, FLAN</text><text x="339" y="55.5">o1, DeepSeek-R1</text>
     </g>
-    <g fill="none" stroke="#6b6f76" stroke-opacity=".5" stroke-width=".7" stroke-dasharray="2.6 2">
+    <g fill="none" stroke="var(--world)" stroke-opacity=".5" stroke-width=".7" stroke-dasharray="2.6 2">
       <rect x="34"  y="62" width="82" height="22" rx="2"/><rect x="122" y="62" width="82" height="22" rx="2"/>
       <rect x="210" y="62" width="82" height="22" rx="2"/><rect x="298" y="62" width="82" height="22" rx="2"/>
       <rect x="386" y="62" width="82" height="22" rx="2"/>
     </g>
-    <g font-size="7.5" text-anchor="middle" fill="#62666d">
+    <g font-size="7.5" text-anchor="middle" fill="var(--muted)">
       <text x="75"  y="71">representations</text><text x="75"  y="80">learned per task</text>
       <text x="163" y="71">outputs from</text><text x="163" y="80">task-specific heads</text>
       <text x="251" y="71">adaptation by</text><text x="251" y="80">per-task fine-tuning</text>
