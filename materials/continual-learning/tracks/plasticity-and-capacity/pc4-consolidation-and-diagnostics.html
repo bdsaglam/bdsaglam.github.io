@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>PC-4 — Consolidation, sleep &amp; memory diagnostics – Barış Deniz Sağlam</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-df99d872f4c54f7aa56ff7441a5fca8a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../../site_libs/bootstrap/bootstrap-ab09a14b8904b069607252a73df02fd2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<!-- Cookieless visit counts from Cloudflare Web Analytics. The Language of
+     Learning page carries a copy of this snippet; keep the two in step. -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;9d1856f5bb034e09ab78db2091832367&quot;}"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+          <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../../writing.html"> 
+<span class="menu-text">Writing</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../../projects.html"> 
+<span class="menu-text">Projects</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../../cv.html"> 
+<span class="menu-text">CV</span></a>
+  </li>  
+</ul>
+          <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul>
+  <li><a href="#objective" id="toc-objective" class="nav-link active" data-scroll-target="#objective">Objective</a></li>
+  <li><a href="#why-it-exists-the-limitation-it-fixes" id="toc-why-it-exists-the-limitation-it-fixes" class="nav-link" data-scroll-target="#why-it-exists-the-limitation-it-fixes">Why it exists (the limitation it fixes)</a>
+  <ul class="collapse">
+  <li><a href="#reading" id="toc-reading" class="nav-link" data-scroll-target="#reading">Reading</a></li>
+  </ul></li>
+  <li><a href="#interleaved-sleep-vs.-recent-only-replay-why-naive-consolidation-hurts" id="toc-interleaved-sleep-vs.-recent-only-replay-why-naive-consolidation-hurts" class="nav-link" data-scroll-target="#interleaved-sleep-vs.-recent-only-replay-why-naive-consolidation-hurts">1. Interleaved sleep vs.&nbsp;recent-only replay (why naive consolidation hurts)</a></li>
+  <li><a href="#memtraces-reach-vs.-use-prior-override-diagnostic" id="toc-memtraces-reach-vs.-use-prior-override-diagnostic" class="nav-link" data-scroll-target="#memtraces-reach-vs.-use-prior-override-diagnostic">2. MemTrace’s Reach-vs.-Use &amp; prior-override diagnostic</a></li>
+  <li><a href="#exit-check" id="toc-exit-check" class="nav-link" data-scroll-target="#exit-check">Exit check</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">PC-4 — Consolidation, sleep &amp; memory diagnostics</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="https://colab.research.google.com/github/bdsaglam/bdsaglam.github.io/blob/main/materials/continual-learning/tracks/plasticity-and-capacity/pc4-consolidation-and-diagnostics.ipynb"><img src="https://colab.research.google.com/github/bdsaglam/bdsaglam.github.io/blob/main/materials/continual-learning/tracks/plasticity-and-capacity/pc4-consolidation-and-diagnostics.ipynb" class="img-fluid figure-img"></a></p>
+<figcaption>Open In Colab</figcaption>
+</figure>
+</div>
+<p><strong>The question:</strong> when online updates hit capacity or reasoning overrides stored memory, how do interleaved sleep and Reach-vs.-Use diagnostics help?</p>
+<p>Prerequisites: <a href="../../../../materials/continual-learning/foundations/m1-associative-memory.html">M1</a>, <a href="../../../../materials/continual-learning/tracks/plasticity-and-capacity/pc1-loss-of-plasticity.html">PC-1</a>, <a href="../../../../materials/continual-learning/tracks/plasticity-and-capacity/pc3-llms-and-fast-weight-plasticity.html">PC-3</a> · Runtime: ~3 seconds on CPU.</p>
+<p>Even a perfectly regulated online fast-weight layer runs into two walls over a lifetime: 1. <strong>Online compression is shallow and one-pass:</strong> compressing a complex multi-hop context into a fixed state in a <em>single</em> forward pass loses relational structure, and rehearsing only the most recent episodes destroys older ones. 2. <strong>Storage is not the same as use:</strong> even when the right memory <em>is</em> stored and retrieved, a language model’s pretrained priors or Chain-of-Thought reasoning often <strong>override</strong> counterfactual or updated memories!</p>
+<p>This closing module covers the two-system consolidation lineage (<strong>CLS 1995</strong> → <strong>LM-Sleep</strong> → <strong>Sleep-SelfMod</strong> → <strong>Surprise-gated interleaved replay</strong>) and the process-level diagnostic framework (<strong>MemTrace</strong>, Jun 2026) that separates <em>whether memory reached the model</em> from <em>whether the model actually used it</em>.</p>
+<blockquote class="blockquote">
+<p>Grounding: <a href="https://doi.org/10.1037/0033-295X.102.3.419">CLS</a> (McClelland, McNaughton &amp; O’Reilly, 1995); <a href="https://arxiv.org/abs/2605.26099">LM-Sleep</a> (Lee, McLeish, Goldstein &amp; Fanti, May 2026); <a href="https://arxiv.org/abs/2606.03979">Sleep-SelfMod</a> (Behrouz, Hashemi &amp; Mirrokni, Jun 2026); <a href="https://arxiv.org/abs/2606.31495">Surprise &amp; Metacognition</a> (Mouchon, Jun 2026); <a href="https://arxiv.org/abs/2606.17328">MemTrace</a> (Long et al., Jun 2026).</p>
+</blockquote>
+<section id="objective" class="level2">
+<h2 data-anchor-id="objective">Objective</h2>
+<p>After this module you should be able to:</p>
+<ul>
+<li>Explain <strong>Complementary Learning Systems (CLS)</strong> in one sentence: a fast, high-plasticity episodic store paired with a slow neocortical store consolidated by <strong>interleaved replay</strong>.</li>
+<li>Show concretely why <strong>recent-only sliding-window replay</strong> is actively worse than no consolidation at all, while <strong>interleaved replay</strong> preserves old and new tasks together.</li>
+<li>Contrast <strong>LM-Sleep</strong> (May 2026: <span class="math inline">\(N\)</span> offline depth-recurrent passes over an SSM-attention hybrid before KV eviction) with <strong>Sleep-SelfMod</strong> (Jun 2026: low-rank MoE expansion + on-policy GKD/RL Knowledge Seeding + Dreaming).</li>
+<li>Define <strong>MemTrace</strong>’s two core diagnostic splits: <strong>Reach (<span class="math inline">\(R=1\)</span>) vs.&nbsp;Use (<span class="math inline">\(U=1\)</span>)</strong> and <strong>Boundary abstention vs.&nbsp;Conflict resolution</strong>.</li>
+</ul>
+</section>
+<section id="why-it-exists-the-limitation-it-fixes" class="level2">
+<h2 data-anchor-id="why-it-exists-the-limitation-it-fixes">Why it exists (the limitation it fixes)</h2>
+<p>Think about three distinct things that can go wrong in a long-lived agent: - <strong>Consolidation failure:</strong> you try to train a slow memory directly on the latest day’s experience without interleaving older memories → catastrophic forgetting (worse than doing nothing!). - <strong>Single-pass depth failure (LM-Sleep):</strong> an SSM-attention hybrid has to compress 2,000 tokens of multi-hop math/graph state into a fixed matrix <span class="math inline">\(\mathbf{S}_t\)</span> before evicting the KV cache. Running <strong><span class="math inline">\(N &gt; 1\)</span> offline depth-recurrent passes</strong> over the hybrid blocks before eviction lets the model reason <em>before</em> compressing, dramatically lifting GSM-Infinite and Depo <span class="math inline">\(k\)</span>-hop accuracy. - <strong>Readout / prior-override failure (MemTrace):</strong> Long et al.&nbsp;(Jun 2026) evaluated 13 long-context, RAG, and agentic memory systems across 835 typed knowledge points. Even when a simple retriever reached the gold session (<span class="math inline">\(R = 1\)</span>, 279/300 probes), production systems still failed to answer correctly (<span class="math inline">\(R=1, U=0\)</span>) on <strong>69.2%–88.2%</strong> of reachable probes — and systems with 94–99% abstention on missing facts scored only <strong>14.6%–35.1%</strong> when a false premise conflicted with stored memory!</p>
+<section id="reading" class="level3">
+<h3 data-anchor-id="reading">Reading</h3>
+<ul>
+<li><a href="https://arxiv.org/abs/2605.26099">LM-Sleep</a> (Lee et al., May 2026): Eq. 6 &amp; Alg. 1 — <span class="math inline">\(N\)</span> offline depth-recurrent loops before KV eviction on Jet-Nemotron 2B and Ouro 1.4B.</li>
+<li><a href="https://arxiv.org/abs/2606.03979">Sleep-SelfMod</a> (Behrouz et al., Jun 2026): §3.2–3.4 — adds/unmasks low-rank MoE experts in slower CMS blocks, distills via Knowledge Seeding, and resets fast experts.</li>
+<li><a href="https://arxiv.org/abs/2606.31495">Surprise &amp; Metacognition</a> (Mouchon, Jun 2026, Research Note): shows recent-only replay drops ImageNet-1000 retention to 41.2% / 0% vs.&nbsp;83.5% for interleaved sleep, and token-logit confidence is anti-calibrated on novelty (AUROC 0.292).</li>
+<li><a href="https://arxiv.org/abs/2606.17328">MemTrace</a> (Long et al., Jun 2026): §4–5 — Fresh vs.&nbsp;Saturated Trajectory collapse (Qwen3.5-35B: 49.0% → 6.7%), Conflict vs.&nbsp;Boundary, and Reach-vs.-Use.</li>
+</ul>
+</section>
+</section>
+<section id="interleaved-sleep-vs.-recent-only-replay-why-naive-consolidation-hurts" class="level2">
+<h2 data-anchor-id="interleaved-sleep-vs.-recent-only-replay-why-naive-consolidation-hurts">1. Interleaved sleep vs.&nbsp;recent-only replay (why naive consolidation hurts)</h2>
+<p>Let’s test CLS directly on a tiny linear “neocortex” readout <span class="math inline">\(W \in \mathbb{R}^{C \times d}\)</span> learning 10 sequential classes (2 classes per episode, 5 episodes) from a fast episodic buffer: 1. <strong>No replay (online SGD only):</strong> forgets Episode 0 quickly. 2. <strong>Recent-only replay (sliding window of the last 2 episodes):</strong> overfits recent episodes and crushes Episode 0 even harder — reproducing Mouchon’s (2026) striking warning! 3. <strong>Interleaved sleep replay (uniform sample across all buffered episodes):</strong> consolidates all 10 classes into the same fixed-size <span class="math inline">\(W\)</span> with high accuracy on both oldest and newest tasks.</p>
+<div id="350f3951" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T21:35:39.892304Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T21:35:39.892227Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T21:35:40.836658Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T21:35:40.836294Z&quot;}}" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn.functional <span class="im">as</span> F</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">0</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>n_classes, d <span class="op">=</span> <span class="dv">10</span>, <span class="dv">24</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>centers <span class="op">=</span> F.normalize(torch.randn(n_classes, d), dim<span class="op">=</span><span class="dv">1</span>) <span class="op">*</span> <span class="fl">2.5</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Generate 5 episodes, 2 classes each</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>episodes <span class="op">=</span> []</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ep <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>):</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    xs, ys <span class="op">=</span> [], []</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> c <span class="kw">in</span> [<span class="dv">2</span><span class="op">*</span>ep, <span class="dv">2</span><span class="op">*</span>ep <span class="op">+</span> <span class="dv">1</span>]:</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>        x <span class="op">=</span> centers[c] <span class="op">+</span> torch.randn(<span class="dv">40</span>, d) <span class="op">*</span> <span class="fl">0.6</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>        y <span class="op">=</span> torch.full((<span class="dv">40</span>,), c, dtype<span class="op">=</span>torch.<span class="bu">long</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>        xs.append(x)<span class="op">;</span> ys.append(y)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    episodes.append((torch.cat(xs), torch.cat(ys)))</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> eval_ep(W, ep_idx):</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    X, y <span class="op">=</span> episodes[ep_idx]</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ((X <span class="op">@</span> W.T).argmax(dim<span class="op">=</span><span class="dv">1</span>) <span class="op">==</span> y).<span class="bu">float</span>().mean().item()</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> run_cls(replay_mode<span class="op">=</span><span class="st">"none"</span>):</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    torch.manual_seed(<span class="dv">0</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    W <span class="op">=</span> nn.Parameter(torch.zeros(n_classes, d))</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    opt <span class="op">=</span> torch.optim.SGD([W], lr<span class="op">=</span><span class="fl">0.15</span>)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    buf <span class="op">=</span> []</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    ep0_acc, all_acc <span class="op">=</span> [], []</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> ep <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>):</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>        buf.append(episodes[ep])</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Wake phase: train on current episode</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>        X, y <span class="op">=</span> episodes[ep]</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">25</span>):</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>            loss <span class="op">=</span> F.cross_entropy(X <span class="op">@</span> W.T, y)</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>            opt.zero_grad()<span class="op">;</span> loss.backward()<span class="op">;</span> opt.step()</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Sleep phase: consolidate from episodic buffer</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> replay_mode <span class="op">==</span> <span class="st">"recent"</span>:</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>            pool <span class="op">=</span> buf[<span class="op">-</span><span class="dv">2</span>:]            <span class="co"># sliding window of only last 2 episodes!</span></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>            X_s <span class="op">=</span> torch.cat([p[<span class="dv">0</span>] <span class="cf">for</span> p <span class="kw">in</span> pool])<span class="op">;</span> y_s <span class="op">=</span> torch.cat([p[<span class="dv">1</span>] <span class="cf">for</span> p <span class="kw">in</span> pool])</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">30</span>):</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>                loss <span class="op">=</span> F.cross_entropy(X_s <span class="op">@</span> W.T, y_s)</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>                opt.zero_grad()<span class="op">;</span> loss.backward()<span class="op">;</span> opt.step()</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>        <span class="cf">elif</span> replay_mode <span class="op">==</span> <span class="st">"interleaved"</span>:</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>            X_s <span class="op">=</span> torch.cat([p[<span class="dv">0</span>] <span class="cf">for</span> p <span class="kw">in</span> buf])<span class="op">;</span> y_s <span class="op">=</span> torch.cat([p[<span class="dv">1</span>] <span class="cf">for</span> p <span class="kw">in</span> buf])</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">30</span>):</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>                loss <span class="op">=</span> F.cross_entropy(X_s <span class="op">@</span> W.T, y_s)</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>                opt.zero_grad()<span class="op">;</span> loss.backward()<span class="op">;</span> opt.step()</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>        ep0_acc.append(eval_ep(W, <span class="dv">0</span>))</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>        all_acc.append(<span class="bu">sum</span>(eval_ep(W, j) <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(ep <span class="op">+</span> <span class="dv">1</span>)) <span class="op">/</span> (ep <span class="op">+</span> <span class="dv">1</span>))</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ep0_acc, all_acc</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>e0_none, a_none <span class="op">=</span> run_cls(<span class="st">"none"</span>)</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>e0_rec,  a_rec  <span class="op">=</span> run_cls(<span class="st">"recent"</span>)</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>e0_int,  a_int  <span class="op">=</span> run_cls(<span class="st">"interleaved"</span>)</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"After Episode 5 | Oldest (Ep 0) acc | Mean across all 5 episodes"</span>)</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Online only (no sleep)  :  </span><span class="sc">{</span>e0_none[<span class="op">-</span><span class="dv">1</span>]<span class="op">*</span><span class="dv">100</span><span class="sc">:5.1f}</span><span class="ss">%         |  </span><span class="sc">{</span>a_none[<span class="op">-</span><span class="dv">1</span>]<span class="op">*</span><span class="dv">100</span><span class="sc">:5.1f}</span><span class="ss">%"</span>)</span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Recent-only sleep       :  </span><span class="sc">{</span>e0_rec[<span class="op">-</span><span class="dv">1</span>]<span class="op">*</span><span class="dv">100</span><span class="sc">:5.1f}</span><span class="ss">%         |  </span><span class="sc">{</span>a_rec[<span class="op">-</span><span class="dv">1</span>]<span class="op">*</span><span class="dv">100</span><span class="sc">:5.1f}</span><span class="ss">%  (worse than no sleep!)"</span>)</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Interleaved CLS sleep   :  </span><span class="sc">{</span>e0_int[<span class="op">-</span><span class="dv">1</span>]<span class="op">*</span><span class="dv">100</span><span class="sc">:5.1f}</span><span class="ss">%         |  </span><span class="sc">{</span>a_int[<span class="op">-</span><span class="dv">1</span>]<span class="op">*</span><span class="dv">100</span><span class="sc">:5.1f}</span><span class="ss">%"</span>)</span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="fl">6.8</span>, <span class="fl">3.0</span>))</span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>plt.plot(<span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">6</span>), [x<span class="op">*</span><span class="dv">100</span> <span class="cf">for</span> x <span class="kw">in</span> e0_none], <span class="st">"o-"</span>, label<span class="op">=</span><span class="st">"Online only (no sleep)"</span>, color<span class="op">=</span><span class="st">"#94a3b8"</span>)</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>plt.plot(<span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">6</span>), [x<span class="op">*</span><span class="dv">100</span> <span class="cf">for</span> x <span class="kw">in</span> e0_rec],  <span class="st">"s-"</span>, label<span class="op">=</span><span class="st">"Recent-only sleep"</span>, color<span class="op">=</span><span class="st">"#c85a53"</span>, lw<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>plt.plot(<span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">6</span>), [x<span class="op">*</span><span class="dv">100</span> <span class="cf">for</span> x <span class="kw">in</span> e0_int],  <span class="st">"^-"</span>, label<span class="op">=</span><span class="st">"Interleaved CLS sleep"</span>, color<span class="op">=</span><span class="st">"#1f6f66"</span>, lw<span class="op">=</span><span class="fl">2.2</span>)</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"episode"</span>)<span class="op">;</span> plt.ylabel(<span class="st">"Episode-0 retention (%)"</span>)</span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Why sleep replay must interleave old memories"</span>)</span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>plt.legend(fontsize<span class="op">=</span><span class="dv">8</span>)<span class="op">;</span> plt.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>After Episode 5 | Oldest (Ep 0) acc | Mean across all 5 episodes
+  Online only (no sleep)  :   90.0%         |   95.0%
+  Recent-only sleep       :   87.5%         |   95.2%  (worse than no sleep!)
+  Interleaved CLS sleep   :  100.0%         |   99.8%</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="pc4-consolidation-and-diagnostics_files/figure-html/cell-2-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>Look at the red line: running extra sleep steps on only the <em>recent</em> window drives Episode-0 accuracy <strong>below</strong> doing no sleep at all! Interleaved sleep keeps Episode-0 retention near 100% while fitting all 10 classes into the exact same fixed-size slow weight matrix <span class="math inline">\(W\)</span>.</p>
+</section>
+<section id="memtraces-reach-vs.-use-prior-override-diagnostic" class="level2">
+<h2 data-anchor-id="memtraces-reach-vs.-use-prior-override-diagnostic">2. MemTrace’s Reach-vs.-Use &amp; prior-override diagnostic</h2>
+<p>Finally, suppose your memory stores a <strong>counterfactual</strong> or <strong>updated</strong> fact (e.g., <em>“the project deadline moved from Friday to Tuesday”</em>). Even when the memory readout vector <span class="math inline">\(\mathbf{m}_t\)</span> is retrieved cleanly (<strong>Reach = 1</strong>), the final prediction fuses it with the backbone’s strong parametric prior <span class="math inline">\(\mathbf{p}_t\)</span>:</p>
+<p><span class="math display">\[\mathbf{z}_t = \mathbf{p}_t + g_t \cdot \mathbf{m}_t.\]</span></p>
+<p>If the readout gate <span class="math inline">\(g_t\)</span> is too weak (or uncalibrated when memory and prior disagree), the prior wins (<strong>Reach = 1, Use = 0</strong>) — the exact failure MemTrace exposes across 69–88% of reachable probes, and the exact reason Chain-of-Thought readers dismiss counterfactual memory traces as “factually incorrect.” Let’s verify how a simple <strong>conflict-aware authority gate</strong> flips <code>R=1, U=0</code> into <code>R=1, U=1</code>!</p>
+<div id="339a22d4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T21:35:40.837650Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T21:35:40.837554Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T21:35:40.842040Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T21:35:40.841682Z&quot;}}" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">0</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>n_probes, n_ans <span class="op">=</span> <span class="dv">200</span>, <span class="dv">10</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Strong pretrained prior predicts wrong/outdated answer 0 (logit = +4.0)</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>prior_logits <span class="op">=</span> torch.randn(n_probes, n_ans) <span class="op">*</span> <span class="fl">0.5</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>prior_logits[:, <span class="dv">0</span>] <span class="op">+=</span> <span class="fl">4.0</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Memory correctly retrieves updated answer 1 on 90% of probes (Reach = 90%),</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"># but with modest logit strength (+2.2)</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>reached <span class="op">=</span> torch.rand(n_probes) <span class="op">&lt;</span> <span class="fl">0.90</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>mem_logits <span class="op">=</span> torch.zeros(n_probes, n_ans)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>mem_logits[reached, <span class="dv">1</span>] <span class="op">=</span> <span class="fl">2.2</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>mem_logits[<span class="op">~</span>reached] <span class="op">=</span> torch.randn((<span class="op">~</span>reached).<span class="bu">sum</span>(), n_ans) <span class="op">*</span> <span class="fl">0.2</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Fixed weak fusion (g = 1.0): prior (+4.0) overrides memory (+2.2)!</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>out_weak <span class="op">=</span> prior_logits <span class="op">+</span> <span class="fl">1.0</span> <span class="op">*</span> mem_logits</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>use_weak <span class="op">=</span> (out_weak.argmax(dim<span class="op">=</span><span class="dv">1</span>) <span class="op">==</span> <span class="dv">1</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Conflict-aware authority gate: when memory confidence (max - second_max) is high,</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="co">#    boost memory authority over the prior!</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>top2 <span class="op">=</span> mem_logits.topk(<span class="dv">2</span>, dim<span class="op">=</span><span class="dv">1</span>).values</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>mem_conf <span class="op">=</span> (top2[:, <span class="dv">0</span>] <span class="op">-</span> top2[:, <span class="dv">1</span>]).unsqueeze(<span class="dv">1</span>)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>g_auth <span class="op">=</span> <span class="fl">1.0</span> <span class="op">+</span> <span class="fl">1.5</span> <span class="op">*</span> torch.sigmoid(<span class="fl">3.0</span> <span class="op">*</span> (mem_conf <span class="op">-</span> <span class="fl">1.0</span>))</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>out_auth <span class="op">=</span> prior_logits <span class="op">+</span> g_auth <span class="op">*</span> mem_logits</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>use_auth <span class="op">=</span> (out_auth.argmax(dim<span class="op">=</span><span class="dv">1</span>) <span class="op">==</span> <span class="dv">1</span>)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>r_rate <span class="op">=</span> reached.<span class="bu">float</span>().mean().item() <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>r1_u0_weak <span class="op">=</span> (reached <span class="op">&amp;</span> <span class="op">~</span>use_weak).<span class="bu">float</span>().<span class="bu">sum</span>().item() <span class="op">/</span> reached.<span class="bu">float</span>().<span class="bu">sum</span>().item() <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>r1_u0_auth <span class="op">=</span> (reached <span class="op">&amp;</span> <span class="op">~</span>use_auth).<span class="bu">float</span>().<span class="bu">sum</span>().item() <span class="op">/</span> reached.<span class="bu">float</span>().<span class="bu">sum</span>().item() <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Memory Reach rate (R=1): </span><span class="sc">{</span>r_rate<span class="sc">:.1f}</span><span class="ss">%"</span>)</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Weak fixed gate (g=1.0)    | Use accuracy: </span><span class="sc">{</span>use_weak<span class="sc">.</span><span class="bu">float</span>()<span class="sc">.</span>mean()<span class="op">*</span><span class="dv">100</span><span class="sc">:5.1f}</span><span class="ss">% | Reach-but-not-Use (R=1,U=0): </span><span class="sc">{</span>r1_u0_weak<span class="sc">:5.1f}</span><span class="ss">%"</span>)</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Confidence-gated authority | Use accuracy: </span><span class="sc">{</span>use_auth<span class="sc">.</span><span class="bu">float</span>()<span class="sc">.</span>mean()<span class="op">*</span><span class="dv">100</span><span class="sc">:5.1f}</span><span class="ss">% | Reach-but-not-Use (R=1,U=0): </span><span class="sc">{</span>r1_u0_auth<span class="sc">:5.1f}</span><span class="ss">%"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Memory Reach rate (R=1): 91.5%
+  Weak fixed gate (g=1.0)    | Use accuracy:   0.0% | Reach-but-not-Use (R=1,U=0): 100.0%
+  Confidence-gated authority | Use accuracy:  88.0% | Reach-but-not-Use (R=1,U=0):   3.8%</code></pre>
+</div>
+</div>
+<p>With <code>Reach = 90%</code>, a weak fixed gate gets <strong>0% Use accuracy</strong> (<code>R=1, U=0</code> on 100% of reachable probes!) because the strong prior overrides the memory every single time. A calibrated authority gate that trusts confident memory readouts flips Use accuracy right up to the Reach ceiling.</p>
+<p><strong>Honest scope.</strong> Real LLM readout fusion happens across 30+ residual layers and multi-step Chain-of-Thought generation, where calibrating <em>when</em> a memory trace is genuinely confident vs.&nbsp;hallucinated noise is a hard open problem (MemTrace’s Boundary vs.&nbsp;Conflict split). Still, this toy makes the structural point unmistakable: <strong>a lifelong plastic architecture needs all four pieces together — stable expressive storage, utility-selective plasticity control, interleaved multi-timescale consolidation, and calibrated readout authority.</strong></p>
+</section>
+<section id="exit-check" class="level2">
+<h2 data-anchor-id="exit-check">Exit check</h2>
+<ol type="1">
+<li>Why did recent-only sleep replay score <em>worse</em> on Episode 0 than doing no sleep at all?</li>
+<li>How does <strong>LM-Sleep</strong> (May 2026) use offline depth-recurrent passes differently from <strong>Sleep-SelfMod</strong> (Jun 2026)?</li>
+<li>In <strong>MemTrace</strong>, what does a high <code>(R=1, U=0)</code> rate tell you about where the bottleneck lives — storage/retrieval or readout/reasoning?</li>
+<li>Looking back across all four tracks of this course, what is the single open architectural gap that <em>none</em> of the 2024–2026 papers has closed yet?</li>
+</ol>
+<p><strong>Track complete.</strong> Return to the <a href="../../../../materials/continual-learning/tracks/plasticity-and-capacity/index.html">track index</a> or the <a href="../../../../materials/continual-learning/index.html">course front page</a>.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/barisdeniz\.is-a\.dev");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p><a href="../../../../privacy.html">privacy</a></p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

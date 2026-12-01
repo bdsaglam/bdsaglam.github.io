@@ -76,7 +76,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-df99d872f4c54f7aa56ff7441a5fca8a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-5e7bf2014abe6602b151ba66fed8ff9c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-ab09a14b8904b069607252a73df02fd2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -494,7 +494,7 @@ the gate fades every association at once, by AGE -- a global forget, not a targe
 <td>input-dependent</td>
 <td>edit + global forget</td>
 <td><a href="https://arxiv.org/abs/2412.06464">Gated DeltaNet</a> (Yang, Kautz &amp; Hatamizadeh, 2024)</td>
-<td>—</td>
+<td><a href="../../../materials/continual-learning/tracks/delta-memory/dm1-gated-deltanet-to-stable-gdn2.html">DM-1</a></td>
 </tr>
 <tr class="even">
 <td><strong>channel-wise gated delta</strong></td>
@@ -502,15 +502,15 @@ the gate fades every association at once, by AGE -- a global forget, not a targe
 <td><span class="math inline">\(\mathrm{diag}(\alpha_t)\)</span></td>
 <td>edit + channel-wise forget</td>
 <td>KDA (<a href="https://arxiv.org/abs/2510.26692">Kimi Linear</a>; Kimi Team, 2025)</td>
-<td>—</td>
+<td><a href="../../../materials/continual-learning/tracks/delta-memory/dm1-gated-deltanet-to-stable-gdn2.html">DM-1</a></td>
 </tr>
 <tr class="odd">
 <td><strong>decoupled gated delta</strong></td>
 <td><span class="math inline">\(\mathbf{w}_t\odot\mathbf{v}_t-\mathbf{S}_{t-1}(\mathbf{b}_t\odot\mathbf{k}_t)\)</span></td>
 <td><span class="math inline">\(\mathrm{diag}(\alpha_t)\)</span></td>
 <td>edit; erase (key) &amp; write (value) decoupled</td>
-<td><a href="https://arxiv.org/abs/2605.22791">Gated DeltaNet-2</a> (Hatamizadeh, Choi &amp; Kautz, 2026)</td>
-<td>M4</td>
+<td><a href="https://arxiv.org/abs/2605.22791">Gated DeltaNet-2</a> (2026), <a href="https://arxiv.org/abs/2611.34051">Stable GDN-2</a> (2026)</td>
+<td>M4, <a href="../../../materials/continual-learning/tracks/delta-memory/dm1-gated-deltanet-to-stable-gdn2.html">DM-1</a></td>
 </tr>
 <tr class="even">
 <td><strong>self-referential delta</strong></td>
@@ -525,8 +525,8 @@ the gate fades every association at once, by AGE -- a global forget, not a targe
 <td>correction on the <strong>key</strong> side: <span class="math inline">\(\mathbf{v}_t\big(\phi(\mathbf{k}_t)^\top-\mathbf{S}_{t-1}^\top\mathbf{v}_t\big)\)</span></td>
 <td><span class="math inline">\(\alpha_t\)</span></td>
 <td>Hebbian, kept norm-stable</td>
-<td>OjaNet (<a href="https://arxiv.org/abs/2512.24695">NL</a> §5, Eq. 66); rule from <a href="https://doi.org/10.1007/BF00275687">Oja, 1982</a></td>
-<td>—</td>
+<td>OjaNet (<a href="https://arxiv.org/abs/2512.24695">NL</a> §5), <a href="https://arxiv.org/abs/2610.02816">GSA2</a> (Li et al., 2026); <a href="https://doi.org/10.1007/BF00275687">Oja, 1982</a></td>
+<td><a href="../../../materials/continual-learning/tracks/delta-memory/dm2-preconditioned-and-two-sided.html">DM-2</a></td>
 </tr>
 <tr class="even">
 <td><strong>Omega rule</strong></td>
@@ -561,7 +561,7 @@ the gate fades every association at once, by AGE -- a global forget, not a targe
 <li><strong>Optimizer-shaped</strong> writes are the row that stops being a formula. Once <span class="math inline">\(\text{write}_t\)</span> is “run an optimizer on an inner objective,” the memory can be a whole network and the write can take many steps; the frame survives, but its content moves into the optimizer dial, the departure point for the Nested Learning track.</li>
 <li><strong>The end-to-end write</strong> (<a href="https://arxiv.org/abs/2512.23675">TTT-E2E</a> §2.4) leaves the recurrence altogether, and by deletion rather than addition. There is no <span class="math inline">\(\phi(\mathbf{k}_t)\)</span> because there is no key: the inner objective is the network’s <em>own</em> next-token loss, so the write is the gradient of one scalar at the end of the stack w.r.t. an MLP already sitting in the block, and reading the memory is just the forward pass. Every other row here, optimizer-shaped included, keeps self-attention’s key–value interface even after the memory has become a model. This row is what remains once that interface goes. The same paper argues the interface was generating most of this table: its Eq. 7 construction recovers the <strong>delta</strong> row with a linear <span class="math inline">\(g\)</span>, the <strong>Hebbian</strong> row when the gradient is taken at <span class="math inline">\(W_0\)</span>, and softmax attention with a non-parametric estimator (§2.4.1 fn. 1, crediting <a href="https://arxiv.org/abs/2407.04620">TTT</a>) — a three-dial reading of the literature arrived at from outside this course.</li>
 </ul>
-<p>The three dashes are the roadmap: the gate dial is where this course has the most left to say.</p>
+<p>All four tracks now fill the table — from the SSM gate spectrum and Nested Learning through Modern Delta Memory (DM-1..DM-4) and Plasticity, Capacity &amp; Consolidation (PC-1..PC-4).</p>
 <p>The names and dates carry a second reading of the same table. Nothing in it arrives from nowhere: the delta row is Widrow and Hoff’s 1960 rule carried into a fast-weight memory sixty years later; the gated-delta row is that row plus the gate the RetNet/Mamba-2 line had already built, by authors who could name both parents; Oja’s 1982 rule waited forty years for a sequence model to want it. Every row is earlier rows composed: the three-dial claim told through people instead of dials.</p>
 </section>
 <section id="how-tracks-attach" class="level2">

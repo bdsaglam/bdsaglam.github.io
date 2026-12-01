@@ -41,7 +41,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-df99d872f4c54f7aa56ff7441a5fca8a.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-5e7bf2014abe6602b151ba66fed8ff9c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-ab09a14b8904b069607252a73df02fd2.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -145,6 +145,8 @@ window.Quarto = {
   <li><a href="#ssm-2-selectivity-mamba-s6" id="toc-ssm-2-selectivity-mamba-s6" class="nav-link" data-scroll-target="#ssm-2-selectivity-mamba-s6">SSM-2 — Selectivity (Mamba / S6)</a></li>
   <li><a href="#ssm-3-mamba-2-and-the-duality-ssd" id="toc-ssm-3-mamba-2-and-the-duality-ssd" class="nav-link" data-scroll-target="#ssm-3-mamba-2-and-the-duality-ssd">SSM-3 — Mamba-2 and the duality (SSD)</a></li>
   <li><a href="#ssm-4-the-gate-from-none-to-selective" id="toc-ssm-4-the-gate-from-none-to-selective" class="nav-link" data-scroll-target="#ssm-4-the-gate-from-none-to-selective">SSM-4 — The gate, from none to selective</a></li>
+  <li><a href="#dm-1..dm-4-modern-delta-memory-20242026" id="toc-dm-1..dm-4-modern-delta-memory-20242026" class="nav-link" data-scroll-target="#dm-1..dm-4-modern-delta-memory-20242026">DM-1..DM-4 — Modern Delta Memory (2024–2026)</a></li>
+  <li><a href="#pc-1..pc-4-plasticity-capacity-consolidation" id="toc-pc-1..pc-4-plasticity-capacity-consolidation" class="nav-link" data-scroll-target="#pc-1..pc-4-plasticity-capacity-consolidation">PC-1..PC-4 — Plasticity, Capacity &amp; Consolidation</a></li>
   <li><a href="#the-unifying-view" id="toc-the-unifying-view" class="nav-link" data-scroll-target="#the-unifying-view">The unifying view</a></li>
   </ul>
 </nav>
@@ -433,6 +435,26 @@ window.Quarto = {
 <ul>
 <li>Endpoints are exact identities: gate <span class="math inline">\(1\)</span> = M3 linear attention; a scalar gate = SSM-3’s masked attention. A channel-wise gate is a memory neither can express (fade one channel, hold another).</li>
 <li>Two of M7’s three dials (write × gate). The <strong>optimizer</strong> dial is the one this track never turns — every cell here is a single plain step; turn it and the memory becomes a network trained at test time (another track’s departure).</li>
+</ul>
+</section>
+<section id="dm-1..dm-4-modern-delta-memory-20242026" class="level2">
+<h2 data-anchor-id="dm-1..dm-4-modern-delta-memory-20242026">DM-1..DM-4 — Modern Delta Memory (2024–2026)</h2>
+<ul>
+<li><strong>Gated DeltaNet (GDN) / KDA (DM-1):</strong> <span class="math inline">\(\mathbf{S}_t=\mathbf{S}_{t-1}\mathbf{D}_t(\mathbf{I}-\beta_t\mathbf{k}_t\mathbf{k}_t^\top)+\beta_t\mathbf{v}_t\mathbf{k}_t^\top\)</span> (scalar <span class="math inline">\(\mathbf{D}_t=\alpha_t\mathbf{I}\)</span> for GDN; channel-wise <span class="math inline">\(\mathrm{diag}(\boldsymbol\alpha_t)\)</span> for KDA).</li>
+<li><strong>Stable GDN-2 (DM-1):</strong> decouples key erase <span class="math inline">\(\mathbf{b}_t\)</span> and value write <span class="math inline">\(\mathbf{w}_t\)</span>, then <strong>symmetrizes</strong> erasure <span class="math inline">\(\tilde{\mathbf{k}}_t=\sqrt{\mathbf{b}_t}\odot\mathbf{k}_t\)</span> so <span class="math inline">\((\mathbf{I}-\tilde{\mathbf{k}}_t\tilde{\mathbf{k}}_t^\top)\)</span> is non-expansive (fixing GDN-2’s non-normal shear blow-up, <span class="math inline">\(O(\sqrt{T})\)</span> state bound).</li>
+<li><strong>KLA / OSDN / MesaNet (DM-2):</strong> KLA normalizes <span class="math inline">\(\beta_t=\eta_t/(\lVert\mathbf{k}_t\rVert_2^2+\varepsilon)\)</span>; OSDN maintains an online diagonal preconditioner <span class="math inline">\(\mathbf{d}_t\)</span>; MesaNet stores <span class="math inline">\(\mathbf{G}_t,\mathbf{H}_t\)</span> and solves <span class="math inline">\(\mathbf{o}_t=\mathbf{G}_t(\mathbf{H}_t+\Lambda)^{-1}\mathbf{q}_t\)</span> via Conjugate Gradient.</li>
+<li><strong>Two-sided &amp; address-decoupled (DM-2):</strong> EDA decouples erase address from write address; GSA2 pairs <strong>Gated Oja Rule-2</strong> (key-side slot correction) with <strong>Gated Delta Rule-2</strong> (value-side slot correction).</li>
+<li><strong>Beyond 2D matrices (DM-3):</strong> Triadic 3D state <span class="math inline">\(\mathbf{S}_t\mathrel{+}=\mathbf{k}_t\otimes\mathbf{k}'_t\otimes\mathbf{v}_t\)</span> (<span class="math inline">\(E\times\)</span> rank); Log-Linear / Bilateral (<span class="math inline">\(O(\log T)\)</span> Fenwick hierarchies); HOLA (<span class="math inline">\(\mathbf{o}_t=\mathbf{q}_t^\top\mathbf{S}_t+\lambda_t g_{\text{attn},t}(\mathbf{q}_t)\)</span>); Delta N-gram (sparse hashed rows with state-dependent gate, exposed to Zipfian hot-row drift).</li>
+<li><strong>SDG &amp; Memory Forensics (DM-4):</strong> SDG applies an element-wise boundary gate <span class="math inline">\(\mathbf{S}_{[n+1]}^+=\boldsymbol\Lambda_{[n]}\odot\mathbf{S}_{[n+1]}^-\)</span> computed from <span class="math inline">\(\Delta\mathbf{S}_{[n]}\)</span> (element-wise ridge proximal step, preserving intra-chunk parallelism); <em>How Linear Attention Remembers</em> tracks exact per-token survival <span class="math inline">\(\mathbf{S}_t=\sum_{i=1}^t\mathbf{C}_i^{(t)}\)</span>.</li>
+</ul>
+</section>
+<section id="pc-1..pc-4-plasticity-capacity-consolidation" class="level2">
+<h2 data-anchor-id="pc-1..pc-4-plasticity-capacity-consolidation">PC-1..PC-4 — Plasticity, Capacity &amp; Consolidation</h2>
+<ul>
+<li><strong>Plasticity vs.&nbsp;forgetting (PC-1):</strong> retroactive stability <span class="math inline">\(P(1,t)\)</span> vs.&nbsp;proactive plasticity <span class="math inline">\(P(t,t)\)</span>; slow-weight correlates are norm growth, dormant units, and representation effective-rank collapse; uniform L2 hits a Pareto ceiling.</li>
+<li><strong>Utility-guided renewal &amp; spectral floors (PC-2):</strong> CBP replaces low-utility mature units (zero outgoing weights); <strong>UPGD-W</strong> scales updates + noise by <span class="math inline">\((1-\bar{U}_{ij})\)</span>; <strong>SWR</strong> uses entry-wise reinitialization and <strong>reparameterized LayerNorm</strong> <span class="math inline">\(y=\hat{x}(1+\gamma)+\beta\)</span> to prevent L2 <span class="math inline">\(\gamma\)</span>-shrinkage; <strong>L2-ER</strong> adds amortized activation <span class="math inline">\(\operatorname{erank}(H)\)</span> regularization.</li>
+<li><strong>LLMs &amp; fast weights (PC-3):</strong> pretraining-optimal <span class="math inline">\(\lambda\)</span> under-serves LLM plasticity (Bordt et al.); onset scales sublinearly <span class="math inline">\(T=1.3\times10^{-5}P^{0.8269}\)</span> even on stationary data (Hernandez-Garcia et al.); in linear <span class="math inline">\(\mathbf{S}_t\)</span>, isotropic noise hurts, while <strong>read-utility-selective decay</strong> breaks the uniform-<span class="math inline">\(\gamma\)</span> Pareto curve.</li>
+<li><strong>Sleep &amp; diagnostics (PC-4):</strong> interleaved CLS sleep preserves old tasks where recent-only replay destroys them; LM-Sleep runs <span class="math inline">\(N\)</span> depth-recurrent passes before KV eviction; <strong>MemTrace</strong> splits Reach (<span class="math inline">\(R=1\)</span>) vs.&nbsp;Use (<span class="math inline">\(U=1\)</span>) and Boundary abstention vs.&nbsp;Conflict resolution.</li>
 </ul>
 <hr>
 </section>
