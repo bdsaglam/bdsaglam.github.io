@@ -72,9 +72,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../../site_libs/bootstrap/bootstrap-dcc51e9db8367cb9c20ef17282e4a1ca.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../../site_libs/bootstrap/bootstrap-dark-e629e545cb5abb2d8625694bc070e693.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../../site_libs/bootstrap/bootstrap-dcc51e9db8367cb9c20ef17282e4a1ca.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-fea1bb27f40a1b54b8c8e97916eede26.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-dark-19480955466190ed2a5d7976f09e89ab.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../../site_libs/bootstrap/bootstrap-fea1bb27f40a1b54b8c8e97916eede26.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -559,6 +559,9 @@ window.Quarto = {
 </section>
 <section id="sparse-tables-the-hot-row-collision-trap-delta-n-gram" class="level2">
 <h2 data-anchor-id="sparse-tables-the-hot-row-collision-trap-delta-n-gram">2. Sparse tables &amp; the hot-row collision trap (Delta N-gram)</h2>
+<blockquote class="blockquote">
+<p><strong>New to N-grams or hashed lookup tables?</strong> Read the optional <a href="../../../../materials/continual-learning/primers/ngram-memory.html">N-gram memory primer</a> first — it builds bigrams, multi-head hashing, and exact-match addressing from scratch.</p>
+</blockquote>
 <p>What if you abandon dense matrices altogether and write into a <strong>sparse hashed lookup table</strong> <span class="math inline">\(\mathbf{T} = \mathbf{T}^0 + \Delta\)</span> with <span class="math inline">\(R\)</span> rows (say <span class="math inline">\(R = 10{,}000\)</span>), where each token’s local N-gram hashes to one row <span class="math inline">\(j\)</span>?</p>
 <p>That is <strong>Delta N-gram</strong> (Wu, Oct 2026). Because only row <span class="math inline">\(j\)</span> is touched on a write, different N-grams never interfere — unless they hash to the same row or share the same frequent N-gram! Its block-averaged row update is a convex combination:</p>
 <p><span class="math display">\[\Delta_j^+ = (1 - w_j)\Delta_j + A_j, \qquad \beta_a = \sigma\big(B_\theta[\mathbf{x}_a, \Delta_j, \mathbf{v}_a - \Delta_j, \log(1 + c_j)]\big).\]</span></p>
