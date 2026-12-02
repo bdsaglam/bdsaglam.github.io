@@ -135,7 +135,8 @@ figure.figure:has(a[href*="colab.research.google.com"]) > figcaption { display: 
 /* A display equation wider than the text column must scroll inside its own
    box — otherwise it reaches into the right-hand TOC on desktop, and off the
    screen on a phone. */
-mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+/* MathJax also gives a numbered equation a min-width, which would win over max-width. */
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; min-width: 0 !important; }
 /* Inline math has the same problem and cannot break: a long formula in a
    sentence is one unbreakable box. Let it scroll rather than push the page.
    Overflow only applies to boxes, so the inline container becomes an
@@ -154,7 +155,20 @@ body.cheatsheet main.content { font-size: 0.86rem; }
 body.cheatsheet main.content h1 { font-size: 1.5rem; }
 body.cheatsheet main.content h2 { font-size: 1.05rem; }
 body.cheatsheet main.content h3 { font-size: .95rem; }
-figure figcaption, table.table > caption,
+/* Ruled tables (reading format): horizontal rules only. .num right-aligns figures,
+   .hl tints the cells the text points at, and .sw is a swatch in an entity's color:
+   <span class="sw" style="--c: #009E73"></span>. */
+:root { --hl: rgba(230, 159, 0, .16); }
+table.rules { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1rem 0; }
+table.rules > :not(caption) > * > * { border-width: 0 0 1px; border-style: solid; border-color: var(--rule); padding: .45rem .5rem; background: none; box-shadow: none; }
+table.rules > thead > tr > th { border-bottom: 1.5px solid var(--ink); font-weight: 600; }
+table.rules > tbody > tr:last-child > td { border-bottom: 1.5px solid var(--ink); }
+table.rules > caption { caption-side: top; text-align: center; }
+table.rules .num { text-align: right; font-variant-numeric: tabular-nums; }
+table.rules .hl { background: var(--hl); }
+.sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--c); margin-right: 7px; }
+
+figure figcaption, table.table > caption, table.rules > caption,
 figure + p, p:has(> img.img-fluid) + p {
   font-size: 0.88rem; color: var(--dim); line-height: 1.55; }
 
