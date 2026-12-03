@@ -56,7 +56,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -73,9 +93,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-7c28836c2dbc8693e9db52d03dcc1e78.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-a4c00e4a173a3639a830f80d0c9305f9.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-7c28836c2dbc8693e9db52d03dcc1e78.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -460,7 +480,7 @@ TL;DR
 </section>
 <section id="the-challenge" class="level2">
 <h2 data-anchor-id="the-challenge">The challenge</h2>
-<p>In document visual question answering (Mathew et al., 2021), the input is a document and a question in plain language. The hard part is what counts as a “document.” In the ICDAR 2026 challenge a single item might be a one-page infographic or a 281-page annual report, and the answer might be a value in a merged table cell, a label on an engineering drawing, a figure on a crowded chart, a date in a form, or something you only get by reading two pages and doing arithmetic.</p>
+<p>In document visual question answering <span class="citation" data-cites="mathew2021docvqa"><a href="#ref-mathew2021docvqa" role="doc-biblioref">[1]</a></span>, the input is a document and a question in plain language. The hard part is what counts as a “document.” In the ICDAR 2026 challenge a single item might be a one-page infographic or a 281-page annual report, and the answer might be a value in a merged table cell, a label on an engineering drawing, a figure on a crowded chart, a date in a form, or something you only get by reading two pages and doing arithmetic.</p>
 <p>Before any reasoning happens, the evidence has to be found, and the finding runs along two axes. Across pages, the answer lives on one page out of up to 281, so the right page has to be located first. Within a page, the page can be thousands of pixels on a side and dense with labels, cells, and lines, so the answer occupies a fraction of it well below what a single fixed-resolution read can resolve. A general-purpose VLM handed all the pages at once reads each at a fixed resolution with a fixed slice of attention, which works on a sparse page and fails on a large, dense one.</p>
 <p>Documents across the challenge run from a single page to 281 with a median of 8: most are short, and the tail is long.</p>
 <p><img src="f-docstats.png" class="img-fluid" alt="document length distribution"></p>
@@ -473,7 +493,7 @@ TL;DR
 <p>We give a code-capable model a persistent Python REPL and one perception primitive, an on-demand VLM call pointed at any region of any page. The model can crop to the evidence, zoom for acuity, sweep pages in a loop, composite regions, and do in code the coordinate math and arithmetic a VLM is bad at. The name <strong>Perceive-Reason-Code</strong> follows the loop: the model perceives through the VLM call, reasons in language, and acts by writing code.</p>
 <p>Unless noted otherwise, every experiment below uses Qwen 3.5 27B as both the reasoner and the VLM, on the DocVQA-2026 validation set (25 documents, 80 questions), eight trials, scored by ANLS (the fuzzy string-match metric DocVQA uses), reported as mean ± std.</p>
 <p><img src="f2-architecture.png" class="img-fluid" alt="two agent architectures side by side: the active-perception loop where the reasoner writes code that calls a VLM on chosen crops, versus a ReAct agent with the same VLM but no code REPL"></p>
-<p><strong>Figure 2.</strong> Left: the active-perception loop. The reasoner writes code, the code calls the VLM on a chosen crop, and the returned text flows back into the REPL as the next observation. Right: a ReAct agent (Yao et al., 2023): the same VLM through plain tool calls, no code environment, so it reads only whole pages with no way to crop, compose, or compute.</p>
+<p><strong>Figure 2.</strong> Left: the active-perception loop. The reasoner writes code, the code calls the VLM on a chosen crop, and the returned text flows back into the REPL as the next observation. Right: a ReAct agent <span class="citation" data-cites="yao2023react"><a href="#ref-yao2023react" role="doc-biblioref">[2]</a></span>: the same VLM through plain tool calls, no code environment, so it reads only whole pages with no way to crop, compose, or compute.</p>
 <p>The loop is the familiar agent shape of state, action, and observation: the state is a representation of the run so far, an action is a block of Python the model writes, and an observation is whatever that code prints, including the text a perception call returns.</p>
 <p>Here is one run of the loop on a real question, the gap between two values on a chart buried in a 181-page report.</p>
 <p><img src="trajectory.png" class="img-fluid" alt="representative trajectory: reasoner-LM writes Python that calls a VLM on chosen regions"></p>
@@ -482,8 +502,8 @@ TL;DR
 <p>One setup detail: these runs disable the model’s native “thinking” channel.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> The reasoning still happens, in the visible body of each turn where the code and the comments live.</p>
 <div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;We run with <code>enable_thinking=false</code> for cost and reproducibility. Re-enabling it doesn’t change the picture (a separate ablation moves it less than the trial-to-trial noise).</p></div></div><section id="related-work" class="level3">
 <h3 data-anchor-id="related-work">Related work</h3>
-<p>Perceive-Reason-Code combines well-tested ideas. The REPL-with-a-sub-call shape comes from <strong>Recursive Language Models</strong> (RLM; Zhang et al., 2025): the model works inside a code environment where the document is just a variable it can slice and inspect with code, and it can fire off a sub-call to a model when it needs one. Writing actions as code rather than as JSON tool calls is <strong>CodeAct</strong> (Wang et al., 2024). Orchestrating vision modules with a program goes back to <strong>VisProg</strong> (Gupta &amp; Kembhavi, 2023) and <strong>ViperGPT</strong> (Surís et al., 2023). We put these together for documents, with the sub-call specialized as visual perception. (When the same model serves both roles, the perception call is the model calling itself; nothing turns on that, and we treat it simply as one primitive the reasoner invokes as often as it needs.)</p>
-<p>RLM showed, for text, that the REPL alone lifts a baseline and a sub-call lifts it further. Whether that holds when the sub-call is a VLM over a stack of document images is the question our ablations answer. Active perception over a single image is not new: <strong>DeepEyes</strong> (Zheng et al., 2025) trains a model to zoom into an image region to answer, and concurrent work, <strong>RVLM</strong> (Recursive Vision-Language Models with Adaptive Depth; Mayumu et al., 2026), applies the same REPL-plus-sub-call shape to single-image medical scans. Our setting is the multi-page document, where the evidence must first be found, across pages and within them, and none of this prior work measures which piece of the harness carries the result.</p>
+<p>Perceive-Reason-Code combines well-tested ideas. The REPL-with-a-sub-call shape comes from <strong>Recursive Language Models</strong> (RLM) <span class="citation" data-cites="zhang2025rlm"><a href="#ref-zhang2025rlm" role="doc-biblioref">[3]</a></span>: the model works inside a code environment where the document is just a variable it can slice and inspect with code, and it can fire off a sub-call to a model when it needs one. Writing actions as code rather than as JSON tool calls is <strong>CodeAct</strong> <span class="citation" data-cites="wang2024codeact"><a href="#ref-wang2024codeact" role="doc-biblioref">[4]</a></span>. Orchestrating vision modules with a program goes back to <strong>VisProg</strong> <span class="citation" data-cites="gupta2023visprog"><a href="#ref-gupta2023visprog" role="doc-biblioref">[5]</a></span> and <strong>ViperGPT</strong> <span class="citation" data-cites="suris2023vipergpt"><a href="#ref-suris2023vipergpt" role="doc-biblioref">[6]</a></span>. We put these together for documents, with the sub-call specialized as visual perception. (When the same model serves both roles, the perception call is the model calling itself; nothing turns on that, and we treat it simply as one primitive the reasoner invokes as often as it needs.)</p>
+<p>RLM showed, for text, that the REPL alone lifts a baseline and a sub-call lifts it further. Whether that holds when the sub-call is a VLM over a stack of document images is the question our ablations answer. Active perception over a single image is not new: <strong>DeepEyes</strong> <span class="citation" data-cites="zheng2025deepeyes"><a href="#ref-zheng2025deepeyes" role="doc-biblioref">[7]</a></span> trains a model to zoom into an image region to answer, and concurrent work, <strong>RVLM</strong> (Recursive Vision-Language Models with Adaptive Depth) <span class="citation" data-cites="mayumu2026rvlm"><a href="#ref-mayumu2026rvlm" role="doc-biblioref">[8]</a></span>, applies the same REPL-plus-sub-call shape to single-image medical scans. Our setting is the multi-page document, where the evidence must first be found, across pages and within them, and none of this prior work measures which piece of the harness carries the result.</p>
 </section>
 </section>
 <section id="ablations" class="level2 page-columns page-full">
@@ -588,7 +608,7 @@ TL;DR
 <p>The obvious ways to enrich the core add nothing, and two of the three cost accuracy.</p>
 <p><strong>Generalizing the call costs points.</strong> We replaced the focused “look at this region” call with a general sub-agent that could take on any subtask (image optional). Accuracy regressed to <strong>36.7%</strong>, five points below the plain call, and when we logged what the agent actually asked the sub-call to do, about <strong>99%</strong> of the calls were still plain perception. One focused perception primitive captures the benefit; the extra generality is overhead. (We use one level of perception call throughout; we never tried stacking them deeper.)</p>
 <p><strong>The trajectory format doesn’t matter for accuracy.</strong> RLM conditions on a compacted representation of the run, a sliding window of its recent REPL steps. CodeAct keeps the full trajectory instead, never compacting. The two tie, <strong>39.5%</strong> against 41.9%, and CodeAct doesn’t lose ground on longer documents (the per-document gap is uncorrelated with page count).</p>
-<p>The format does matter for training. Methods for training an agent, whether by reinforcement learning or by distilling a stronger one, assume the model’s output grows as a clean prefix: turn <em>t</em> is turn <em>t−1</em> with more appended. Compaction rewrites the history between turns and breaks that assumption; the full trajectory keeps it, and as the tie shows, choosing it costs nothing in accuracy. (Making compacted trajectories trainable anyway is its own open problem; FoldAct (Shao et al., 2025) is an early attempt.)</p>
+<p>The format does matter for training. Methods for training an agent, whether by reinforcement learning or by distilling a stronger one, assume the model’s output grows as a clean prefix: turn <em>t</em> is turn <em>t−1</em> with more appended. Compaction rewrites the history between turns and breaks that assumption; the full trajectory keeps it, and as the tie shows, choosing it costs nothing in accuracy. (Making compacted trajectories trainable anyway is its own open problem; FoldAct <span class="citation" data-cites="shao2025foldact"><a href="#ref-shao2025foldact" role="doc-biblioref">[9]</a></span> is an early attempt.)</p>
 <p><strong>Our OCR pipeline costs accuracy when added on top.</strong> The pipeline is docling for layout-aware page text, IBM granite-vision (a 2B vision-language model) for captioning the embedded figures and charts, and a BM25 index for lexical search. Wired into the full method, it drops the score to <strong>36.6%</strong>. The mechanism is visible in the trajectories. OCR reads each page whole, in one fixed pass with no crop or zoom, so on dense regions its parse is unreliable. And because the parse arrives as confident text, the reasoner leans on it instead of aiming the perception call: it takes a misread value or a flattened table at face value and answers without a verifying look, even though its prompt says to check critical values visually. This is a verdict on the pipeline we ran, not on OCR in general; a stronger engine, better matched to these layouts, might surface detail ours missed.</p>
 </section>
 <section id="passive-perception-is-the-floor" class="level3">
@@ -689,7 +709,7 @@ TL;DR
 </section>
 <section id="the-advantage-grows-with-document-length" class="level2">
 <h2 data-anchor-id="the-advantage-grows-with-document-length">The advantage grows with document length</h2>
-<p>Document length is an axis of its own. To see its effect, we run RLM and the raw multi-image baseline on two benchmarks of very different length: MP-DocVQA (short, at most 20 pages, mean 5.3, scored by ANLS; Tito et al., 2023) and MMLongBench-Doc (long, around 47 pages, scored by a Qwen judge; Ma et al., 2024). Both on stratified-random subsets, n=3, Qwen 3.5 27B.</p>
+<p>Document length is an axis of its own. To see its effect, we run RLM and the raw multi-image baseline on two benchmarks of very different length: MP-DocVQA (short, at most 20 pages, mean 5.3, scored by ANLS) <span class="citation" data-cites="tito2023mpdocvqa"><a href="#ref-tito2023mpdocvqa" role="doc-biblioref">[10]</a></span> and MMLongBench-Doc (long, around 47 pages, scored by a Qwen judge) <span class="citation" data-cites="ma2024mmlongbench"><a href="#ref-ma2024mmlongbench" role="doc-biblioref">[11]</a></span>. Both on stratified-random subsets, n=3, Qwen 3.5 27B.</p>
 <p><img src="f-lengthaxis.png" class="img-fluid" alt="the active-perception advantage grows with document length across benchmarks"></p>
 <p><strong>Figure 7.</strong> RLM’s advantage over the raw multi-image baseline on MP-DocVQA (short documents) and MMLongBench-Doc (long). Qwen 3.5 27B, n=3, mean ± std.</p>
 <p>On the short benchmark the gap is about 4 points (61.8 against 58.1); on the long one, about 42 (66.6 against 24.2). The baseline is the same raw multi-image configuration as in the ablations, and nothing changed between the two benchmarks but the documents.</p>
@@ -730,7 +750,7 @@ TL;DR
 </tr>
 </tbody>
 </table>
-<p>So the method trades latency and token cost for accuracy and generality. On the heaviest documents it can run up against the model’s context limit outright, and the self-consistency voting behind our test submission multiplies the cost several times over. This is the reason you’d hesitate to put this exact configuration in front of a latency-sensitive user. MADQA (Borchmann et al., 2026) shows how far the cost side can run: in their setting, an unconstrained recursive agent burned on the order of 270M input tokens and several hundred dollars on a task it then lost to a far cheaper retrieval agent.</p>
+<p>So the method trades latency and token cost for accuracy and generality. On the heaviest documents it can run up against the model’s context limit outright, and the self-consistency voting behind our test submission multiplies the cost several times over. This is the reason you’d hesitate to put this exact configuration in front of a latency-sensitive user. MADQA <span class="citation" data-cites="borchmann2026madqa"><a href="#ref-borchmann2026madqa" role="doc-biblioref">[12]</a></span> shows how far the cost side can run: in their setting, an unconstrained recursive agent burned on the order of 270M input tokens and several hundred dollars on a task it then lost to a far cheaper retrieval agent.</p>
 <p>Spending more steps does not buy a better answer, either: across questions, trajectory length is mildly negatively correlated with correctness. Long trajectories mark hard documents.</p>
 <p>We left the efficiency measures untried, so there is clear room:</p>
 <ul>
@@ -748,20 +768,44 @@ TL;DR
 </section>
 <section id="references" class="level2">
 <h2 data-anchor-id="references">References</h2>
-<ul>
-<li>Zhang, A. L., Kraska, T., &amp; Khattab, O. (2025). Recursive Language Models. <a href="https://arxiv.org/abs/2512.24601">arXiv:2512.24601</a>.</li>
-<li>Mayumu, N., et al.&nbsp;(2026). Recursive Vision-Language Models with Adaptive Depth (RVLM). <a href="https://arxiv.org/abs/2603.24224">arXiv:2603.24224</a>.</li>
-<li>Wang, X., et al.&nbsp;(2024). Executable Code Actions Elicit Better LLM Agents (CodeAct). ICML. <a href="https://arxiv.org/abs/2402.01030">arXiv:2402.01030</a>.</li>
-<li>Yao, S., et al.&nbsp;(2023). ReAct: Synergizing Reasoning and Acting in Language Models. ICLR. <a href="https://arxiv.org/abs/2210.03629">arXiv:2210.03629</a>.</li>
-<li>Gupta, T., &amp; Kembhavi, A. (2023). Visual Programming: Compositional Visual Reasoning Without Training (VisProg). CVPR. <a href="https://arxiv.org/abs/2211.11559">arXiv:2211.11559</a>.</li>
-<li>Surís, D., Menon, S., &amp; Vondrick, C. (2023). ViperGPT: Visual Inference via Python Execution for Reasoning. ICCV. <a href="https://arxiv.org/abs/2303.08128">arXiv:2303.08128</a>.</li>
-<li>Zheng, Z., et al.&nbsp;(2025). DeepEyes: Incentivizing “Thinking with Images” via Reinforcement Learning. <a href="https://arxiv.org/abs/2505.14362">arXiv:2505.14362</a>.</li>
-<li>Borchmann, Ł., et al.&nbsp;(2026). Strategic Navigation or Stochastic Search? How Agents and Humans Reason Over Document Collections (MADQA). <a href="https://arxiv.org/abs/2603.12180">arXiv:2603.12180</a>.</li>
-<li>Shao, J., et al.&nbsp;(2025). FoldAct: Efficient and Stable Context Folding for Long-Horizon Search Agents. <a href="https://arxiv.org/abs/2512.22733">arXiv:2512.22733</a>.</li>
-<li>Mathew, M., Karatzas, D., &amp; Jawahar, C. V. (2021). DocVQA: A Dataset for VQA on Document Images. WACV. <a href="https://arxiv.org/abs/2007.00398">arXiv:2007.00398</a>.</li>
-<li>Tito, R., Karatzas, D., &amp; Valveny, E. (2023). Hierarchical Multimodal Transformers for Multi-Page DocVQA (MP-DocVQA). <a href="https://arxiv.org/abs/2212.05935">arXiv:2212.05935</a>.</li>
-<li>Ma, Y., et al.&nbsp;(2024). MMLongBench-Doc: Benchmarking Long-context Document Understanding with Visualizations. <a href="https://arxiv.org/abs/2407.01523">arXiv:2407.01523</a>.</li>
-</ul>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-mathew2021docvqa" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">M. Mathew, D. Karatzas, and C. V. Jawahar, <span>“<span>DocVQA</span>: A dataset for <span>VQA</span> on document images,”</span> in <em>WACV</em>, 2021. Available: <a href="https://arxiv.org/abs/2007.00398">https://arxiv.org/abs/2007.00398</a></div>
+</div>
+<div id="ref-yao2023react" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">S. Yao <em>et al.</em>, <span>“<span>ReAct</span>: Synergizing reasoning and acting in language models,”</span> in <em>ICLR</em>, 2023. Available: <a href="https://arxiv.org/abs/2210.03629">https://arxiv.org/abs/2210.03629</a></div>
+</div>
+<div id="ref-zhang2025rlm" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">A. L. Zhang, T. Kraska, and O. Khattab, <span>“Recursive language models,”</span> <em>arXiv preprint arXiv:2512.24601</em>, 2025, Available: <a href="https://arxiv.org/abs/2512.24601">https://arxiv.org/abs/2512.24601</a></div>
+</div>
+<div id="ref-wang2024codeact" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">X. Wang <em>et al.</em>, <span>“Executable code actions elicit better <span>LLM</span> agents,”</span> in <em>ICML</em>, 2024. Available: <a href="https://arxiv.org/abs/2402.01030">https://arxiv.org/abs/2402.01030</a></div>
+</div>
+<div id="ref-gupta2023visprog" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">T. Gupta and A. Kembhavi, <span>“Visual programming: Compositional visual reasoning without training,”</span> in <em>CVPR</em>, 2023. Available: <a href="https://arxiv.org/abs/2211.11559">https://arxiv.org/abs/2211.11559</a></div>
+</div>
+<div id="ref-suris2023vipergpt" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">D. Surís, S. Menon, and C. Vondrick, <span>“<span>ViperGPT</span>: Visual inference via python execution for reasoning,”</span> in <em>ICCV</em>, 2023. Available: <a href="https://arxiv.org/abs/2303.08128">https://arxiv.org/abs/2303.08128</a></div>
+</div>
+<div id="ref-zheng2025deepeyes" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div><div class="csl-right-inline">Z. Zheng <em>et al.</em>, <span>“<span>DeepEyes</span>: Incentivizing <span>‘thinking with images’</span> via reinforcement learning,”</span> <em>arXiv preprint arXiv:2505.14362</em>, 2025, Available: <a href="https://arxiv.org/abs/2505.14362">https://arxiv.org/abs/2505.14362</a></div>
+</div>
+<div id="ref-mayumu2026rvlm" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[8] </div><div class="csl-right-inline">N. Mayumu <em>et al.</em>, <span>“Recursive vision-language models with adaptive depth,”</span> <em>arXiv preprint arXiv:2603.24224</em>, 2026, Available: <a href="https://arxiv.org/abs/2603.24224">https://arxiv.org/abs/2603.24224</a></div>
+</div>
+<div id="ref-shao2025foldact" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[9] </div><div class="csl-right-inline">J. Shao <em>et al.</em>, <span>“<span>FoldAct</span>: Efficient and stable context folding for long-horizon search agents,”</span> <em>arXiv preprint arXiv:2512.22733</em>, 2025, Available: <a href="https://arxiv.org/abs/2512.22733">https://arxiv.org/abs/2512.22733</a></div>
+</div>
+<div id="ref-tito2023mpdocvqa" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[10] </div><div class="csl-right-inline">R. Tito, D. Karatzas, and E. Valveny, <span>“Hierarchical multimodal transformers for multi-page <span>DocVQA</span>,”</span> <em>arXiv preprint arXiv:2212.05935</em>, 2023, Available: <a href="https://arxiv.org/abs/2212.05935">https://arxiv.org/abs/2212.05935</a></div>
+</div>
+<div id="ref-ma2024mmlongbench" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[11] </div><div class="csl-right-inline">Y. Ma <em>et al.</em>, <span>“<span>MMLongBench-Doc</span>: Benchmarking long-context document understanding with visualizations,”</span> <em>arXiv preprint arXiv:2407.01523</em>, 2024, Available: <a href="https://arxiv.org/abs/2407.01523">https://arxiv.org/abs/2407.01523</a></div>
+</div>
+<div id="ref-borchmann2026madqa" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[12] </div><div class="csl-right-inline">Ł. Borchmann <em>et al.</em>, <span>“Strategic navigation or stochastic search? How agents and humans reason over document collections,”</span> <em>arXiv preprint arXiv:2603.12180</em>, 2026, Available: <a href="https://arxiv.org/abs/2603.12180">https://arxiv.org/abs/2603.12180</a></div>
+</div>
+</div>
 </section>
 <section id="citation" class="level2">
 <h2 data-anchor-id="citation">Citation</h2>
