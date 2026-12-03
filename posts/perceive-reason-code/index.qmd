@@ -4,6 +4,7 @@ date: "2026-07-01"
 categories: ["LLM", "Agents", "Document AI"]
 image: f4-2x2.png
 toc: true
+bibliography: references.bib
 ---
 
 
@@ -96,7 +97,7 @@ perception.
 
 ## The challenge
 
-In document visual question answering (Mathew et al., 2021), the input is a
+In document visual question answering [@mathew2021docvqa], the input is a
 document and a question in plain language. The hard part is what counts as a
 "document." In the ICDAR 2026 challenge a single item might be a one-page
 infographic or a 281-page annual report, and the answer might be a value in a
@@ -150,7 +151,7 @@ uses), reported as mean ± std.
 
 **Figure 2.** Left: the active-perception loop. The reasoner writes code, the
 code calls the VLM on a chosen crop, and the returned text flows back into the
-REPL as the next observation. Right: a ReAct agent (Yao et al., 2023): the same
+REPL as the next observation. Right: a ReAct agent [@yao2023react]: the same
 VLM through plain tool calls, no code environment, so it reads only whole pages
 with no way to crop, compose, or compute.
 
@@ -179,13 +180,12 @@ where the code and the comments live.
 ### Related work
 
 Perceive-Reason-Code combines well-tested ideas. The REPL-with-a-sub-call
-shape comes from **Recursive Language Models** (RLM; Zhang et al., 2025): the
+shape comes from **Recursive Language Models** (RLM) [@zhang2025rlm]: the
 model works inside a code environment where the document is just a variable it
 can slice and inspect with code, and it can fire off a sub-call to a model when
 it needs one. Writing actions as code rather than as JSON tool calls is
-**CodeAct** (Wang et al., 2024). Orchestrating vision modules with a program
-goes back to **VisProg** (Gupta & Kembhavi, 2023) and **ViperGPT** (Surís et
-al., 2023). We put these together for documents, with the sub-call specialized
+**CodeAct** [@wang2024codeact]. Orchestrating vision modules with a program
+goes back to **VisProg** [@gupta2023visprog] and **ViperGPT** [@suris2023vipergpt]. We put these together for documents, with the sub-call specialized
 as visual perception. (When the same model serves both roles, the perception
 call is the model calling itself; nothing turns on that, and we treat it simply
 as one primitive the reasoner invokes as often as it needs.)
@@ -193,9 +193,9 @@ as one primitive the reasoner invokes as often as it needs.)
 RLM showed, for text, that the REPL alone lifts a baseline and a sub-call
 lifts it further. Whether that holds when the sub-call is a VLM over a stack of
 document images is the question our ablations answer. Active perception over a
-single image is not new: **DeepEyes** (Zheng et al., 2025) trains a model to
+single image is not new: **DeepEyes** [@zheng2025deepeyes] trains a model to
 zoom into an image region to answer, and concurrent work, **RVLM** (Recursive
-Vision-Language Models with Adaptive Depth; Mayumu et al., 2026), applies the
+Vision-Language Models with Adaptive Depth) [@mayumu2026rvlm], applies the
 same REPL-plus-sub-call shape to single-image medical scans. Our setting is the
 multi-page document, where the evidence must first be found, across pages and
 within them, and none of this prior work measures which piece of the harness
@@ -317,7 +317,7 @@ output grows as a clean prefix: turn *t* is turn *t−1* with more appended.
 Compaction rewrites the history between turns and breaks that assumption; the
 full trajectory keeps it, and as the tie shows, choosing it costs nothing in
 accuracy. (Making compacted trajectories trainable anyway is its own open
-problem; FoldAct (Shao et al., 2025) is an early attempt.)
+problem; FoldAct [@shao2025foldact] is an early attempt.)
 
 **Our OCR pipeline costs accuracy when added on top.** The pipeline is docling
 for layout-aware page text, IBM granite-vision (a 2B vision-language model) for
@@ -469,9 +469,8 @@ benefit, and Qwen 3.5 27B is simply the one we entered in the challenge.
 
 Document length is an axis of its own. To see its effect, we run RLM and the
 raw multi-image baseline on two benchmarks of very different length: MP-DocVQA
-(short, at most 20 pages, mean 5.3, scored by ANLS; Tito et al., 2023) and
-MMLongBench-Doc (long, around 47 pages, scored by a Qwen judge; Ma et al.,
-2024). Both on stratified-random subsets, n=3, Qwen 3.5 27B.
+(short, at most 20 pages, mean 5.3, scored by ANLS) [@tito2023mpdocvqa] and
+MMLongBench-Doc (long, around 47 pages, scored by a Qwen judge) [@ma2024mmlongbench]. Both on stratified-random subsets, n=3, Qwen 3.5 27B.
 
 ![](f-lengthaxis.png){fig-alt="the active-perception advantage grows with document length across benchmarks"}
 
@@ -514,8 +513,7 @@ So the method trades latency and token cost for accuracy and generality. On the
 heaviest documents it can run up against the model's context limit outright,
 and the self-consistency voting behind our test submission multiplies the cost
 several times over. This is the reason you'd hesitate to put this exact
-configuration in front of a latency-sensitive user. MADQA (Borchmann et al.,
-2026) shows how far the cost side can run: in their setting, an unconstrained
+configuration in front of a latency-sensitive user. MADQA [@borchmann2026madqa] shows how far the cost side can run: in their setting, an unconstrained
 recursive agent burned on the order of 270M input tokens and several hundred
 dollars on a task it then lost to a far cheaper retrieval agent.
 
@@ -576,18 +574,8 @@ outgrows one that only borrows it at test time.
 
 ## References
 
-- Zhang, A. L., Kraska, T., & Khattab, O. (2025). Recursive Language Models. [arXiv:2512.24601](https://arxiv.org/abs/2512.24601).
-- Mayumu, N., et al. (2026). Recursive Vision-Language Models with Adaptive Depth (RVLM). [arXiv:2603.24224](https://arxiv.org/abs/2603.24224).
-- Wang, X., et al. (2024). Executable Code Actions Elicit Better LLM Agents (CodeAct). ICML. [arXiv:2402.01030](https://arxiv.org/abs/2402.01030).
-- Yao, S., et al. (2023). ReAct: Synergizing Reasoning and Acting in Language Models. ICLR. [arXiv:2210.03629](https://arxiv.org/abs/2210.03629).
-- Gupta, T., & Kembhavi, A. (2023). Visual Programming: Compositional Visual Reasoning Without Training (VisProg). CVPR. [arXiv:2211.11559](https://arxiv.org/abs/2211.11559).
-- Surís, D., Menon, S., & Vondrick, C. (2023). ViperGPT: Visual Inference via Python Execution for Reasoning. ICCV. [arXiv:2303.08128](https://arxiv.org/abs/2303.08128).
-- Zheng, Z., et al. (2025). DeepEyes: Incentivizing "Thinking with Images" via Reinforcement Learning. [arXiv:2505.14362](https://arxiv.org/abs/2505.14362).
-- Borchmann, Ł., et al. (2026). Strategic Navigation or Stochastic Search? How Agents and Humans Reason Over Document Collections (MADQA). [arXiv:2603.12180](https://arxiv.org/abs/2603.12180).
-- Shao, J., et al. (2025). FoldAct: Efficient and Stable Context Folding for Long-Horizon Search Agents. [arXiv:2512.22733](https://arxiv.org/abs/2512.22733).
-- Mathew, M., Karatzas, D., & Jawahar, C. V. (2021). DocVQA: A Dataset for VQA on Document Images. WACV. [arXiv:2007.00398](https://arxiv.org/abs/2007.00398).
-- Tito, R., Karatzas, D., & Valveny, E. (2023). Hierarchical Multimodal Transformers for Multi-Page DocVQA (MP-DocVQA). [arXiv:2212.05935](https://arxiv.org/abs/2212.05935).
-- Ma, Y., et al. (2024). MMLongBench-Doc: Benchmarking Long-context Document Understanding with Visualizations. [arXiv:2407.01523](https://arxiv.org/abs/2407.01523).
+::: {#refs}
+:::
 
 
 ## Citation

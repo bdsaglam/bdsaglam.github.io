@@ -7,13 +7,18 @@ freeze: true
 # Plain title block (no banner): blends with the page background, no tall band
 title-block-banner: false
 
-# Reading format: outline on the left, footnotes and citations in the right margin,
-# a text column of 650-700 px. Quarto sizes the text column at body-width - 3em, and
-# 50px narrower on a page with margin content, so 750px gives about 647 px with
-# notes and 697 px without.
+# Reading format: outline on the left, footnotes as side notes in the right margin,
+# numbered citations that preview on hover with the list at the end (a post opts in
+# with `bibliography: references.bib` and a `::: {#refs}` block under its References
+# heading), and a text column of 650-700 px. Quarto sizes the text column at
+# body-width - 3em, and 50px narrower on a page with margin content, so 750px gives
+# about 647 px with notes and 697 px without.
 toc-location: left
 reference-location: margin
-citation-location: margin
+citation-location: document
+citation-hover: true
+link-citations: true
+csl: ../ieee.csl
 format:
   html:
     grid:
