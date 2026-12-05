@@ -137,11 +137,14 @@ figure.figure:has(a[href*="colab.research.google.com"]) > figcaption { display: 
    screen on a phone. */
 /* MathJax also gives a numbered equation a min-width, which would win over max-width. */
 mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; min-width: 0 !important; }
-/* Inline math has the same problem and cannot break: a long formula in a
-   sentence is one unbreakable box. Let it scroll rather than push the page.
-   Overflow only applies to boxes, so the inline container becomes an
-   inline-block; MathJax never wraps inline math, so nothing is lost. */
-mjx-container:not([display="true"]) { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
+/* Inline math cannot break, so on a phone a long formula in a sentence could
+   push the page sideways; there it scrolls inside its own box. Overflow only
+   applies to boxes, so the container becomes an inline-block. Desktop leaves
+   inline math alone: MathJax glyphs overhang their box by a pixel, and a
+   scrolling box would show a scrollbar under every formula. */
+@media (max-width: 767.98px) {
+  mjx-container:not([display="true"]) { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
+}
 
 /* A many-column table cannot shrink below its min-content width, so on a
    phone it must scroll inside its own box rather than push the page. */

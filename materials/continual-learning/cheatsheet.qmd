@@ -23,7 +23,7 @@ $$\text{write (Hebbian): } \mathcal{M}\mathrel{+}=\mathbf{v}\mathbf{k}^\top \qqu
 
 ## M2 — Fast Weight Programmers (FWP)
 
-$$\mathbf{k}_t,\mathbf{v}_t,\mathbf{q}_t=W_k\mathbf{x}_t,\,W_v\mathbf{x}_t,\,W_q\mathbf{x}_t \qquad \mathcal{M}_t=\mathcal{M}_{t-1}+\mathbf{v}_t\mathbf{k}_t^\top \qquad \mathbf{y}_t=\mathcal{M}_t\mathbf{q}_t$$
+$$\begin{aligned}\mathbf{k}_t,\mathbf{v}_t,\mathbf{q}_t&=W_k\mathbf{x}_t,\,W_v\mathbf{x}_t,\,W_q\mathbf{x}_t\\ \mathcal{M}_t&=\mathcal{M}_{t-1}+\mathbf{v}_t\mathbf{k}_t^\top\\ \mathbf{y}_t&=\mathcal{M}_t\mathbf{q}_t\end{aligned}$$
 
 - Slow net **programs** fast weights via outer products of self-invented $\mathbf{k},\mathbf{v}$. Nesting: one net's outputs = another's weights.
 - **Capacity law** (FWP [@schlag2021linear] §4.1): at most $d_{\text{key}}$ orthogonal keys, so capacity scales with $d_{\text{key}}$ (refined: the effective rank of the key set). In M2's random-key demo the error rises from the first pair and passes 1 at $N$ = 18, 30, 62 for $d_{\text{key}}$ = 16, 32, 64; there is no sharp wall.
@@ -31,7 +31,7 @@ $$\mathbf{k}_t,\mathbf{v}_t,\mathbf{q}_t=W_k\mathbf{x}_t,\,W_v\mathbf{x}_t,\,W_q
 
 ## M3 — Linear attention *is* fast weights
 
-$$\text{softmax: } \mathbf{o}_t=\frac{\sum_{j\le t}\exp(\mathbf{q}_t^\top\mathbf{k}_j/\sqrt d)\,\mathbf{v}_j}{\sum_{j\le t}\exp(\mathbf{q}_t^\top\mathbf{k}_j/\sqrt d)} \qquad\xrightarrow[\text{drop softmax}]{\text{general kernel}}\qquad \mathbf{o}_t=\frac{\sum_{j\le t}\mathrm{sim}(\mathbf{q}_t,\mathbf{k}_j)\,\mathbf{v}_j}{\sum_{j\le t}\mathrm{sim}(\mathbf{q}_t,\mathbf{k}_j)}$$
+$$\begin{gathered}\text{softmax: } \mathbf{o}_t=\frac{\sum_{j\le t}\exp(\mathbf{q}_t^\top\mathbf{k}_j/\sqrt d)\,\mathbf{v}_j}{\sum_{j\le t}\exp(\mathbf{q}_t^\top\mathbf{k}_j/\sqrt d)}\\ \Big\Downarrow\ \text{general kernel (drop softmax)}\\ \mathbf{o}_t=\frac{\sum_{j\le t}\mathrm{sim}(\mathbf{q}_t,\mathbf{k}_j)\,\mathbf{v}_j}{\sum_{j\le t}\mathrm{sim}(\mathbf{q}_t,\mathbf{k}_j)}\end{gathered}$$
 
 - Same shape both sides; the only change is $\exp(\cdot)\to\mathrm{sim}(\cdot)$.
 
@@ -52,7 +52,7 @@ $$\boxed{\ \mathbf{S}_t=\mathbf{S}_{t-1}+\mathbf{v}_t\,\phi(\mathbf{k}_t)^\top\ 
 
 ## M4 — Delta rule / DeltaNet
 
-$$\bar{\mathbf{v}}_t=\mathcal{M}_{t-1}\phi(\mathbf{k}_t)\quad(\text{read first})\qquad \boxed{\ \mathcal{M}_t=\mathcal{M}_{t-1}+\beta_t(\mathbf{v}_t-\bar{\mathbf{v}}_t)\,\phi(\mathbf{k}_t)^\top\ }\qquad \beta_t=\sigma(W_\beta\mathbf{x}_t)$$
+$$\begin{gathered}\bar{\mathbf{v}}_t=\mathcal{M}_{t-1}\phi(\mathbf{k}_t)\quad(\text{read first})\\ \boxed{\ \mathcal{M}_t=\mathcal{M}_{t-1}+\beta_t(\mathbf{v}_t-\bar{\mathbf{v}}_t)\,\phi(\mathbf{k}_t)^\top\ }\\ \beta_t=\sigma(W_\beta\mathbf{x}_t)\end{gathered}$$
 
 - **Write new − remove old** (FWP Eq. 23): $\mathcal{M}_t=\mathcal{M}_{t-1}+\mathbf{v}^{\text{new}}_t\phi(\mathbf{k}_t)^\top-\bar{\mathbf{v}}_t\phi(\mathbf{k}_t)^\top$, with $\mathbf{v}^{\text{new}}_t=\beta_t\mathbf{v}_t+(1-\beta_t)\bar{\mathbf{v}}_t$.
 - **= one SGD step** on $\tfrac12\lVert\mathcal{M}\phi(\mathbf{k})-\mathbf{v}\rVert^2$, since $\nabla_{\mathcal{M}}=(\bar{\mathbf{v}}-\mathbf{v})\phi(\mathbf{k})^\top$; step size $=\beta_t$.
@@ -62,7 +62,7 @@ $$\bar{\mathbf{v}}_t=\mathcal{M}_{t-1}\phi(\mathbf{k}_t)\quad(\text{read first})
 
 ## M5 — Meta-learning & self-reference
 
-$$\text{MAML inner: } \theta'_i=\theta-\alpha\nabla_\theta\mathcal{L}^{\text{sup}}_{T_i}(\theta) \qquad \text{outer: } \min_\theta\sum_i\mathcal{L}^{\text{qry}}_{T_i}(\theta'_i),\quad \theta\leftarrow\theta-\eta\nabla_\theta\textstyle\sum_i\mathcal{L}^{\text{qry}}_{T_i}(\theta'_i)$$
+$$\begin{aligned}\text{MAML inner: }\ &\theta'_i=\theta-\alpha\nabla_\theta\mathcal{L}^{\text{sup}}_{T_i}(\theta)\\ \text{outer: }\ &\min_\theta\sum_i\mathcal{L}^{\text{qry}}_{T_i}(\theta'_i),\quad \theta\leftarrow\theta-\eta\nabla_\theta\textstyle\sum_i\mathcal{L}^{\text{qry}}_{T_i}(\theta'_i)\end{aligned}$$
 
 - Outer step differentiates **through** the inner step → second-order (Hessian) term; first-order MAML drops it. $\theta$ = launchpad, not a task solution.
 - **SRWM** (one matrix modifies itself): $[\mathbf{y}_t,\mathbf{k}_t,\mathbf{q}_t,\beta_t]=W_{t-1}\varphi(\mathbf{x}_t)$, $\ \bar{\mathbf{v}}_t=W_{t-1}\varphi(\mathbf{k}_t)$, $\ \mathbf{v}_t=W_{t-1}\varphi(\mathbf{q}_t)$,
@@ -76,7 +76,7 @@ $$\boxed{\ W_t=W_{t-1}+\sigma(\beta_t)(\mathbf{v}_t-\bar{\mathbf{v}}_t)\otimes\v
 
 **Backprop = a Hebbian write** (NL Eq. 29): for $\mathbf y=W\hat{\mathbf x}$,
 
-$$\frac{\partial\mathcal L}{\partial W}=\boldsymbol\delta\,\hat{\mathbf x}^\top \quad\Rightarrow\quad W_{t+1}=W_t-\eta\,\boldsymbol\delta_t\hat{\mathbf x}_t^\top=W_t+\eta\,\mathbf u_t\hat{\mathbf x}_t^\top,\qquad \mathbf u_t=-\boldsymbol\delta_t=-\tfrac{\partial\mathcal L}{\partial\mathbf y_t}$$
+$$\begin{aligned}\frac{\partial\mathcal L}{\partial W}&=\boldsymbol\delta\,\hat{\mathbf x}^\top\\ \Rightarrow\quad W_{t+1}&=W_t-\eta\,\boldsymbol\delta_t\hat{\mathbf x}_t^\top=W_t+\eta\,\mathbf u_t\hat{\mathbf x}_t^\top,\\ \mathbf u_t&=-\boldsymbol\delta_t=-\tfrac{\partial\mathcal L}{\partial\mathbf y_t}\end{aligned}$$
 
 - **key $=\hat{\mathbf x}$** (layer input), **value $=-\boldsymbol\delta$** (output surprise; zero at a perfect prediction). Training = the matrix accumulating (input → surprise) outer products.
 - **Self-referential** (≠ linear attention): the value $\mathbf u_t$ is a function of the current $W_t$; the memory generates its own write targets. This is what licenses a delta-rule optimizer (§4.5).
@@ -88,7 +88,7 @@ $$\frac{\partial\mathcal L}{\partial W}=\boldsymbol\delta\,\hat{\mathbf x}^\top 
 
 **The delta-rule fix, one level up:**
 
-$$\text{DGD (§4.5, Eq. 57): }\ \boxed{\,W_{t+1}=W_t(\mathbf I-\eta'_t\hat{\mathbf x}_t\hat{\mathbf x}_t^\top)-\eta'_t\nabla_{W_t}\mathcal L\,}\quad \eta'_t=\tfrac{\eta_t}{1+\eta_t}$$
+$$\begin{gathered}\text{DGD (§4.5, Eq. 57): }\ \boxed{\,W_{t+1}=W_t(\mathbf I-\eta'_t\hat{\mathbf x}_t\hat{\mathbf x}_t^\top)-\eta'_t\nabla_{W_t}\mathcal L\,}\\ \eta'_t=\tfrac{\eta_t}{1+\eta_t}\end{gathered}$$
 
 - = DeltaNet's matrix form (M4) applied to **weights**: erase what $\hat{\mathbf x}$ predicts, then write. Bounded/interference-resistant under correlated inputs (SGD diverges at aggressive lr, DGD stays bounded).
 - **Delta Momentum (§4.4, Eq. 48–49):** the delta rule on the *buffer*; $\mathbf m_{i+1}=\mathbf m_i(\alpha_{i+1}-\nabla\mathcal L^\top\nabla\mathcal L)-\eta_t\mathbf P_i\nabla\mathcal L$; M4's erase factor with $\mathbf k=\nabla\mathcal L$, collapsed to a scalar; the buffer compresses the gradient→preconditioner mapping (internal objective $\lVert\mathbf m\nabla\mathcal L^\top-\mathbf P_i\rVert_2^2$), so the write is preconditioned by $\mathbf P_i$ (next bullet; $\mathbf P=\mathbf I$ ⇒ the plain buffer). Actively forgets stale gradients (wins on time-varying curvature).
@@ -101,7 +101,7 @@ $$\text{DGD (§4.5, Eq. 57): }\ \boxed{\,W_{t+1}=W_t(\mathbf I-\eta'_t\hat{\math
 
 **TTT** [@sun2024learning]: the hidden state *is* a model $f_W$; the write = a GD step on a self-supervised loss:
 
-$$\ell(W;x_t)=\lVert f_W(\mathbf{k}_t)-\mathbf{v}_t\rVert^2,\qquad W_t=W_{t-1}-\eta\nabla_W\ell(W_{t-1};x_t),\qquad \mathbf{y}_t=f_{W_t}(\mathbf{q}_t)$$
+$$\begin{gathered}\ell(W;x_t)=\lVert f_W(\mathbf{k}_t)-\mathbf{v}_t\rVert^2,\\ W_t=W_{t-1}-\eta\nabla_W\ell(W_{t-1};x_t),\\ \mathbf{y}_t=f_{W_t}(\mathbf{q}_t)\end{gathered}$$
 
 - Linear $f_W$, one step, $\eta=\tfrac12$ ⇒ M4's delta rule. MLP $f_W$ ⇒ deep memory (more capacity, nonlinear maps).
 
@@ -123,7 +123,7 @@ $$\min_{\mathcal M}\!\!\sum_{i=t-c+1}^{t}\!\!\gamma_i^{(t)}\lVert \mathcal M(\ma
 
 **Level = update frequency** (NL Def. 2): the unit of time is one update over one data point; $f_A$ = updates per unit. Ordering:
 
-$$A\succ B\iff f_A>f_B\ \ \textbf{or}\ \ (f_A=f_B\ \text{and}\ B\ \text{is computed from}\ A)\quad(\text{dependency tiebreak}).$$
+$$\begin{aligned}A\succ B\iff{}&f_A>f_B\\ \textbf{or}\quad{}&(f_A=f_B\ \text{and}\ B\ \text{is computed from}\ A)\quad(\text{dependency tiebreak}).\end{aligned}$$
 
 - Same $f$ ⇒ same level; higher level ⇒ lower $f$. Equal $f$ + independent ⇒ **same level, parallel**.
 - **Level counts:** MLP+SGD = 1 · +momentum = 2 (the optimizer adds a level) · linear attention = 2 · linear attention + momentum = 3.
@@ -133,7 +133,7 @@ $$A\succ B\iff f_A>f_B\ \ \textbf{or}\ \ (f_A=f_B\ \text{and}\ B\ \text{is compu
 
 **Continuum Memory System (CMS, Eq. 70–71):** a chain of MLP memories at $k$ frequencies $f_1,\dots,f_k$,
 
-$$\mathbf y_t=\text{MLP}^{(f_k)}\!\big(\dots\text{MLP}^{(f_1)}(\mathbf x_t)\big),\qquad \theta^{(f_\ell)}\ \text{updates every}\ C^{(\ell)}:=\tfrac{\max_i C^{(i)}}{f_\ell}\ \text{steps (chunked grad)}.$$
+$$\begin{gathered}\mathbf y_t=\text{MLP}^{(f_k)}\!\big(\dots\text{MLP}^{(f_1)}(\mathbf x_t)\big),\\ \theta^{(f_\ell)}\ \text{updates every}\ C^{(\ell)}:=\tfrac{\max_i C^{(i)}}{f_\ell}\ \text{steps (chunked grad)}.\end{gathered}$$
 
 - Fast levels = plastic / short-term; slow levels = persistent. Resists forgetting: knowledge forgotten by a fast block survives in slower blocks and circles back via backprop (§7.1). A Transformer is the degenerate $k{=}1,\ f{=}0$ case.
 - Written $f_1,\dots,f_k$ without an asserted order: §3.2 makes level 1 the fastest, but §7.1's own $C^{(\ell)}$ and Eq. 73 make $f_1$ the slowest. The paper never reconciles them, and nothing here turns on it (NL-2 §4).
@@ -164,14 +164,14 @@ $$\ell_t^{(l)}\big(W_{t-1}^{(l)}\big)=\big\lVert g\big(\theta_K^{(l)}\mathbf{x}_
 
 **E2E at test time**: delete the proxy, descend on the real loss (Eqs. 1–2, generalized to mini-batches in Eq. 5):
 
-$$\ell_t(W)=\texttt{CE}\big(f(x_{t-1};W),x_t\big),\qquad W_i=W_{i-1}-\eta\,\frac1b\!\!\sum_{t=(i-1)b+1}^{ib}\!\!\nabla\ell_t(W_{i-1})$$
+$$\begin{gathered}\ell_t(W)=\texttt{CE}\big(f(x_{t-1};W),x_t\big),\\ W_i=W_{i-1}-\eta\,\frac1b\!\!\sum_{t=(i-1)b+1}^{ib}\!\!\nabla\ell_t(W_{i-1})\end{gathered}$$
 
 - No $\theta_K$, no $\theta_V$, no key, no value, no per-layer target: one loss at the **end of the network**. Memory = one MLP (`feed_forward_prime` in the code) in each of the last $\tfrac14$ of blocks; reading it = the forward pass. Gate $\alpha_t=1$ (Eq. 5 has no decay term); inner optimizer = **plain SGD** in the released configurations, one step per mini-batch.
 - The KVB write is *blind to $x_t$* (Eq. 7 is built from $\mathbf{x}_t^{(l)}$ alone); the E2E write is not.
 
 **E2E at training time**: meta-learn $W_0$ **through** the inner steps (M5's MAML), not around them:
 
-$$\mathcal{L}(W_0;X)=\frac1T\sum_{i=1}^{T/b}\ \sum_{t=(i-1)b+1}^{ib}\ell_t(W_{i-1})\qquad\text{vs.}\qquad \mathcal{L}_{\texttt{naive}}(W_0;X)=\frac1T\sum_{t=1}^{T}\ell_t(W_0)$$
+$$\begin{gathered}\mathcal{L}(W_0;X)=\frac1T\sum_{i=1}^{T/b}\ \sum_{t=(i-1)b+1}^{ib}\ell_t(W_{i-1})\\ \text{vs.}\quad \mathcal{L}_{\texttt{naive}}(W_0;X)=\frac1T\sum_{t=1}^{T}\ell_t(W_0)\end{gathered}$$
 
 - $W_{i-1}$ vs $W_0$ is the difference: Eq. 6 scores the model *after* TTT ⇒ **gradients of gradients**; Eq. 4 pretends the inner steps won't happen (= dynamic evaluation [@krause2017dynamic]). Cost: **3.4× slower** training at 8K (FlashAttention has no grad-of-grad), 1.2× *faster* at 128K.
 - **Division of labour** (§5): updated weights = **long-term** memory (lossy, compressed); **sliding window** $k$ = **short-term** memory (exact). $k\ge b$ required, else the model is "a bigram again within each batch" (§2.3). Forgetting lives in the *architecture*, not the gate.
@@ -183,7 +183,7 @@ Continuous system $h'(t)=Ah(t)+Bx(t)$, $y(t)=Ch(t)$; zero-order hold discretizes
 
 $$\bar A=\exp(\Delta A),\qquad \bar B=(\Delta A)^{-1}\big(\exp(\Delta A)-I\big)\,\Delta B$$
 
-$$\boxed{\ h_t=\bar A\,h_{t-1}+\bar B\,x_t,\quad y_t=C\,h_t\ }\qquad\xrightarrow{\text{unroll}}\qquad y=\bar K * x,\quad \bar K_\ell=C\,\bar A^{\,\ell}\,\bar B$$
+$$\begin{gathered}\boxed{\ h_t=\bar A\,h_{t-1}+\bar B\,x_t,\quad y_t=C\,h_t\ }\\ \Big\Downarrow\ \text{unroll}\\ y=\bar K * x,\quad \bar K_\ell=C\,\bar A^{\,\ell}\,\bar B\end{gathered}$$
 
 - **Gate $=\bar A$.** M3 multiplied the old state by $1$; this multiplies by $\bar A=\exp(\Delta A)$, a *fixed, structured* per-channel decay: M7's gate $\alpha_t$ off its $1$ pin (SSM-1 §2).
 - **Two schedules, one function** (S4 [@gu2022efficiently] Eq. 5): train as the convolution $y=\bar K*x$ ($O(L\log L)$ by FFT), infer by the recurrence ($O(1)$/token), M3's parallel/recurrent duality again.
@@ -193,11 +193,11 @@ $$\boxed{\ h_t=\bar A\,h_{t-1}+\bar B\,x_t,\quad y_t=C\,h_t\ }\qquad\xrightarrow
 
 Make the SSM parameters input-dependent (Mamba [@gu2023mamba] §3.2, Alg. 2), with $A$ left a learned parameter:
 
-$$\Delta_t=\operatorname{softplus}\big(\text{param}+s_\Delta(x_t)\big),\quad B_t=s_B(x_t),\quad C_t=s_C(x_t),\qquad \bar A_t=\exp(\Delta_t A)$$
+$$\begin{aligned}\Delta_t&=\operatorname{softplus}\big(\text{param}+s_\Delta(x_t)\big),\\ B_t&=s_B(x_t),\quad C_t=s_C(x_t),\\ \bar A_t&=\exp(\Delta_t A)\end{aligned}$$
 
 At a single mode $N{=}1,\,A{=}-1$ the recurrence is exactly a gate (Mamba Thm 1):
 
-$$\boxed{\ h_t=(1-g_t)\,h_{t-1}+g_t\,x_t,\qquad g_t=1-e^{-\Delta_t}=\sigma\big(\text{param}+s_\Delta(x_t)\big)\ }$$
+$$\boxed{\ \begin{gathered}h_t=(1-g_t)\,h_{t-1}+g_t\,x_t,\\ g_t=1-e^{-\Delta_t}=\sigma\big(\text{param}+s_\Delta(x_t)\big)\end{gathered}\ }$$
 
 - **$\Delta_t$ is the gate and step size** (Mamba §3.5.2): large $\Delta_t\Rightarrow\bar A_t\to0$, write the token and reset; small $\Delta_t\Rightarrow\bar A_t\to1$, hold the state and ignore it. Same gate M4, the LSTM and GRU use.
 - **Dial move:** the gate $\alpha_t=\bar A_t$ goes from fixed-structured (SSM-1) to *input-dependent, channel-wise* (diagonal $A$). The write stays additive.
@@ -207,7 +207,7 @@ $$\boxed{\ h_t=(1-g_t)\,h_{t-1}+g_t\,x_t,\qquad g_t=1-e^{-\Delta_t}=\sigma\big(\
 
 Restrict the state matrix to a scalar, $A_t=a_tI$ (Mamba-2 [@dao2024transformers] §5.1). The whole sequence-to-sequence map collapses to one matrix:
 
-$$\boxed{\ M=L\circ(CB^\top),\qquad L_{ij}=\prod_{k=j+1}^{i}a_k\ \ (j\le i)\ }\qquad y_i=\sum_{j\le i}L_{ij}\,(C_i^\top B_j)\,x_j$$
+$$\begin{gathered}\boxed{\ M=L\circ(CB^\top),\qquad L_{ij}=\prod_{k=j+1}^{i}a_k\ \ (j\le i)\ }\\ y_i=\sum_{j\le i}L_{ij}\,(C_i^\top B_j)\,x_j\end{gathered}$$
 
 - **= masked linear attention:** query $q_i=C_i$, key $k_j=B_j$, value $v_j=x_j$, decay mask $L$; M3's $(L\circ(QK^\top))V$ with the causal ones replaced by running decays (Mamba-2 §5.2, Cor. 5.1). Set every $a_t=1$ ⇒ M3 exactly (§5.2).
 - **Structured state-space duality:** one $M$, a linear $O(T)$ recurrence and a quadratic $O(T^2)$ attention form; the chunked block algorithm interpolates (diagonal blocks = intra-chunk attention, off-diagonal = recurrence over chunk states). Mamba-2 reports 2–8× over Mamba's fused selective scan at state size $N=64$ (§9.3, Fig. 10).
