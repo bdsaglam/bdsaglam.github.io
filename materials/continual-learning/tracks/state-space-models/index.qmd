@@ -1,47 +1,44 @@
 ---
 title: "Track — State-Space Models"
-subtitle: "The other door to linear-time memory: continuous state spaces, selectivity, and why Transformers turn out to be SSMs."
+subtitle: "Linear-time memory from a continuous state space: S4, Mamba's selectivity, and the duality with linear attention."
 aliases:
   - /courses/continual-learning/tracks/state-space-models/index.html
 ---
 
-State-space models reach the same fixed-size, linear-time memory as the foundations spine, but from a
-different starting point: a continuous-time system $h'(t)=Ah(t)+Bx(t)$, discretized into a recurrence and
-trained as a convolution. This track builds that lineage from scratch — S4, then Mamba's selectivity,
-then Mamba-2's duality — and ends by placing the whole family on M7's three dials.
+This track turns one of M7's three dials, the gate $\alpha_t$, which decides what stays in memory. The write stays additive (Hebbian), $\text{write}_t=\mathbf{v}_t$, and the optimizer stays a single plain step, so each model in the track is one setting of the gate. The models come from a different starting point than the foundations spine: a continuous-time system $h'(t)=Ah(t)+Bx(t)$, discretized into a recurrence and trained as a convolution. They arrive at the same fixed-size memory that runs in linear time.
 
-## The dial setting
+::: {.callout-tip icon=false title="Takeaway"}
+The track's models are four settings of the gate on one additive write: none (linear attention), a structured decay that ignores the input (S4), an input-dependent decay per channel (Mamba), and an input-dependent scalar (Mamba-2). At the scalar setting the SSM is masked linear attention, and its recurrent form and attention form compute the same output.
+:::
+
+## The gate settings, one per module
 
 M7's master recurrence is
 
 $$\mathbf{S}_t=\alpha_t\,\mathbf{S}_{t-1}+\beta_t\,(\text{write}_t)\,\phi(\mathbf{k}_t)^\top,\qquad \mathbf{o}_t\propto\mathbf{S}_t\,\phi(\mathbf{q}_t).$$
 
-This track turns the **gate** $\alpha_t$ — the dial for *what stays* — on the Hebbian (additive) write
-$\text{write}_t=\mathbf{v}_t$. The SSM lineage is that one dial swept across its full range:
+The track moves $\alpha_t$ through four settings:
 
-- **$\alpha_t=1$** — never forget. This is M3 linear attention, the track's starting point.
-- **$\alpha_t$ fixed and structured** — a per-channel decay $\bar A$, set once and tuned to remember. This is **S4** (SSM-1).
-- **$\alpha_t$ input-dependent, channel-wise** — the memory picks its own decay per token. This is **Mamba / S6** (SSM-2), the same setting the zoo already names *channel-wise* for the delta write.
-- **$\alpha_t=a_t$, a scalar** — the input-dependent scalar special case. This is **Mamba-2** (SSM-3), and collapsing to a scalar is exactly what makes the SSM a masked linear attention.
+- **$\alpha_t=1$**: nothing is forgotten. This is M3's linear attention, where the track starts.
+- **$\alpha_t=\bar A$, fixed and structured**: a decay per channel, learned in training and independent of the input, with a structure chosen so that the state remembers. This is S4 [@gu2022efficiently], built in SSM-1.
+- **$\alpha_t$ input-dependent, per channel**: each token sets the decay of each channel. This is Mamba, also called S6 [@gu2023mamba], built in SSM-2; it is M7 §5's channel-wise gated Hebbian row.
+- **$\alpha_t=a_t$, an input-dependent scalar**: one number per token decays the whole state. This is Mamba-2 [@dao2024transformers], built in SSM-3, and the scalar restriction is what makes the SSM a masked linear attention.
 
-The **write** dial stays Hebbian throughout the SSM lineage. Its cross-axis — the delta write of M4 — is
-where SSMs meet Gated DeltaNet; SSM-4 reads both lineages off the same gate.
+The write stays Hebbian across the SSM lineage. M4's delta write is the other axis, and with the same gates it gives Gated DeltaNet [@yang2025gated]. SSM-4 places both families on one gate axis.
 
-**Prerequisites.** Foundations only: [M1](../../foundations/m1-associative-memory.ipynb) (associative
-memory), [M3](../../foundations/m3-linear-attention.ipynb) (linear attention *is* fast weights),
-[M7](../../foundations/m7-three-dials.ipynb) (the three dials); SSM-4 also builds on
-[M4](../../foundations/m4-delta-rule.ipynb) (the gate and the gated delta rule). No other track — tracks
-are siblings, never a sequence.
+**Prerequisites.** Foundations only: [M1](../../foundations/m1-associative-memory.ipynb) (associative memory), [M3](../../foundations/m3-linear-attention.ipynb) (linear attention *is* fast weights), and [M7](../../foundations/m7-three-dials.ipynb) (the three dials). SSM-4 also uses [M4](../../foundations/m4-delta-rule.ipynb) (the delta rule and its gated form). The track needs no other track, since tracks are siblings and not a sequence.
 
-**The papers.**
+## The papers
 
 | Date | Paper | Who | What it added |
 |---|---|---|---|
-| 2020 | [HiPPO](https://arxiv.org/abs/2008.07669) | Gu et al. | a structured $A$ that provably remembers, from optimal polynomial projection |
-| 2021 | [S4](https://arxiv.org/abs/2111.00396) | Gu et al. | the structured state space: the recurrence is a convolution, trainable at scale |
-| 2022 | [S4D](https://arxiv.org/abs/2206.11893) | Gu et al. | the diagonal simplification the toys actually run |
-| 2023 | [Mamba](https://arxiv.org/abs/2312.00752) | Gu & Dao | selectivity: input-dependent parameters, at the cost of the convolution |
-| 2024 | [Mamba-2](https://arxiv.org/abs/2405.21060) | Dao & Gu | structured state-space duality: the SSM is masked linear attention |
+| 2020 | HiPPO [@gu2020hippo] | Gu et al. | a structured $A$ that provably remembers, derived from optimal polynomial projection |
+| 2021 | S4 [@gu2022efficiently] | Gu et al. | the structured state space: the recurrence is a convolution, trainable at scale |
+| 2022 | S4D [@gu2022parameterization] | Gu et al. | the diagonal simplification that the course's toys run |
+| 2023 | Mamba [@gu2023mamba] | Gu & Dao | selectivity: input-dependent parameters, at the cost of the convolution |
+| 2024 | Mamba-2 [@dao2024transformers] | Dao & Gu | structured state-space duality: the scalar-gated SSM is masked linear attention |
+
+Dates are the first arXiv versions; the reference list gives each paper's venue year.
 
 ## The modules
 
@@ -52,4 +49,9 @@ are siblings, never a sequence.
 | SSM-3 | [Mamba-2 and the duality](ssm3-mamba2-ssd.ipynb) | If the SSM and linear attention are both linear recurrences, are they the same thing? |
 | SSM-4 | [The gate, from none to selective](ssm4-gate-spectrum.ipynb) | Linear attention, RetNet, S4, Mamba, Gated DeltaNet: how many gates is that, really? |
 
-**Asides** — [the parallel scan](ssm2-aside-parallel-scan.ipynb) · [hybrid attention–SSM models](ssm4-aside-hybrid-models.ipynb). Optional; read each when the module points you at it.
+**Asides.** [The parallel scan](ssm2-aside-parallel-scan.ipynb) and [hybrid attention–SSM models](ssm4-aside-hybrid-models.ipynb). Both are optional; read each when its module points to it.
+
+## References
+
+::: {#refs}
+:::

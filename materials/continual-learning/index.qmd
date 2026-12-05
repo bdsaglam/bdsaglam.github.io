@@ -1,51 +1,53 @@
 ---
 title: "Continual Learning"
-subtitle: "Memory, fast weights, and learning at many timescales — the mechanisms, rebuilt by hand."
+subtitle: "Memory, fast weights, and learning at many timescales: the mechanisms, rebuilt by hand."
 aliases:
   - /courses/continual-learning/index.html
 ---
 
 ::: {.pagelead}
-I made this course because I could not follow the [Nested Learning](https://arxiv.org/abs/2512.24695) paper as fully as I wanted to. It's a great and dense paper, which sets out a unifying theory of memory and a new architecture built from it, resting on decades of work it can only compress into notation. Reading it straight through means reconstructing that work as you go.
+This course rebuilds, in runnable notebooks, the mechanisms that let a model keep changing after training: associative memory, fast weights, test-time learning, and updates at many timescales. Seven foundation modules build one recurrence step by step, and four tracks follow lines of work that start from it.
 :::
 
-So I rebuilt the pieces, one at a time, in notebooks you can run and change. They proved worth separating from the paper that sent me looking for them: the foundations stand on their own, and Nested Learning is one track on top. Each module introduces a single idea and cites the paper that first published it, and most open on something an earlier module left unresolved: M1 is where the chain starts, M7 is where it collapses. The order is conceptual, not chronological — the delta rule comes fourth but dates from 1960.
+I made it because I could not follow the Nested Learning paper [@behrouz2025nested] as fully as I wanted to. The paper sets out a theory of memory and an architecture built from it, and it rests on decades of earlier work that it can only compress into notation. Reading it straight through means reconstructing that work as you go. So I rebuilt the pieces one at a time, in notebooks you can run and change. The pieces turned out to stand on their own: the foundations need no Nested Learning, and Nested Learning is one track on top of them.
+
+Each module introduces a single idea and cites the paper that first published it. Most modules open on something an earlier module left unresolved; M1 is where the chain starts and M7 is where it collapses into one recurrence. The order follows the argument rather than the calendar, so the delta rule comes fourth although it dates from 1960.
 
 ::: {.callout-note}
-## What this course covers — and what it doesn't
+## What this course covers and what it leaves out
 
-It teaches the **mechanism family** behind continual learning: associative memory, fast weights, test-time learning, and updates at many timescales, each built from scratch, one at a time.
+It teaches the **mechanism family** behind continual learning: associative memory, fast weights, test-time learning, and updates at many timescales, each built from scratch.
 
-It is **not** a survey of the continual-learning literature. There is no EWC, no replay, no class-incremental benchmark here. What you get instead is the small set of mechanisms that let a model keep changing after training.
+It is not a survey of the continual-learning literature. It has no EWC, no replay, and no class-incremental benchmarks. It covers the small set of mechanisms that let a model keep changing after training.
 :::
 
 ## Who it's for
 
-Anyone who has read (or bounced off) a paper like DeltaNet, Titans, or Nested Learning and wants the machinery underneath rather than a summary of it. You should be able to read PyTorch and follow linear algebra and backprop; where a module needs more, it points you at a primer that builds the piece from scratch.
+The course is for readers who have read, or bounced off, a paper like DeltaNet, Titans, or Nested Learning and want the machinery underneath. You should be able to read PyTorch and follow linear algebra and backpropagation. Where a module needs more, it points you at a primer that builds the piece from scratch.
 
 By the end, you should be able to:
 
-- **state a model as a dial setting** — linear attention, DeltaNet, SRWM, Titans and HOPE are one recurrence with three dials set differently, and you can say which;
-- **come to a new paper in this area with its parts already built**, and see which dial it turns;
+- **state a model as a dial setting**: linear attention, DeltaNet, SRWM, Titans, and HOPE are one recurrence with three dials set differently, and you can say which;
+- **read a new paper in this area with its parts already built**, and see which dial it turns;
 - **read the notation back to a mechanism**, and to the failure that motivated it.
 
 ## The modules
 
-Start at [**M1 — Associative memory & the Hebbian write**](foundations/m1-associative-memory.ipynb) and run it. Every notebook carries an *Open in Colab* badge, so there is nothing to install, and nothing in the course needs a GPU.
+Start at [M1, Associative memory & the Hebbian write](foundations/m1-associative-memory.ipynb), and run it. Every notebook carries an *Open in Colab* badge, so there is nothing to install, and nothing in the course needs a GPU.
 
-### Primers — 3 notebooks, optional, off the spine
+### Primers: three optional notebooks off the spine
 
-Read one when a module points you at it, not before.
+Read a primer when a module points you at it.
 
 | Primer | What it covers |
 |---|---|
-| [Linear algebra](primers/linear-algebra.ipynb) | Orthogonality, eigen/SVD/condition number, effective rank — the recurring math, each with a runnable demo. |
-| [Backpropagation](primers/backpropagation.ipynb) | How a gradient is actually computed: the chain rule, a scalar autograd engine from scratch, `torch.autograd`, and higher-order/meta-gradients. |
-| [N-gram memory tables](primers/ngram-memory.ipynb) | What an N-gram is, how multi-head hashing compresses trillions of token combinations into a sparse lookup table, and why <abbr title="Following Zipf's law: a steep power-law frequency distribution where the r-th most common item appears ~1/r as often as the #1 item — so a tiny handful of frequent tokens/bigrams account for a huge share of all occurrences, while most others are rare.">Zipfian</abbr> hot rows and exact-match addressing matter for Delta N-gram. |
+| [Linear algebra](primers/linear-algebra.ipynb) | Orthogonality, eigendecomposition, SVD, condition number, and effective rank, each with a runnable demo. |
+| [Backpropagation](primers/backpropagation.ipynb) | How a gradient is computed: the chain rule, a scalar autograd engine from scratch, `torch.autograd`, and higher-order and meta-gradients. |
+| [N-gram memory tables](primers/ngram-memory.ipynb) | What an N-gram is, how multi-head hashing compresses trillions of token combinations into a sparse lookup table, and why <abbr title="Following Zipf's law: the r-th most common item appears about 1/r as often as the most common one, so a few frequent tokens and bigrams account for a large share of all occurrences while most others are rare.">Zipfian</abbr> hot rows and exact-match addressing matter for Delta N-gram. |
 
-### Foundations — 7 notebooks, in order
+### Foundations: seven notebooks, in order
 
-Each of M2–M6 answers something an earlier module left open, so the order *is* the argument; M7 collapses all six into one object.
+Each of M2 to M6 answers something an earlier module left open, so the order carries the argument. M7 collapses all six into one object.
 
 | # | Module | The question it answers |
 |---|---|---|
@@ -53,36 +55,36 @@ Each of M2–M6 answers something an earlier module left open, so the order *is*
 | M2 | [Fast Weight Programmers](foundations/m2-fast-weight-programmers.ipynb) | Where do the keys, values, and queries come from? |
 | M3 | [Linear attention *is* fast weights](foundations/m3-linear-attention.ipynb) | What happens to attention if you delete the softmax? |
 | M4 | [The delta rule / DeltaNet](foundations/m4-delta-rule.ipynb) | How does a memory *edit* an association instead of piling onto it? |
-| M5 | [Meta-learning & self-reference](foundations/m5-meta-learning-self-reference.ipynb) | Can a network learn a good place to *start* its learning steps — or run them on itself? |
+| M5 | [Meta-learning & self-reference](foundations/m5-meta-learning-self-reference.ipynb) | Can a network learn a good place to *start* its learning steps, or run them on itself? |
 | M6 | [Optimizers as associative memories](foundations/m6-optimizers-as-memory.ipynb) | Why are momentum, Adam, and Muon *also* memories? |
-| M7 | [The three dials](foundations/m7-three-dials.ipynb) | M1 through M6 built six mechanisms. How many ideas is that, really? |
+| M7 | [The three dials](foundations/m7-three-dials.ipynb) | M1 through M6 built six mechanisms. How many ideas is that? |
 
-### Tracks — self-contained spokes off M7
+### Tracks: self-contained lines of work off M7
 
-Each track names the dial it turns and follows one line of work as far as it goes. Tracks are independent of each other — read one, all, or none.
+Each track names the dial it turns and follows one line of work as far as it goes. The tracks do not depend on each other, so you can read one, all, or none.
 
 | Track | The dial it turns | The question it answers |
 |---|---|---|
-| [Nested Learning](tracks/nested-learning/index.qmd)<br>4 modules + 4 asides | All three — the write rule until it stops being a formula and becomes a learner, then the objective inside it | What if every memory in the model is a learner, and the only thing that separates them is how often they update? |
+| [Nested Learning](tracks/nested-learning/index.qmd)<br>4 modules + 4 asides | All three: the write rule, until it stops being a formula and becomes a learner, then the objective inside it | What if every memory in the model is a learner, and the only thing that separates them is how often they update? |
 | [State-Space Models](tracks/state-space-models/index.qmd)<br>4 modules + 2 asides | The gate $\alpha_t$, from none to input-dependent | What if you reach the same linear-time memory from a continuous state space, and where does that put Mamba on the map? |
-| [Modern Delta Memory](tracks/delta-memory/index.qmd)<br>4 modules | Gate, write conditioning, two-sided slots, and state geometry (2024–2026) | How far can you push the closed-form delta rule — from GDN, KDA, and Stable GDN-2 to MesaNet, GSA2, Triadic 3D states, and chunk-boundary SDG? |
+| [Modern Delta Memory](tracks/delta-memory/index.qmd)<br>4 modules | Gate, write conditioning, two-sided slots, and state geometry (2024–2026) | How far can you push the closed-form delta rule, from GDN, KDA, and KDA+ to MesaNet, GSA2, Triadic 3D states, and chunk-boundary SDG? |
 | [Plasticity, Capacity & Consolidation](tracks/plasticity-and-capacity/index.qmd)<br>4 modules | Uniform vs. utility-selective retention, renewal, and offline sleep | Why do networks and fast weights stop learning *new* things over a lifetime, and how do CBP, UPGD, SWR, read-utility decay, and interleaved sleep repair them? |
 
-## The spine in one breath
+## The spine in one paragraph
 
-Start with one primitive: a memory you write with an outer product and read with a matrix–vector product (**M1**). Make the writes programmable and you get fast-weight programmers (**M2**), which *are* linear attention (**M3**). Swap the additive write for an error-correcting one and you get the delta rule / DeltaNet (**M4**). Let the memory supply its own keys, values and write rate (ask who writes the writer) and you get meta-learning and self-referential weights (**M5**). Then notice the *optimizer* was an associative memory over the gradient stream all along, and that M4's fix applies to it too (**M6**). Collapse all six into one recurrence with three dials (**M7**) — and the tracks take it from there, where the argument and the calendar finally coincide: the Nested Learning track follows TTT → Titans → Miras → Atlas in the order they were published, one team's twelve months, each paper repairing the gap the last left open.
+Start with one primitive: a memory you write with an outer product and read with a matrix–vector product (**M1**). Make the writes programmable and you get fast-weight programmers (**M2**), which *are* linear attention (**M3**). Replace the additive write with an error-correcting one and you get the delta rule and DeltaNet (**M4**). Let the network supply its own keys, values, and write rate, asking who writes the writer, and you get meta-learning and self-referential weights (**M5**). Then notice that the *optimizer* was an associative memory over the gradient stream all along, and that M4's fix applies to it too (**M6**). Collapse all six into one recurrence with three dials (**M7**). The tracks start there, and in them the argument and the calendar coincide: the Nested Learning track follows TTT (Sun et al., July 2024) and then Titans, Miras, and Atlas, which Behrouz and coauthors published between December 2024 and May 2025, in the order they appeared, each paper repairing a gap the one before left open.
 
 Every formula in the course, one line each, is on the [cheatsheet](cheatsheet.qmd).
 
 ## Running it
 
-**Zero install.** Click any notebook's *Open in Colab* badge and it runs; torch, numpy, and matplotlib are already there. Nothing in the course needs a GPU.
+**Zero install.** Click any notebook's *Open in Colab* badge and it runs; torch, numpy, and matplotlib are already installed there. Nothing in the course needs a GPU.
 
-**Or run it locally.** Clone the [repo](https://github.com/bdsaglam/bdsaglam.github.io) and `uv sync` in `materials/continual-learning/`. The dependencies are exactly torch, numpy, matplotlib, and jupyter.
+**Or run it locally.** Clone the [repository](https://github.com/bdsaglam/bdsaglam.github.io) and run `uv sync` in `materials/continual-learning/`. The dependencies are exactly torch, numpy, matplotlib, and jupyter.
 
-**Runtimes.** Most notebooks finish in seconds. Three take minutes: [M5](foundations/m5-meta-learning-self-reference.ipynb) and the Nested Learning track's [image-TTT](tracks/nested-learning/nl1-aside-image-ttt.ipynb) and [HOPE-training](tracks/nested-learning/nl3-aside-training-hope.ipynb) asides. M5 and image-TTT each fetch a ~10 MB dataset once (Omniglot, MNIST) and cache it locally; everything else is self-contained.
+**Runtimes.** Most notebooks finish in seconds. Three take minutes: [M5](foundations/m5-meta-learning-self-reference.ipynb) and the Nested Learning track's [image-TTT](tracks/nested-learning/nl1-aside-image-ttt.ipynb) and [HOPE-training](tracks/nested-learning/nl3-aside-training-hope.ipynb) asides. M5 and image-TTT each download a dataset of about 10 MB once (Omniglot and MNIST) and cache it locally; everything else is self-contained.
 
-**If a notebook feels absurdly slow, cap the thread count.** Several demos use tensors small enough that torch's intra-op parallelism costs far more than it saves, and the penalty grows with core count. On a 14-core machine the HOPE-training aside took 9 minutes with default threads and 23 seconds under `OMP_NUM_THREADS=1` — same output, 24× apart. Do it for the whole course:
+**If a notebook is very slow, cap the thread count.** Several demos use tensors so small that torch's intra-op parallelism costs more than it saves, and the penalty grows with the number of cores. On a 14-core machine the HOPE-training aside took 9 minutes with default threads and 23 seconds under `OMP_NUM_THREADS=1`, with the same output. Set it for the whole course:
 
 ```bash
 OMP_NUM_THREADS=1 uv run jupyter lab
@@ -90,30 +92,35 @@ OMP_NUM_THREADS=1 uv run jupyter lab
 
 ## Sources
 
-The papers the modules are built around, by public URL.
+The papers the modules are built around:
 
 | Paper | Where it lands |
 |---|---|
-| [Nested Learning](https://arxiv.org/abs/2512.24695) | M1, M2, M6, M7, and the whole Nested Learning track |
-| [FWP](https://arxiv.org/abs/2102.11174) | M2; DeltaNet in M4 |
-| [Gated DeltaNet-2](https://arxiv.org/abs/2605.22791) | M4; the decoupled gated-delta row of M7's zoo |
-| [Linear Transformers](https://arxiv.org/abs/2006.16236) | M1, M3, M7 |
-| [MAML](https://arxiv.org/abs/1703.03400) | M5; the backpropagation primer |
-| [SRWM](https://arxiv.org/abs/2202.05780) | M5 |
-| [RL²](https://arxiv.org/abs/1611.02779) | M5 |
-| [L2RL](https://arxiv.org/abs/1611.05763) | M5 |
-| [TTT](https://arxiv.org/abs/2407.04620) | NL-1 |
-| [Titans](https://arxiv.org/abs/2501.00663) | NL-1 |
-| [Miras](https://arxiv.org/abs/2504.13173) | NL-1 |
-| [Atlas](https://arxiv.org/abs/2505.23735) | NL-1 |
-| [TTT-E2E](https://arxiv.org/abs/2512.23675) | NL-4; the *end-to-end* row of M7's zoo |
-| [S4](https://arxiv.org/abs/2111.00396) | SSM-1 |
-| [Mamba](https://arxiv.org/abs/2312.00752) | SSM-2 |
-| [Mamba-2](https://arxiv.org/abs/2405.21060) | SSM-3; the gated-Hebbian row of M7's zoo |
-| [HiPPO](https://arxiv.org/abs/2008.07669) | SSM-1 |
+| Nested Learning [@behrouz2025nested] | M1, M2, M6, M7, and the whole Nested Learning track |
+| Fast Weight Programmers (FWP) [@schlag2021linear] | M2; DeltaNet in M4 |
+| Gated DeltaNet-2 [@hatamizadeh2026gdn2] | M4; the decoupled gated-delta row of M7's zoo |
+| Linear Transformers [@katharopoulos2020transformers] | M1, M3, M7 |
+| MAML [@finn2017model] | M5; the backpropagation primer |
+| SRWM [@irie2022modern] | M5 |
+| RL² [@duan2016rl] | M5 |
+| Learning to reinforcement learn [@wang2016reinforcement] | M5 |
+| TTT [@sun2024learning] | NL-1 |
+| Titans [@behrouz2024titans] | NL-1 |
+| Miras [@behrouz2025miras] | NL-1 |
+| Atlas [@behrouz2025atlas] | NL-1 |
+| TTT-E2E [@tandon2025end] | NL-4; the *end-to-end* row of M7's zoo |
+| S4 [@gu2022efficiently] | SSM-1 |
+| Mamba [@gu2023mamba] | SSM-2 |
+| Mamba-2 [@dao2024transformers] | SSM-3; the gated-Hebbian row of M7's zoo |
+| HiPPO [@gu2020hippo] | SSM-1 |
 
-**Where each mechanism came from.** These are the papers the course *rebuilds*; they are not the papers that *invented* the pieces. Each module names and links the originating work where the mechanism is introduced — Hebb and the 1972 trio for the outer-product write (M1), Schmidhuber's fast-weight programmers (M2), Widrow–Hoff 1960 for the delta rule and Yang et al. for its gated descendant (M4), Polyak 1964 through AdaGrad, Adam, Shampoo and Muon (M6), and the write-rule zoo in [M7](foundations/m7-three-dials.ipynb), where RetNet, GLA, Gated DeltaNet, KDA and OjaNet each link their own paper as dial settings the course does not otherwise cover. Where priority is genuinely contested (and in this lineage it often is), the module says so rather than picking a winner.
+**Where each mechanism came from.** The table lists the papers the course *rebuilds*, which are not always the papers that *invented* the pieces. Each module names and cites the originating work where it introduces the mechanism: Hebb and the three 1972 papers for the outer-product write (M1), Schmidhuber's fast-weight programmers (M2), Widrow and Hoff (1960) for the delta rule and Yang et al. for its gated descendant (M4), and Polyak (1964) through AdaGrad, Adam, Shampoo, and Muon (M6). The write-rule zoo in [M7](foundations/m7-three-dials.ipynb) cites RetNet, GLA, Gated DeltaNet, KDA, and OjaNet as dial settings the course does not otherwise cover. Where priority is contested, and in this lineage it often is, the module says so instead of picking a winner.
 
 ## Licence
 
-Prose, figures, and course text: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code — every code cell in every notebook: [MIT](https://opensource.org/licenses/MIT). Full text in [LICENSE](https://github.com/bdsaglam/bdsaglam.github.io/blob/main/materials/continual-learning/LICENSE).
+Prose, figures, and course text: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Code, meaning every code cell in every notebook: [MIT](https://opensource.org/licenses/MIT). Full text in [LICENSE](https://github.com/bdsaglam/bdsaglam.github.io/blob/main/materials/continual-learning/LICENSE).
+
+## References
+
+::: {#refs}
+:::

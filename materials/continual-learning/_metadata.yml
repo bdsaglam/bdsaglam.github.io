@@ -4,8 +4,30 @@
 execute:
   enabled: false
 
+title-block-banner: false
+
+# Reading format, the same as the site's posts: the outline on the left, footnotes
+# as side notes in the right margin, and numbered citations that preview on hover,
+# listed under each page's References heading (a `::: {#refs}` block). One
+# bibliography serves the whole course. Paths resolve from this file's folder, so
+# the CSL path points at the site root two levels up, where ieee.csl lives.
 toc: true
 toc-depth: 3
-toc-location: right
+toc-location: left
 toc-title: "Contents"
-title-block-banner: false
+reference-location: margin
+bibliography: references.bib
+csl: ../../ieee.csl
+citation-location: document
+citation-hover: true
+link-citations: true
+format:
+  html:
+    # Long URLs in reference entries must wrap, or they widen the page on a phone.
+    include-after-body:
+      text: |
+        <style>main.content div#refs .csl-entry a { overflow-wrap: anywhere; }</style>
+    grid:
+      body-width: 750px
+      margin-width: 250px
+      sidebar-width: 220px

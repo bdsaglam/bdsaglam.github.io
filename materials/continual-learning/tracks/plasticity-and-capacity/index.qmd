@@ -1,11 +1,13 @@
 ---
 title: "Track — Plasticity, Capacity & Consolidation"
-subtitle: "Why networks and fast weights stop learning new things — from Dohare's loss of plasticity to utility-guided renewal, fast-weight SNR collapse, and offline sleep."
+subtitle: "Why networks and fast weights stop learning new things: loss of plasticity, utility-guided renewal, fast-weight decay, and offline sleep."
 aliases:
   - /courses/continual-learning/tracks/plasticity-and-capacity/index.html
 ---
 
-Most continual-learning discussions focus on **catastrophic forgetting**: whether a model still remembers task 1 after learning task 50. This track studies the mirror-image failure that hits just as hard: **loss of plasticity** — a network (or fast-weight memory) gradually losing its ability to learn *new* things at all, even when you no longer care about the old ones.
+This track turns the **gate** dial $\alpha_t$ from uniform to utility-selective, and adds a slower timescale for offline consolidation. It applies that setting to slow weights trained by backpropagation and to fast weights written in the forward pass, and asks what keeps either kind able to learn after hundreds or thousands of writes.
+
+Most continual-learning work studies **catastrophic forgetting**: whether a model still remembers task 1 after learning task 50. This track studies the other failure, **loss of plasticity**: a network or a fast-weight memory gradually loses the ability to learn *new* things, even when nobody tests it on the old ones.
 
 ## The dial setting
 
@@ -13,34 +15,43 @@ Most continual-learning discussions focus on **catastrophic forgetting**: whethe
 
 $$\mathbf{S}_t=\alpha_t\,\mathbf{S}_{t-1}+\beta_t\,(\text{write}_t)\,\phi(\mathbf{k}_t)^\top,\qquad \mathbf{o}_t\propto\mathbf{S}_t\,\phi(\mathbf{q}_t).$$
 
-This track asks what happens to **both** slow weights $\theta$ (updated by backprop, as in [M6](../../foundations/m6-optimizers-as-memory.ipynb)) and fast weights $\mathbf{S}_t$ (updated in the forward pass, as in [M4](../../foundations/m4-delta-rule.ipynb)) when a write stream runs for hundreds or thousands of steps without resetting:
+This track asks what happens to **both** slow weights $\theta$, updated by backpropagation as in [M6](../../foundations/m6-optimizers-as-memory.ipynb), and fast weights $\mathbf{S}_t$, updated in the forward pass as in [M4](../../foundations/m4-delta-rule.ipynb), when a write stream runs for hundreds or thousands of steps without a reset.
 
-- **Gate $\alpha_t$ (uniform vs. utility-selective):** turning $\alpha_t$ down uniformly (L2 weight decay on $\theta$, or scalar shrinkage $\gamma\mathbf{S}_t$ on fast weights) restores plasticity up to a knee, then collapses effective rank and erases active knowledge. Breaking that ceiling requires **utility-selective** retention and renewal — protecting high-utility weights/directions while clearing or reinitializing low-utility ones (**CBP**, **UPGD**, **SWR**, **L2-ER**).
-- **Timescale & consolidation:** when a single bounded state reaches capacity or a single forward pass cannot resolve multi-hop conflicts, **offline sleep / interleaved replay** (**CLS**, **LM-Sleep**, **Sleep-SelfMod**) and **process-level diagnostics** (**MemTrace**) separate storage failure from readout-authority failure.
+- **Gate $\alpha_t$, from uniform to utility-selective.** Turning $\alpha_t$ down uniformly, with L2 weight decay on $\theta$ or scalar shrinkage $\gamma\mathbf{S}_t$ on fast weights, caps the norm and restores plasticity up to a point, past which it also erases knowledge that is still in use (PC-1 and PC-3). The track's remedies make retention and renewal **utility-selective**: they protect high-utility weights, units, or heads and clear or reinitialize low-utility ones (CBP, UPGD, and SWR in PC-2, and read-utility-selective decay in PC-3). L2-ER, also in PC-2, works on the same problem from the spectrum: it keeps the activations' effective rank high.
+- **Timescale and consolidation.** When one bounded state reaches capacity, or one forward pass cannot resolve a multi-hop problem, **offline sleep and interleaved replay** move memories into a slower store (CLS, LM-Sleep, and Sleep-SelfMod in PC-4), and **process-level diagnostics** (MemTrace) separate a storage failure from a readout failure.
 
-**Prerequisites.** Foundations only: [M1](../../foundations/m1-associative-memory.ipynb), [M4](../../foundations/m4-delta-rule.ipynb), [M6](../../foundations/m6-optimizers-as-memory.ipynb), and [M7](../../foundations/m7-three-dials.ipynb) (plus the [linear algebra primer](../../primers/linear-algebra.ipynb) for SVD and effective rank). No other track — tracks are siblings, never a sequence.
+::: {.callout-tip icon=false title="Takeaway"}
+Uniform decay caps weight growth, but it cannot tell weights still in use from weights that are not, so the track argues for decay and renewal selected by utility, plus a slower store filled by replay. In the track's toys, read-utility-selective decay lands above the uniform-decay curve on a task built with separable heads (PC-3), and only interleaved replay keeps the oldest episode intact (PC-4). The large effects, such as plasticity lost over thousands of tasks, are the papers' results; the toys do not reproduce them.
+:::
 
-**The papers.** Tracing the arc from slow-weight plasticity theory to LLM scaling laws, fast-weight SNR collapse, and offline consolidation:
+**Prerequisites.** Foundations only: [M1](../../foundations/m1-associative-memory.ipynb), [M4](../../foundations/m4-delta-rule.ipynb), [M6](../../foundations/m6-optimizers-as-memory.ipynb), and [M7](../../foundations/m7-three-dials.ipynb), plus the [linear algebra primer](../../primers/linear-algebra.ipynb) for SVD and effective rank. No other track is needed; tracks are siblings, never a sequence.
+
+**The papers**, in rough order of publication, from slow-weight plasticity to language-model scaling, fast-weight memory, and offline consolidation:
 
 | Date | Paper | Who | What it added |
 |---|---|---|---|
-| 1995 | [CLS](https://doi.org/10.1037/0033-295X.102.3.419) | McClelland, McNaughton & O'Reilly | two-timescale theory: fast episodic store + slow interleaved consolidation |
-| ICLR 2024 | [UPGD](https://arxiv.org/abs/2404.00781) | Elsayed & Mahmood | utility-gated protection + perturbation to fix forgetting and plasticity together |
-| Nature 2024 | [Maintaining Plasticity (CBP)](https://arxiv.org/abs/2306.13812) | Dohare et al. | separates plasticity loss from forgetting; diagnoses norm/rank/dormancy; introduces CBP |
-| CoLLAs 2025 | [Weights vs. Units (SWR)](https://arxiv.org/abs/2508.00212) | Hernandez-Garcia, Dohare, Luo & Sutton | shows entry-wise SWR beats unit replacement under LayerNorm; fixes LN $\gamma$ shrinkage |
-| ICML 2026 | [Spectral Collapse (L2-ER)](https://arxiv.org/abs/2509.22335) | Prakash et al. | unifies plasticity loss under Hessian spectral collapse; proposes amortized erank reg. |
-| Feb 2026 | [Weight Decay & LLM Plasticity](https://arxiv.org/abs/2602.11137) | Bordt, Zhang & Kakade | proves pretraining-loss-optimal $\lambda$ under-serves downstream LLM plasticity |
-| May 2026 | [LM-Sleep](https://arxiv.org/abs/2605.26099) | Lee, McLeish, Goldstein & Fanti | runs $N$ offline depth-recurrent passes before KV eviction to fix multi-hop reasoning |
-| Jun 2026 | [Sleep-SelfMod](https://arxiv.org/abs/2606.03979) | Behrouz, Hashemi & Mirrokni | CMS consolidation via low-rank MoE expansion, Knowledge Seeding, and Dreaming |
-| Jun 2026 | [MemTrace](https://arxiv.org/abs/2606.17328) | Long et al. | separates Reach vs. Use and Boundary abstention vs. Conflict resolution |
-| Jun 2026 | [Can Scale Save Us?](https://arxiv.org/abs/2606.24752) | Hernandez-Garcia, Figliolia & Millidge | sublinear onset law $T \propto P^{0.83}$ in LLMs; plasticity loss even on stationary data |
-| Jun 2026 | [Surprise & Metacognition](https://arxiv.org/abs/2606.31495) | Mouchon | shows recent-only replay is destructive and token logits are anti-calibrated on novelty |
+| 1995 | CLS [@mcclelland1995why] | McClelland, McNaughton & O'Reilly | two-timescale theory: a fast episodic store and a slow store consolidated by interleaved replay |
+| ICLR 2024 | UPGD [@elsayed2024addressing] | Elsayed & Mahmood | utility-gated protection and perturbation against forgetting and plasticity loss together |
+| Nature 2024 | Loss of plasticity in deep continual learning, CBP [@dohare2024loss] | Dohare, Hernandez-Garcia, Lan, Rahman, Mahmood & Sutton | shows loss of plasticity on ImageNet, CIFAR-100, and reinforcement learning; tracks weight growth, dormant units, and rank; introduces CBP |
+| CoLLAs 2025 | Weights vs. units, SWR [@hernandezgarcia2025reinitializing] | Hernandez-Garcia, Dohare, Luo & Sutton | reinitializing weights beats replacing units in small networks and under LayerNorm; a reparameterized LayerNorm stops $\gamma$ from shrinking |
+| ICML 2026 | Spectral collapse, L2-ER [@prakash2025spectral] | Prakash et al. | explains plasticity loss as collapse of the Hessian spectrum; adds an amortized effective-rank bonus to L2 decay |
+| Feb 2026 | Weight decay and LLM plasticity [@han2026weight] | Han, Bordt, Zhang & Kakade | finds that a pretraining weight decay above the default of 0.1, and at or above the loss-optimal value, gives LLMs that fine-tune better |
+| May 2026 | LM-Sleep [@lee2026sleep] | Lee, McLeish, Goldstein & Fanti | runs $N$ offline recurrent passes before KV eviction; accuracy on multi-hop tasks rises with $N$ |
+| Jun 2026 | Sleep-SelfMod [@behrouz2026sleep] | Behrouz, Hashemi, Javanmard & Mirrokni | consolidates a continuum memory through low-rank expert expansion, Knowledge Seeding, and Dreaming |
+| Jun 2026 | MemTrace [@long2026memtrace] | Long et al. | separates Reach from Use, and Boundary abstention from Conflict resolution |
+| Jun 2026 | Can scale save us? [@hernandezgarcia2026scale] | Hernandez-Garcia, Figliolia & Millidge | sublinear onset law $T \propto P^{0.83}$ in LLMs; plasticity loss also under stationary training |
+| Jun 2026 | Surprise and metacognition [@mouchon2026surprise] | Mouchon | replaying only recent tasks retains less than no replay; token-logit confidence spots novel concepts below chance |
 
 ## The modules
 
 | # | Module | The question it answers |
 |---|---|---|
 | PC-1 | [Loss of plasticity from scratch](pc1-loss-of-plasticity.ipynb) | Why does a standard network stop learning *new* tasks over a long stream, and why does uniform L2 decay hit a ceiling? |
-| PC-2 | [Utility-guided renewal & spectral remedies](pc2-utility-and-spectral-remedies.ipynb) | How do CBP, UPGD, SWR (+ reparameterized LayerNorm), and L2-ER keep plasticity alive without wiping useful knowledge? |
-| PC-3 | [From LLMs to fast-weight plasticity](pc3-llms-and-fast-weight-plasticity.ipynb) | Does scale save LLMs, and which slow-weight remedies transfer (or break) inside a forward-pass fast-weight matrix $\mathbf{S}_t$? |
+| PC-2 | [Utility-guided renewal & spectral remedies](pc2-utility-and-spectral-remedies.ipynb) | How do CBP, UPGD, SWR (with reparameterized LayerNorm), and L2-ER keep plasticity alive without wiping useful knowledge? |
+| PC-3 | [From LLMs to fast-weight plasticity](pc3-llms-and-fast-weight-plasticity.ipynb) | Does scale save LLMs, and which slow-weight remedies transfer, or break, inside a forward-pass fast-weight matrix $\mathbf{S}_t$? |
 | PC-4 | [Consolidation, sleep & memory diagnostics](pc4-consolidation-and-diagnostics.ipynb) | When online updates hit capacity or reasoning overrides stored memory, how do interleaved sleep and Reach-vs.-Use diagnostics help? |
+
+## References
+
+::: {#refs}
+:::
