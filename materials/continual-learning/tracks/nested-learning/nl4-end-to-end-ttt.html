@@ -92,9 +92,9 @@ div.csl-indent {
 <link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-9fa07a8eb0cb26515cd7528ae523e324.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-dark-2c916b272e126a135988d49f9b6a9e0c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../../site_libs/bootstrap/bootstrap-9fa07a8eb0cb26515cd7528ae523e324.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -569,12 +569,7 @@ g\!\left(\theta_K^{(l)}\mathbf{x}_t^{(l)};W_{t-1}^{(l)}\right)
 \ell_t(W)=\operatorname{CE}\!\left(f(x_{t-1};W),x_t\right).
 \]</span></p>
 <p>For online updates (<span class="math inline">\(b=1\)</span>), the update is <span class="math inline">\(W_t=W_{t-1}-\eta\nabla\ell_t(W_{t-1})\)</span> (Eq. 2). The scalable implementation uses chunks instead (Eq. 5). For chunk <span class="math inline">\(i\)</span>,</p>
-<p><span class="math display">\[
-L_i(W_{i-1})
-=\frac{1}{b}\sum_{t=(i-1)b+1}^{ib}\ell_t(W_{i-1}),
-\qquad
-W_i=W_{i-1}-\eta\nabla L_i(W_{i-1}).
-\]</span></p>
+<p><span class="math display">\[\begin{gathered}L_i(W_{i-1})=\frac{1}{b}\sum_{t=(i-1)b+1}^{ib}\ell_t(W_{i-1}),\\ W_i=W_{i-1}-\eta\nabla L_i(W_{i-1}).\end{gathered}\]</span></p>
 <p>Every prediction in chunk <span class="math inline">\(i\)</span> is scored with <span class="math inline">\(W_{i-1}\)</span>. The update to <span class="math inline">\(W_i\)</span> happens <strong>after</strong> those predictions, so the target tokens do not leak into their own predictions, and <span class="math inline">\(W_i\)</span> is first used by the next chunk.</p>
 <section id="a-toy-check-only-the-e2e-gradient-depends-on-the-next-token" class="level3">
 <h3 data-anchor-id="a-toy-check-only-the-e2e-gradient-depends-on-the-next-token">A toy check: only the E2E gradient depends on the next token</h3>

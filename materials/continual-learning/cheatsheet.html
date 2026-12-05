@@ -57,9 +57,9 @@ div.csl-indent {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-9fa07a8eb0cb26515cd7528ae523e324.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-2c916b272e126a135988d49f9b6a9e0c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-9fa07a8eb0cb26515cd7528ae523e324.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -424,7 +424,7 @@ window.Quarto = {
 </section>
 <section id="m2-fast-weight-programmers-fwp" class="level2">
 <h2 data-anchor-id="m2-fast-weight-programmers-fwp">M2 — Fast Weight Programmers (FWP)</h2>
-<p><span class="math display">\[\mathbf{k}_t,\mathbf{v}_t,\mathbf{q}_t=W_k\mathbf{x}_t,\,W_v\mathbf{x}_t,\,W_q\mathbf{x}_t \qquad \mathcal{M}_t=\mathcal{M}_{t-1}+\mathbf{v}_t\mathbf{k}_t^\top \qquad \mathbf{y}_t=\mathcal{M}_t\mathbf{q}_t\]</span></p>
+<p><span class="math display">\[\begin{aligned}\mathbf{k}_t,\mathbf{v}_t,\mathbf{q}_t&amp;=W_k\mathbf{x}_t,\,W_v\mathbf{x}_t,\,W_q\mathbf{x}_t\\ \mathcal{M}_t&amp;=\mathcal{M}_{t-1}+\mathbf{v}_t\mathbf{k}_t^\top\\ \mathbf{y}_t&amp;=\mathcal{M}_t\mathbf{q}_t\end{aligned}\]</span></p>
 <ul>
 <li>Slow net <strong>programs</strong> fast weights via outer products of self-invented <span class="math inline">\(\mathbf{k},\mathbf{v}\)</span>. Nesting: one net’s outputs = another’s weights.</li>
 <li><strong>Capacity law</strong> (FWP <span class="citation" data-cites="schlag2021linear"><a href="#ref-schlag2021linear" role="doc-biblioref">[2]</a></span> §4.1): at most <span class="math inline">\(d_{\text{key}}\)</span> orthogonal keys, so capacity scales with <span class="math inline">\(d_{\text{key}}\)</span> (refined: the effective rank of the key set). In M2’s random-key demo the error rises from the first pair and passes 1 at <span class="math inline">\(N\)</span> = 18, 30, 62 for <span class="math inline">\(d_{\text{key}}\)</span> = 16, 32, 64; there is no sharp wall.</li>
@@ -433,7 +433,7 @@ window.Quarto = {
 </section>
 <section id="m3-linear-attention-is-fast-weights" class="level2">
 <h2 data-anchor-id="m3-linear-attention-is-fast-weights">M3 — Linear attention <em>is</em> fast weights</h2>
-<p><span class="math display">\[\text{softmax: } \mathbf{o}_t=\frac{\sum_{j\le t}\exp(\mathbf{q}_t^\top\mathbf{k}_j/\sqrt d)\,\mathbf{v}_j}{\sum_{j\le t}\exp(\mathbf{q}_t^\top\mathbf{k}_j/\sqrt d)} \qquad\xrightarrow[\text{drop softmax}]{\text{general kernel}}\qquad \mathbf{o}_t=\frac{\sum_{j\le t}\mathrm{sim}(\mathbf{q}_t,\mathbf{k}_j)\,\mathbf{v}_j}{\sum_{j\le t}\mathrm{sim}(\mathbf{q}_t,\mathbf{k}_j)}\]</span></p>
+<p><span class="math display">\[\begin{gathered}\text{softmax: } \mathbf{o}_t=\frac{\sum_{j\le t}\exp(\mathbf{q}_t^\top\mathbf{k}_j/\sqrt d)\,\mathbf{v}_j}{\sum_{j\le t}\exp(\mathbf{q}_t^\top\mathbf{k}_j/\sqrt d)}\\ \Big\Downarrow\ \text{general kernel (drop softmax)}\\ \mathbf{o}_t=\frac{\sum_{j\le t}\mathrm{sim}(\mathbf{q}_t,\mathbf{k}_j)\,\mathbf{v}_j}{\sum_{j\le t}\mathrm{sim}(\mathbf{q}_t,\mathbf{k}_j)}\end{gathered}\]</span></p>
 <ul>
 <li>Same shape both sides; the only change is <span class="math inline">\(\exp(\cdot)\to\mathrm{sim}(\cdot)\)</span>.</li>
 </ul>
@@ -478,7 +478,7 @@ window.Quarto = {
 </section>
 <section id="m4-delta-rule-deltanet" class="level2">
 <h2 data-anchor-id="m4-delta-rule-deltanet">M4 — Delta rule / DeltaNet</h2>
-<p><span class="math display">\[\bar{\mathbf{v}}_t=\mathcal{M}_{t-1}\phi(\mathbf{k}_t)\quad(\text{read first})\qquad \boxed{\ \mathcal{M}_t=\mathcal{M}_{t-1}+\beta_t(\mathbf{v}_t-\bar{\mathbf{v}}_t)\,\phi(\mathbf{k}_t)^\top\ }\qquad \beta_t=\sigma(W_\beta\mathbf{x}_t)\]</span></p>
+<p><span class="math display">\[\begin{gathered}\bar{\mathbf{v}}_t=\mathcal{M}_{t-1}\phi(\mathbf{k}_t)\quad(\text{read first})\\ \boxed{\ \mathcal{M}_t=\mathcal{M}_{t-1}+\beta_t(\mathbf{v}_t-\bar{\mathbf{v}}_t)\,\phi(\mathbf{k}_t)^\top\ }\\ \beta_t=\sigma(W_\beta\mathbf{x}_t)\end{gathered}\]</span></p>
 <ul>
 <li><strong>Write new − remove old</strong> (FWP Eq. 23): <span class="math inline">\(\mathcal{M}_t=\mathcal{M}_{t-1}+\mathbf{v}^{\text{new}}_t\phi(\mathbf{k}_t)^\top-\bar{\mathbf{v}}_t\phi(\mathbf{k}_t)^\top\)</span>, with <span class="math inline">\(\mathbf{v}^{\text{new}}_t=\beta_t\mathbf{v}_t+(1-\beta_t)\bar{\mathbf{v}}_t\)</span>.</li>
 <li><strong>= one SGD step</strong> on <span class="math inline">\(\tfrac12\lVert\mathcal{M}\phi(\mathbf{k})-\mathbf{v}\rVert^2\)</span>, since <span class="math inline">\(\nabla_{\mathcal{M}}=(\bar{\mathbf{v}}-\mathbf{v})\phi(\mathbf{k})^\top\)</span>; step size <span class="math inline">\(=\beta_t\)</span>.</li>
@@ -489,7 +489,7 @@ window.Quarto = {
 </section>
 <section id="m5-meta-learning-self-reference" class="level2">
 <h2 data-anchor-id="m5-meta-learning-self-reference">M5 — Meta-learning &amp; self-reference</h2>
-<p><span class="math display">\[\text{MAML inner: } \theta'_i=\theta-\alpha\nabla_\theta\mathcal{L}^{\text{sup}}_{T_i}(\theta) \qquad \text{outer: } \min_\theta\sum_i\mathcal{L}^{\text{qry}}_{T_i}(\theta'_i),\quad \theta\leftarrow\theta-\eta\nabla_\theta\textstyle\sum_i\mathcal{L}^{\text{qry}}_{T_i}(\theta'_i)\]</span></p>
+<p><span class="math display">\[\begin{aligned}\text{MAML inner: }\ &amp;\theta'_i=\theta-\alpha\nabla_\theta\mathcal{L}^{\text{sup}}_{T_i}(\theta)\\ \text{outer: }\ &amp;\min_\theta\sum_i\mathcal{L}^{\text{qry}}_{T_i}(\theta'_i),\quad \theta\leftarrow\theta-\eta\nabla_\theta\textstyle\sum_i\mathcal{L}^{\text{qry}}_{T_i}(\theta'_i)\end{aligned}\]</span></p>
 <ul>
 <li>Outer step differentiates <strong>through</strong> the inner step → second-order (Hessian) term; first-order MAML drops it. <span class="math inline">\(\theta\)</span> = launchpad, not a task solution.</li>
 <li><strong>SRWM</strong> (one matrix modifies itself): <span class="math inline">\([\mathbf{y}_t,\mathbf{k}_t,\mathbf{q}_t,\beta_t]=W_{t-1}\varphi(\mathbf{x}_t)\)</span>, <span class="math inline">\(\ \bar{\mathbf{v}}_t=W_{t-1}\varphi(\mathbf{k}_t)\)</span>, <span class="math inline">\(\ \mathbf{v}_t=W_{t-1}\varphi(\mathbf{q}_t)\)</span>,</li>
@@ -503,7 +503,7 @@ window.Quarto = {
 <section id="m6-optimizers-as-associative-memories" class="level2">
 <h2 data-anchor-id="m6-optimizers-as-associative-memories">M6 — Optimizers as associative memories</h2>
 <p><strong>Backprop = a Hebbian write</strong> (NL Eq. 29): for <span class="math inline">\(\mathbf y=W\hat{\mathbf x}\)</span>,</p>
-<p><span class="math display">\[\frac{\partial\mathcal L}{\partial W}=\boldsymbol\delta\,\hat{\mathbf x}^\top \quad\Rightarrow\quad W_{t+1}=W_t-\eta\,\boldsymbol\delta_t\hat{\mathbf x}_t^\top=W_t+\eta\,\mathbf u_t\hat{\mathbf x}_t^\top,\qquad \mathbf u_t=-\boldsymbol\delta_t=-\tfrac{\partial\mathcal L}{\partial\mathbf y_t}\]</span></p>
+<p><span class="math display">\[\begin{aligned}\frac{\partial\mathcal L}{\partial W}&amp;=\boldsymbol\delta\,\hat{\mathbf x}^\top\\ \Rightarrow\quad W_{t+1}&amp;=W_t-\eta\,\boldsymbol\delta_t\hat{\mathbf x}_t^\top=W_t+\eta\,\mathbf u_t\hat{\mathbf x}_t^\top,\\ \mathbf u_t&amp;=-\boldsymbol\delta_t=-\tfrac{\partial\mathcal L}{\partial\mathbf y_t}\end{aligned}\]</span></p>
 <ul>
 <li><strong>key <span class="math inline">\(=\hat{\mathbf x}\)</span></strong> (layer input), <strong>value <span class="math inline">\(=-\boldsymbol\delta\)</span></strong> (output surprise; zero at a perfect prediction). Training = the matrix accumulating (input → surprise) outer products.</li>
 <li><strong>Self-referential</strong> (≠ linear attention): the value <span class="math inline">\(\mathbf u_t\)</span> is a function of the current <span class="math inline">\(W_t\)</span>; the memory generates its own write targets. This is what licenses a delta-rule optimizer (§4.5).</li>
@@ -514,7 +514,7 @@ window.Quarto = {
 <li><strong>Capacity limit (§4.3):</strong> the EMA is a low-pass filter: the <span class="math inline">\(i\)</span>-th-back gradient carries weight <span class="math inline">\(\beta^i(1-\beta)\)</span>, so the <span class="math inline">\(n\)</span> most recent carry <span class="math inline">\(1-\beta^n\)</span>. At <span class="math inline">\(\beta{=}0.9\)</span> the last <strong>7</strong> carry 50%, the last <strong>44</strong> carry 99% → optimizer-level catastrophic forgetting on orthogonal tasks. (§4.3 prints <em>6 and 43</em>; its cumulative sum runs over <span class="math inline">\(t+1\)</span> terms, so it quotes the index, not the count; M6 Q1 derives it.)</li>
 </ul>
 <p><strong>The delta-rule fix, one level up:</strong></p>
-<p><span class="math display">\[\text{DGD (§4.5, Eq. 57): }\ \boxed{\,W_{t+1}=W_t(\mathbf I-\eta'_t\hat{\mathbf x}_t\hat{\mathbf x}_t^\top)-\eta'_t\nabla_{W_t}\mathcal L\,}\quad \eta'_t=\tfrac{\eta_t}{1+\eta_t}\]</span></p>
+<p><span class="math display">\[\begin{gathered}\text{DGD (§4.5, Eq. 57): }\ \boxed{\,W_{t+1}=W_t(\mathbf I-\eta'_t\hat{\mathbf x}_t\hat{\mathbf x}_t^\top)-\eta'_t\nabla_{W_t}\mathcal L\,}\\ \eta'_t=\tfrac{\eta_t}{1+\eta_t}\end{gathered}\]</span></p>
 <ul>
 <li>= DeltaNet’s matrix form (M4) applied to <strong>weights</strong>: erase what <span class="math inline">\(\hat{\mathbf x}\)</span> predicts, then write. Bounded/interference-resistant under correlated inputs (SGD diverges at aggressive lr, DGD stays bounded).</li>
 <li><strong>Delta Momentum (§4.4, Eq. 48–49):</strong> the delta rule on the <em>buffer</em>; <span class="math inline">\(\mathbf m_{i+1}=\mathbf m_i(\alpha_{i+1}-\nabla\mathcal L^\top\nabla\mathcal L)-\eta_t\mathbf P_i\nabla\mathcal L\)</span>; M4’s erase factor with <span class="math inline">\(\mathbf k=\nabla\mathcal L\)</span>, collapsed to a scalar; the buffer compresses the gradient→preconditioner mapping (internal objective <span class="math inline">\(\lVert\mathbf m\nabla\mathcal L^\top-\mathbf P_i\rVert_2^2\)</span>), so the write is preconditioned by <span class="math inline">\(\mathbf P_i\)</span> (next bullet; <span class="math inline">\(\mathbf P=\mathbf I\)</span> ⇒ the plain buffer). Actively forgets stale gradients (wins on time-varying curvature).</li>
@@ -525,7 +525,7 @@ window.Quarto = {
 <section id="nl-1-test-time-learning-ttt-titans-miras-atlas" class="level2">
 <h2 data-anchor-id="nl-1-test-time-learning-ttt-titans-miras-atlas">NL-1 — Test-time learning (TTT · Titans · Miras · Atlas)</h2>
 <p><strong>TTT</strong> <span class="citation" data-cites="sun2024learning"><a href="#ref-sun2024learning" role="doc-biblioref">[6]</a></span>: the hidden state <em>is</em> a model <span class="math inline">\(f_W\)</span>; the write = a GD step on a self-supervised loss:</p>
-<p><span class="math display">\[\ell(W;x_t)=\lVert f_W(\mathbf{k}_t)-\mathbf{v}_t\rVert^2,\qquad W_t=W_{t-1}-\eta\nabla_W\ell(W_{t-1};x_t),\qquad \mathbf{y}_t=f_{W_t}(\mathbf{q}_t)\]</span></p>
+<p><span class="math display">\[\begin{gathered}\ell(W;x_t)=\lVert f_W(\mathbf{k}_t)-\mathbf{v}_t\rVert^2,\\ W_t=W_{t-1}-\eta\nabla_W\ell(W_{t-1};x_t),\\ \mathbf{y}_t=f_{W_t}(\mathbf{q}_t)\end{gathered}\]</span></p>
 <ul>
 <li>Linear <span class="math inline">\(f_W\)</span>, one step, <span class="math inline">\(\eta=\tfrac12\)</span> ⇒ M4’s delta rule. MLP <span class="math inline">\(f_W\)</span> ⇒ deep memory (more capacity, nonlinear maps).</li>
 </ul>
@@ -544,7 +544,7 @@ window.Quarto = {
 <section id="nl-2-levels-the-continuum-memory-system" class="level2">
 <h2 data-anchor-id="nl-2-levels-the-continuum-memory-system">NL-2 — Levels &amp; the Continuum Memory System</h2>
 <p><strong>Level = update frequency</strong> (NL Def. 2): the unit of time is one update over one data point; <span class="math inline">\(f_A\)</span> = updates per unit. Ordering:</p>
-<p><span class="math display">\[A\succ B\iff f_A&gt;f_B\ \ \textbf{or}\ \ (f_A=f_B\ \text{and}\ B\ \text{is computed from}\ A)\quad(\text{dependency tiebreak}).\]</span></p>
+<p><span class="math display">\[\begin{aligned}A\succ B\iff{}&amp;f_A&gt;f_B\\ \textbf{or}\quad{}&amp;(f_A=f_B\ \text{and}\ B\ \text{is computed from}\ A)\quad(\text{dependency tiebreak}).\end{aligned}\]</span></p>
 <ul>
 <li>Same <span class="math inline">\(f\)</span> ⇒ same level; higher level ⇒ lower <span class="math inline">\(f\)</span>. Equal <span class="math inline">\(f\)</span> + independent ⇒ <strong>same level, parallel</strong>.</li>
 <li><strong>Level counts:</strong> MLP+SGD = 1 · +momentum = 2 (the optimizer adds a level) · linear attention = 2 · linear attention + momentum = 3.</li>
@@ -552,7 +552,7 @@ window.Quarto = {
 </ul>
 <p><strong>Stability–plasticity tradeoff:</strong> a single update period <span class="math inline">\(C\)</span> is either plastic (small <span class="math inline">\(C\)</span> → learns new, forgets old) or stable (large <span class="math inline">\(C\)</span> → retains, can’t adapt); never both, which motivates a spectrum.</p>
 <p><strong>Continuum Memory System (CMS, Eq. 70–71):</strong> a chain of MLP memories at <span class="math inline">\(k\)</span> frequencies <span class="math inline">\(f_1,\dots,f_k\)</span>,</p>
-<p><span class="math display">\[\mathbf y_t=\text{MLP}^{(f_k)}\!\big(\dots\text{MLP}^{(f_1)}(\mathbf x_t)\big),\qquad \theta^{(f_\ell)}\ \text{updates every}\ C^{(\ell)}:=\tfrac{\max_i C^{(i)}}{f_\ell}\ \text{steps (chunked grad)}.\]</span></p>
+<p><span class="math display">\[\begin{gathered}\mathbf y_t=\text{MLP}^{(f_k)}\!\big(\dots\text{MLP}^{(f_1)}(\mathbf x_t)\big),\\ \theta^{(f_\ell)}\ \text{updates every}\ C^{(\ell)}:=\tfrac{\max_i C^{(i)}}{f_\ell}\ \text{steps (chunked grad)}.\end{gathered}\]</span></p>
 <ul>
 <li>Fast levels = plastic / short-term; slow levels = persistent. Resists forgetting: knowledge forgotten by a fast block survives in slower blocks and circles back via backprop (§7.1). A Transformer is the degenerate <span class="math inline">\(k{=}1,\ f{=}0\)</span> case.</li>
 <li>Written <span class="math inline">\(f_1,\dots,f_k\)</span> without an asserted order: §3.2 makes level 1 the fastest, but §7.1’s own <span class="math inline">\(C^{(\ell)}\)</span> and Eq. 73 make <span class="math inline">\(f_1\)</span> the slowest. The paper never reconciles them, and nothing here turns on it (NL-2 §4).</li>
@@ -580,13 +580,13 @@ window.Quarto = {
 <li><strong>§2.4.1 fn. 1</strong> (crediting TTT <span class="citation" data-cites="sun2024learning"><a href="#ref-sun2024learning" role="doc-biblioref">[6]</a></span>): linear <span class="math inline">\(g\)</span> ⇒ <strong>DeltaNet</strong> (M4); gradient taken at <span class="math inline">\(W_0^{(l)}\)</span> instead of <span class="math inline">\(W_{t-1}^{(l)}\)</span> ⇒ <strong>linear attention</strong> (M3); <span class="math inline">\(\ell_t^{(l)}\)</span> by non-parametric kernel estimator ⇒ <strong>self-attention</strong>.</li>
 </ul>
 <p><strong>E2E at test time</strong>: delete the proxy, descend on the real loss (Eqs. 1–2, generalized to mini-batches in Eq. 5):</p>
-<p><span class="math display">\[\ell_t(W)=\texttt{CE}\big(f(x_{t-1};W),x_t\big),\qquad W_i=W_{i-1}-\eta\,\frac1b\!\!\sum_{t=(i-1)b+1}^{ib}\!\!\nabla\ell_t(W_{i-1})\]</span></p>
+<p><span class="math display">\[\begin{gathered}\ell_t(W)=\texttt{CE}\big(f(x_{t-1};W),x_t\big),\\ W_i=W_{i-1}-\eta\,\frac1b\!\!\sum_{t=(i-1)b+1}^{ib}\!\!\nabla\ell_t(W_{i-1})\end{gathered}\]</span></p>
 <ul>
 <li>No <span class="math inline">\(\theta_K\)</span>, no <span class="math inline">\(\theta_V\)</span>, no key, no value, no per-layer target: one loss at the <strong>end of the network</strong>. Memory = one MLP (<code>feed_forward_prime</code> in the code) in each of the last <span class="math inline">\(\tfrac14\)</span> of blocks; reading it = the forward pass. Gate <span class="math inline">\(\alpha_t=1\)</span> (Eq. 5 has no decay term); inner optimizer = <strong>plain SGD</strong> in the released configurations, one step per mini-batch.</li>
 <li>The KVB write is <em>blind to <span class="math inline">\(x_t\)</span></em> (Eq. 7 is built from <span class="math inline">\(\mathbf{x}_t^{(l)}\)</span> alone); the E2E write is not.</li>
 </ul>
 <p><strong>E2E at training time</strong>: meta-learn <span class="math inline">\(W_0\)</span> <strong>through</strong> the inner steps (M5’s MAML), not around them:</p>
-<p><span class="math display">\[\mathcal{L}(W_0;X)=\frac1T\sum_{i=1}^{T/b}\ \sum_{t=(i-1)b+1}^{ib}\ell_t(W_{i-1})\qquad\text{vs.}\qquad \mathcal{L}_{\texttt{naive}}(W_0;X)=\frac1T\sum_{t=1}^{T}\ell_t(W_0)\]</span></p>
+<p><span class="math display">\[\begin{gathered}\mathcal{L}(W_0;X)=\frac1T\sum_{i=1}^{T/b}\ \sum_{t=(i-1)b+1}^{ib}\ell_t(W_{i-1})\\ \text{vs.}\quad \mathcal{L}_{\texttt{naive}}(W_0;X)=\frac1T\sum_{t=1}^{T}\ell_t(W_0)\end{gathered}\]</span></p>
 <ul>
 <li><span class="math inline">\(W_{i-1}\)</span> vs <span class="math inline">\(W_0\)</span> is the difference: Eq. 6 scores the model <em>after</em> TTT ⇒ <strong>gradients of gradients</strong>; Eq. 4 pretends the inner steps won’t happen (= dynamic evaluation <span class="citation" data-cites="krause2017dynamic"><a href="#ref-krause2017dynamic" role="doc-biblioref">[11]</a></span>). Cost: <strong>3.4× slower</strong> training at 8K (FlashAttention has no grad-of-grad), 1.2× <em>faster</em> at 128K.</li>
 <li><strong>Division of labour</strong> (§5): updated weights = <strong>long-term</strong> memory (lossy, compressed); <strong>sliding window</strong> <span class="math inline">\(k\)</span> = <strong>short-term</strong> memory (exact). <span class="math inline">\(k\ge b\)</span> required, else the model is “a bigram again within each batch” (§2.3). Forgetting lives in the <em>architecture</em>, not the gate.</li>
@@ -597,7 +597,7 @@ window.Quarto = {
 <h2 data-anchor-id="ssm-1-the-linear-state-space-model">SSM-1 — The linear state-space model</h2>
 <p>Continuous system <span class="math inline">\(h'(t)=Ah(t)+Bx(t)\)</span>, <span class="math inline">\(y(t)=Ch(t)\)</span>; zero-order hold discretizes it (S4D <span class="citation" data-cites="gu2022parameterization"><a href="#ref-gu2022parameterization" role="doc-biblioref">[13]</a></span> §3.1):</p>
 <p><span class="math display">\[\bar A=\exp(\Delta A),\qquad \bar B=(\Delta A)^{-1}\big(\exp(\Delta A)-I\big)\,\Delta B\]</span></p>
-<p><span class="math display">\[\boxed{\ h_t=\bar A\,h_{t-1}+\bar B\,x_t,\quad y_t=C\,h_t\ }\qquad\xrightarrow{\text{unroll}}\qquad y=\bar K * x,\quad \bar K_\ell=C\,\bar A^{\,\ell}\,\bar B\]</span></p>
+<p><span class="math display">\[\begin{gathered}\boxed{\ h_t=\bar A\,h_{t-1}+\bar B\,x_t,\quad y_t=C\,h_t\ }\\ \Big\Downarrow\ \text{unroll}\\ y=\bar K * x,\quad \bar K_\ell=C\,\bar A^{\,\ell}\,\bar B\end{gathered}\]</span></p>
 <ul>
 <li><strong>Gate <span class="math inline">\(=\bar A\)</span>.</strong> M3 multiplied the old state by <span class="math inline">\(1\)</span>; this multiplies by <span class="math inline">\(\bar A=\exp(\Delta A)\)</span>, a <em>fixed, structured</em> per-channel decay: M7’s gate <span class="math inline">\(\alpha_t\)</span> off its <span class="math inline">\(1\)</span> pin (SSM-1 §2).</li>
 <li><strong>Two schedules, one function</strong> (S4 <span class="citation" data-cites="gu2022efficiently"><a href="#ref-gu2022efficiently" role="doc-biblioref">[14]</a></span> Eq. 5): train as the convolution <span class="math inline">\(y=\bar K*x\)</span> (<span class="math inline">\(O(L\log L)\)</span> by FFT), infer by the recurrence (<span class="math inline">\(O(1)\)</span>/token), M3’s parallel/recurrent duality again.</li>
@@ -607,9 +607,9 @@ window.Quarto = {
 <section id="ssm-2-selectivity-mamba-s6" class="level2">
 <h2 data-anchor-id="ssm-2-selectivity-mamba-s6">SSM-2 — Selectivity (Mamba / S6)</h2>
 <p>Make the SSM parameters input-dependent (Mamba <span class="citation" data-cites="gu2023mamba"><a href="#ref-gu2023mamba" role="doc-biblioref">[16]</a></span> §3.2, Alg. 2), with <span class="math inline">\(A\)</span> left a learned parameter:</p>
-<p><span class="math display">\[\Delta_t=\operatorname{softplus}\big(\text{param}+s_\Delta(x_t)\big),\quad B_t=s_B(x_t),\quad C_t=s_C(x_t),\qquad \bar A_t=\exp(\Delta_t A)\]</span></p>
+<p><span class="math display">\[\begin{aligned}\Delta_t&amp;=\operatorname{softplus}\big(\text{param}+s_\Delta(x_t)\big),\\ B_t&amp;=s_B(x_t),\quad C_t=s_C(x_t),\\ \bar A_t&amp;=\exp(\Delta_t A)\end{aligned}\]</span></p>
 <p>At a single mode <span class="math inline">\(N{=}1,\,A{=}-1\)</span> the recurrence is exactly a gate (Mamba Thm 1):</p>
-<p><span class="math display">\[\boxed{\ h_t=(1-g_t)\,h_{t-1}+g_t\,x_t,\qquad g_t=1-e^{-\Delta_t}=\sigma\big(\text{param}+s_\Delta(x_t)\big)\ }\]</span></p>
+<p><span class="math display">\[\boxed{\ \begin{gathered}h_t=(1-g_t)\,h_{t-1}+g_t\,x_t,\\ g_t=1-e^{-\Delta_t}=\sigma\big(\text{param}+s_\Delta(x_t)\big)\end{gathered}\ }\]</span></p>
 <ul>
 <li><strong><span class="math inline">\(\Delta_t\)</span> is the gate and step size</strong> (Mamba §3.5.2): large <span class="math inline">\(\Delta_t\Rightarrow\bar A_t\to0\)</span>, write the token and reset; small <span class="math inline">\(\Delta_t\Rightarrow\bar A_t\to1\)</span>, hold the state and ignore it. Same gate M4, the LSTM and GRU use.</li>
 <li><strong>Dial move:</strong> the gate <span class="math inline">\(\alpha_t=\bar A_t\)</span> goes from fixed-structured (SSM-1) to <em>input-dependent, channel-wise</em> (diagonal <span class="math inline">\(A\)</span>). The write stays additive.</li>
@@ -619,7 +619,7 @@ window.Quarto = {
 <section id="ssm-3-mamba-2-and-the-duality-ssd" class="level2">
 <h2 data-anchor-id="ssm-3-mamba-2-and-the-duality-ssd">SSM-3 — Mamba-2 and the duality (SSD)</h2>
 <p>Restrict the state matrix to a scalar, <span class="math inline">\(A_t=a_tI\)</span> (Mamba-2 <span class="citation" data-cites="dao2024transformers"><a href="#ref-dao2024transformers" role="doc-biblioref">[17]</a></span> §5.1). The whole sequence-to-sequence map collapses to one matrix:</p>
-<p><span class="math display">\[\boxed{\ M=L\circ(CB^\top),\qquad L_{ij}=\prod_{k=j+1}^{i}a_k\ \ (j\le i)\ }\qquad y_i=\sum_{j\le i}L_{ij}\,(C_i^\top B_j)\,x_j\]</span></p>
+<p><span class="math display">\[\begin{gathered}\boxed{\ M=L\circ(CB^\top),\qquad L_{ij}=\prod_{k=j+1}^{i}a_k\ \ (j\le i)\ }\\ y_i=\sum_{j\le i}L_{ij}\,(C_i^\top B_j)\,x_j\end{gathered}\]</span></p>
 <ul>
 <li><strong>= masked linear attention:</strong> query <span class="math inline">\(q_i=C_i\)</span>, key <span class="math inline">\(k_j=B_j\)</span>, value <span class="math inline">\(v_j=x_j\)</span>, decay mask <span class="math inline">\(L\)</span>; M3’s <span class="math inline">\((L\circ(QK^\top))V\)</span> with the causal ones replaced by running decays (Mamba-2 §5.2, Cor. 5.1). Set every <span class="math inline">\(a_t=1\)</span> ⇒ M3 exactly (§5.2).</li>
 <li><strong>Structured state-space duality:</strong> one <span class="math inline">\(M\)</span>, a linear <span class="math inline">\(O(T)\)</span> recurrence and a quadratic <span class="math inline">\(O(T^2)\)</span> attention form; the chunked block algorithm interpolates (diagonal blocks = intra-chunk attention, off-diagonal = recurrence over chunk states). Mamba-2 reports 2–8× over Mamba’s fused selective scan at state size <span class="math inline">\(N=64\)</span> (§9.3, Fig. 10).</li>

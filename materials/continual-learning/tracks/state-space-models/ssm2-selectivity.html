@@ -92,9 +92,9 @@ div.csl-indent {
 <link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-9fa07a8eb0cb26515cd7528ae523e324.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-dark-2c916b272e126a135988d49f9b6a9e0c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../../site_libs/bootstrap/bootstrap-9fa07a8eb0cb26515cd7528ae523e324.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -548,7 +548,7 @@ ratio = 7.389  ==  Abar^-(25-5) = 7.389  (pure recency, not content)</code></pre
 <section id="input-dependent-delta-b-and-c-let-each-token-set-the-gate" class="level2">
 <h2 data-anchor-id="input-dependent-delta-b-and-c-let-each-token-set-the-gate">2. Input-dependent <span class="math inline">\(\Delta\)</span>, <span class="math inline">\(B\)</span>, and <span class="math inline">\(C\)</span> let each token set the gate</h2>
 <p>Mamba’s change takes one line to state: three of the SSM’s four parameters become functions of the current token (Mamba §3.2, Algorithm 2),</p>
-<p><span class="math display">\[B_t=s_B(x_t),\qquad C_t=s_C(x_t),\qquad \Delta_t=\operatorname{softplus}\big(\text{param}+s_\Delta(x_t)\big).\]</span></p>
+<p><span class="math display">\[\begin{aligned}B_t&amp;=s_B(x_t),\\ C_t&amp;=s_C(x_t),\\ \Delta_t&amp;=\operatorname{softplus}\big(\text{param}+s_\Delta(x_t)\big).\end{aligned}\]</span></p>
 <p>Here <span class="math inline">\(s_B\)</span> and <span class="math inline">\(s_C\)</span> are learned linear maps into the state dimension, and <span class="math inline">\(s_\Delta\)</span> is a learned projection to one number, broadcast over the channels (Mamba §3.2). The state matrix <span class="math inline">\(A\)</span> stays a learned parameter that does not depend on the input. Mamba’s reason is that <span class="math inline">\(A\)</span> reaches the recurrence only through <span class="math inline">\(\bar A_t=\exp(\Delta_t A)\)</span>, so a selective <span class="math inline">\(\Delta_t\)</span> already makes the transition <span class="math inline">\(\bar A_t\)</span> selective (Mamba §3.5.2).</p>
 <p><span class="math inline">\(\Delta_t\)</span> is the parameter that matters most. Discretization turns it into the gate. For a diagonal mode <span class="math inline">\(a\)</span> (Mamba Eq. 4, reduced to one channel as in SSM-1 §2),</p>
 <p><span class="math display">\[\bar A_t=\exp(\Delta_t a),\qquad \bar B_t=\frac{\exp(\Delta_t a)-1}{a}\,B_t.\]</span></p>

@@ -92,9 +92,9 @@ div.csl-indent {
 <link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-9fa07a8eb0cb26515cd7528ae523e324.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-dark-2c916b272e126a135988d49f9b6a9e0c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../../site_libs/bootstrap/bootstrap-9fa07a8eb0cb26515cd7528ae523e324.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -485,7 +485,7 @@ window.Quarto = {
 <p><span class="math display">\[\mathbf{S}_{[n+1]}^+ = \boldsymbol\Lambda_{[n]} \odot \mathbf{S}_{[n+1]}^-.\]</span></p>
 <p>The gate map (Eqs. 4–6) multiplies <span class="math inline">\(\Delta\mathbf{S}_{[n]}\)</span> by a learned <span class="math inline">\(d_k \times d_k\)</span> projection across key channels, scales the result by a learned element-wise gain, and turns it into a decay with a Squareplus function and <span class="math inline">\(\exp(-\cdot)\)</span>.</p>
 <p>With <span class="math inline">\(\boldsymbol\Lambda_{[n]}\)</span> held fixed, this element-wise shrinkage solves an <strong>element-wise ridge proximal step</strong> (§5.1, Remark 1):</p>
-<p><span class="math display">\[\mathbf{S}_{[n+1]}^+ = \arg\min_{\mathbf{M}} \left\{ \frac{1}{2}\|\mathbf{M} - \mathbf{S}_{[n+1]}^-\|_F^2 + \frac{1}{2}\sum_{i,j} \kappa_{ij} M_{ij}^2 \right\}, \qquad \Lambda_{ij} = \frac{1}{1 + \kappa_{ij}}.\]</span></p>
+<p><span class="math display">\[\begin{gathered}\mathbf{S}_{[n+1]}^+ = \arg\min_{\mathbf{M}} \left\{ \frac{1}{2}\|\mathbf{M} - \mathbf{S}_{[n+1]}^-\|_F^2 + \frac{1}{2}\sum_{i,j} \kappa_{ij} M_{ij}^2 \right\},\\ \Lambda_{ij} = \frac{1}{1 + \kappa_{ij}}.\end{gathered}\]</span></p>
 <p>The first term keeps the state close to what the parallel scan inside the chunk computed. The second is a ridge penalty on each entry that pulls entry <span class="math inline">\((i, j)\)</span> toward zero with strength <span class="math inline">\(\kappa_{ij} \ge 0\)</span>; a larger <span class="math inline">\(\kappa_{ij}\)</span> means stronger shrinkage of that entry.</p>
 <details>
 <summary>

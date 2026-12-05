@@ -92,9 +92,9 @@ div.csl-indent {
 <link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-9fa07a8eb0cb26515cd7528ae523e324.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-dark-2c916b272e126a135988d49f9b6a9e0c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../../site_libs/bootstrap/bootstrap-9fa07a8eb0cb26515cd7528ae523e324.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -462,7 +462,7 @@ window.Quarto = {
 <p><span class="math display">\[h\mapsto a_t h+b_t,\qquad a_t=\bar A_t,\quad b_t=\bar B_t x_t.\]</span></p>
 <p>Running the recurrence from <span class="math inline">\(h_0\)</span> to <span class="math inline">\(h_t\)</span> is then applying these maps in order, <span class="math inline">\(f_t\circ f_{t-1}\circ\cdots\circ f_1\)</span>.</p>
 <p>Two consecutive maps compose into another affine map. Apply <span class="math inline">\(f_{t-1}\)</span>, then <span class="math inline">\(f_t\)</span>:</p>
-<p><span class="math display">\[h\;\mapsto\;a_t\big(a_{t-1}h+b_{t-1}\big)+b_t\;=\;\big(a_t a_{t-1}\big)h+\big(a_t b_{t-1}+b_t\big).\]</span></p>
+<p><span class="math display">\[\begin{aligned}h\;\mapsto\;{}&amp;a_t\big(a_{t-1}h+b_{t-1}\big)+b_t\\ =\;{}&amp;\big(a_t a_{t-1}\big)h+\big(a_t b_{t-1}+b_t\big).\end{aligned}\]</span></p>
 <p>The result has the form <span class="math inline">\(h\mapsto a\,h+b\)</span> again, so it has its own pair. The combine operator produces that pair from an earlier map <span class="math inline">\((a_1,b_1)\)</span> and a later map <span class="math inline">\((a_2,b_2)\)</span>:</p>
 <p><span class="math display">\[(a_1,b_1)\bullet(a_2,b_2)=\big(a_1 a_2,\ a_2 b_1+b_2\big).\]</span></p>
 <p>Read <span class="math inline">\(u\bullet v\)</span> as “apply <span class="math inline">\(u\)</span>, then <span class="math inline">\(v\)</span>”. Because <span class="math inline">\(\bullet\)</span> is composition of affine maps, it is associative: <span class="math inline">\((u\bullet v)\bullet w\)</span> and <span class="math inline">\(u\bullet(v\bullet w)\)</span> are the same composed map. Associativity is the one property a parallel scan needs, and Blelloch’s chapter uses this operator for the same purpose (§1.4.1, Eq. 1.7). The cell builds the pairs for an 8-step selective recurrence and checks associativity and the composition as exact identities.</p>
@@ -471,8 +471,8 @@ window.Quarto = {
 Check associativity on the pairs by algebra
 </summary>
 <p>Both groupings give the same pair:</p>
-<p><span class="math display">\[(u\bullet v)\bullet w=(a_1a_2,\ a_2b_1+b_2)\bullet(a_3,b_3)=\big(a_1a_2a_3,\ a_2a_3b_1+a_3b_2+b_3\big),\]</span></p>
-<p><span class="math display">\[u\bullet(v\bullet w)=(a_1,b_1)\bullet(a_2a_3,\ a_3b_2+b_3)=\big(a_1a_2a_3,\ a_2a_3b_1+a_3b_2+b_3\big).\]</span></p>
+<p><span class="math display">\[\begin{aligned}(u\bullet v)\bullet w&amp;=(a_1a_2,\ a_2b_1+b_2)\bullet(a_3,b_3)\\&amp;=\big(a_1a_2a_3,\ a_2a_3b_1+a_3b_2+b_3\big),\end{aligned}\]</span></p>
+<p><span class="math display">\[\begin{aligned}u\bullet(v\bullet w)&amp;=(a_1,b_1)\bullet(a_2a_3,\ a_3b_2+b_3)\\&amp;=\big(a_1a_2a_3,\ a_2a_3b_1+a_3b_2+b_3\big).\end{aligned}\]</span></p>
 <p>The operator is not commutative: <span class="math inline">\(u\bullet v=(a_1a_2,\ a_2b_1+b_2)\)</span> and <span class="math inline">\(v\bullet u=(a_1a_2,\ a_1b_2+b_1)\)</span> differ, so a scan must keep the steps in order.</p>
 </details>
 <div id="psaside02" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:09:37.394968Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:09:37.394899Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:09:37.835502Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:09:37.834860Z&quot;}}" data-execution_count="1">

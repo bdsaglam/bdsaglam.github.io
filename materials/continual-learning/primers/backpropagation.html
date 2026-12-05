@@ -92,9 +92,9 @@ div.csl-indent {
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-9fa07a8eb0cb26515cd7528ae523e324.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-2c916b272e126a135988d49f9b6a9e0c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-9fa07a8eb0cb26515cd7528ae523e324.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -525,9 +525,7 @@ max abs diff  = 4.25e-10
 <section id="a-single-neurons-weight-gradient-is-surprise-times-input" class="level2">
 <h2 data-anchor-id="a-single-neurons-weight-gradient-is-surprise-times-input">2. A single neuron’s weight gradient is surprise times input</h2>
 <p>Now take a unit with parameters: <span class="math inline">\(z=w\,x+b\)</span>, then the activation <span class="math inline">\(\hat y=\tanh(z)\)</span>, scored by the squared error <span class="math inline">\(L=\tfrac12(\hat y-t)^2\)</span>. The chain rule gives the parameter gradients from three local derivatives:</p>
-<p><span class="math display">\[\frac{\partial L}{\partial \hat y}=(\hat y-t),\qquad
-\frac{\partial \hat y}{\partial z}=1-\tanh^2(z),\qquad
-\frac{\partial z}{\partial w}=x,\quad \frac{\partial z}{\partial b}=1.\]</span></p>
+<p><span class="math display">\[\begin{gathered}\frac{\partial L}{\partial \hat y}=(\hat y-t),\\ \frac{\partial \hat y}{\partial z}=1-\tanh^2(z),\\ \frac{\partial z}{\partial w}=x,\quad \frac{\partial z}{\partial b}=1.\end{gathered}\]</span></p>
 <p>Write <span class="math inline">\(\delta=(\hat y-t)\,(1-\hat y^2)\)</span> for the gradient at <span class="math inline">\(z\)</span>, the neuron’s surprise. Then</p>
 <p><span class="math display">\[\frac{\partial L}{\partial w}=\delta\,x,\qquad \frac{\partial L}{\partial b}=\delta.\]</span></p>
 <p>The weight gradient <span class="math inline">\(\delta\,x\)</span> is surprise times input, the scalar case of the outer product <span class="math inline">\(\boldsymbol\delta\hat{\mathbf x}^\top\)</span> in §5. The cell checks both partial derivatives against finite differences at <span class="math inline">\(w=0.8\)</span>, <span class="math inline">\(b=-0.3\)</span>, <span class="math inline">\(x=1.5\)</span>, <span class="math inline">\(t=0.2\)</span>.</p>
@@ -1130,9 +1128,7 @@ grad norm after  clip = 1.0000  (capped at max_norm=1.0)
 <section id="the-double-backward-hessian-matches-the-analytic-one" class="level3">
 <h3 data-anchor-id="the-double-backward-hessian-matches-the-analytic-one">The double-backward Hessian matches the analytic one</h3>
 <p>Take <span class="math inline">\(f(x,y)=x^2 y + y^3\)</span>. By hand,</p>
-<p><span class="math display">\[\nabla f=\begin{pmatrix}2xy\\ x^2+3y^2\end{pmatrix},\qquad
-H=\nabla^2 f=\begin{pmatrix}\partial_{xx}f &amp; \partial_{xy}f\\[2pt]\partial_{yx}f &amp; \partial_{yy}f\end{pmatrix}
-=\begin{pmatrix}2y &amp; 2x\\ 2x &amp; 6y\end{pmatrix}.\]</span></p>
+<p><span class="math display">\[\begin{gathered}\nabla f=\begin{pmatrix}2xy\\ x^2+3y^2\end{pmatrix},\\ H=\nabla^2 f=\begin{pmatrix}\partial_{xx}f &amp; \partial_{xy}f\\[2pt]\partial_{yx}f &amp; \partial_{yy}f\end{pmatrix}=\begin{pmatrix}2y &amp; 2x\\ 2x &amp; 6y\end{pmatrix}.\end{gathered}\]</span></p>
 <p>The cell computes <span class="math inline">\(\nabla f\)</span> with <code>create_graph=True</code>, differentiates each gradient component again to build <span class="math inline">\(H\)</span> one row at a time, and compares the result with the analytic <span class="math inline">\(H\)</span> at <span class="math inline">\((x,y)=(1.3,-0.7)\)</span>.</p>
 <div id="08d9ce2c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:10:03.426260Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:10:03.426206Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:10:03.435840Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:10:03.435419Z&quot;}}" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
@@ -1232,9 +1228,9 @@ matches double-backward HVP? max abs diff = 0.00e+00</code></pre>
 <p>Take one meta-parameter <span class="math inline">\(\theta\)</span>, the inner loss <span class="math inline">\(\mathcal L_{\text{inner}}(\theta)=\tfrac12(\theta-a)^2\)</span>, and the outer loss <span class="math inline">\(\mathcal L_{\text{outer}}(\theta')=\tfrac12(\theta'-b)^2\)</span>, evaluated after one inner gradient step</p>
 <p><span class="math display">\[\theta' = \theta - \alpha\,\nabla_\theta\mathcal L_{\text{inner}}(\theta) = \theta-\alpha(\theta-a).\]</span></p>
 <p>If the inner step keeps its graph (<code>create_graph=True</code>), the meta-gradient <span class="math inline">\(d\mathcal L_{\text{outer}}/d\theta\)</span> flows through <span class="math inline">\(\theta'\)</span> and through the inner gradient inside it. That second path carries the <strong>second-order</strong> term, which depends on <span class="math inline">\(\alpha\)</span>. If the inner step is detached, <span class="math inline">\(\theta'\)</span> becomes a constant, and the gradient with respect to <span class="math inline">\(\theta'\)</span> stands in for the meta-gradient. That is the <strong>first-order approximation</strong> (FOMAML). The MAML paper <span class="citation" data-cites="finn2017model"><a href="#ref-finn2017model" role="doc-biblioref">[6]</a></span> §5.2 tests it on MiniImagenet and finds it nearly as accurate as full MAML, 48.07% against 48.70% on 5-way 1-shot and 63.15% against 63.11% on 5-shot, with about a 33% speed-up in network computation. The authors partly explain this with the observation that ReLU networks are locally almost linear, so second derivatives may be close to zero in most cases. In this toy everything is closed form:</p>
-<p><span class="math display">\[\theta'=(1-\alpha)\theta+\alpha a,\quad
-\frac{d\mathcal L_{\text{outer}}}{d\theta}\Big|_{\text{full}}=(\theta'-b)(1-\alpha),\quad
-\frac{d\mathcal L_{\text{outer}}}{d\theta}\Big|_{\text{1st-order}}=(\theta'-b).\]</span></p>
+<p><span class="math display">\[\begin{gathered}\theta'=(1-\alpha)\theta+\alpha a,\\
+\frac{d\mathcal L_{\text{outer}}}{d\theta}\Big|_{\text{full}}=(\theta'-b)(1-\alpha),\\
+\frac{d\mathcal L_{\text{outer}}}{d\theta}\Big|_{\text{1st-order}}=(\theta'-b).\end{gathered}\]</span></p>
 <p>The full meta-gradient is the first-order one times <span class="math inline">\((1-\alpha)\)</span>, and the difference between them is the higher-order term. The cell computes both with <span class="math inline">\(a=1\)</span>, <span class="math inline">\(b=0\)</span>, <span class="math inline">\(\alpha=0.4\)</span>, and <span class="math inline">\(\theta=0.5\)</span>.</p>
 <div id="42a7fd94" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:10:03.445210Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:10:03.445148Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:10:03.448107Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:10:03.447771Z&quot;}}" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>

@@ -92,9 +92,9 @@ div.csl-indent {
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-9fa07a8eb0cb26515cd7528ae523e324.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-2c916b272e126a135988d49f9b6a9e0c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-9fa07a8eb0cb26515cd7528ae523e324.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -694,9 +694,9 @@ M     = alpha*M + beta * outer(error, k)</code></pre>
 <p><strong>Prerequisite math.</strong> <em>The chain rule</em> and <em>the matrix view</em> (<span class="math inline">\(\partial\mathcal{L}/\partial W=\boldsymbol{\delta}\hat{\mathbf{x}}^\top\)</span>, the formula this section turns into a memory write) are built from scratch, with runnable demos, in the <a href="../../../materials/continual-learning/primers/backpropagation.html">backpropagation primer</a> §3 and §5.</p>
 </blockquote>
 <p>The outer-product write is not only how a sequence memory learns. Every weight matrix trained by gradient descent learns the same way. Take one linear layer <span class="math inline">\(\mathbf{y}=W\mathbf{x}\)</span> and any loss <span class="math inline">\(\mathcal{L}(\mathbf{y})\)</span>. The gradient with respect to <span class="math inline">\(W\)</span> is an <strong>outer product</strong>, the same forced shape as the Hebbian write (the callout below shows why the shape is forced):</p>
-<p><span class="math display">\[\frac{\partial\mathcal{L}}{\partial W}=\underbrace{\frac{\partial\mathcal{L}}{\partial\mathbf{y}}}_{\boldsymbol{\delta}\ =\ \text{output surprise}}\,\mathbf{x}^\top,\qquad\text{so one SGD step is}\quad W\leftarrow W-\eta\,\boldsymbol{\delta}\mathbf{x}^\top = W+(-\eta\boldsymbol{\delta})\,\mathbf{x}^\top.\]</span></p>
+<p><span class="math display">\[\begin{gathered}\frac{\partial\mathcal{L}}{\partial W}=\underbrace{\frac{\partial\mathcal{L}}{\partial\mathbf{y}}}_{\boldsymbol{\delta}\ =\ \text{output surprise}}\,\mathbf{x}^\top,\\ \text{so one SGD step is}\quad W\leftarrow W-\eta\,\boldsymbol{\delta}\mathbf{x}^\top = W+(-\eta\boldsymbol{\delta})\,\mathbf{x}^\top.\end{gathered}\]</span></p>
 <p>That is the Hebbian write <span class="math inline">\(W\mathrel{+}=\mathbf{v}\mathbf{k}^\top\)</span> with <strong>key <span class="math inline">\(=\mathbf{x}\)</span></strong>, the layer’s input, and <strong>value <span class="math inline">\(=-\eta\boldsymbol{\delta}\)</span></strong>, the scaled negative error. So <span class="math inline">\(W\)</span> is an associative memory, and each training step writes the association “input <span class="math inline">\(\mathbf{x}\to\)</span> the direction that reduces its error.” Nested Learning states this in §3.1 (Eqs. 8–9) <span class="citation" data-cites="behrouz2025nested"><a href="#ref-behrouz2025nested" role="doc-biblioref">[5]</a></span> and names <span class="math inline">\(\boldsymbol{\delta}=\nabla_{\mathbf{y}}\mathcal{L}\)</span> the <strong>Local Surprise Signal</strong>:</p>
-<p><span class="math display">\[W_{t+1}=W_t-\eta_{t+1}\,\nabla_W\mathcal{L}(W_t;\mathbf{x}_{t+1})=W_t-\eta_{t+1}\,\big(\nabla_{\mathbf{y}}\mathcal{L}\big)\otimes\mathbf{x}_{t+1},\]</span></p>
+<p><span class="math display">\[\begin{aligned}W_{t+1}&amp;=W_t-\eta_{t+1}\,\nabla_W\mathcal{L}(W_t;\mathbf{x}_{t+1})\\ &amp;=W_t-\eta_{t+1}\,\big(\nabla_{\mathbf{y}}\mathcal{L}\big)\otimes\mathbf{x}_{t+1},\end{aligned}\]</span></p>
 <blockquote class="blockquote">
 <p><em>“backpropagation can be viewed as an associative memory that maps each data sample to the error of its corresponding prediction.”</em></p>
 </blockquote>

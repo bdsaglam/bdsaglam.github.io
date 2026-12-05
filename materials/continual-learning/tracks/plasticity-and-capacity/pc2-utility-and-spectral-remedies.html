@@ -92,9 +92,9 @@ div.csl-indent {
 <link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-9fa07a8eb0cb26515cd7528ae523e324.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-dark-2c916b272e126a135988d49f9b6a9e0c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../../site_libs/bootstrap/bootstrap-9fa07a8eb0cb26515cd7528ae523e324.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -478,7 +478,7 @@ window.Quarto = {
 <ul>
 <li><p><strong>CBP and SWR</strong> measure the utility of each unit or weight and <strong>reinitialize</strong> only the least useful ones.</p></li>
 <li><p><strong>UPGD-W</strong> uses a scaled weight utility <span class="math inline">\(\bar{U}_{ij} \in [0, 1]\)</span> as a continuous brake on both the gradient and the noise:</p>
-<p><span class="math display">\[w_{ij} \leftarrow \rho\,w_{ij} - \alpha\,(g_{ij} + \xi)\,(1 - \bar{U}_{ij}), \qquad \rho = 1 - \lambda\alpha, \quad \xi \sim \mathcal{N}(0, \sigma^2).\]</span></p>
+<p><span class="math display">\[\begin{gathered}w_{ij} \leftarrow \rho\,w_{ij} - \alpha\,(g_{ij} + \xi)\,(1 - \bar{U}_{ij}),\\ \rho = 1 - \lambda\alpha, \quad \xi \sim \mathcal{N}(0, \sigma^2).\end{gathered}\]</span></p>
 <p>Here <span class="math inline">\(\rho = 1 - \lambda\alpha\)</span> is weight decay with factor <span class="math inline">\(\lambda\)</span>, <span class="math inline">\(g_{ij}\)</span> is the task gradient, <span class="math inline">\(\xi\)</span> is Gaussian perturbation noise, and <span class="math inline">\((1 - \bar{U}_{ij})\)</span> is the gate. For an important weight, <span class="math inline">\(\bar{U}_{ij} \to 1\)</span>, the gate goes to 0, and the weight stops changing, which prevents forgetting. For an unused weight, <span class="math inline">\(\bar{U}_{ij} \to 0\)</span>, the gate goes to 1, and the weight gets the full gradient plus noise, which keeps it plastic. The utility <span class="math inline">\(U_{ij}\)</span> estimates how much the loss would rise if <span class="math inline">\(w_{ij}\)</span> were set to zero. Its first-order approximation is <span class="math inline">\(-g_{ij}w_{ij}\)</span> (Eq. 2), and the paper scales it into <span class="math inline">\([0,1]\)</span> with a sigmoid of <span class="math inline">\(U_{ij}\)</span> divided by the largest utility in the network.</p></li>
 <li><p><strong>L2-ER</strong> counters Hessian spectral collapse directly by adding an effective-rank bonus to the loss (§6):</p>
 <p><span class="math display">\[\min_\theta \;\mathcal{L}_\tau(\theta) + \lambda\|\theta\|_2^2 - \beta_{\text{erank}} \sum_{l} \operatorname{erank}\!\big(\mathbb{E}[a^{[l-1]} a^{[l-1]\top}]\big).\]</span></p>
