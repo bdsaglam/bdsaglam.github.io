@@ -20,7 +20,27 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -37,9 +57,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../../site_libs/bootstrap/bootstrap-dark-fbb88e3de3605961310366f10073c04b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -127,7 +147,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -335,16 +355,21 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Contents</h2>
    
   <ul>
-  <li><a href="#the-dial-setting" id="toc-the-dial-setting" class="nav-link active" data-scroll-target="#the-dial-setting">The dial setting</a></li>
+  <li><a href="#the-gate-settings-one-per-module" id="toc-the-gate-settings-one-per-module" class="nav-link active" data-scroll-target="#the-gate-settings-one-per-module">The gate settings, one per module</a></li>
+  <li><a href="#the-papers" id="toc-the-papers" class="nav-link" data-scroll-target="#the-papers">The papers</a></li>
   <li><a href="#the-modules" id="toc-the-modules" class="nav-link" data-scroll-target="#the-modules">The modules</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -353,7 +378,7 @@ window.Quarto = {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Track — State-Space Models</h1>
-<p class="subtitle lead">The other door to linear-time memory: continuous state spaces, selectivity, and why Transformers turn out to be SSMs.</p>
+<p class="subtitle lead">Linear-time memory from a continuous state space: S4, Mamba’s selectivity, and the duality with linear attention.</p>
 </div>
 
 
@@ -370,22 +395,43 @@ window.Quarto = {
 </header>
 
 
-<p>State-space models reach the same fixed-size, linear-time memory as the foundations spine, but from a different starting point: a continuous-time system <span class="math inline">\(h'(t)=Ah(t)+Bx(t)\)</span>, discretized into a recurrence and trained as a convolution. This track builds that lineage from scratch — S4, then Mamba’s selectivity, then Mamba-2’s duality — and ends by placing the whole family on M7’s three dials.</p>
-<section id="the-dial-setting" class="level2">
-<h2 data-anchor-id="the-dial-setting">The dial setting</h2>
+<p>This track turns one of M7’s three dials, the gate <span class="math inline">\(\alpha_t\)</span>, which decides what stays in memory. The write stays additive (Hebbian), <span class="math inline">\(\text{write}_t=\mathbf{v}_t\)</span>, and the optimizer stays a single plain step, so each model in the track is one setting of the gate. The models come from a different starting point than the foundations spine: a continuous-time system <span class="math inline">\(h'(t)=Ah(t)+Bx(t)\)</span>, discretized into a recurrence and trained as a convolution. They arrive at the same fixed-size memory that runs in linear time.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled" title="Takeaway">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The track’s models are four settings of the gate on one additive write: none (linear attention), a structured decay that ignores the input (S4), an input-dependent decay per channel (Mamba), and an input-dependent scalar (Mamba-2). At the scalar setting the SSM is masked linear attention, and its recurrent form and attention form compute the same output.</p>
+</div>
+</div>
+<section id="the-gate-settings-one-per-module" class="level2">
+<h2 data-anchor-id="the-gate-settings-one-per-module">The gate settings, one per module</h2>
 <p>M7’s master recurrence is</p>
 <p><span class="math display">\[\mathbf{S}_t=\alpha_t\,\mathbf{S}_{t-1}+\beta_t\,(\text{write}_t)\,\phi(\mathbf{k}_t)^\top,\qquad \mathbf{o}_t\propto\mathbf{S}_t\,\phi(\mathbf{q}_t).\]</span></p>
-<p>This track turns the <strong>gate</strong> <span class="math inline">\(\alpha_t\)</span> — the dial for <em>what stays</em> — on the Hebbian (additive) write <span class="math inline">\(\text{write}_t=\mathbf{v}_t\)</span>. The SSM lineage is that one dial swept across its full range:</p>
+<p>The track moves <span class="math inline">\(\alpha_t\)</span> through four settings:</p>
 <ul>
-<li><strong><span class="math inline">\(\alpha_t=1\)</span></strong> — never forget. This is M3 linear attention, the track’s starting point.</li>
-<li><strong><span class="math inline">\(\alpha_t\)</span> fixed and structured</strong> — a per-channel decay <span class="math inline">\(\bar A\)</span>, set once and tuned to remember. This is <strong>S4</strong> (SSM-1).</li>
-<li><strong><span class="math inline">\(\alpha_t\)</span> input-dependent, channel-wise</strong> — the memory picks its own decay per token. This is <strong>Mamba / S6</strong> (SSM-2), the same setting the zoo already names <em>channel-wise</em> for the delta write.</li>
-<li><strong><span class="math inline">\(\alpha_t=a_t\)</span>, a scalar</strong> — the input-dependent scalar special case. This is <strong>Mamba-2</strong> (SSM-3), and collapsing to a scalar is exactly what makes the SSM a masked linear attention.</li>
+<li><strong><span class="math inline">\(\alpha_t=1\)</span></strong>: nothing is forgotten. This is M3’s linear attention, where the track starts.</li>
+<li><strong><span class="math inline">\(\alpha_t=\bar A\)</span>, fixed and structured</strong>: a decay per channel, learned in training and independent of the input, with a structure chosen so that the state remembers. This is S4 <span class="citation" data-cites="gu2022efficiently"><a href="#ref-gu2022efficiently" role="doc-biblioref">[1]</a></span>, built in SSM-1.</li>
+<li><strong><span class="math inline">\(\alpha_t\)</span> input-dependent, per channel</strong>: each token sets the decay of each channel. This is Mamba, also called S6 <span class="citation" data-cites="gu2023mamba"><a href="#ref-gu2023mamba" role="doc-biblioref">[2]</a></span>, built in SSM-2; it is M7 §5’s channel-wise gated Hebbian row.</li>
+<li><strong><span class="math inline">\(\alpha_t=a_t\)</span>, an input-dependent scalar</strong>: one number per token decays the whole state. This is Mamba-2 <span class="citation" data-cites="dao2024transformers"><a href="#ref-dao2024transformers" role="doc-biblioref">[3]</a></span>, built in SSM-3, and the scalar restriction is what makes the SSM a masked linear attention.</li>
 </ul>
-<p>The <strong>write</strong> dial stays Hebbian throughout the SSM lineage. Its cross-axis — the delta write of M4 — is where SSMs meet Gated DeltaNet; SSM-4 reads both lineages off the same gate.</p>
-<p><strong>Prerequisites.</strong> Foundations only: <a href="../../../../materials/continual-learning/foundations/m1-associative-memory.html">M1</a> (associative memory), <a href="../../../../materials/continual-learning/foundations/m3-linear-attention.html">M3</a> (linear attention <em>is</em> fast weights), <a href="../../../../materials/continual-learning/foundations/m7-three-dials.html">M7</a> (the three dials); SSM-4 also builds on <a href="../../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a> (the gate and the gated delta rule). No other track — tracks are siblings, never a sequence.</p>
-<p><strong>The papers.</strong></p>
+<p>The write stays Hebbian across the SSM lineage. M4’s delta write is the other axis, and with the same gates it gives Gated DeltaNet <span class="citation" data-cites="yang2025gated"><a href="#ref-yang2025gated" role="doc-biblioref">[4]</a></span>. SSM-4 places both families on one gate axis.</p>
+<p><strong>Prerequisites.</strong> Foundations only: <a href="../../../../materials/continual-learning/foundations/m1-associative-memory.html">M1</a> (associative memory), <a href="../../../../materials/continual-learning/foundations/m3-linear-attention.html">M3</a> (linear attention <em>is</em> fast weights), and <a href="../../../../materials/continual-learning/foundations/m7-three-dials.html">M7</a> (the three dials). SSM-4 also uses <a href="../../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a> (the delta rule and its gated form). The track needs no other track, since tracks are siblings and not a sequence.</p>
+</section>
+<section id="the-papers" class="level2">
+<h2 data-anchor-id="the-papers">The papers</h2>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Date</th>
@@ -397,36 +443,37 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <td>2020</td>
-<td><a href="https://arxiv.org/abs/2008.07669">HiPPO</a></td>
+<td>HiPPO <span class="citation" data-cites="gu2020hippo"><a href="#ref-gu2020hippo" role="doc-biblioref">[5]</a></span></td>
 <td>Gu et al.</td>
-<td>a structured <span class="math inline">\(A\)</span> that provably remembers, from optimal polynomial projection</td>
+<td>a structured <span class="math inline">\(A\)</span> that provably remembers, derived from optimal polynomial projection</td>
 </tr>
 <tr class="even">
 <td>2021</td>
-<td><a href="https://arxiv.org/abs/2111.00396">S4</a></td>
+<td>S4 <span class="citation" data-cites="gu2022efficiently"><a href="#ref-gu2022efficiently" role="doc-biblioref">[1]</a></span></td>
 <td>Gu et al.</td>
 <td>the structured state space: the recurrence is a convolution, trainable at scale</td>
 </tr>
 <tr class="odd">
 <td>2022</td>
-<td><a href="https://arxiv.org/abs/2206.11893">S4D</a></td>
+<td>S4D <span class="citation" data-cites="gu2022parameterization"><a href="#ref-gu2022parameterization" role="doc-biblioref">[6]</a></span></td>
 <td>Gu et al.</td>
-<td>the diagonal simplification the toys actually run</td>
+<td>the diagonal simplification that the course’s toys run</td>
 </tr>
 <tr class="even">
 <td>2023</td>
-<td><a href="https://arxiv.org/abs/2312.00752">Mamba</a></td>
+<td>Mamba <span class="citation" data-cites="gu2023mamba"><a href="#ref-gu2023mamba" role="doc-biblioref">[2]</a></span></td>
 <td>Gu &amp; Dao</td>
 <td>selectivity: input-dependent parameters, at the cost of the convolution</td>
 </tr>
 <tr class="odd">
 <td>2024</td>
-<td><a href="https://arxiv.org/abs/2405.21060">Mamba-2</a></td>
+<td>Mamba-2 <span class="citation" data-cites="dao2024transformers"><a href="#ref-dao2024transformers" role="doc-biblioref">[3]</a></span></td>
 <td>Dao &amp; Gu</td>
-<td>structured state-space duality: the SSM is masked linear attention</td>
+<td>structured state-space duality: the scalar-gated SSM is masked linear attention</td>
 </tr>
 </tbody>
 </table>
+<p>Dates are the first arXiv versions; the reference list gives each paper’s venue year.</p>
 </section>
 <section id="the-modules" class="level2">
 <h2 data-anchor-id="the-modules">The modules</h2>
@@ -461,7 +508,30 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p><strong>Asides</strong> — <a href="../../../../materials/continual-learning/tracks/state-space-models/ssm2-aside-parallel-scan.html">the parallel scan</a> · <a href="../../../../materials/continual-learning/tracks/state-space-models/ssm4-aside-hybrid-models.html">hybrid attention–SSM models</a>. Optional; read each when the module points you at it.</p>
+<p><strong>Asides.</strong> <a href="../../../../materials/continual-learning/tracks/state-space-models/ssm2-aside-parallel-scan.html">The parallel scan</a> and <a href="../../../../materials/continual-learning/tracks/state-space-models/ssm4-aside-hybrid-models.html">hybrid attention–SSM models</a>. Both are optional; read each when its module points to it.</p>
+</section>
+<section id="references" class="level2">
+<h2 data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-gu2022efficiently" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">A. Gu, K. Goel, and C. Ré, <span>“Efficiently modeling long sequences with structured state spaces,”</span> in <em>International conference on learning representations (ICLR)</em>, 2022. Available: <a href="https://arxiv.org/abs/2111.00396">https://arxiv.org/abs/2111.00396</a></div>
+</div>
+<div id="ref-gu2023mamba" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">A. Gu and T. Dao, <span>“Mamba: Linear-time sequence modeling with selective state spaces,”</span> <em>arXiv preprint arXiv:2312.00752</em>, 2023, Available: <a href="https://arxiv.org/abs/2312.00752">https://arxiv.org/abs/2312.00752</a></div>
+</div>
+<div id="ref-dao2024transformers" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">T. Dao and A. Gu, <span>“Transformers are <span>SSMs</span>: Generalized models and efficient algorithms through structured state space duality,”</span> in <em>International conference on machine learning (ICML)</em>, 2024. Available: <a href="https://arxiv.org/abs/2405.21060">https://arxiv.org/abs/2405.21060</a></div>
+</div>
+<div id="ref-yang2025gated" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">S. Yang, J. Kautz, and A. Hatamizadeh, <span>“Gated delta networks: Improving Mamba2 with delta rule,”</span> in <em>International conference on learning representations (ICLR)</em>, 2025. Available: <a href="https://arxiv.org/abs/2412.06464">https://arxiv.org/abs/2412.06464</a></div>
+</div>
+<div id="ref-gu2020hippo" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">A. Gu, T. Dao, S. Ermon, A. Rudra, and C. Re, <span>“<span>HiPPO</span>: Recurrent memory with optimal polynomial projections,”</span> <em>arXiv preprint arXiv:2008.07669</em>, 2020, Available: <a href="https://arxiv.org/abs/2008.07669">https://arxiv.org/abs/2008.07669</a></div>
+</div>
+<div id="ref-gu2022parameterization" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">A. Gu, A. Gupta, K. Goel, and C. Ré, <span>“On the parameterization and initialization of diagonal state space models,”</span> <em>arXiv preprint arXiv:2206.11893</em>, 2022, Available: <a href="https://arxiv.org/abs/2206.11893">https://arxiv.org/abs/2206.11893</a></div>
+</div>
+</div>
 
 
 </section>
@@ -887,6 +957,7 @@ window.Quarto = {
     </div>
   </div>
 </footer>
+<style>main.content div#refs .csl-entry a { overflow-wrap: anywhere; }</style>
 
 
 

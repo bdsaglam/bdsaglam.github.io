@@ -55,7 +55,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -72,9 +92,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../site_libs/bootstrap/bootstrap-dark-fbb88e3de3605961310366f10073c04b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -162,7 +182,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -370,28 +390,32 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Contents</h2>
    
   <ul>
   <li><a href="#objective" id="toc-objective" class="nav-link active" data-scroll-target="#objective">Objective</a></li>
   <li><a href="#why-it-exists-the-limitation-it-fixes" id="toc-why-it-exists-the-limitation-it-fixes" class="nav-link" data-scroll-target="#why-it-exists-the-limitation-it-fixes">Why it exists (the limitation it fixes)</a></li>
-  <li><a href="#core-idea-take-attention-apart-then-put-it-back-cheap" id="toc-core-idea-take-attention-apart-then-put-it-back-cheap" class="nav-link" data-scroll-target="#core-idea-take-attention-apart-then-put-it-back-cheap">Core idea — take attention apart, then put it back cheap</a>
+  <li><a href="#core-idea-delete-the-softmax-and-attention-becomes-a-fixed-size-memory" id="toc-core-idea-delete-the-softmax-and-attention-becomes-a-fixed-size-memory" class="nav-link" data-scroll-target="#core-idea-delete-the-softmax-and-attention-becomes-a-fixed-size-memory">Core idea: delete the softmax and attention becomes a fixed-size memory</a>
   <ul class="collapse">
   <li><a href="#reading" id="toc-reading" class="nav-link" data-scroll-target="#reading">Reading</a></li>
   </ul></li>
-  <li><a href="#attention-from-scratch-query-key-value" id="toc-attention-from-scratch-query-key-value" class="nav-link" data-scroll-target="#attention-from-scratch-query-key-value">1. Attention, from scratch — query, key, value</a></li>
-  <li><a href="#why-attention-is-expensive-it-keeps-every-token" id="toc-why-attention-is-expensive-it-keeps-every-token" class="nav-link" data-scroll-target="#why-attention-is-expensive-it-keeps-every-token">2. Why attention is expensive — it keeps every token</a></li>
-  <li><a href="#delete-the-softmax-associativity-collapses-the-sum" id="toc-delete-the-softmax-associativity-collapses-the-sum" class="nav-link" data-scroll-target="#delete-the-softmax-associativity-collapses-the-sum">3. Delete the softmax — associativity collapses the sum</a></li>
-  <li><a href="#that-matrix-mathbfs-is-m2s-fast-weight-memory" id="toc-that-matrix-mathbfs-is-m2s-fast-weight-memory" class="nav-link" data-scroll-target="#that-matrix-mathbfs-is-m2s-fast-weight-memory">4. That matrix <span class="math inline">\(\mathbf{S}\)</span> is M2’s fast-weight memory</a></li>
-  <li><a href="#two-faces-of-one-computation-on2-parallel-vs-on-recurrent" id="toc-two-faces-of-one-computation-on2-parallel-vs-on-recurrent" class="nav-link" data-scroll-target="#two-faces-of-one-computation-on2-parallel-vs-on-recurrent">5. Two faces of one computation: <span class="math inline">\(O(N^2)\)</span> parallel vs <span class="math inline">\(O(N)\)</span> recurrent</a></li>
-  <li><a href="#the-feature-map-phi-what-it-buys-and-what-it-costs" id="toc-the-feature-map-phi-what-it-buys-and-what-it-costs" class="nav-link" data-scroll-target="#the-feature-map-phi-what-it-buys-and-what-it-costs">6. The feature map <span class="math inline">\(\phi\)</span> — what it buys and what it costs</a></li>
-  <li><a href="#code-walkthrough-linear-attention-in-real-code" id="toc-code-walkthrough-linear-attention-in-real-code" class="nav-link" data-scroll-target="#code-walkthrough-linear-attention-in-real-code">Code walkthrough — linear attention in real code</a></li>
+  <li><a href="#softmax-attention-is-a-soft-lookup-over-every-past-token" id="toc-softmax-attention-is-a-soft-lookup-over-every-past-token" class="nav-link" data-scroll-target="#softmax-attention-is-a-soft-lookup-over-every-past-token">1. Softmax attention is a soft lookup over every past token</a></li>
+  <li><a href="#softmax-attention-keeps-every-token-so-its-cost-is-quadratic" id="toc-softmax-attention-keeps-every-token-so-its-cost-is-quadratic" class="nav-link" data-scroll-target="#softmax-attention-keeps-every-token-so-its-cost-is-quadratic">2. Softmax attention keeps every token, so its cost is quadratic</a></li>
+  <li><a href="#a-factorizable-kernel-collapses-the-sum-into-one-matrix" id="toc-a-factorizable-kernel-collapses-the-sum-into-one-matrix" class="nav-link" data-scroll-target="#a-factorizable-kernel-collapses-the-sum-into-one-matrix">3. A factorizable kernel collapses the sum into one matrix</a></li>
+  <li><a href="#the-collapsed-matrix-is-m2s-fast-weight-memory" id="toc-the-collapsed-matrix-is-m2s-fast-weight-memory" class="nav-link" data-scroll-target="#the-collapsed-matrix-is-m2s-fast-weight-memory">4. The collapsed matrix is M2’s fast-weight memory</a></li>
+  <li><a href="#the-parallel-form-trains-and-the-recurrent-form-infers" id="toc-the-parallel-form-trains-and-the-recurrent-form-infers" class="nav-link" data-scroll-target="#the-parallel-form-trains-and-the-recurrent-form-infers">5. The parallel form trains and the recurrent form infers</a></li>
+  <li><a href="#the-feature-map-sets-capacity-and-the-fixed-state-loses-exact-recall" id="toc-the-feature-map-sets-capacity-and-the-fixed-state-loses-exact-recall" class="nav-link" data-scroll-target="#the-feature-map-sets-capacity-and-the-fixed-state-loses-exact-recall">6. The feature map sets capacity, and the fixed state loses exact recall</a></li>
+  <li><a href="#code-walkthrough-a-production-linear-attention-layer-is-this-recurrence" id="toc-code-walkthrough-a-production-linear-attention-layer-is-this-recurrence" class="nav-link" data-scroll-target="#code-walkthrough-a-production-linear-attention-layer-is-this-recurrence">Code walkthrough: a production linear-attention layer is this recurrence</a></li>
   <li><a href="#exit-check" id="toc-exit-check" class="nav-link" data-scroll-target="#exit-check">Exit check</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -423,101 +447,119 @@ window.Quarto = {
 </figure>
 </div>
 <p><strong>The question:</strong> what happens to attention if you delete the softmax?</p>
-<p>The fast-weight programmer reached an outer-product memory <span class="math inline">\(\mathcal{M}_t=\mathcal{M}_{t-1}+\mathbf{v}_t\mathbf{k}_t^\top\)</span> from the Schmidhuber side, written by a slow net. Linear attention reaches the <strong>same object from the Transformer side</strong> — take ordinary attention, delete the softmax, and the whole “attend to every past token” sum <strong>collapses into exactly that matrix</strong>. So a <em>linear</em> Transformer is secretly an RNN with a matrix memory, and that memory is the fast weights.</p>
+<p>Foundations, module 3 of 7 · runs in seconds on a laptop CPU. Run it top to bottom, then change the feature map <code>phi</code>, the sequence lengths, and the probe dimension <code>dd</code> and watch what moves.</p>
+<p>M2’s fast-weight programmer reached the outer-product memory <span class="math inline">\(\mathcal{M}_t=\mathcal{M}_{t-1}+\mathbf{v}_t\mathbf{k}_t^\top\)</span> from the fast-weights side, as a slow net writing a fast net’s weights. Linear attention reaches the same object from the Transformer side. Take ordinary attention and delete the softmax, and the sum over every past token collapses into that matrix. A linear Transformer is therefore an RNN with a matrix memory, and that memory is the fast weights.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled" title="Takeaway">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Scoring attention with a factorizable kernel <span class="math inline">\(\phi(\mathbf{q})^\top\phi(\mathbf{k})\)</span> in place of softmax lets associativity collapse the sum over past tokens into one fixed-size matrix, <span class="math inline">\(\mathbf{S}_t=\mathbf{S}_{t-1}+\mathbf{v}_t\phi(\mathbf{k}_t)^\top\)</span>, which is M2’s fast-weight write with <span class="math inline">\(\phi\)</span> applied to the key. The same function then runs in parallel for training at <span class="math inline">\(O(N^2)\)</span> cost, or as a recurrence for inference at <span class="math inline">\(O(1)\)</span> cost per token, and the two forms agree to within <span class="math inline">\(10^{-5}\)</span> in the toy. The price is exact recall: with a query aimed at one of 40 stored keys, softmax returns its value with relative error 0.139 and linear attention with 0.957.</p>
+</div>
+</div>
 <blockquote class="blockquote">
-<p><strong>Prerequisite math</strong> — <em>effective rank / capacity</em> and <em>orthogonality</em> (what the feature map <span class="math inline">\(\phi\)</span> buys) are in the <a href="../../../materials/continual-learning/primers/linear-algebra.html">linear-algebra primer</a> §1, §3.</p>
+<p><strong>Prerequisite math.</strong> <em>Effective rank</em> (capacity) and <em>orthogonality</em>, which explain what the feature map <span class="math inline">\(\phi\)</span> buys, are covered in the <a href="../../../materials/continual-learning/primers/linear-algebra.html">linear-algebra primer</a> §1 and §3.</p>
 </blockquote>
 <section id="objective" class="level2">
 <h2 data-anchor-id="objective">Objective</h2>
 <p>After this module you should be able to:</p>
 <ul>
-<li>Rebuild <strong>softmax self-attention</strong> from query/key/value and read it as content-addressable lookup, and see <em>why</em> softmax makes recall sharp but costs <span class="math inline">\(O(N^2)\)</span> and a growing KV cache.</li>
-<li>Write attention as a <strong>kernel</strong> <span class="math inline">\(\mathrm{sim}(\mathbf{q},\mathbf{k})\)</span> and see that softmax is the <em>one specific kernel</em> (<span class="math inline">\(\exp\)</span>) that <strong>forbids</strong> factorization, which is why real attention must keep every token.</li>
-<li>Replace the kernel with a <strong>factorizable</strong> feature map <span class="math inline">\(\mathrm{sim}(\mathbf{q},\mathbf{k})=\phi(\mathbf{q})^\top\phi(\mathbf{k})\)</span> and use <strong>associativity</strong> to collapse the <span class="math inline">\(O(N^2)\)</span> token-by-token sum into a single fixed-size matrix <span class="math inline">\(\mathbf{S}=\sum_j\phi(\mathbf{k}_j)\mathbf{v}_j^\top\)</span>.</li>
-<li>Recognize that <span class="math inline">\(\mathbf{S}\)</span> <strong>is M2’s fast-weight memory</strong> <span class="math inline">\(\mathcal{M}\)</span> (same outer-product write), so <em>linear attention = fast-weight programmer = a linear RNN</em>. Three names, one recurrence.</li>
-<li>Switch between the <strong>parallel form</strong> (train like a Transformer, <span class="math inline">\(O(N^2)\)</span>) and the <strong>recurrent form</strong> (infer like an RNN, <span class="math inline">\(O(1)\)</span> per token) and verify they compute the identical function.</li>
-<li>Explain where the feature map <span class="math inline">\(\phi\)</span> buys back the capacity from M2’s capacity law, and what it costs.</li>
+<li>Rebuild <strong>softmax self-attention</strong> from queries, keys, and values, read it as a content-addressable lookup, and explain why softmax gives sharp recall at the cost of <span class="math inline">\(O(N^2)\)</span> compute and a KV cache that grows with every token.</li>
+<li>Write attention with a general similarity <strong>kernel</strong> <span class="math inline">\(\mathrm{sim}(\mathbf{q},\mathbf{k})\)</span>, and explain why the softmax kernel <span class="math inline">\(\exp\)</span> cannot be factorized, which is why softmax attention must keep every token.</li>
+<li>Replace the kernel with a <strong>factorizable</strong> feature map, <span class="math inline">\(\mathrm{sim}(\mathbf{q},\mathbf{k})=\phi(\mathbf{q})^\top\phi(\mathbf{k})\)</span>, and use <strong>associativity</strong> to collapse the <span class="math inline">\(O(N^2)\)</span> sum into one fixed-size matrix <span class="math inline">\(\mathbf{S}=\sum_j\mathbf{v}_j\phi(\mathbf{k}_j)^\top\)</span>.</li>
+<li>Recognize <span class="math inline">\(\mathbf{S}\)</span> as <strong>M2’s fast-weight memory</strong> <span class="math inline">\(\mathcal{M}\)</span>, with the same outer-product write, so that linear attention, the fast-weight programmer, and a linear RNN are three names for one recurrence.</li>
+<li>Switch between the <strong>parallel form</strong> (trains like a Transformer, <span class="math inline">\(O(N^2)\)</span>) and the <strong>recurrent form</strong> (infers like an RNN, <span class="math inline">\(O(1)\)</span> per token), and check that they compute the same function.</li>
+<li>Explain how the feature map <span class="math inline">\(\phi\)</span> buys back capacity under M2’s capacity law, and what it costs.</li>
 </ul>
 </section>
 <section id="why-it-exists-the-limitation-it-fixes" class="level2">
 <h2 data-anchor-id="why-it-exists-the-limitation-it-fixes">Why it exists (the limitation it fixes)</h2>
-<p>The fast-weight layer works, but nothing so far says whether its write is a curiosity or a necessity. Schmidhuber proposed the outer-product memory in 1992, justified on its own terms, with no stated relationship to the architecture that went on to win everything. The open question is still sitting there: <em>what exactly makes something “linear attention,” and how does it relate to the Transformer you already know?</em></p>
-<p>The repair is to derive that memory from the Transformer instead of postulating it. Take softmax self-attention (<a href="https://arxiv.org/abs/1706.03762">Vaswani et al., 2017</a>), remove exactly one operation, and the fast-weight write is what falls out: attention itself, once you stop paying for the softmax.</p>
-<p>The operation is worth removing on its own merits. Softmax attention computes a similarity between <strong>every pair</strong> of positions: an <span class="math inline">\(N\times N\)</span> matrix for a length-<span class="math inline">\(N\)</span> sequence. That is <span class="math inline">\(O(N^2)\)</span> time and memory, and autoregressive decoding makes it worse — each new token attends to <strong>all</strong> previous tokens, so you cache every past key and value (the KV cache grows without bound). This is <em>the</em> scaling wall of Transformers.</p>
-<p>The fix is almost embarrassingly simple: <strong>remove the softmax.</strong> Once the pairwise similarity factorizes, the sum over past tokens re-associates into a running matrix you can carry forward — constant memory, linear time. And that running matrix is precisely the fast-weight memory M2 already built.</p>
-<p>Two groups walked into this from opposite doors. <a href="https://arxiv.org/abs/2006.16236">Katharopoulos et al.&nbsp;(2020)</a> came from the efficiency side: they wanted attention to stop costing <span class="math inline">\(O(N^2)\)</span>, found the collapse, and noticed the result was an RNN; they say nothing about fast weights. A year later, <a href="https://arxiv.org/abs/2102.11174">Schlag, Irie &amp; Schmidhuber (2021)</a> came from Schmidhuber’s own side and proved the two are formally the same object — the “secretly” in their title is doing real work, reporting a connection that the efficiency line had not seen. That is where the two lineages turn out to be one thing.</p>
+<p>M2 motivated the outer-product write on its own terms, as a slow net programming a fast one. Nothing in M2 connects that write to the Transformer <span class="citation" data-cites="vaswani2017attention"><a href="#ref-vaswani2017attention" role="doc-biblioref">[1]</a></span>, and nothing says what makes a layer “linear attention”. This module derives the fast-weight write from softmax attention instead of postulating it: remove one operation from attention, and the write is what remains.</p>
+<p>That operation is worth removing for its cost. Softmax attention computes a similarity between every pair of positions, an <span class="math inline">\(N\times N\)</span> matrix for a sequence of length <span class="math inline">\(N\)</span>, which takes <span class="math inline">\(O(N^2)\)</span> time and memory. Autoregressive decoding adds a cache. Each new token attends to all previous tokens, so the model stores every past key and value, and this KV cache grows with every token. The quadratic cost is why Transformers limit their context window (FWP <span class="citation" data-cites="schlag2021linear"><a href="#ref-schlag2021linear" role="doc-biblioref">[2]</a></span> §1).</p>
+<p>Remove the softmax, and the pairwise similarity factorizes. The sum over past tokens then regroups into a running matrix that the model carries forward, in constant memory and linear time, and that matrix is M2’s fast-weight memory.</p>
+<details>
+<summary>
+Two papers reached this identity from opposite sides
+</summary>
+<p>Katharopoulos et al. <span class="citation" data-cites="katharopoulos2020transformers"><a href="#ref-katharopoulos2020transformers" role="doc-biblioref">[3]</a></span> started from efficiency. They wanted attention to stop costing <span class="math inline">\(O(N^2)\)</span>, found the collapse, and noted that the result is an RNN; the paper does not mention fast weights. A year later Schlag, Irie &amp; Schmidhuber <span class="citation" data-cites="schlag2021linear"><a href="#ref-schlag2021linear" role="doc-biblioref">[2]</a></span> came from the fast-weights side and showed that linear Transformers are formally equivalent, apart from normalization, to the fast weight controllers of the early 1990s. The “secretly” in their title reports a connection the efficiency papers had not made.</p>
+</details>
 </section>
-<section id="core-idea-take-attention-apart-then-put-it-back-cheap" class="level2">
-<h2 data-anchor-id="core-idea-take-attention-apart-then-put-it-back-cheap">Core idea — take attention apart, then put it back cheap</h2>
-<p>The whole module is one move: write attention with a <strong>general</strong> similarity kernel, notice that <strong>softmax is the single kernel that blocks factorization</strong>, and swap it for a factorizable feature map <span class="math inline">\(\phi\)</span>. The instant you do, the “attend to every past token” sum re-associates into one fixed-size matrix. That matrix is M2’s fast-weight memory.</p>
-<p>So, in order:</p>
-<ol type="1">
-<li><strong>§1–§2</strong>: rebuild <strong>original (softmax) attention</strong> from query/key/value and feel its cost.</li>
-<li><strong>§3 onward</strong>: delete the softmax and watch <strong>linear attention / fast weights</strong> fall out, then the parallel↔︎recurrent duality and the price of going linear.</li>
-</ol>
+<section id="core-idea-delete-the-softmax-and-attention-becomes-a-fixed-size-memory" class="level2">
+<h2 data-anchor-id="core-idea-delete-the-softmax-and-attention-becomes-a-fixed-size-memory">Core idea: delete the softmax and attention becomes a fixed-size memory</h2>
+<p>The module makes one move. Write attention with a general similarity kernel, observe that the softmax kernel blocks factorization, and replace it with a factorizable feature map <span class="math inline">\(\phi\)</span>. The sum over past tokens then regroups into one fixed-size matrix, and that matrix is M2’s fast-weight memory. §1 and §2 rebuild softmax attention and its cost so that the change in §3 has something to act on.</p>
 <section id="reading" class="level3">
 <h3 data-anchor-id="reading">Reading</h3>
 <ul>
-<li><a href="https://arxiv.org/abs/2006.16236">Linear Transformers</a> (<em>Transformers are RNNs</em>): §3.2 (Linearized Attention: the kernel factorization), §3.2.1 (the feature map <span class="math inline">\(\phi=\mathrm{elu}+1\)</span>, Eq. 7), §3.4 (Transformers are RNNs: the recurrence <span class="math inline">\(s_i=s_{i-1}+\phi(x_iW_K)(x_iW_V)^\top\)</span>, Eq. 18). The grounding source.</li>
-<li><a href="https://arxiv.org/abs/2102.11174">FWP</a> §3.1–§3.2: the same identity reached from the fast-weights side, plus §4.1, the capacity analysis we tie back to.</li>
-<li><a href="https://arxiv.org/abs/1908.11775">Transformer Dissection</a> (Tsai et al., 2019) §3: where §3’s general-kernel formulation comes from, one step upstream of the linearization.</li>
+<li>Linear Transformers, “Transformers are RNNs” <span class="citation" data-cites="katharopoulos2020transformers"><a href="#ref-katharopoulos2020transformers" role="doc-biblioref">[3]</a></span>: §3.1 (Eq. 3, attention with a general similarity function), §3.2 (Eqs. 4–6, linearized attention and the kernel factorization), §3.2.1 (Eq. 7, the feature map <span class="math inline">\(\phi=\mathrm{elu}+1\)</span>), and §3.4 (Eq. 18, the recurrence <span class="math inline">\(s_i=s_{i-1}+\phi(x_iW_K)(x_iW_V)^\top\)</span>). This is the module’s grounding source.</li>
+<li>FWP <span class="citation" data-cites="schlag2021linear"><a href="#ref-schlag2021linear" role="doc-biblioref">[2]</a></span> §3.1–§3.2, the same identity reached from the fast-weights side, and §4.1, the capacity analysis M2 used.</li>
+<li>Transformer Dissection <span class="citation" data-cites="tsai2019transformer"><a href="#ref-tsai2019transformer" role="doc-biblioref">[4]</a></span> §2.2 (Definition 1, Eq. 2), the kernel formulation of attention that §3 starts from, one step before the linearization.</li>
 </ul>
 </section>
 </section>
-<section id="attention-from-scratch-query-key-value" class="level2">
-<h2 data-anchor-id="attention-from-scratch-query-key-value">1. Attention, from scratch — query, key, value</h2>
-<p>One self-attention layer, the scaled dot-product attention of <a href="https://arxiv.org/abs/1706.03762">Vaswani et al.&nbsp;(2017)</a>, turns each token <span class="math inline">\(\mathbf{x}_t\)</span> into three roles via learned projections:</p>
+<section id="softmax-attention-is-a-soft-lookup-over-every-past-token" class="level2">
+<h2 data-anchor-id="softmax-attention-is-a-soft-lookup-over-every-past-token">1. Softmax attention is a soft lookup over every past token</h2>
+<p>One self-attention layer, the scaled dot-product attention of Vaswani et al. <span class="citation" data-cites="vaswani2017attention"><a href="#ref-vaswani2017attention" role="doc-biblioref">[1]</a></span>, gives each token <span class="math inline">\(\mathbf{x}_t\)</span> three roles through learned projections:</p>
 <ul>
-<li><strong>query</strong> <span class="math inline">\(\mathbf{q}_t = W_Q\mathbf{x}_t\)</span>: what position <span class="math inline">\(t\)</span> is looking for,</li>
-<li><strong>key</strong> <span class="math inline">\(\mathbf{k}_t = W_K\mathbf{x}_t\)</span>: the handle position <span class="math inline">\(t\)</span> advertises to others,</li>
-<li><strong>value</strong> <span class="math inline">\(\mathbf{v}_t = W_V\mathbf{x}_t\)</span>: the content it contributes if attended to.</li>
+<li>the <strong>query</strong> <span class="math inline">\(\mathbf{q}_t = W_Q\mathbf{x}_t\)</span>, what position <span class="math inline">\(t\)</span> is looking for;</li>
+<li>the <strong>key</strong> <span class="math inline">\(\mathbf{k}_t = W_K\mathbf{x}_t\)</span>, the handle position <span class="math inline">\(t\)</span> offers to other positions;</li>
+<li>the <strong>value</strong> <span class="math inline">\(\mathbf{v}_t = W_V\mathbf{x}_t\)</span>, the content it contributes when another position attends to it.</li>
 </ul>
-<p><span class="math inline">\(W_Q,W_K,W_V\)</span> are trained once and <strong>frozen at inference</strong>: they are exactly M2’s <em>slow weights</em>, the fixed program. Every query is scored against every key with a scaled dot product, the scores are turned into weights by a <strong>softmax</strong>, and the values are read out in those proportions. Stacked over all positions, that is the layer as it is usually written:</p>
+<p><span class="math inline">\(W_Q,W_K,W_V\)</span> are trained once and fixed at inference; they are M2’s slow weights, the fixed program. The layer scores every query against every key with a scaled dot product, turns the scores into weights with a <strong>softmax</strong>, and reads out the values in those proportions. Stacked over all positions, that is the layer as it is usually written:</p>
 <p><span class="math display">\[\mathrm{Attention}(Q,K,V)=\mathrm{softmax}\!\left(\frac{QK^\top}{\sqrt{d}}\right)V.\]</span></p>
-<p>Take one query out of the stack and write the softmax out (exponentiate each score, divide by their total), and the same layer reads:</p>
+<p>For one query, with the softmax written out (exponentiate each score, divide by their total), the same layer reads:</p>
 <p><span class="math display">\[\mathbf{o}_t=\frac{\displaystyle\sum_{j\le t}\exp\big(\mathbf{q}_t^\top\mathbf{k}_j/\sqrt{d}\big)\,\mathbf{v}_j}{\displaystyle\sum_{j\le t}\exp\big(\mathbf{q}_t^\top\mathbf{k}_j/\sqrt{d}\big)}.\]</span></p>
-<p>Exponentiated scores on top, their total (the normalizer <span class="math inline">\(Z_t\)</span>, one scalar per query) underneath. (<span class="math inline">\(j\le t\)</span> enforces causality: position <span class="math inline">\(t\)</span> sees only the past.)</p>
-<p>Read it as <strong>content-addressable, soft dictionary lookup</strong>: the query retrieves a blend of the values whose keys it matches. Softmax makes it a <em>competition</em> — the best-matching key dominates, the rest are suppressed. That sharp, winner-take-most selection is exactly what makes softmax attention so good at <em>exact recall</em>. That’s the property we sacrifice when we linearize.</p>
-<p>§3 changes exactly one symbol in it.</p>
-<p>The cell builds this from a raw input <span class="math inline">\(X\)</span>, one step at a time, then checks the intuition: a query deliberately aligned with one key should pull out that key’s value almost alone.</p>
-<div id="8211b21f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-06-25T07:33:15.435120Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-06-25T07:33:15.435043Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-06-25T07:33:16.189344Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-06-25T07:33:16.188921Z&quot;}}" data-execution_count="1">
+<p>The exponentiated scores weight the values in the numerator, and their total, the normalizer <span class="math inline">\(Z_t\)</span> (one scalar per query), sits in the denominator. The condition <span class="math inline">\(j\le t\)</span> enforces causality: position <span class="math inline">\(t\)</span> sees only the past.</p>
+<p>Read it as a content-addressable, soft lookup: the query retrieves a blend of the values whose keys it matches. Softmax makes the keys compete, so the best-matching key takes most of the weight and the rest are suppressed. That sharp selection is what makes softmax attention good at exact recall, and it is the property linearization gives up. §3 changes one symbol in this formula.</p>
+<p>The cell builds the layer from a raw input <span class="math inline">\(X\)</span>, then tests the lookup reading: a query aimed at one key should retrieve that key’s value almost alone.</p>
+<div id="8211b21f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:07:08.231914Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:07:08.231847Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:07:08.816092Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:07:08.815691Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn.functional <span class="im">as</span> F</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> time</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">0</span>)</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>N, d_model, d, m <span class="op">=</span> <span class="dv">12</span>, <span class="dv">16</span>, <span class="dv">8</span>, <span class="dv">8</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> torch.randn(N, d_model)                       <span class="co"># a sequence of N tokens</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>W_Q <span class="op">=</span> nn.Linear(d_model, d, bias<span class="op">=</span><span class="va">False</span>)           <span class="co"># SLOW weights -- M2's fixed program</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>W_K <span class="op">=</span> nn.Linear(d_model, d, bias<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>W_V <span class="op">=</span> nn.Linear(d_model, m, bias<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>Q, K, V <span class="op">=</span> W_Q(X), W_K(X), W_V(X)                  <span class="co"># project each token into its three roles</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> softmax_attention(Q, K, V, causal<span class="op">=</span><span class="va">True</span>):</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    N, d <span class="op">=</span> Q.shape</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    scores <span class="op">=</span> (Q <span class="op">@</span> K.t()) <span class="op">/</span> d<span class="op">**</span><span class="fl">0.5</span>                 <span class="co"># (N, N) pairwise similarities</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> causal:</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>        mask <span class="op">=</span> torch.triu(torch.ones(N, N, dtype<span class="op">=</span>torch.<span class="bu">bool</span>), diagonal<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>        scores <span class="op">=</span> scores.masked_fill(mask, <span class="bu">float</span>(<span class="st">'-inf'</span>))</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    A <span class="op">=</span> scores.softmax(dim<span class="op">=-</span><span class="dv">1</span>)                     <span class="co"># row-normalized weights (each row sums to 1)</span></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> A <span class="op">@</span> V, A                               <span class="co"># weighted average of values</span></span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>O, A <span class="op">=</span> softmax_attention(Q, K, V)</span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"X:"</span>, <span class="bu">tuple</span>(X.shape), <span class="st">"-&gt; Q,K,V:"</span>, <span class="bu">tuple</span>(Q.shape), <span class="bu">tuple</span>(K.shape), <span class="bu">tuple</span>(V.shape))</span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"attention weights A:"</span>, <span class="bu">tuple</span>(A.shape), <span class="st">" rows sum to 1:"</span>,</span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>      torch.allclose(A.<span class="bu">sum</span>(<span class="op">-</span><span class="dv">1</span>), torch.ones(N)))</span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"output O:"</span>, <span class="bu">tuple</span>(O.shape))</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Course figure style: Okabe-Ito colors, transparent background (the page supplies the panel).</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>plt.rcParams.update({</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.prop_cycle"</span>: plt.cycler(color<span class="op">=</span>[<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>, <span class="st">"#009E73"</span>, <span class="st">"#7B3294"</span>, <span class="st">"#56B4E9"</span>, <span class="st">"#E69F00"</span>]),</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"figure.facecolor"</span>: <span class="st">"none"</span>, <span class="st">"axes.facecolor"</span>: <span class="st">"none"</span>, <span class="st">"savefig.transparent"</span>: <span class="va">True</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.spines.top"</span>: <span class="va">False</span>, <span class="st">"axes.spines.right"</span>: <span class="va">False</span>,</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> time</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">0</span>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>N, d_model, d, m <span class="op">=</span> <span class="dv">12</span>, <span class="dv">16</span>, <span class="dv">8</span>, <span class="dv">8</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> torch.randn(N, d_model)                       <span class="co"># a sequence of N tokens</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>W_Q <span class="op">=</span> nn.Linear(d_model, d, bias<span class="op">=</span><span class="va">False</span>)           <span class="co"># SLOW weights -- M2's fixed program</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>W_K <span class="op">=</span> nn.Linear(d_model, d, bias<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>W_V <span class="op">=</span> nn.Linear(d_model, m, bias<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>Q, K, V <span class="op">=</span> W_Q(X), W_K(X), W_V(X)                  <span class="co"># project each token into its three roles</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> softmax_attention(Q, K, V, causal<span class="op">=</span><span class="va">True</span>):</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    N, d <span class="op">=</span> Q.shape</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    scores <span class="op">=</span> (Q <span class="op">@</span> K.t()) <span class="op">/</span> d<span class="op">**</span><span class="fl">0.5</span>                 <span class="co"># (N, N) pairwise similarities</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> causal:</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>        mask <span class="op">=</span> torch.triu(torch.ones(N, N, dtype<span class="op">=</span>torch.<span class="bu">bool</span>), diagonal<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>        scores <span class="op">=</span> scores.masked_fill(mask, <span class="bu">float</span>(<span class="st">'-inf'</span>))</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    A <span class="op">=</span> scores.softmax(dim<span class="op">=-</span><span class="dv">1</span>)                     <span class="co"># row-normalized weights (each row sums to 1)</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> A <span class="op">@</span> V, A                               <span class="co"># weighted average of values</span></span>
 <span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="co"># Intuition: a query pointed straight at key 5 should retrieve mostly value 5 (non-causal probe).</span></span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> K[<span class="dv">5</span>:<span class="dv">6</span>] <span class="op">*</span> <span class="fl">6.0</span></span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>w <span class="op">=</span> ((q <span class="op">@</span> K.t()) <span class="op">/</span> d<span class="op">**</span><span class="fl">0.5</span>).softmax(<span class="op">-</span><span class="dv">1</span>)</span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>rel <span class="op">=</span> ((w <span class="op">@</span> V) <span class="op">-</span> V[<span class="dv">5</span>:<span class="dv">6</span>]).norm() <span class="op">/</span> V[<span class="dv">5</span>:<span class="dv">6</span>].norm()</span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">query aligned with key 5 -&gt; weight on token 5 = </span><span class="sc">{</span>w[<span class="dv">0</span>,<span class="dv">5</span>]<span class="sc">:.2f}</span><span class="ss">  (uniform would be </span><span class="sc">{</span><span class="dv">1</span><span class="op">/</span>N<span class="sc">:.2f}</span><span class="ss">)"</span>)</span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"retrieval error vs value[5] = </span><span class="sc">{</span>rel<span class="sc">:.2f}</span><span class="ss">  -&gt; softmax concentrates on the matching key"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>O, A <span class="op">=</span> softmax_attention(Q, K, V)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"X:"</span>, <span class="bu">tuple</span>(X.shape), <span class="st">"-&gt; Q,K,V:"</span>, <span class="bu">tuple</span>(Q.shape), <span class="bu">tuple</span>(K.shape), <span class="bu">tuple</span>(V.shape))</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"attention weights A:"</span>, <span class="bu">tuple</span>(A.shape), <span class="st">" rows sum to 1:"</span>,</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>      torch.allclose(A.<span class="bu">sum</span>(<span class="op">-</span><span class="dv">1</span>), torch.ones(N)))</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"output O:"</span>, <span class="bu">tuple</span>(O.shape))</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="co"># Intuition: a query pointed straight at key 5 should retrieve mostly value 5 (non-causal probe).</span></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>q <span class="op">=</span> K[<span class="dv">5</span>:<span class="dv">6</span>] <span class="op">*</span> <span class="fl">6.0</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>w <span class="op">=</span> ((q <span class="op">@</span> K.t()) <span class="op">/</span> d<span class="op">**</span><span class="fl">0.5</span>).softmax(<span class="op">-</span><span class="dv">1</span>)</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>rel <span class="op">=</span> ((w <span class="op">@</span> V) <span class="op">-</span> V[<span class="dv">5</span>:<span class="dv">6</span>]).norm() <span class="op">/</span> V[<span class="dv">5</span>:<span class="dv">6</span>].norm()</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">query aligned with key 5 -&gt; weight on token 5 = </span><span class="sc">{</span>w[<span class="dv">0</span>,<span class="dv">5</span>]<span class="sc">:.2f}</span><span class="ss">  (uniform would be </span><span class="sc">{</span><span class="dv">1</span><span class="op">/</span>N<span class="sc">:.2f}</span><span class="ss">)"</span>)</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"retrieval error vs value[5] = </span><span class="sc">{</span>rel<span class="sc">:.2f}</span><span class="ss">  -&gt; softmax concentrates on the matching key"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>X: (12, 16) -&gt; Q,K,V: (12, 8) (12, 8) (12, 8)
 attention weights A: (12, 12)  rows sum to 1: True
@@ -527,16 +569,12 @@ query aligned with key 5 -&gt; weight on token 5 = 0.81  (uniform would be 0.08)
 retrieval error vs value[5] = 0.13  -&gt; softmax concentrates on the matching key</code></pre>
 </div>
 </div>
+<p>The attention matrix is <span class="math inline">\(12\times12\)</span> and every row sums to 1. A query aimed at key 5 (the key scaled by 6, without the causal mask) puts weight 0.81 on token 5, against 0.08 for uniform weights, and retrieves value 5 with relative error 0.13.</p>
 </section>
-<section id="why-attention-is-expensive-it-keeps-every-token" class="level2">
-<h2 data-anchor-id="why-attention-is-expensive-it-keeps-every-token">2. Why attention is expensive — it keeps every token</h2>
-<p>The scores <span class="math inline">\(A\)</span> form an <span class="math inline">\(N\times N\)</span> matrix: <strong>every</strong> query against <strong>every</strong> key. That is the cost.</p>
-<ul>
-<li><strong>Compute/memory:</strong> building and storing <span class="math inline">\(A\)</span> is <span class="math inline">\(O(N^2)\)</span>, quadratic in sequence length.</li>
-<li><strong>Inference:</strong> to score the next token you need all past keys and values, so you cache them, and the <strong>KV cache grows linearly with <span class="math inline">\(N\)</span></strong>, unbounded.</li>
-</ul>
-<p>The cell visualizes the object we are paying for: a dense, causal <span class="math inline">\(N\times N\)</span> triangle. Everything in M3 is about replacing it with something fixed-size.</p>
-<div id="c12d6ea2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-06-25T07:33:16.190551Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-06-25T07:33:16.190451Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-06-25T07:33:16.254836Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-06-25T07:33:16.254498Z&quot;}}" data-execution_count="2">
+<section id="softmax-attention-keeps-every-token-so-its-cost-is-quadratic" class="level2">
+<h2 data-anchor-id="softmax-attention-keeps-every-token-so-its-cost-is-quadratic">2. Softmax attention keeps every token, so its cost is quadratic</h2>
+<p>The scores <span class="math inline">\(A\)</span> form an <span class="math inline">\(N\times N\)</span> matrix, every query against every key. Building and storing <span class="math inline">\(A\)</span> takes <span class="math inline">\(O(N^2)\)</span> time and memory, quadratic in the sequence length. At inference, scoring the next token needs every past key and value, so the model caches them, and the KV cache grows linearly with <span class="math inline">\(N\)</span> without bound. The cell draws the matrix the model pays for; the rest of M3 replaces it with something of fixed size.</p>
+<div id="c12d6ea2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:07:08.817179Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:07:08.817083Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:07:08.879951Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:07:08.879589Z&quot;}}" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>O, A <span class="op">=</span> softmax_attention(Q, K, V)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>plt.imshow(A.detach(), cmap<span class="op">=</span><span class="st">"viridis"</span>)<span class="op">;</span> plt.colorbar()</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"softmax attention: a full N x N similarity matrix (causal)"</span>)</span>
@@ -555,20 +593,23 @@ retrieval error vs value[5] = 0.13  -&gt; softmax concentrates on the matching k
 =&gt; O(N^2) time and memory. That is the wall linear attention removes.</code></pre>
 </div>
 </div>
+<div class="figure-caption">
+<p><strong>Figure 1. Causal softmax attention fills a lower triangle of <span class="math inline">\(N\times N\)</span> weights, one row per query.</strong> Attention weights <span class="math inline">\(A\)</span> for <span class="math inline">\(N=12\)</span> random tokens with <span class="math inline">\(d=8\)</span> (seed 0). Row <span class="math inline">\(t\)</span> holds query <span class="math inline">\(t\)</span>’s weights over the keys <span class="math inline">\(j\le t\)</span> and sums to 1, and the mask sets the upper triangle to 0. The first query can see only key 0, so its weight there is 1. The matrix, and the KV cache behind it, grows with every token.</p>
+</div>
 </section>
-<section id="delete-the-softmax-associativity-collapses-the-sum" class="level2">
-<h2 data-anchor-id="delete-the-softmax-associativity-collapses-the-sum">3. Delete the softmax — associativity collapses the sum</h2>
-<p>Write attention with a <strong>general</strong> similarity kernel instead of the specific softmax one:</p>
+<section id="a-factorizable-kernel-collapses-the-sum-into-one-matrix" class="level2">
+<h2 data-anchor-id="a-factorizable-kernel-collapses-the-sum-into-one-matrix">3. A factorizable kernel collapses the sum into one matrix</h2>
+<p>Write attention with a general similarity kernel in place of the softmax one:</p>
 <p><span class="math display">\[\mathbf{o}_t = \frac{\sum_{j\le t}\mathrm{sim}(\mathbf{q}_t,\mathbf{k}_j)\,\mathbf{v}_j}{\sum_{j\le t}\mathrm{sim}(\mathbf{q}_t,\mathbf{k}_j)}.\]</span></p>
-<p>Reading attention this way (as a kernel applied to pairs of inputs, with softmax just one choice of kernel) is <a href="https://arxiv.org/abs/1908.11775">Tsai et al.’s (2019)</a> reframing, and it is the step that makes everything after it possible: once <span class="math inline">\(\exp\)</span> is a <em>parameter</em> rather than part of the definition, you can ask what other kernels are legal. Katharopoulos et al.&nbsp;build directly on it.</p>
-<p>Softmax is the choice <span class="math inline">\(\mathrm{sim}(\mathbf{q},\mathbf{k})=\exp(\mathbf{q}^\top\mathbf{k}/\sqrt d)\)</span>. The exponential of a dot product <strong>does not split</strong> into a <span class="math inline">\(\mathbf{q}\)</span>-part times a <span class="math inline">\(\mathbf{k}\)</span>-part, so you are stuck with all <span class="math inline">\(N^2\)</span> similarities and must keep every token (that was §2).</p>
-<p>Now demand a kernel that <strong>does</strong> split: a feature map <span class="math inline">\(\phi\)</span> with <span class="math inline">\(\mathrm{sim}(\mathbf{q},\mathbf{k})=\phi(\mathbf{q})^\top\phi(\mathbf{k})\)</span>. This is <a href="https://arxiv.org/abs/2006.16236">Katharopoulos et al.’s (2020)</a> move, §3.2: take the kernel view and impose factorization on it. Substitute and pull <span class="math inline">\(\phi(\mathbf{q}_t)\)</span> out of the sum (associativity of the matrix product):</p>
+<p>Tsai et al. <span class="citation" data-cites="tsai2019transformer"><a href="#ref-tsai2019transformer" role="doc-biblioref">[4]</a></span> reformulated attention this way, as a kernel applied to pairs of inputs, with softmax as one choice of kernel. Once <span class="math inline">\(\exp\)</span> is a choice instead of part of the definition, you can ask which other kernels work, and Katharopoulos et al.&nbsp;build on that reformulation (their §3.2 cites it).</p>
+<p>Softmax is the choice <span class="math inline">\(\mathrm{sim}(\mathbf{q},\mathbf{k})=\exp(\mathbf{q}^\top\mathbf{k}/\sqrt d)\)</span>. The exponential of a dot product does not split into a <span class="math inline">\(\mathbf{q}\)</span>-part times a <span class="math inline">\(\mathbf{k}\)</span>-part, because the feature map of the exponential kernel is infinite-dimensional (Katharopoulos et al.&nbsp;§3.2.1). So softmax attention needs all <span class="math inline">\(N^2\)</span> similarities and keeps every token, as §2 showed.</p>
+<p>Now require a kernel that does split: a feature map <span class="math inline">\(\phi\)</span> with <span class="math inline">\(\mathrm{sim}(\mathbf{q},\mathbf{k})=\phi(\mathbf{q})^\top\phi(\mathbf{k})\)</span>. This is the move of Katharopoulos et al. <span class="citation" data-cites="katharopoulos2020transformers"><a href="#ref-katharopoulos2020transformers" role="doc-biblioref">[3]</a></span> §3.2, which takes the kernel view and imposes factorization on it. Substitute, and pull <span class="math inline">\(\phi(\mathbf{q}_t)\)</span> out of the sum by associativity of the matrix product:</p>
 <p><span class="math display">\[\mathbf{o}_t = \frac{\big(\sum_{j\le t}\mathbf{v}_j\,\phi(\mathbf{k}_j)^\top\big)\,\phi(\mathbf{q}_t)}{\big(\sum_{j\le t}\phi(\mathbf{k}_j)^\top\big)\,\phi(\mathbf{q}_t)} = \frac{\mathbf{S}_t\,\phi(\mathbf{q}_t)}{\mathbf{z}_t^\top\phi(\mathbf{q}_t)},\qquad \mathbf{S}_t=\sum_{j\le t}\mathbf{v}_j\phi(\mathbf{k}_j)^\top,\;\; \mathbf{z}_t=\sum_{j\le t}\phi(\mathbf{k}_j).\]</span></p>
-<p>The “sum over all past tokens” has <strong>collapsed into one fixed-size matrix</strong> <span class="math inline">\(\mathbf{S}_t\)</span> (plus a normalizer <span class="math inline">\(\mathbf{z}_t\)</span>). You no longer store tokens; you store their accumulated outer products. Incrementally:</p>
+<p>The sum over past tokens has collapsed into one fixed-size matrix <span class="math inline">\(\mathbf{S}_t\)</span>, plus a normalizer vector <span class="math inline">\(\mathbf{z}_t\)</span>. The model stores the accumulated outer products instead of the tokens. Written as an update:</p>
 <p><span class="math display">\[\boxed{\;\mathbf{S}_t = \mathbf{S}_{t-1} + \mathbf{v}_t\,\phi(\mathbf{k}_t)^\top, \qquad \mathbf{o}_t \propto \mathbf{S}_t\,\phi(\mathbf{q}_t)\;}\]</span></p>
-<p>This is <strong>M2’s fast-weight write</strong>, the only change being that the raw key passes through <span class="math inline">\(\phi\)</span> first.</p>
-<p>The cell makes the collapse concrete. With <span class="math inline">\(\mathrm{sim}=\phi(\mathbf{q})^\top\phi(\mathbf{k})\)</span> the <strong>same numbers</strong> group two ways: <span class="math inline">\((\Phi_Q\Phi_K^\top)\,V\)</span> builds the <span class="math inline">\(N\times N\)</span> scores first (quadratic), while <span class="math inline">\(\Phi_Q\,(\Phi_K^\top V)\)</span> builds the small <span class="math inline">\(\mathbf{S}=\Phi_K^\top V\)</span> first (linear). For <em>non-causal</em> attention they are algebraically identical: same result, and <span class="math inline">\(\mathbf{S}\)</span> is fixed-size regardless of <span class="math inline">\(N\)</span>.</p>
-<div id="31e2e6c0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-06-25T07:33:16.256063Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-06-25T07:33:16.255990Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-06-25T07:33:16.258477Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-06-25T07:33:16.258223Z&quot;}}" data-execution_count="3">
+<p>This is <strong>M2’s fast-weight write</strong>, with the raw key passed through <span class="math inline">\(\phi\)</span> first.</p>
+<p>The cell makes the collapse concrete. With <span class="math inline">\(\mathrm{sim}=\phi(\mathbf{q})^\top\phi(\mathbf{k})\)</span> the same numbers group in two ways. <span class="math inline">\((\Phi_Q\Phi_K^\top)\,V\)</span> builds the <span class="math inline">\(N\times N\)</span> scores first, which is quadratic in <span class="math inline">\(N\)</span>. <span class="math inline">\(\Phi_Q\,(\Phi_K^\top V)\)</span> builds the small matrix <span class="math inline">\(\Phi_K^\top V\)</span> first, which is linear in <span class="math inline">\(N\)</span>; that matrix is <span class="math inline">\(\mathbf{S}^\top\)</span>, because the code stores tokens as rows. Without the causal mask the two groupings are algebraically identical, and the small matrix has the same size for every <span class="math inline">\(N\)</span>. The cell leaves out the normalizer, which would divide both groupings alike.</p>
+<div id="31e2e6c0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:07:08.881114Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:07:08.881055Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:07:08.883920Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:07:08.883630Z&quot;}}" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> phi(x):</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># feature map: elu(x)+1  -&gt; strictly positive, so similarities stay non-negative</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> F.elu(x) <span class="op">+</span> <span class="fl">1.0</span></span>
@@ -592,41 +633,37 @@ attention grouping forms an N x N = (12, 12) matrix
 fast-weight grouping forms S = (8, 8) (p x m) -- size does NOT grow with N</code></pre>
 </div>
 </div>
+<p>The two groupings agree to within <span class="math inline">\(10^{-5}\)</span>. The attention grouping forms a <span class="math inline">\(12\times12\)</span> matrix, and the fast-weight grouping forms an <span class="math inline">\(8\times8\)</span> matrix (<span class="math inline">\(p\times m\)</span>) whose size does not depend on <span class="math inline">\(N\)</span>.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Q: Does softmax forbid the collapse <em>because</em> it’s a sharp, winner-take-most competition?
+<span class="screen-reader-only">Note</span>Q: Does softmax block the collapse <em>because</em> it is a sharp, winner-take-most competition?
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Half right. The half that’s off is worth pulling apart, because softmax has <strong>two separate properties</strong> and only one of them is the obstruction.</p>
+<p>Partly. Softmax has two separate properties, and only one of them blocks the collapse.</p>
 <ul>
-<li><strong>Sharp competition (winner-take-most).</strong> Real, and it’s why softmax recalls <em>exactly</em>: the normalized exponential piles weight onto the best-matching key. This is the property §6’s probe shows linear attention losing (the <code>dd=64</code> cell drives it home: softmax error → <strong>0.000</strong>, exact recall).</li>
-<li><strong>Non-factorizability.</strong> <em>This</em> is what blocks the collapse. The sum collapses (§3) only if the score splits as <span class="math inline">\(\mathrm{sim}(\mathbf{q},\mathbf{k})=\phi(\mathbf{q})^\top\phi(\mathbf{k})\)</span> (a <span class="math inline">\(\mathbf{q}\)</span>-part times a <span class="math inline">\(\mathbf{k}\)</span>-part), so you can pull <span class="math inline">\(\phi(\mathbf{q}_t)\)</span> out of the sum. The softmax score <span class="math inline">\(\exp(\mathbf{q}^\top\mathbf{k}/\sqrt d)\)</span> <strong>does not split</strong>. That’s a purely <em>algebraic</em> fact about the exponential of a dot product; it has nothing to do with how peaked the weights are.</li>
+<li><strong>Sharp competition.</strong> The normalized exponential piles weight onto the best-matching key, which is why softmax recalls exactly. §6’s probe shows linear attention losing this property; at <code>dd=64</code> the softmax recall error there is 0.000.</li>
+<li><strong>Non-factorizability.</strong> This property blocks the collapse. The sum collapses (§3) only if the score splits as <span class="math inline">\(\mathrm{sim}(\mathbf{q},\mathbf{k})=\phi(\mathbf{q})^\top\phi(\mathbf{k})\)</span>, a <span class="math inline">\(\mathbf{q}\)</span>-part times a <span class="math inline">\(\mathbf{k}\)</span>-part, so that <span class="math inline">\(\phi(\mathbf{q}_t)\)</span> can come out of the sum. The softmax score <span class="math inline">\(\exp(\mathbf{q}^\top\mathbf{k}/\sqrt d)\)</span> does not split. That is an algebraic fact about the exponential of a dot product, and it does not depend on how peaked the weights are.</li>
 </ul>
-<p><strong>The clean test that separates them:</strong> crank the softmax <strong>temperature</strong>. <span class="math inline">\(\exp(\mathbf{q}^\top\mathbf{k}/\tau)\)</span> with large <span class="math inline">\(\tau\)</span> gives a nearly <em>uniform</em> distribution (no winner at all), yet it <em>still</em> cannot be collapsed to a finite-size state. Sharpness changed; collapsibility didn’t. So sharpness is not the cause.</p>
-<p><strong>But the instinct isn’t wrong: the two share a root.</strong> The exponential kernel corresponds to an <strong>infinite-dimensional</strong> feature map — polynomial features of <em>every</em> degree:</p>
+<p>A temperature test separates the two. With <span class="math inline">\(\exp(\mathbf{q}^\top\mathbf{k}/\tau)\)</span> and a large <span class="math inline">\(\tau\)</span>, the weights are close to uniform and no key wins, yet the kernel still cannot be collapsed into a finite state. Sharpness changed and collapsibility did not, so sharpness is not the cause.</p>
+<p>The two properties do share a root. The exponential kernel corresponds to an infinite-dimensional feature map, with polynomial features of every degree:</p>
 <p><span class="math display">\[\exp(\mathbf{q}^\top\mathbf{k})=\sum_{n\ge 0}\frac{(\mathbf{q}^\top\mathbf{k})^n}{n!}.\]</span></p>
-<p>That single fact does both jobs at once:</p>
-<ul>
-<li>infinite dimension is <em>why</em> it can’t be written as a finite <span class="math inline">\(\phi(\mathbf{q})^\top\phi(\mathbf{k})\)</span> → <strong>no finite-state collapse</strong>, and</li>
-<li>infinite dimension is <em>why</em> it can carve out one key arbitrarily sharply → <strong>exact recall</strong>.</li>
-</ul>
-<p>A finite feature map <span class="math inline">\(\phi:\mathbb{R}^d\to\mathbb{R}^p\)</span> is a <em>finite-rank approximation</em> of that kernel: it <strong>buys</strong> the <span class="math inline">\(O(N)\)</span> collapse and <strong>pays</strong> in sharpness: only <span class="math inline">\(\sim p\)</span> associations fit before outer products superpose and interfere (M2’s capacity law). So the right mental model is: <strong>sharpness and non-collapsibility are siblings (both children of the infinite-dimensional exp kernel), not cause and effect.</strong> Linearizing trades the infinite dimension (sharp, uncollapsible) for a finite one (blurrier, collapsible).</p>
+<p>The infinite dimension is why <span class="math inline">\(\exp\)</span> cannot be written as a finite <span class="math inline">\(\phi(\mathbf{q})^\top\phi(\mathbf{k})\)</span>, so no finite state can hold the sum. It is also why <span class="math inline">\(\exp\)</span> can single out one key as sharply as the scores demand, which gives exact recall. A finite feature map <span class="math inline">\(\phi:\mathbb{R}^d\to\mathbb{R}^p\)</span> approximates the kernel with finite rank. It gains the <span class="math inline">\(O(N)\)</span> collapse and loses sharpness: about <span class="math inline">\(p\)</span> associations fit before the outer products interfere (M2’s capacity law). In our reading, sharpness and non-collapsibility are two consequences of the infinite-dimensional <span class="math inline">\(\exp\)</span> kernel, and neither causes the other. Linearizing trades the infinite dimension, sharp and uncollapsible, for a finite one, blurrier and collapsible.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="that-matrix-mathbfs-is-m2s-fast-weight-memory" class="level2">
-<h2 data-anchor-id="that-matrix-mathbfs-is-m2s-fast-weight-memory">4. That matrix <span class="math inline">\(\mathbf{S}\)</span> is M2’s fast-weight memory</h2>
-<p>Look again at <span class="math inline">\(\mathbf{S}=\sum_j\mathbf{v}_j\phi(\mathbf{k}_j)^\top\)</span>, a sum of outer products of values and (feature-mapped) keys. That is <strong>exactly</strong> the fast-weight programmer’s write <span class="math inline">\(\mathcal{M}_t=\mathcal{M}_{t-1}+\mathbf{v}_t\mathbf{k}_t^\top\)</span>, with <span class="math inline">\(\mathbf{k}\mapsto\phi(\mathbf{k})\)</span>. The “linear Transformer” and the “fast-weight programmer” are the <em>same object</em>; the fast-weight programmer reached it by asking how to write a memory, linear attention by asking how to make attention cheap.</p>
-<p>The cell rebuilds the <strong>causal</strong> linear attention as M2’s per-token loop (initialize <span class="math inline">\(\mathbf{S}=0\)</span>, write one outer product per token, read with the query) and confirms it matches the masked parallel form. This loop is identical in shape to M2’s <code>FWPLayer.forward</code>; the only new ingredient is <span class="math inline">\(\phi\)</span>.</p>
-<div id="795ff720" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-06-25T07:33:16.259546Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-06-25T07:33:16.259472Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-06-25T07:33:16.262944Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-06-25T07:33:16.262578Z&quot;}}" data-execution_count="4">
+<section id="the-collapsed-matrix-is-m2s-fast-weight-memory" class="level2">
+<h2 data-anchor-id="the-collapsed-matrix-is-m2s-fast-weight-memory">4. The collapsed matrix is M2’s fast-weight memory</h2>
+<p>Look again at <span class="math inline">\(\mathbf{S}=\sum_j\mathbf{v}_j\phi(\mathbf{k}_j)^\top\)</span>, a sum of outer products of values and feature-mapped keys. It is the fast-weight programmer’s write <span class="math inline">\(\mathcal{M}_t=\mathcal{M}_{t-1}+\mathbf{v}_t\mathbf{k}_t^\top\)</span> with <span class="math inline">\(\mathbf{k}\)</span> replaced by <span class="math inline">\(\phi(\mathbf{k})\)</span>. The linear Transformer and the fast-weight programmer are the same object. The fast-weight programmer reached it by asking how to write a memory, and linear attention by asking how to make attention cheap.</p>
+<p>The cell rebuilds causal linear attention as M2’s per-token loop (start from <span class="math inline">\(\mathbf{S}=0\)</span>, write one outer product per token, read with the query) and checks it against the masked parallel form. The loop has the shape of M2’s <code>FWPLayer.forward</code>, plus <span class="math inline">\(\phi\)</span> and the normalizer <span class="math inline">\(\mathbf{z}\)</span>.</p>
+<div id="795ff720" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:07:08.884948Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:07:08.884882Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:07:08.888588Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:07:08.888273Z&quot;}}" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> linear_attn_recurrent(Q, K, V):</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># M2's fast-weight loop, with phi on the keys/queries. Causal by construction.</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    PQ, PK <span class="op">=</span> phi(Q), phi(K)</span>
@@ -661,23 +698,23 @@ fast-weight grouping forms S = (8, 8) (p x m) -- size does NOT grow with N</code
 the per-token loop IS M2's FWPLayer.forward, with k -&gt; phi(k). Same recurrence, new name.</code></pre>
 </div>
 </div>
+<p>The per-token loop and the masked parallel form agree to within <span class="math inline">\(10^{-5}\)</span> at every position.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Q: Write the boxed recurrence from memory, and point to exactly where it is M2’s fast-weight write.
+<span class="screen-reader-only">Note</span>Q: Write the boxed recurrence from memory, and point to where it is M2’s fast-weight write.
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><span class="math display">\[\boxed{\;\mathbf{S}_t=\mathbf{S}_{t-1}+\mathbf{v}_t\,\phi(\mathbf{k}_t)^\top,\qquad \mathbf{o}_t\propto \mathbf{S}_t\,\phi(\mathbf{q}_t)\;}\qquad\Big(\text{normalizer }\mathbf{z}_t=\mathbf{z}_{t-1}+\phi(\mathbf{k}_t),\ \ \mathbf{o}_t=\tfrac{\mathbf{S}_t\phi(\mathbf{q}_t)}{\mathbf{z}_t^\top\phi(\mathbf{q}_t)}\Big)\]</span></p>
-<p>Term by term: each token adds one <strong>outer product</strong> <span class="math inline">\(\mathbf{v}_t\phi(\mathbf{k}_t)^\top\)</span> into the matrix <span class="math inline">\(\mathbf{S}_t\in\mathbb{R}^{m\times p}\)</span> (store the association “key <span class="math inline">\(\phi(\mathbf{k}_t)\Rightarrow\)</span> value <span class="math inline">\(\mathbf{v}_t\)</span>”), and a query reads it back as a matrix–vector product <span class="math inline">\(\mathbf{S}_t\phi(\mathbf{q}_t)\)</span>.</p>
-<p><strong>Where it’s M2’s write, literally the same line, with <span class="math inline">\(\mathbf{k}\mapsto\phi(\mathbf{k})\)</span>.</strong> M2’s <code>FWPLayer</code> wrote</p>
-<p><span class="math display">\[\mathcal{M}_t=\mathcal{M}_{t-1}+\mathbf{v}_t\mathbf{k}_t^\top,\qquad \mathbf{y}_t=\mathcal{M}_t\mathbf{q}_t,\]</span></p>
-<p>the “elementary programming instruction,” an additive outer product into the fast weights. M3’s recurrence is that <strong>identical</strong> instruction with the raw key replaced by a feature-mapped key <span class="math inline">\(\phi(\mathbf{k}_t)\)</span> (and the optional denominator <span class="math inline">\(\mathbf{z}_t\)</span> that M2 dropped in favor of <code>F.normalize</code>-ing <span class="math inline">\(\mathbf{k},\mathbf{q}\)</span>). So the dictionary is exact:</p>
+<p><span class="math display">\[\boxed{\;\mathbf{S}_t=\mathbf{S}_{t-1}+\mathbf{v}_t\,\phi(\mathbf{k}_t)^\top,\qquad \mathbf{o}_t\propto \mathbf{S}_t\,\phi(\mathbf{q}_t)\;}\]</span></p>
+<p>with the normalizer <span class="math inline">\(\mathbf{z}_t=\mathbf{z}_{t-1}+\phi(\mathbf{k}_t)\)</span> and <span class="math inline">\(\mathbf{o}_t=\mathbf{S}_t\phi(\mathbf{q}_t)\,/\,\mathbf{z}_t^\top\phi(\mathbf{q}_t)\)</span>.</p>
+<p>Each token adds one outer product <span class="math inline">\(\mathbf{v}_t\phi(\mathbf{k}_t)^\top\)</span> into the matrix <span class="math inline">\(\mathbf{S}_t\in\mathbb{R}^{m\times p}\)</span>, which stores the association from key <span class="math inline">\(\phi(\mathbf{k}_t)\)</span> to value <span class="math inline">\(\mathbf{v}_t\)</span>. A query reads it back as the matrix–vector product <span class="math inline">\(\mathbf{S}_t\phi(\mathbf{q}_t)\)</span>.</p>
+<p>M2’s <code>FWPLayer</code> wrote <span class="math inline">\(\mathcal{M}_t=\mathcal{M}_{t-1}+\mathbf{v}_t\mathbf{k}_t^\top\)</span> and read <span class="math inline">\(\mathbf{y}_t=\mathcal{M}_t\mathbf{q}_t\)</span>, one “elementary programming instruction” per token. M3’s recurrence is the same instruction with the raw key replaced by <span class="math inline">\(\phi(\mathbf{k}_t)\)</span>. It also keeps the denominator <span class="math inline">\(\mathbf{z}_t\)</span>, which M2 dropped and replaced by unit-normalizing <span class="math inline">\(\mathbf{k}\)</span> and <span class="math inline">\(\mathbf{q}\)</span> with <code>F.normalize</code>. The correspondence is exact:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -695,34 +732,34 @@ the per-token loop IS M2's FWPLayer.forward, with k -&gt; phi(k). Same recurrenc
 <tr class="odd">
 <td><span class="math inline">\(\mathbf{S}_t\)</span></td>
 <td><span class="math inline">\(\mathcal{M}_t\)</span></td>
-<td><strong>fast weights</strong>: the memory, rewritten every token, reset per sequence</td>
+<td>fast weights: the memory, rewritten every token and reset for every sequence</td>
 </tr>
 <tr class="even">
 <td><span class="math inline">\(\mathbf{v}_t\phi(\mathbf{k}_t)^\top\)</span></td>
 <td><span class="math inline">\(\mathbf{v}_t\mathbf{k}_t^\top\)</span></td>
-<td>the outer-product write (one programming instruction)</td>
+<td>the outer-product write, one programming instruction</td>
 </tr>
 <tr class="odd">
 <td><span class="math inline">\(W_Q,W_K,W_V\)</span> (and <span class="math inline">\(\phi\)</span>)</td>
 <td><span class="math inline">\(W_q,W_k,W_v\)</span></td>
-<td><strong>slow weights</strong>: the fixed program that invents <span class="math inline">\(\mathbf{k},\mathbf{v},\mathbf{q}\)</span></td>
+<td>slow weights: the fixed program that computes <span class="math inline">\(\mathbf{k},\mathbf{v},\mathbf{q}\)</span></td>
 </tr>
 </tbody>
 </table>
-<p>In code it’s visible directly: the <code>linear_attn_recurrent</code> cell above runs <code>S = S + torch.outer(V[t], PK[t])</code> with <code>PK = phi(K)</code>, character-for-character M2’s <code>M = M + torch.outer(v, k)</code>. <em>Linear attention is the fast-weight write; the only new symbol is <span class="math inline">\(\phi\)</span>.</em></p>
+<p>In code, <code>linear_attn_recurrent</code> runs <code>S = S + torch.outer(V[t], PK[t])</code> with <code>PK = phi(K)</code>, and M2’s layer ran <code>M = M + torch.outer(v, k)</code>. The only new symbol is <span class="math inline">\(\phi\)</span>.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="two-faces-of-one-computation-on2-parallel-vs-on-recurrent" class="level2">
-<h2 data-anchor-id="two-faces-of-one-computation-on2-parallel-vs-on-recurrent">5. Two faces of one computation: <span class="math inline">\(O(N^2)\)</span> parallel vs <span class="math inline">\(O(N)\)</span> recurrent</h2>
-<p>This is the practical payoff and the duality at the heart of every modern linear-attention / SSM model:</p>
+<section id="the-parallel-form-trains-and-the-recurrent-form-infers" class="level2">
+<h2 data-anchor-id="the-parallel-form-trains-and-the-recurrent-form-infers">5. The parallel form trains and the recurrent form infers</h2>
+<p>Linear attention computes one function on two schedules, and linear-attention and state-space models are built around that duality:</p>
 <ul>
-<li><strong>Parallel form</strong> (training): one big masked matmul over all positions, fully parallel on a GPU, but materializes the <span class="math inline">\(N\times N\)</span> scores, so <span class="math inline">\(O(N^2)\)</span>.</li>
-<li><strong>Recurrent form</strong> (inference): carry the fixed <span class="math inline">\(p\times m\)</span> state <span class="math inline">\(\mathbf{S}\)</span> and update one token at a time: <span class="math inline">\(O(1)\)</span> memory and time <em>per token</em>, <span class="math inline">\(O(N)\)</span> total, no growing KV cache.</li>
+<li>The <strong>parallel form</strong>, for training, is one masked matrix product over all positions. It runs fully in parallel on a GPU but materializes the <span class="math inline">\(N\times N\)</span> scores, so it costs <span class="math inline">\(O(N^2)\)</span>.</li>
+<li>The <strong>recurrent form</strong>, for inference, carries the fixed <span class="math inline">\(m\times p\)</span> state <span class="math inline">\(\mathbf{S}\)</span> and updates it one token at a time. It costs <span class="math inline">\(O(1)\)</span> memory and time per token, <span class="math inline">\(O(N)\)</span> in total, with no growing KV cache.</li>
 </ul>
-<p>The two forms are the same math on two schedules. The cell times the two <strong>non-causal</strong> groupings from §3 as <span class="math inline">\(N\)</span> grows: the attention grouping curves up quadratically, the fast-weight grouping stays linear.</p>
-<div id="6ac4bbc8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-06-25T07:33:16.263828Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-06-25T07:33:16.263770Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-06-25T07:33:16.366371Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-06-25T07:33:16.365890Z&quot;}}">
+<p>The cell times the two non-causal groupings from §3 as <span class="math inline">\(N\)</span> grows.</p>
+<div id="6ac4bbc8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:07:08.889577Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:07:08.889523Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:07:08.985903Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:07:08.985526Z&quot;}}" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> time_grouping(N, d<span class="op">=</span><span class="dv">32</span>, m<span class="op">=</span><span class="dv">32</span>, reps<span class="op">=</span><span class="dv">5</span>):</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    Q, K, V <span class="op">=</span> torch.randn(N, d), torch.randn(N, d), torch.randn(N, m)</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    PQ, PK <span class="op">=</span> phi(Q), phi(K)</span>
@@ -757,42 +794,43 @@ the per-token loop IS M2's FWPLayer.forward, with k -&gt; phi(k). Same recurrenc
 </div>
 </div>
 <div class="cell-output cell-output-stdout">
-<pre><code>at N=4096: attention grouping 152x slower than fast-weight grouping</code></pre>
+<pre><code>at N=4096: attention grouping 162x slower than fast-weight grouping</code></pre>
 </div>
 </div>
+<div class="figure-caption">
+<p><strong>Figure 2. The attention grouping’s time grows quadratically with <span class="math inline">\(N\)</span>, while the fast-weight grouping’s stays close to zero.</strong> Wall-clock time per call of the two non-causal groupings from §3, <span class="math inline">\((\Phi_Q\Phi_K^\top)V\)</span> and <span class="math inline">\(\Phi_Q(\Phi_K^\top V)\)</span>, for <span class="math inline">\(N\)</span> from 128 to 4096, with <span class="math inline">\(d=m=32\)</span> and the mean of 5 calls on one CPU thread. At <span class="math inline">\(N=4096\)</span> the attention grouping takes about 6 ms per call. Absolute times vary between machines and runs; the growing gap is the point.</p>
+</div>
+<p>In this run the attention grouping is 162 times slower than the fast-weight grouping at <span class="math inline">\(N=4096\)</span>.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Q: The parallel ↔︎ recurrent duality: which form trains, which infers, and why do they give the same function?
+<span class="screen-reader-only">Note</span>Q: The parallel and recurrent forms: which one trains, which one infers, and why do they compute the same function?
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Both forms compute the <em>same</em> causal sum <span class="math inline">\(\mathbf{o}_t\propto\sum_{j\le t}\big(\phi(\mathbf{q}_t)^\top\phi(\mathbf{k}_j)\big)\mathbf{v}_j\)</span>: they just <strong>schedule the arithmetic differently</strong>.</p>
-<ul>
-<li><strong>Parallel form, for training.</strong> Build the masked score matrix in one shot: <span class="math inline">\(\mathbf{O}=\mathrm{tril}(\Phi_Q\Phi_K^\top)\,V\)</span>. Every position is computed at once, so it saturates a GPU, but it materializes the <span class="math inline">\(N\times N\)</span> scores, hence <span class="math inline">\(O(N^2)\)</span> compute/memory. You use it to <strong>train</strong> because there’s no sequential dependency to wait on (and autograd flows through one big matmul). This is §4’s <code>linear_attn_parallel_causal</code>.</li>
-<li><strong>Recurrent form, for inference.</strong> Carry the running state <span class="math inline">\(\mathbf{S}_t=\mathbf{S}_{t-1}+\mathbf{v}_t\phi(\mathbf{k}_t)^\top\)</span> and read <span class="math inline">\(\mathbf{o}_t\propto\mathbf{S}_t\phi(\mathbf{q}_t)\)</span>, one token at a time: <span class="math inline">\(O(1)\)</span> memory and time <em>per token</em>, <span class="math inline">\(O(N)\)</span> total, <strong>no growing KV cache</strong>. You use it to <strong>decode</strong>. This is §4’s <code>linear_attn_recurrent</code>, M2’s <code>FWPLayer</code> loop.</li>
-</ul>
-<p><strong>Why identical:</strong> it’s just associativity + distributivity, reassociated. Grouping <span class="math inline">\((\Phi_Q\Phi_K^\top)V\)</span> (scores first) versus accumulating <span class="math inline">\(\sum_{j\le t}\mathbf{v}_j\phi(\mathbf{k}_j)^\top\)</span> then reading (state first) are the same products summed in a different order. The causal mask “<span class="math inline">\(j\le t\)</span>” is enforced two ways that agree: the <code>tril</code> zeroes future scores in the parallel form, while the recurrence has <em>only seen</em> tokens up to <span class="math inline">\(t\)</span> when it emits <span class="math inline">\(\mathbf{o}_t\)</span>. §4’s cell checked it: <code>O_rec == O_par</code> → <code>allclose True</code>.</p>
-<p><strong>The deeper reason it’s even <em>possible</em>:</strong> the additive recurrence has state-Jacobian <span class="math inline">\(\partial\mathbf{S}_t/\partial\mathbf{S}_{t-1}=I\)</span>, linear and identity. That’s what lets the unroll be reorganized into a single parallel matmul with no vanishing/exploding gradients, unlike a <em>nonlinear</em> RNN whose Jacobian product blows up or decays.</p>
-<p>Katharopoulos et al.&nbsp;noticed this duality for one architecture; <a href="https://arxiv.org/abs/2405.21060">Dao &amp; Gu (2024)</a> made it the organizing principle. Their <em>structured state space duality</em> (SSD) connects state-space models and attention variants through decompositions of structured semiseparable matrices, so the recurrent ⇔ masked-matmul equivalence stops being a fact about linear attention and becomes a fact about a whole class. That is what let them design Mamba-2’s core layer around the fast schedule. So you <strong>train in parallel like a Transformer and run as an <span class="math inline">\(O(1)\)</span>-memory RNN at inference: the same weights computing the same function.</strong></p>
+<p>Both forms compute the same causal sum, <span class="math inline">\(\mathbf{o}_t\propto\sum_{j\le t}\big(\phi(\mathbf{q}_t)^\top\phi(\mathbf{k}_j)\big)\mathbf{v}_j\)</span>, and differ only in the order of the arithmetic.</p>
+<p>The parallel form, <span class="math inline">\(\mathbf{O}=\mathrm{tril}(\Phi_Q\Phi_K^\top)\,V\)</span>, is §4’s <code>linear_attn_parallel_causal</code>. It trains well because no position waits for another and autograd flows through one large matrix product. The recurrent form is §4’s <code>linear_attn_recurrent</code>, M2’s <code>FWPLayer</code> loop, and it decodes one token at a time with a fixed-size state.</p>
+<p>They agree because of associativity and distributivity. Computing the scores first, <span class="math inline">\((\Phi_Q\Phi_K^\top)V\)</span>, and accumulating the state first, <span class="math inline">\(\sum_{j\le t}\mathbf{v}_j\phi(\mathbf{k}_j)^\top\)</span>, sum the same products in a different order. The two forms enforce the causal mask <span class="math inline">\(j\le t\)</span> in two ways that agree: <code>tril</code> zeroes the future scores in the parallel form, and the recurrence has seen only tokens up to <span class="math inline">\(t\)</span> when it emits <span class="math inline">\(\mathbf{o}_t\)</span>. §4’s cell checked the result: <code>allclose</code> returned <code>True</code>.</p>
+<p>The recurrence is linear in the state, and its state Jacobian is the identity, <span class="math inline">\(\partial\mathbf{S}_t/\partial\mathbf{S}_{t-1}=I\)</span>. That is what lets the unrolled loop regroup into one parallel matrix product, and gradients through the state neither vanish nor explode. A nonlinear RNN has neither property: its Jacobian product grows or decays over time.</p>
+<p>Katharopoulos et al.&nbsp;described this duality for one architecture. Dao &amp; Gu <span class="citation" data-cites="dao2024transformers"><a href="#ref-dao2024transformers" role="doc-biblioref">[5]</a></span> made it the organizing principle of their <strong>structured state space duality</strong> (SSD), which connects state-space models and attention variants through decompositions of structured semiseparable matrices. The equivalence between the recurrent form and the masked matrix product then holds for a whole class of models, and they designed Mamba-2’s core layer around it. The same weights compute the same function whether the model trains in parallel like a Transformer or runs at inference as an RNN with <span class="math inline">\(O(1)\)</span> memory.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="the-feature-map-phi-what-it-buys-and-what-it-costs" class="level2">
-<h2 data-anchor-id="the-feature-map-phi-what-it-buys-and-what-it-costs">6. The feature map <span class="math inline">\(\phi\)</span> — what it buys and what it costs</h2>
-<p>Two jobs for <span class="math inline">\(\phi\)</span>, both already visible in M1/M2:</p>
+<section id="the-feature-map-sets-capacity-and-the-fixed-state-loses-exact-recall" class="level2">
+<h2 data-anchor-id="the-feature-map-sets-capacity-and-the-fixed-state-loses-exact-recall">6. The feature map sets capacity, and the fixed state loses exact recall</h2>
+<p>The feature map <span class="math inline">\(\phi\)</span> has two jobs.</p>
 <ol type="1">
-<li><strong>Non-negativity for the normalizer.</strong> The denominator <span class="math inline">\(\mathbf{z}_t^\top\phi(\mathbf{q}_t)\)</span> must stay positive to act like a softmax-style average; <span class="math inline">\(\phi=\mathrm{elu}+1&gt;0\)</span> guarantees it. This is Katharopoulos et al.’s choice (§3.2.1): they take <code>elu</code> over <code>relu</code> precisely so the gradient does not die for negative inputs. (Many modern variants drop the denominator entirely and instead normalize <span class="math inline">\(\mathbf{k},\mathbf{q}\)</span>, exactly what M2’s <code>FWPLayer</code> did with <code>F.normalize</code>.)</li>
-<li><strong>Capacity.</strong> From M2’s capacity law, the memory resolves about as many associations as the <strong>key dimension</strong>, really the <em>effective rank</em> of the key set. Mapping keys through <span class="math inline">\(\phi:\mathbb{R}^d\!\to\!\mathbb{R}^p\)</span> with <span class="math inline">\(p&gt;d\)</span> raises that dimension and spreads correlated keys apart, buying capacity back. <strong>DPFP</strong> (deterministic parameter-free projection) is one such map: FWP’s own contribution (<a href="https://arxiv.org/abs/2102.11174">Schlag et al., 2021</a>, §5.4), combinatorial ReLU features that widen the key space without adding a single learned parameter, proposed there against the capacity problem that Katharopoulos’s <span class="math inline">\(\mathrm{elu}+1\)</span> leaves open.</li>
+<li><strong>Non-negativity for the normalizer.</strong> The denominator <span class="math inline">\(\mathbf{z}_t^\top\phi(\mathbf{q}_t)\)</span> must stay positive for the output to be a weighted average, as softmax’s is, and <span class="math inline">\(\phi=\mathrm{elu}+1&gt;0\)</span> guarantees it. This is the choice of Katharopoulos et al.&nbsp;(§3.2.1), who prefer <code>elu</code> to <code>relu</code> so that the gradient is not zero for negative inputs. Many later variants drop the denominator and normalize <span class="math inline">\(\mathbf{k}\)</span> and <span class="math inline">\(\mathbf{q}\)</span> instead, as M2’s <code>FWPLayer</code> did with <code>F.normalize</code>.</li>
+<li><strong>Capacity.</strong> Under M2’s capacity law, the memory separates about as many associations as the key dimension, or more precisely the effective rank of the key set. A map <span class="math inline">\(\phi:\mathbb{R}^d\!\to\!\mathbb{R}^p\)</span> with <span class="math inline">\(p&gt;d\)</span> raises that dimension and can spread correlated keys apart, which buys capacity back. <span class="math inline">\(\mathrm{elu}+1\)</span> keeps <span class="math inline">\(p=d\)</span> and leaves capacity unchanged (FWP §5.2). <strong>DPFP</strong> (deterministic parameter-free projection), FWP’s own contribution <span class="citation" data-cites="schlag2021linear"><a href="#ref-schlag2021linear" role="doc-biblioref">[2]</a></span> §5.4, is a map with <span class="math inline">\(p&gt;d\)</span>: products of ReLU features that widen the key space with no learned parameters, proposed against the capacity limit that <span class="math inline">\(\mathrm{elu}+1\)</span> leaves in place.</li>
 </ol>
-<p>The cost is the catch: linear attention’s fixed <span class="math inline">\(p\times m\)</span> state is <strong>lossy</strong> where softmax is exact. Superposing many outer products in one matrix causes interference, so exact copy/recall degrades, the same crosstalk wall from M1, now as the defining limitation of the whole family. The cell shows the gap: point the last query straight at one stored key and compare what softmax (§1) vs linear attention (§4) retrieve.</p>
-<div id="a4a1b874" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-06-25T07:33:16.367510Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-06-25T07:33:16.367424Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-06-25T07:33:16.371678Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-06-25T07:33:16.371201Z&quot;}}" data-execution_count="6">
+<p>The cost is that linear attention’s fixed <span class="math inline">\(m\times p\)</span> state is lossy where softmax is exact. Many outer products superposed in one matrix interfere, so exact copying and recall degrade. It is M1’s crosstalk again, now the defining limitation of the family. The cell measures the gap: the last query points at one stored key, and we compare what softmax (§1) and linear attention (§4) retrieve.</p>
+<div id="a4a1b874" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:07:08.987011Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:07:08.986945Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:07:08.990518Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:07:08.990229Z&quot;}}" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A copy/recall probe: token 5 carries a distinctive key; the last query asks for its value.</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">1</span>)</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>Nq, dd <span class="op">=</span> <span class="dv">40</span>, <span class="dv">16</span></span>
@@ -816,7 +854,8 @@ softmax isolates the target far more sharply; linear attention superposes -&gt; 
 That loss is the price of O(1) memory, and what M4's delta rule attacks.</code></pre>
 </div>
 </div>
-<div id="99331e08" class="cell" data-execution_count="12">
+<p>With dimension 16 and 40 tokens, the targeted query retrieves value 5 with relative error 0.139 under softmax and 0.957 under linear attention. The next cell repeats the probe with dimension 64.</p>
+<div id="99331e08" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:07:08.991461Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:07:08.991409Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:07:08.994647Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:07:08.994378Z&quot;}}" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># A copy/recall probe with larger dimension: token 5 carries a distinctive key; the last query asks for its value.</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">1</span>)</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>Nq, dd <span class="op">=</span> <span class="dv">40</span>, <span class="dv">64</span></span>
@@ -840,8 +879,9 @@ softmax isolates the target far more sharply; linear attention superposes -&gt; 
 That loss is the price of O(1) memory, and what M4's delta rule attacks.</code></pre>
 </div>
 </div>
+<p>At dimension 64 the softmax error falls to 0.000, and the linear-attention error rises slightly, to 0.981. The larger dimension does not help linear attention in this probe. <span class="math inline">\(\mathrm{elu}+1\)</span> makes every feature positive, so no two feature-mapped keys are orthogonal, and the normalized read stays close to an average over all 40 values. A feature map built for orthogonality, such as DPFP, or the delta rule of M4 is needed to recover recall.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -850,42 +890,63 @@ That loss is the price of O(1) memory, and what M4's delta rule attacks.</code><
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><strong>The cost: lossy superposition.</strong> Softmax keeps <em>every</em> token and can isolate any one of them, so recall is exact, but it pays <span class="math inline">\(O(N^2)\)</span> and an unbounded KV cache. Linear attention throws all of that away into <strong>one fixed <span class="math inline">\(p\times m\)</span> matrix</strong> <span class="math inline">\(\mathbf{S}_t=\sum_{j\le t}\mathbf{v}_j\phi(\mathbf{k}_j)^\top\)</span>. Every association is <em>superposed</em> in the same matrix, so once you store more than about <span class="math inline">\(p\)</span> near-orthogonal keys (really the <strong>effective rank</strong> of the key set, M2’s capacity law), new writes interfere with old ones and a query returns a contaminated blend instead of the value you wanted. The probe above is exactly this trade: softmax recall error <span class="math inline">\(0.139\)</span> (and <span class="math inline">\(\to 0.000\)</span> at <span class="math inline">\(\texttt{dd=64}\)</span>) vs linear <span class="math inline">\(0.957\)</span>. So the price of <span class="math inline">\(O(1)\)</span> memory and <span class="math inline">\(O(N)\)</span> time is <strong>exact recall</strong>: you can no longer pull out a single stored token cleanly. (M4’s delta rule softens this by <em>editing</em> instead of piling on, but the fixed-size lossiness is inherent to the family.)</p>
-<p><strong>What <span class="math inline">\(\phi\)</span> buys (the two jobs above):</strong></p>
-<ol type="1">
-<li><strong>Non-negativity for the normalizer.</strong> The denominator <span class="math inline">\(\mathbf{z}_t^\top\phi(\mathbf{q}_t)\)</span> must stay positive for <span class="math inline">\(\mathbf{o}_t\)</span> to behave like a weighted <em>average</em>; <span class="math inline">\(\phi=\mathrm{elu}+1&gt;0\)</span> guarantees it. (Many modern variants drop the denominator entirely and instead <span class="math inline">\(L_2\)</span>-normalize <span class="math inline">\(\mathbf{k},\mathbf{q}\)</span>, exactly what M2’s <code>FWPLayer</code> did with <code>F.normalize</code>.)</li>
-<li><strong>Capacity / effective rank.</strong> Mapping keys through <span class="math inline">\(\phi:\mathbb{R}^d\to\mathbb{R}^p\)</span> with <span class="math inline">\(p&gt;d\)</span> (e.g.&nbsp;DPFP’s combinatorial ReLU features) raises the nominal key dimension <strong>and</strong> spreads correlated keys into more orthogonal directions, recovering effective rank, so more associations fit before they interfere (M2’s capacity law).</li>
-</ol>
-<p>Neither job removes the lossiness; they push the wall further out. The exactness gap between softmax and <em>any</em> finite <span class="math inline">\(\phi\)</span> is the same point as Q1: a finite feature map is a finite-rank approximation of the infinite-dimensional <span class="math inline">\(\exp\)</span> kernel.</p>
+<p>Linearizing costs exact recall. Softmax keeps every token and can isolate any one of them, and it pays <span class="math inline">\(O(N^2)\)</span> compute and an unbounded KV cache for that. Linear attention folds the history into one fixed <span class="math inline">\(m\times p\)</span> matrix, <span class="math inline">\(\mathbf{S}_t=\sum_{j\le t}\mathbf{v}_j\phi(\mathbf{k}_j)^\top\)</span>, where every association is superposed. Once the number of stored keys passes about <span class="math inline">\(p\)</span>, or more precisely the effective rank of the key set (M2’s capacity law), new writes interfere with old ones, and a query returns a blend in place of the value it asked for. The probe in §6 measures that trade: softmax recall error 0.139 at dimension 16 and 0.000 at dimension 64, against 0.957 and 0.981 for linear attention. M4’s delta rule reduces the loss by editing stored pairs instead of adding to them, but a fixed-size state stays lossy.</p>
+<p>The two jobs of <span class="math inline">\(\phi\)</span> from §6 buy back part of it. Non-negativity keeps the output a weighted average. A wider map (<span class="math inline">\(p&gt;d\)</span>, such as DPFP) raises the nominal key dimension and spreads correlated keys into more orthogonal directions, so more associations fit before they interfere.</p>
+<p>Neither job removes the loss; both push the limit further out. The gap between softmax and any finite <span class="math inline">\(\phi\)</span> is the point of the first callout: a finite feature map is a finite-rank approximation of the infinite-dimensional <span class="math inline">\(\exp\)</span> kernel.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="code-walkthrough-linear-attention-in-real-code" class="level2">
-<h2 data-anchor-id="code-walkthrough-linear-attention-in-real-code">Code walkthrough — linear attention in real code</h2>
-<p>The recurrence we wrote by hand is the whole of a production linear-attention layer. From <a href="https://github.com/idiap/fast-transformers/blob/master/fast_transformers/attention/linear_attention.py"><code>linear_attention.py</code></a> in <a href="https://github.com/idiap/fast-transformers">idiap/fast-transformers</a>, the Linear Transformers paper’s own library, non-causal:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>Q, K <span class="op">=</span> feature_map(Q), feature_map(K)          <span class="co"># phi = elu(x)+1</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>KV <span class="op">=</span> torch.einsum(<span class="st">"nshd,nshm-&gt;nhmd"</span>, K, V)     <span class="co"># S = sum_j phi(k_j) v_j^T   (the fast weights)</span></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>Z  <span class="op">=</span> <span class="dv">1</span> <span class="op">/</span> torch.einsum(<span class="st">"nlhd,nhd-&gt;nlh"</span>, Q, K.<span class="bu">sum</span>(dim<span class="op">=</span><span class="dv">1</span>))   <span class="co"># normalizer 1 / (phi(q)·z)</span></span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>V_out <span class="op">=</span> torch.einsum(<span class="st">"nlhd,nhmd,nlh-&gt;nlhm"</span>, Q, KV, Z)     <span class="co"># o = S phi(q) / (...)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><a href="https://github.com/idiap/fast-transformers/blob/master/fast_transformers/attention/causal_linear_attention.py"><code>causal_linear_attention.py</code></a> swaps the one-shot <code>KV</code> for the <strong>running</strong> <span class="math inline">\(\mathbf{S}_t\)</span> we built in §4 (a custom CUDA scan), giving the <span class="math inline">\(O(N)\)</span> inference path.</p>
+<section id="code-walkthrough-a-production-linear-attention-layer-is-this-recurrence" class="level2">
+<h2 data-anchor-id="code-walkthrough-a-production-linear-attention-layer-is-this-recurrence">Code walkthrough: a production linear-attention layer is this recurrence</h2>
+<p>The recurrence we wrote by hand is the core of a production linear-attention layer. The Linear Transformers paper’s own library, <a href="https://github.com/idiap/fast-transformers">idiap/fast-transformers</a>, computes non-causal linear attention in <a href="https://github.com/idiap/fast-transformers/blob/2ad36b97e64cb93862937bd21fcc9568d989561f/fast_transformers/attention/linear_attention.py#L58-L78"><code>linear_attention.py</code></a>. In simplified form (masking and the feature-map calls condensed, comments ours):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>Q, K <span class="op">=</span> feature_map(Q), feature_map(K)                       <span class="co"># phi = elu(x)+1 by default</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>KV <span class="op">=</span> torch.einsum(<span class="st">"nshd,nshm-&gt;nhmd"</span>, K, V)                  <span class="co"># sum_j phi(k_j) v_j^T: the fast weights</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>Z  <span class="op">=</span> <span class="dv">1</span> <span class="op">/</span> (torch.einsum(<span class="st">"nlhd,nhd-&gt;nlh"</span>, Q, K.<span class="bu">sum</span>(dim<span class="op">=</span><span class="dv">1</span>)) <span class="op">+</span> eps)   <span class="co"># normalizer 1 / (phi(q) . z)</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>V_out <span class="op">=</span> torch.einsum(<span class="st">"nlhd,nhmd,nlh-&gt;nlhm"</span>, Q, KV, Z)       <span class="co"># o = S phi(q) / (phi(q) . z)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The causal version, <a href="https://github.com/idiap/fast-transformers/blob/2ad36b97e64cb93862937bd21fcc9568d989561f/fast_transformers/attention/causal_linear_attention.py#L85-L104"><code>causal_linear_attention.py</code></a>, replaces the one-shot <code>KV</code> with the running <span class="math inline">\(\mathbf{S}_t\)</span> from §4. It computes it with <code>causal_dot_product</code>, a compiled kernel with a C++ version for CPU and a CUDA version for GPU, and uses a cumulative sum of the keys for the normalizer.</p>
+<details>
+<summary>
+Two more repositories that run the same loop
+</summary>
 <ul>
-<li><a href="https://github.com/obekt/HOPE-nested-learning/blob/main/train_hope.py"><code>train_hope.py</code></a> → <code>SelfModifyingLayer</code> is the same loop in M2’s notation: <code>memory = a_t * memory + update</code>; <code>update</code> is the outer product <span class="math inline">\(\mathbf{v}_t\phi(\mathbf{k}_t)^\top\)</span>.</li>
-<li><a href="https://github.com/ischlag/fast-weight-transformers/blob/main/synthetic/linearAttention.py"><code>linearAttention.py</code></a> (the FWP paper’s own code) is this exact recurrence, written from the fast-weights side; the clearest single file showing “linear attention” and “fast weights” are one loop.</li>
+<li>The FWP paper’s own code, <a href="https://github.com/ischlag/fast-weight-transformers/blob/ebe13ea2e6409da91d12d22175f4f6efe8bf2f0a/synthetic/linearAttention.py#L238-L243"><code>linearAttention.py</code></a>, writes this recurrence from the fast-weights side. Its <code>sum</code> update rule adds the outer product of every value and key, the write of this module, and its <code>ours</code> rule is the delta rule of M4. The <code>attention_type</code> option switches <span class="math inline">\(\phi\)</span> between <span class="math inline">\(\mathrm{elu}+1\)</span>, DPFP, and other maps.</li>
+<li><code>SelfModifyingLayer</code> in <a href="https://github.com/obekt/HOPE-nested-learning/blob/599244e65fedf26f4db9844beb631c3dbca41188/train_hope.py#L189-L214"><code>train_hope.py</code></a> runs the same per-token loop in M2’s notation: it scales <code>memory</code> by the gate <code>a_t</code> and adds <code>update</code>. That <code>update</code> is the delta-rule write <span class="math inline">\(\beta\,\mathbf{k}_t^\top(\mathbf{v}_t-\mathbf{k}_t\mathcal{M})\)</span> with unit-norm keys and no <span class="math inline">\(\phi\)</span>. With the prediction term removed and <span class="math inline">\(\alpha=\beta=1\)</span>, it reduces to this module’s write.</li>
 </ul>
+</details>
 </section>
 <section id="exit-check" class="level2">
 <h2 data-anchor-id="exit-check">Exit check</h2>
-<p>Ready for M4 when you can:</p>
+<p>You are ready for M4 when you can:</p>
 <ol type="1">
-<li>Rebuild softmax attention from query/key/value, and say why softmax forbids the collapse but <span class="math inline">\(\phi(\mathbf{q})^\top\phi(\mathbf{k})\)</span> allows it, and what object the collapse produces.</li>
+<li>Rebuild softmax attention from queries, keys, and values; say why softmax blocks the collapse and <span class="math inline">\(\phi(\mathbf{q})^\top\phi(\mathbf{k})\)</span> allows it; and name the object the collapse produces.</li>
 <li>Write the boxed recurrence <span class="math inline">\(\mathbf{S}_t=\mathbf{S}_{t-1}+\mathbf{v}_t\phi(\mathbf{k}_t)^\top\)</span> from memory and point to where it is M2’s fast-weight write.</li>
-<li>Explain the parallel ↔︎ recurrent duality: which form trains, which infers, and why both give the same function.</li>
-<li>State the cost of going linear (lossy superposition / recall) and name the two things <span class="math inline">\(\phi\)</span> buys.</li>
+<li>Explain the duality of the parallel and recurrent forms: which one trains, which one infers, and why both compute the same function.</li>
+<li>State the cost of going linear (lossy recall from superposition) and name the two things <span class="math inline">\(\phi\)</span> buys.</li>
 </ol>
-<p><strong>Next → <a href="../../../materials/continual-learning/foundations/m4-delta-rule.html">M4, the delta rule / DeltaNet</a>.</strong> Linear attention only ever <em>adds</em> to <span class="math inline">\(\mathbf{S}\)</span>, and §6’s lossy recall is the symptom. M4 replaces the additive write with an <strong>error-correcting</strong> one: before writing, read what’s already stored for this key and write only the <em>difference</em>. That single change turns the pile-on memory into one that can <em>edit</em> associations — the first real fix to the crosstalk wall we’ve now hit three times.</p>
+<p><strong>Next → <a href="../../../materials/continual-learning/foundations/m4-delta-rule.html">M4, the delta rule / DeltaNet</a>.</strong> Linear attention only ever adds to <span class="math inline">\(\mathbf{S}\)</span>, and §6’s lossy recall is the symptom. M4 replaces the additive write with an error-correcting one: before writing, it reads what the memory already stores for the key and writes only the difference. That change lets the memory edit associations instead of piling new ones on top, and it is the first repair of the crosstalk that M1, M2, and M3 each ran into.</p>
+</section>
+<section id="references" class="level2">
+<h2 data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-vaswani2017attention" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">A. Vaswani <em>et al.</em>, <span>“Attention is all you need,”</span> <em>arXiv preprint arXiv:1706.03762</em>, 2017, Available: <a href="https://arxiv.org/abs/1706.03762">https://arxiv.org/abs/1706.03762</a></div>
+</div>
+<div id="ref-schlag2021linear" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">I. Schlag, K. Irie, and J. Schmidhuber, <span>“Linear transformers are secretly fast weight programmers,”</span> <em>arXiv preprint arXiv:2102.11174</em>, 2021, Available: <a href="https://arxiv.org/abs/2102.11174">https://arxiv.org/abs/2102.11174</a></div>
+</div>
+<div id="ref-katharopoulos2020transformers" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">A. Katharopoulos, A. Vyas, N. Pappas, and F. Fleuret, <span>“Transformers are <span>RNNs</span>: Fast autoregressive transformers with linear attention,”</span> in <em>International conference on machine learning (ICML)</em>, 2020. Available: <a href="https://arxiv.org/abs/2006.16236">https://arxiv.org/abs/2006.16236</a></div>
+</div>
+<div id="ref-tsai2019transformer" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">Y.-H. H. Tsai, S. Bai, M. Yamada, L.-P. Morency, and R. Salakhutdinov, <span>“Transformer dissection: A unified understanding of transformer’s attention via the lens of kernel,”</span> in <em>Conference on empirical methods in natural language processing (EMNLP)</em>, 2019. Available: <a href="https://arxiv.org/abs/1908.11775">https://arxiv.org/abs/1908.11775</a></div>
+</div>
+<div id="ref-dao2024transformers" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">T. Dao and A. Gu, <span>“Transformers are <span>SSMs</span>: Generalized models and efficient algorithms through structured state space duality,”</span> in <em>International conference on machine learning (ICML)</em>, 2024. Available: <a href="https://arxiv.org/abs/2405.21060">https://arxiv.org/abs/2405.21060</a></div>
+</div>
+</div>
 
 
 </section>
@@ -1311,6 +1372,7 @@ That loss is the price of O(1) memory, and what M4's delta rule attacks.</code><
     </div>
   </div>
 </footer>
+<style>main.content div#refs .csl-entry a { overflow-wrap: anywhere; }</style>
 
 
 

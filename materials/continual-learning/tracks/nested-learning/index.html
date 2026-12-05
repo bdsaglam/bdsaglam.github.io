@@ -20,7 +20,27 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -37,9 +57,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../../site_libs/bootstrap/bootstrap-dark-fbb88e3de3605961310366f10073c04b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -127,7 +147,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -335,16 +355,20 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Contents</h2>
    
   <ul>
   <li><a href="#the-dial-setting" id="toc-the-dial-setting" class="nav-link active" data-scroll-target="#the-dial-setting">The dial setting</a></li>
   <li><a href="#the-modules" id="toc-the-modules" class="nav-link" data-scroll-target="#the-modules">The modules</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -374,17 +398,36 @@ window.Quarto = {
 <h2 data-anchor-id="the-dial-setting">The dial setting</h2>
 <p><a href="../../../../materials/continual-learning/foundations/m7-three-dials.html">M7</a> §3 puts every foundations module on one recurrence,</p>
 <p><span class="math display">\[\mathbf{S}_t=\alpha_t\,\mathbf{S}_{t-1}+\beta_t\,(\text{write}_t)\,\phi(\mathbf{k}_t)^\top,\]</span></p>
-<p>and asks each track to say which of the three dials it turns, from what to what. This track turns <strong>all three</strong> — and the write dial so far that the recurrence stops being a formula:</p>
+<p>and asks each track to say which of the three dials it turns, and from what to what. This track turns <strong>all three</strong>, and it turns the write dial so far that the recurrence stops being a formula:</p>
 <ul>
-<li><strong>Write rule:</strong> from <span class="math inline">\(\mathbf{v}_t-\mathbf{S}_{t-1}\phi(\mathbf{k}_t)\)</span>, a closed-form correction, to <em>whatever an optimizer produces</em>. The memory stops being the matrix <span class="math inline">\(\mathbf{S}\)</span> and becomes a <strong>model</strong> <span class="math inline">\(f_W\)</span> (an MLP, not just a map), and the write becomes gradient descent on <span class="math inline">\(\lVert f_W(\mathbf{k}_t)-\mathbf{v}_t\rVert^2\)</span> run <strong>inside the forward pass</strong>. This is M7 §5’s <em>optimizer-shaped</em> row, and the frame’s own warning applies: once <span class="math inline">\(\text{write}_t\)</span> is “run an optimizer,” the content of the design moves into the optimizer dial.</li>
-<li><strong>Optimizer:</strong> from one plain step at a learned rate to <strong>momentum</strong>, then to momentum passed through a Newton–Schulz orthogonalization. <a href="../../../../materials/continual-learning/foundations/m6-optimizers-as-memory.html">M6</a> turned this dial in the <em>training script</em>; here the same dial is turned <strong>inside the architecture</strong>.</li>
-<li><strong>Gate:</strong> from <span class="math inline">\(1\)</span> to input-dependent <span class="math inline">\((1-\alpha_t)\)</span>. Every sequence memory in M7 §3’s table reads <span class="math inline">\(1\)</span> here — <em>“nothing in the foundations ever forgets on purpose.”</em> M6’s row is the exception that fixes the rule: it does decay, but on its <em>momentum buffer</em>, not on a token store. Titans is where the dial turns on the sequence memory itself.</li>
+<li><strong>Write rule:</strong> from <span class="math inline">\(\mathbf{v}_t-\mathbf{S}_{t-1}\phi(\mathbf{k}_t)\)</span>, a closed-form correction, to whatever an optimizer produces. The memory stops being the matrix <span class="math inline">\(\mathbf{S}\)</span> and becomes a <strong>model</strong> <span class="math inline">\(f_W\)</span>, such as an MLP, and the write becomes gradient descent on <span class="math inline">\(\lVert f_W(\mathbf{k}_t)-\mathbf{v}_t\rVert^2\)</span>, run <strong>inside the forward pass</strong>. This is the <em>optimizer-shaped</em> row of M7 §5, and M7’s warning about that row applies: once <span class="math inline">\(\text{write}_t\)</span> is “run an optimizer”, the content of the design moves into the optimizer dial.</li>
+<li><strong>Optimizer:</strong> from one plain step at a learned rate to <strong>momentum</strong>, then to momentum passed through a Newton–Schulz orthogonalization. <a href="../../../../materials/continual-learning/foundations/m6-optimizers-as-memory.html">M6</a> turned this dial in the <em>training script</em>; this track turns the same dial <strong>inside the architecture</strong>.</li>
+<li><strong>Gate:</strong> from <span class="math inline">\(1\)</span> to an input-dependent <span class="math inline">\((1-\alpha_t)\)</span>. Every sequence memory in M7 §3’s table has <span class="math inline">\(1\)</span> here, because “<em>nothing in the foundations ever forgets on purpose.</em>” M6’s row does decay, but what it decays is a momentum buffer, which stores gradients rather than tokens. Titans <span class="citation" data-cites="behrouz2024titans"><a href="#ref-behrouz2024titans" role="doc-biblioref">[1]</a></span> is where the gate turns on the sequence memory itself.</li>
 </ul>
-<p>Turning the write dial into a learner makes the memory a nested pair: an inner loop that trains <span class="math inline">\(f_W\)</span> on the sequence, an outer loop that trains everything else. <strong>Nested Learning</strong> is what you get from taking that seriously and refusing to stop at two — order <em>every</em> memory in the stack, weights and buffers and states alike, by how often it updates, and the model becomes a ladder of learners rather than a model plus an optimizer. <a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-hope.html">HOPE</a> is the architecture at the end of that ladder.</p>
-<p>There is a fourth thing to turn, and it is inside the first. Once the write is a gradient step, it is a gradient step <em>on something</em> — and every memory named above descends on the same objective: predict this token’s value from its key. Miras drew that as an axis and varied the loss’s shape along it; <a href="../../../../materials/continual-learning/tracks/nested-learning/nl4-end-to-end-ttt.html">NL-4</a> is where the axis gets read to its end, and the key–value binding turns out to be a dial rather than a fact.</p>
-<p><strong>Prerequisites.</strong> Foundations <a href="../../../../materials/continual-learning/foundations/m1-associative-memory.html">M1</a>–<a href="../../../../materials/continual-learning/foundations/m7-three-dials.html">M7</a>. No other track — tracks are siblings, never a sequence.</p>
-<p><strong>The papers.</strong> The lineage, in the order it was written — each one the repair of the gap the last left open:</p>
+<p>Turning the write dial into a learner makes the memory a nested pair: an inner loop that trains <span class="math inline">\(f_W\)</span> on the sequence, and an outer loop that trains everything else. <strong>Nested Learning</strong> <span class="citation" data-cites="behrouz2025nested"><a href="#ref-behrouz2025nested" role="doc-biblioref">[2]</a></span> takes that pair seriously and does not stop at two. It orders <em>every</em> memory in the stack, weights, buffers, and states alike, by how often it updates, so the model becomes a ladder of learners instead of a model plus an optimizer. <a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-hope.html">HOPE</a> is the architecture at the end of that ladder.</p>
+<p>The write dial has one more setting inside it. Once the write is a gradient step, it is a gradient step on some objective, and every memory named above uses the same one: predict this token’s value from its key. Miras <span class="citation" data-cites="behrouz2025miras"><a href="#ref-behrouz2025miras" role="doc-biblioref">[3]</a></span> made the shape of that loss a design choice. <a href="../../../../materials/continual-learning/tracks/nested-learning/nl4-end-to-end-ttt.html">NL-4</a> follows TTT-E2E <span class="citation" data-cites="tandon2025end"><a href="#ref-tandon2025end" role="doc-biblioref">[4]</a></span>, which drops the key–value objective altogether and trains the memory on the network’s own next-token loss.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled" title="Takeaway">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Turn the write dial until the write is an optimizer, and every memory becomes a learner; order those learners by how often they update, and you get Nested Learning and its architecture, HOPE. The track ends by asking whether the key–value objective all of these learners train on is needed, with a paper that replaces it by the network’s next-token loss.</p>
+</div>
+</div>
+<p><strong>Prerequisites.</strong> Foundations <a href="../../../../materials/continual-learning/foundations/m1-associative-memory.html">M1</a>–<a href="../../../../materials/continual-learning/foundations/m7-three-dials.html">M7</a>. No other track: tracks are siblings, never a sequence.</p>
+<p><strong>The papers.</strong> The lineage, in the order it was written:</p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
 <thead>
 <tr class="header">
 <th></th>
@@ -396,43 +439,43 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <td>Jul 2024</td>
-<td><a href="https://arxiv.org/abs/2407.04620">TTT</a></td>
+<td>TTT <span class="citation" data-cites="sun2024learning"><a href="#ref-sun2024learning" role="doc-biblioref">[5]</a></span></td>
 <td>Sun et al.</td>
-<td>the hidden state becomes a model; the write, a gradient step</td>
+<td>the hidden state becomes a model, and the write a gradient step</td>
 </tr>
 <tr class="even">
 <td>Dec 2024</td>
-<td><a href="https://arxiv.org/abs/2501.00663">Titans</a></td>
+<td>Titans <span class="citation" data-cites="behrouz2024titans"><a href="#ref-behrouz2024titans" role="doc-biblioref">[1]</a></span></td>
 <td>Behrouz, Zhong &amp; Mirrokni</td>
-<td>the write becomes an optimizer — momentum, plus a gate that forgets</td>
+<td>the write becomes an optimizer, with momentum and a gate that forgets</td>
 </tr>
 <tr class="odd">
 <td>Apr 2025</td>
-<td><a href="https://arxiv.org/abs/2504.13173">Miras</a></td>
+<td>Miras <span class="citation" data-cites="behrouz2025miras"><a href="#ref-behrouz2025miras" role="doc-biblioref">[3]</a></span></td>
 <td>Behrouz, Razaviyayn, Zhong &amp; Mirrokni</td>
-<td>the inner <em>objective</em> becomes a dial rather than a default</td>
+<td>the inner <em>objective</em> becomes a design choice instead of a default</td>
 </tr>
 <tr class="even">
 <td>May 2025</td>
-<td><a href="https://arxiv.org/abs/2505.23735">Atlas</a></td>
+<td>Atlas <span class="citation" data-cites="behrouz2025atlas"><a href="#ref-behrouz2025atlas" role="doc-biblioref">[6]</a></span></td>
 <td>Behrouz et al.</td>
 <td>the write widens from one token to a window</td>
 </tr>
 <tr class="odd">
 <td>Dec 2025</td>
-<td><a href="https://arxiv.org/abs/2512.24695">Nested Learning</a></td>
+<td>Nested Learning <span class="citation" data-cites="behrouz2025nested"><a href="#ref-behrouz2025nested" role="doc-biblioref">[2]</a></span></td>
 <td>Behrouz, Razaviyayn, Zhong &amp; Mirrokni</td>
-<td>every memory becomes a level — the destination</td>
+<td>every memory becomes a level</td>
 </tr>
 <tr class="even">
 <td>Dec 2025</td>
-<td><a href="https://arxiv.org/abs/2512.23675">TTT-E2E</a></td>
+<td>TTT-E2E <span class="citation" data-cites="tandon2025end"><a href="#ref-tandon2025end" role="doc-biblioref">[4]</a></span></td>
 <td>Tandon et al.</td>
-<td>the shared objective drops; the inner loop trains on the real next token</td>
+<td>the shared objective is dropped, and the inner loop trains on the real next token</td>
 </tr>
 </tbody>
 </table>
-<p>Behrouz, Zhong and Mirrokni are authors on the four from Titans to Nested Learning: that stretch is one team’s twelve months, not four bolts from the blue. The last row is a different group (TTT’s own, Sun and Dalal and Li among them), which is why <a href="../../../../materials/continual-learning/tracks/nested-learning/nl4-end-to-end-ttt.html">NL-4</a> reads as a family argument rather than an outside attack: the people who built the key–value construction are the ones asking whether it was needed. Dates are arXiv v1. <a href="../../../../materials/continual-learning/tracks/nested-learning/nl1-test-time-learning.html">NL-1</a> walks the first four in exactly this order; NL-4 takes up the last.</p>
+<p>Behrouz, Zhong, and Mirrokni are authors on all four papers from Titans to Nested Learning, so that stretch is one team’s work over twelve months. The last row comes from a different group, TTT’s own: Sun, Dalal, and Li are among its authors. <a href="../../../../materials/continual-learning/tracks/nested-learning/nl4-end-to-end-ttt.html">NL-4</a> therefore reads as the original TTT group re-examining the key–value construction it introduced. Dates are arXiv v1. <a href="../../../../materials/continual-learning/tracks/nested-learning/nl1-test-time-learning.html">NL-1</a> walks the first four in this order, and NL-4 takes up the last.</p>
 </section>
 <section id="the-modules" class="level2">
 <h2 data-anchor-id="the-modules">The modules</h2>
@@ -467,7 +510,30 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p><strong>Asides</strong> — optional, tangible: <a href="../../../../materials/continual-learning/tracks/nested-learning/nl1-aside-self-supervision.html">where the self-supervised error comes from</a> · <a href="../../../../materials/continual-learning/tracks/nested-learning/nl1-aside-image-ttt.html">test-time training you can see</a> · <a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-aside-training-hope.html">training a HOPE block</a> · <a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-aside-continuum-memory.html">a genuine multi-frequency CMS</a></p>
+<p><strong>Asides</strong>, optional and hands-on: <a href="../../../../materials/continual-learning/tracks/nested-learning/nl1-aside-self-supervision.html">where the self-supervised error comes from</a> · <a href="../../../../materials/continual-learning/tracks/nested-learning/nl1-aside-image-ttt.html">test-time training you can see</a> · <a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-aside-training-hope.html">training a HOPE block</a> · <a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-aside-continuum-memory.html">a multi-frequency CMS</a></p>
+</section>
+<section id="references" class="level2">
+<h2 data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-behrouz2024titans" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">A. Behrouz, P. Zhong, and V. Mirrokni, <span>“Titans: Learning to memorize at test time,”</span> <em>arXiv preprint arXiv:2501.00663</em>, 2024, Available: <a href="https://arxiv.org/abs/2501.00663">https://arxiv.org/abs/2501.00663</a></div>
+</div>
+<div id="ref-behrouz2025nested" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">A. Behrouz, M. Razaviyayn, P. Zhong, and V. Mirrokni, <span>“Nested learning: The illusion of deep learning architectures,”</span> <em>arXiv preprint arXiv:2512.24695</em>, 2025, Available: <a href="https://arxiv.org/abs/2512.24695">https://arxiv.org/abs/2512.24695</a></div>
+</div>
+<div id="ref-behrouz2025miras" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">A. Behrouz, M. Razaviyayn, P. Zhong, and V. Mirrokni, <span>“It’s all connected: A journey through test-time memorization, attentional bias, retention, and online optimization,”</span> <em>arXiv preprint arXiv:2504.13173</em>, 2025, Available: <a href="https://arxiv.org/abs/2504.13173">https://arxiv.org/abs/2504.13173</a></div>
+</div>
+<div id="ref-tandon2025end" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">A. Tandon <em>et al.</em>, <span>“End-to-end test-time training for long context,”</span> <em>arXiv preprint arXiv:2512.23675</em>, 2025, Available: <a href="https://arxiv.org/abs/2512.23675">https://arxiv.org/abs/2512.23675</a></div>
+</div>
+<div id="ref-sun2024learning" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">Y. Sun <em>et al.</em>, <span>“Learning to (learn at test time): <span>RNNs</span> with expressive hidden states,”</span> <em>arXiv preprint arXiv:2407.04620</em>, 2024, Available: <a href="https://arxiv.org/abs/2407.04620">https://arxiv.org/abs/2407.04620</a></div>
+</div>
+<div id="ref-behrouz2025atlas" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">A. Behrouz <em>et al.</em>, <span>“<span>ATLAS</span>: Learning to optimally memorize the context at test time,”</span> <em>arXiv preprint arXiv:2505.23735</em>, 2025, Available: <a href="https://arxiv.org/abs/2505.23735">https://arxiv.org/abs/2505.23735</a></div>
+</div>
+</div>
 
 
 </section>
@@ -893,6 +959,7 @@ window.Quarto = {
     </div>
   </div>
 </footer>
+<style>main.content div#refs .csl-entry a { overflow-wrap: anywhere; }</style>
 
 
 

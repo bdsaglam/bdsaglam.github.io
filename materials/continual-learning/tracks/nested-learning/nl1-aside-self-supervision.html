@@ -55,7 +55,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -72,9 +92,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../../site_libs/bootstrap/bootstrap-dark-fbb88e3de3605961310366f10073c04b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -162,7 +182,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -370,21 +390,25 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Contents</h2>
    
   <ul>
-  <li><a href="#the-resolution-in-one-paragraph" id="toc-the-resolution-in-one-paragraph" class="nav-link active" data-scroll-target="#the-resolution-in-one-paragraph">The resolution, in one paragraph</a></li>
-  <li><a href="#the-toy-in-context-associative-recall" id="toc-the-toy-in-context-associative-recall" class="nav-link" data-scroll-target="#the-toy-in-context-associative-recall">The toy: in-context associative recall</a></li>
-  <li><a href="#the-two-losses-in-code" id="toc-the-two-losses-in-code" class="nav-link" data-scroll-target="#the-two-losses-in-code">The two losses, in code</a></li>
+  <li><a href="#two-losses-on-two-timescales-answer-the-question" id="toc-two-losses-on-two-timescales-answer-the-question" class="nav-link active" data-scroll-target="#two-losses-on-two-timescales-answer-the-question">Two losses on two timescales answer the question</a></li>
+  <li><a href="#the-toy-recall-from-a-lookup-table-that-changes-every-episode" id="toc-the-toy-recall-from-a-lookup-table-that-changes-every-episode" class="nav-link" data-scroll-target="#the-toy-recall-from-a-lookup-table-that-changes-every-episode">The toy: recall from a lookup table that changes every episode</a></li>
+  <li><a href="#the-inner-loop-never-sees-the-label" id="toc-the-inner-loop-never-sees-the-label" class="nav-link" data-scroll-target="#the-inner-loop-never-sees-the-label">The inner loop never sees the label</a></li>
   <li><a href="#a.-random-projections-the-inner-loop-runs-but-recall-fails" id="toc-a.-random-projections-the-inner-loop-runs-but-recall-fails" class="nav-link" data-scroll-target="#a.-random-projections-the-inner-loop-runs-but-recall-fails">A. Random projections: the inner loop runs, but recall fails</a></li>
   <li><a href="#b.-the-outer-loop-teaches-it-what-to-store" id="toc-b.-the-outer-loop-teaches-it-what-to-store" class="nav-link" data-scroll-target="#b.-the-outer-loop-teaches-it-what-to-store">B. The outer loop teaches it what to store</a></li>
-  <li><a href="#c.-at-test-time-only-the-label-free-inner-loop-runs" id="toc-c.-at-test-time-only-the-label-free-inner-loop-runs" class="nav-link" data-scroll-target="#c.-at-test-time-only-the-label-free-inner-loop-runs">C. At test time: only the label-free inner loop runs</a></li>
-  <li><a href="#where-does-the-error-come-from" id="toc-where-does-the-error-come-from" class="nav-link" data-scroll-target="#where-does-the-error-come-from">Where does the error come from?</a></li>
+  <li><a href="#c.-at-test-time-only-the-label-free-inner-loop-runs" id="toc-c.-at-test-time-only-the-label-free-inner-loop-runs" class="nav-link" data-scroll-target="#c.-at-test-time-only-the-label-free-inner-loop-runs">C. At test time, only the label-free inner loop runs</a></li>
+  <li><a href="#what-this-shows" id="toc-what-this-shows" class="nav-link" data-scroll-target="#what-this-shows">What this shows</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -415,16 +439,25 @@ window.Quarto = {
 <figcaption>Open In Colab</figcaption>
 </figure>
 </div>
-<p><em>A companion to <a href="../../../../materials/continual-learning/tracks/nested-learning/nl1-test-time-learning.html">NL-1</a>, built to answer one question: test-time learning updates the memory by gradient descent on a “self-supervised” loss, but at test time we have no ground-truth labels. So where does the error signal come from? Optional: read it when NL-1 §1 points here.</em></p>
-<p>The answer has <strong>two levels</strong>, and the whole point is to see them side by side in a tiny, CPU-only toy:</p>
-<ul>
-<li><strong>Inner loss — self-supervised, no labels.</strong> The memory’s update target is <em>manufactured from the input token itself</em>. It runs every forward pass, including test time. No <code>y</code> anywhere.</li>
-<li><strong>Outer loss — supervised, real labels.</strong> Used only during <em>training</em>, to learn the projections that <em>define</em> the inner task, i.e.&nbsp;to teach the label-free inner loop <strong>what is worth memorizing</strong>.</li>
-</ul>
-<section id="the-resolution-in-one-paragraph" class="level2">
-<h2 data-anchor-id="the-resolution-in-one-paragraph">The resolution, in one paragraph</h2>
-<p>In <a href="../../../../materials/continual-learning/tracks/nested-learning/nl1-test-time-learning.html">NL-1</a> §1 the inner loss is <span class="math inline">\(\ell(W;x_t)=\lVert f_W(\mathbf k_t)-\mathbf v_t\rVert^2\)</span> with <span class="math inline">\(\mathbf k_t=\theta_K x_t\)</span> and <span class="math inline">\(\mathbf v_t=\theta_V x_t\)</span> — <strong>both views of the same token</strong>. That makes the “label” <span class="math inline">\(\mathbf v_t\)</span> a projection of the input, not external supervision: the memory is asked to map one view of the token to another, and the error is just <em>how badly it currently does that</em> (Titans’ “surprise”). That needs no ground truth.</p>
-<p>But then <em>why does memorizing <span class="math inline">\(\mathbf k_t\!\to\!\mathbf v_t\)</span> help anything?</em> Because a <strong>separate outer loss</strong>, with real labels, runs at training time and shapes <span class="math inline">\(\theta_K,\theta_V\)</span> so that storing those particular views turns out useful for the real task. Two losses, two timescales:</p>
+<p><em>A companion to <a href="../../../../materials/continual-learning/tracks/nested-learning/nl1-test-time-learning.html">NL-1</a>, built to answer one question: test-time learning updates the memory by gradient descent on a “self-supervised” loss, but at test time there are no ground-truth labels, so where does the error signal come from? Optional: read it when NL-1 §1 points here.</em></p>
+<p>Runs in about ten seconds on a laptop CPU.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled" title="Takeaway">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The inner loss needs no labels because its target is a projection of the input token, and an outer loss with labels, used only in training, decides which projections are worth storing. In the toy below, the same label-free inner loop gives recall error 1.22 with random projections and 0.24 on new episodes once the outer loss has trained them.</p>
+</div>
+</div>
+<section id="two-losses-on-two-timescales-answer-the-question" class="level2">
+<h2 data-anchor-id="two-losses-on-two-timescales-answer-the-question">Two losses on two timescales answer the question</h2>
+<p>In <a href="../../../../materials/continual-learning/tracks/nested-learning/nl1-test-time-learning.html">NL-1</a> §1 the inner loss is <span class="math inline">\(\ell(W;x_t)=\lVert f_W(\mathbf k_t)-\mathbf v_t\rVert^2\)</span> with <span class="math inline">\(\mathbf k_t=\theta_K x_t\)</span> and <span class="math inline">\(\mathbf v_t=\theta_V x_t\)</span>, two views of the same token. The “label” <span class="math inline">\(\mathbf v_t\)</span> is therefore a projection of the input. The memory learns to map one view of the token to the other, and the error measures how badly it does that now, which Titans <span class="citation" data-cites="behrouz2024titans"><a href="#ref-behrouz2024titans" role="doc-biblioref">[1]</a></span> calls “surprise”. Computing it needs no ground truth.</p>
+<p>Why would storing <span class="math inline">\(\mathbf k_t\mapsto\mathbf v_t\)</span> help with anything? Because a separate outer loss, with real labels, runs during training and shapes <span class="math inline">\(\theta_K\)</span> and <span class="math inline">\(\theta_V\)</span> so that storing those particular views helps the real task:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -446,7 +479,7 @@ window.Quarto = {
 </tr>
 <tr class="even">
 <td>supervision</td>
-<td><strong>self-made from <span class="math inline">\(x_t\)</span> — no labels</strong></td>
+<td><strong>made from <span class="math inline">\(x_t\)</span> itself, no labels</strong></td>
 <td><strong>ground-truth labels</strong></td>
 </tr>
 <tr class="odd">
@@ -456,64 +489,71 @@ window.Quarto = {
 </tr>
 <tr class="even">
 <td>when</td>
-<td>every forward pass (incl.&nbsp;test time)</td>
+<td>every forward pass, test time included</td>
 <td>training only</td>
 </tr>
 </tbody>
 </table>
-<p>We’ll build a toy with <em>both</em> and show that the <strong>same</strong> label-free inner loop is useless with random projections and useful after the outer loop has trained them.</p>
+<p>The toy below has both losses. It shows that the same label-free inner loop is useless with random projections and useful after the outer loop has trained them.</p>
 </section>
-<section id="the-toy-in-context-associative-recall" class="level2">
-<h2 data-anchor-id="the-toy-in-context-associative-recall">The toy: in-context associative recall</h2>
-<p>A clean task that needs memory and has an obvious outer label. Each <strong>episode</strong>:</p>
+<section id="the-toy-recall-from-a-lookup-table-that-changes-every-episode" class="level2">
+<h2 data-anchor-id="the-toy-recall-from-a-lookup-table-that-changes-every-episode">The toy: recall from a lookup table that changes every episode</h2>
+<p>The task needs memory and has a clear outer label. Each <strong>episode</strong>:</p>
 <ul>
-<li>has <span class="math inline">\(m\)</span> random key→value pairs <span class="math inline">\((\mathbf k_i,\mathbf v_i)\)</span>, <span class="math inline">\(\mathbf k_i,\mathbf v_i\in\mathbb R^d\)</span> — a <em>fresh, random</em> lookup table, so the model cannot bake it into weights; it must <em>store it in the memory at test time</em>;</li>
-<li>presents each pair as a single <strong>token</strong> <span class="math inline">\(x_i = R\,[\mathbf k_i;\mathbf v_i]\)</span> — key and value concatenated, then scrambled by a fixed unknown rotation <span class="math inline">\(R\)</span>, so the model must <em>learn</em> how to extract the key view and the value view;</li>
-<li>ends with a <strong>query</strong> token <span class="math inline">\(x_q = R\,[\mathbf k_j;\mathbf 0]\)</span> (a key, value-part zeroed). The <strong>outer label</strong> is the matching value <span class="math inline">\(\mathbf v_j\)</span>.</li>
+<li>draws <span class="math inline">\(m\)</span> random pairs <span class="math inline">\((\mathbf k_i,\mathbf v_i)\)</span> with <span class="math inline">\(\mathbf k_i,\mathbf v_i\in\mathbb R^d\)</span>. The lookup table is new in every episode, so the model cannot keep it in its weights and must store it in the memory at test time;</li>
+<li>presents each pair as one <strong>token</strong> <span class="math inline">\(x_i = R\,[\mathbf k_i;\mathbf v_i]\)</span>: key and value concatenated, then mixed by a fixed orthogonal matrix <span class="math inline">\(R\)</span> that the model does not know, so the model must learn how to extract the key view and the value view;</li>
+<li>ends with a <strong>query</strong> token <span class="math inline">\(x_q = R\,[\mathbf k_j;\mathbf 0]\)</span>, a key with the value part set to zero. The <strong>outer label</strong> is the matching value <span class="math inline">\(\mathbf v_j\)</span>.</li>
 </ul>
-<p>The memory reads the pair-tokens (inner loop, no labels), then we query it; the outer loss checks the recall against <span class="math inline">\(\mathbf v_j\)</span>.</p>
-<div id="7ac69bec" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-06-26T07:15:07.551483Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-06-26T07:15:07.551417Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-06-26T07:15:08.216726Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-06-26T07:15:08.216307Z&quot;}}">
+<p>The memory reads the pair tokens in the inner loop, without labels. Then the query reads the memory, and the outer loss compares the recall with <span class="math inline">\(\mathbf v_j\)</span>. The code uses <span class="math inline">\(d=6\)</span> and <span class="math inline">\(m=2\)</span> pairs per episode, well under the memory’s capacity of about <span class="math inline">\(d\)</span>.</p>
+<div id="7ac69bec" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:08:33.762699Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:08:33.762620Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:08:34.318323Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:08:34.318026Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn.functional <span class="im">as</span> F</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">0</span>)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>d, m <span class="op">=</span> <span class="dv">6</span>, <span class="dv">2</span>  <span class="co"># value/key dim; pairs per episode (well under capacity d)</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> d  <span class="co"># token dim = [key ; value]</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>Rmix, _ <span class="op">=</span> torch.linalg.qr(torch.randn(n, n))  <span class="co"># fixed "world" scrambling of (key, value)</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Course figure style: Okabe-Ito colors, transparent background (the page supplies the panel).</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>plt.rcParams.update({</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.prop_cycle"</span>: plt.cycler(color<span class="op">=</span>[<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>, <span class="st">"#009E73"</span>, <span class="st">"#7B3294"</span>, <span class="st">"#56B4E9"</span>, <span class="st">"#E69F00"</span>]),</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"figure.facecolor"</span>: <span class="st">"none"</span>, <span class="st">"axes.facecolor"</span>: <span class="st">"none"</span>, <span class="st">"savefig.transparent"</span>: <span class="va">True</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.spines.top"</span>: <span class="va">False</span>, <span class="st">"axes.spines.right"</span>: <span class="va">False</span>,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn.functional <span class="im">as</span> F</span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> episode(g):</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    K <span class="op">=</span> F.normalize(torch.randn(m, d, generator<span class="op">=</span>g), dim<span class="op">=</span><span class="dv">1</span>)  <span class="co"># m keys</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    Vv <span class="op">=</span> torch.randn(m, d, generator<span class="op">=</span>g)  <span class="co"># m values (the random lookup table)</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    X <span class="op">=</span> (Rmix <span class="op">@</span> torch.cat([K, Vv], dim<span class="op">=</span><span class="dv">1</span>).t()).t()  <span class="co"># m scrambled pair-tokens (m x n)</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    j <span class="op">=</span> torch.randint(m, (<span class="dv">1</span>,), generator<span class="op">=</span>g).item()  <span class="co"># which key we'll be quizzed on</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    xq <span class="op">=</span> Rmix <span class="op">@</span> torch.cat([K[j], torch.zeros(d)])  <span class="co"># query token: key present, value zeroed</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> X, xq, Vv[j]  <span class="co"># tokens, query, ground-truth answer (outer label)</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>X, xq, y <span class="op">=</span> episode(torch.Generator().manual_seed(<span class="dv">99</span>))</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="st">"episode:"</span>,</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    X.shape[<span class="dv">0</span>],</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    <span class="st">"pair-tokens of dim"</span>,</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    X.shape[<span class="dv">1</span>],</span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="st">"(scrambled [key;value]);  1 query;  1 label y"</span>,</span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(</span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    <span class="st">"a token mixes key &amp; value -&gt; the model must LEARN to extract each view:"</span>,</span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    <span class="bu">tuple</span>(X[<span class="dv">0</span>].shape),</span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">0</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>d, m <span class="op">=</span> <span class="dv">6</span>, <span class="dv">2</span>  <span class="co"># value/key dim; pairs per episode (well under capacity d)</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>n <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> d  <span class="co"># token dim = [key ; value]</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>Rmix, _ <span class="op">=</span> torch.linalg.qr(torch.randn(n, n))  <span class="co"># fixed "world" scrambling of (key, value)</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> episode(g):</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    K <span class="op">=</span> F.normalize(torch.randn(m, d, generator<span class="op">=</span>g), dim<span class="op">=</span><span class="dv">1</span>)  <span class="co"># m keys</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    Vv <span class="op">=</span> torch.randn(m, d, generator<span class="op">=</span>g)  <span class="co"># m values (the random lookup table)</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    X <span class="op">=</span> (Rmix <span class="op">@</span> torch.cat([K, Vv], dim<span class="op">=</span><span class="dv">1</span>).t()).t()  <span class="co"># m scrambled pair-tokens (m x n)</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    j <span class="op">=</span> torch.randint(m, (<span class="dv">1</span>,), generator<span class="op">=</span>g).item()  <span class="co"># which key we'll be quizzed on</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    xq <span class="op">=</span> Rmix <span class="op">@</span> torch.cat([K[j], torch.zeros(d)])  <span class="co"># query token: key present, value zeroed</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> X, xq, Vv[j]  <span class="co"># tokens, query, ground-truth answer (outer label)</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>X, xq, y <span class="op">=</span> episode(torch.Generator().manual_seed(<span class="dv">99</span>))</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    <span class="st">"episode:"</span>,</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    X.shape[<span class="dv">0</span>],</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    <span class="st">"pair-tokens of dim"</span>,</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    X.shape[<span class="dv">1</span>],</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    <span class="st">"(scrambled [key;value]);  1 query;  1 label y"</span>,</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>    <span class="st">"a token mixes key &amp; value -&gt; the model must LEARN to extract each view:"</span>,</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>    <span class="bu">tuple</span>(X[<span class="dv">0</span>].shape),</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>episode: 2 pair-tokens of dim 12 (scrambled [key;value]);  1 query;  1 label y
 a token mixes key &amp; value -&gt; the model must LEARN to extract each view: (12,)</code></pre>
 </div>
 </div>
+<p>Each episode has 2 pair tokens of dimension 12, with key and value mixed together, plus one query and one label.</p>
 </section>
-<section id="the-two-losses-in-code" class="level2">
-<h2 data-anchor-id="the-two-losses-in-code">The two losses, in code</h2>
-<p><code>memory()</code> is the <strong>inner loop</strong>. Read it carefully: it takes the tokens and the projections, and <strong>never sees <code>y</code></strong>. Its update target <code>v</code> is a projection of the token — that is the entire self-supervised signal. The <strong>outer loss</strong> is a separate function that <em>does</em> use <code>y</code>.</p>
-<div id="9366fc1c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-06-26T07:15:08.217889Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-06-26T07:15:08.217791Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-06-26T07:15:08.220502Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-06-26T07:15:08.220146Z&quot;}}">
+<section id="the-inner-loop-never-sees-the-label" class="level2">
+<h2 data-anchor-id="the-inner-loop-never-sees-the-label">The inner loop never sees the label</h2>
+<p><code>memory()</code> is the <strong>inner loop</strong>. It takes the tokens and the projections and never sees <code>y</code>. Its update target <code>v</code> is a projection of the token, and that projection is the self-supervised signal. Each write is one gradient step on <code>inner_loss</code> at step size <span class="math inline">\(\tfrac12\)</span>, which is M4’s delta write. The <strong>outer loss</strong> is a separate function, and it is the only one that uses <code>y</code>.</p>
+<div id="9366fc1c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:08:34.319676Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:08:34.319570Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:08:34.322177Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:08:34.321863Z&quot;}}" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> inner_loss(W, k, v):</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ((W <span class="op">@</span> k <span class="op">-</span> v) <span class="op">**</span> <span class="dv">2</span>).<span class="bu">sum</span>()  <span class="co"># self-supervised: v is a VIEW of the token, not a label</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -550,8 +590,8 @@ a token mixes key &amp; value -&gt; the model must LEARN to extract each view: (
 </section>
 <section id="a.-random-projections-the-inner-loop-runs-but-recall-fails" class="level2">
 <h2 data-anchor-id="a.-random-projections-the-inner-loop-runs-but-recall-fails">A. Random projections: the inner loop runs, but recall fails</h2>
-<p>Before any training, run the exact same label-free inner loop with <em>random</em> <span class="math inline">\(\theta_K,\theta_V\)</span>. The inner losses are perfectly well-defined (no <code>y</code> needed) and the memory does store <em>something</em> — but it’s the wrong something, so recall is no better than noise (relative error <span class="math inline">\(\approx 1\)</span>).</p>
-<div id="caf99f1d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-06-26T07:15:08.221385Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-06-26T07:15:08.221321Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-06-26T07:15:08.251459Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-06-26T07:15:08.251122Z&quot;}}">
+<p>Before any training, run the same label-free inner loop with random <span class="math inline">\(\theta_K\)</span> and <span class="math inline">\(\theta_V\)</span>. The inner losses are well defined without <code>y</code>, and the memory stores something, but it stores the wrong thing.</p>
+<div id="caf99f1d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:08:34.323201Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:08:34.323142Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:08:34.350840Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:08:34.350547Z&quot;}}" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> mean_recall_err(tK, tV, seed, nep<span class="op">=</span><span class="dv">300</span>):</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    g <span class="op">=</span> torch.Generator().manual_seed(seed)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    tot <span class="op">=</span> <span class="fl">0.0</span></span>
@@ -581,11 +621,12 @@ outer recall error on held-out episodes (random projections): 1.22
 =&gt; the self-supervised loop is happily running; it just hasn't been told what's worth storing.</code></pre>
 </div>
 </div>
+<p>The two inner losses, 4.66 and 3.37, were computed without any label. On 300 held-out episodes the recall error is 1.22, worse than the 1.0 that an empty memory scores. The loop runs, but nothing has told it what to store.</p>
 </section>
 <section id="b.-the-outer-loop-teaches-it-what-to-store" class="level2">
 <h2 data-anchor-id="b.-the-outer-loop-teaches-it-what-to-store">B. The outer loop teaches it what to store</h2>
-<p>Now train <strong>only</strong> the projections <span class="math inline">\(\theta_K,\theta_V\)</span> on the <em>outer</em> loss (the labeled recall error), backpropagating <strong>through the inner memory updates</strong> — exactly <a href="../../../../materials/continual-learning/foundations/m5-meta-learning-self-reference.html">M5</a>’s MAML move (gradients flow through the inner steps; here the delta write is differentiable, so a plain <code>.backward()</code> reaches the projections). The fast memory <span class="math inline">\(W\)</span> is still built by the same label-free inner loop; we are only learning <em>what views to feed it</em>.</p>
-<div id="769d7870" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-06-26T07:15:08.252622Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-06-26T07:15:08.252564Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-06-26T07:15:13.969273Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-06-26T07:15:13.968865Z&quot;}}">
+<p>Now train only the projections <span class="math inline">\(\theta_K\)</span> and <span class="math inline">\(\theta_V\)</span> on the outer loss, the labeled recall error, and backpropagate through the inner memory updates. This is <a href="../../../../materials/continual-learning/foundations/m5-meta-learning-self-reference.html">M5</a>’s MAML <span class="citation" data-cites="finn2017model"><a href="#ref-finn2017model" role="doc-biblioref">[2]</a></span> move: the outer gradient flows through the inner steps. The delta write is differentiable, so a plain <code>.backward()</code> reaches the projections. The label-free inner loop still builds the fast memory <span class="math inline">\(W\)</span>; the outer loop only learns which views to feed it. The cell runs 3,000 Adam steps on batches of 8 episodes and measures recall on 60 held-out episodes every 100 steps.</p>
+<div id="769d7870" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:08:34.352004Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:08:34.351945Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:08:39.600516Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:08:39.600112Z&quot;}}" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>tK, tV <span class="op">=</span> fresh_proj(seed<span class="op">=</span><span class="dv">3</span>)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>opt <span class="op">=</span> torch.optim.Adam([tK, tV], lr<span class="op">=</span><span class="fl">1e-2</span>)</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> torch.Generator().manual_seed(<span class="dv">1</span>)</span>
@@ -633,11 +674,15 @@ outer recall error on held-out episodes (random projections): 1.22
 <pre><code>recall error  random 1.20  -&gt;  trained 0.23  (1.0 = noise)</code></pre>
 </div>
 </div>
+<div class="figure-caption">
+<p><strong>Figure 1. Training the projections through the inner loop cuts held-out recall error from 1.2 to about 0.2.</strong> Left: the outer loss (log scale) on one batch of 8 episodes, recorded every 100 steps. It falls from 3.1 at the first step and then moves between 0.01 and 0.45, because each batch is small. Right: mean recall error on 60 held-out episodes, with the untrained projections as the dashed line (1.21). The error falls fastest in the first 400 steps and stays between 0.18 and 0.27 from step 700 on.</p>
+</div>
+<p>The printout gives the ends of the right panel: recall error 1.20 after the first step and 0.23 after the last.</p>
 </section>
 <section id="c.-at-test-time-only-the-label-free-inner-loop-runs" class="level2">
-<h2 data-anchor-id="c.-at-test-time-only-the-label-free-inner-loop-runs">C. At test time: only the label-free inner loop runs</h2>
-<p>On <strong>fresh</strong> episodes the model has never seen, we run just the inner loop (no labels, no outer loss, no gradient on the projections) and recall works. The memory learns each new random lookup table at test time, purely from the tokens.</p>
-<div id="009a2816" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-06-26T07:15:13.970500Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-06-26T07:15:13.970385Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-06-26T07:15:13.995321Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-06-26T07:15:13.994950Z&quot;}}">
+<h2 data-anchor-id="c.-at-test-time-only-the-label-free-inner-loop-runs">C. At test time, only the label-free inner loop runs</h2>
+<p>On new episodes the model has never seen, only the inner loop runs: no labels, no outer loss, and no gradient on the projections. The memory learns each new random lookup table from the tokens alone.</p>
+<div id="009a2816" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:08:39.601612Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:08:39.601505Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:08:39.623382Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:08:39.623056Z&quot;}}" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>tKf, tVf <span class="op">=</span> tK.detach(), tV.detach()</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f"mean test recall error, brand-new episodes (inner loop only, NO labels): "</span></span>
@@ -661,20 +706,29 @@ last episode's inner losses while reading (no y): [2.6, 1.8]
 no label was used to BUILD or QUERY the memory -- the tokens supervised themselves.</code></pre>
 </div>
 </div>
+<p>Mean recall error on new episodes is 0.24, against 1.21 for random projections. Across six single episodes the error ranges from 0.1 to 0.67, so the trained memory recalls some tables much better than others. The last episode’s inner losses, 2.6 and 1.8, were computed without the label, and no label was used to build or query the memory.</p>
 </section>
-<section id="where-does-the-error-come-from" class="level2">
-<h2 data-anchor-id="where-does-the-error-come-from">Where does the error come from?</h2>
-<p><strong>From the data, twice, at two levels:</strong></p>
+<section id="what-this-shows" class="level2">
+<h2 data-anchor-id="what-this-shows">What this shows</h2>
+<p>The error comes from the data twice, at two levels:</p>
 <ol type="1">
-<li><strong>Inner (self-supervised, no labels).</strong> The update target is a <em>view of the input token</em> (<span class="math inline">\(\mathbf v_t=\theta_V x_t\)</span>). The error is the memory’s own reconstruction/recall error on that view, well-defined with zero ground truth. This is what runs at <strong>test time</strong>, and it’s how the memory “learns the sequence on the fly.” (In §A you saw it run even with random projections.)</li>
-<li><strong>Outer (supervised, real labels).</strong> A separate task loss, with ground truth, runs at <strong>training time</strong> and shapes the projections <span class="math inline">\(\theta_K,\theta_V\)</span>: it teaches the label-free inner loop <em>what to extract and store</em>. (In §B that’s what turned a useless inner loop into a working one: recall went from <span class="math inline">\(\approx 1\)</span> to well below it, with the inner mechanism unchanged.)</li>
+<li><strong>Inner level: self-supervised, no labels.</strong> The update target is a view of the input token, <span class="math inline">\(\mathbf v_t=\theta_V x_t\)</span>. The error is the memory’s own recall error on that view, defined without any ground truth. This loss runs at test time, and it is how the memory learns the sequence as it reads it. §A showed it running even with random projections.</li>
+<li><strong>Outer level: supervised, real labels.</strong> A separate task loss with ground truth runs during training and shapes the projections <span class="math inline">\(\theta_K\)</span> and <span class="math inline">\(\theta_V\)</span>: it teaches the label-free inner loop what to extract and store. In §B it turned a useless inner loop into a working one, taking recall error from 1.20 to 0.23 with the inner mechanism unchanged.</li>
 </ol>
-<p>Two earlier modules are exactly these two levels:</p>
-<ul>
-<li>the inner loop is <strong><a href="../../../../materials/continual-learning/tracks/nested-learning/nl1-test-time-learning.html">NL-1</a> §1’s TTT write</strong> — <span class="math inline">\(\mathbf k_t,\mathbf v_t=\theta_K x_t,\theta_V x_t\)</span>, memory updated by a GD step on <span class="math inline">\(\lVert f_W(\mathbf k_t)-\mathbf v_t\rVert^2\)</span>;</li>
-<li>training it by backprop <strong>through</strong> those inner updates is <strong><a href="../../../../materials/continual-learning/foundations/m5-meta-learning-self-reference.html">M5</a>’s MAML</strong> — outer gradients flow through an inner optimization.</li>
-</ul>
-<p>So “test-time learning” never needed labels at test time: the data supervises itself in the inner loop, and the labels did their job earlier, in the outer loop, deciding what that self-supervision should target. <em>(A second, even more intuitive flavor of the same idea: in next-token prediction the future of the stream is the label for its past — the sequence supervises itself one step late. Same principle, different view.)</em></p>
+<p>Two earlier modules are these two levels. The inner loop is <a href="../../../../materials/continual-learning/tracks/nested-learning/nl1-test-time-learning.html">NL-1</a> §1’s TTT write: <span class="math inline">\(\mathbf k_t=\theta_K x_t\)</span>, <span class="math inline">\(\mathbf v_t=\theta_V x_t\)</span>, and a gradient step on <span class="math inline">\(\lVert f_W(\mathbf k_t)-\mathbf v_t\rVert^2\)</span>. Training it by backpropagation through those inner updates is <a href="../../../../materials/continual-learning/foundations/m5-meta-learning-self-reference.html">M5</a>’s MAML, where the outer gradient flows through an inner optimization.</p>
+<p>Test-time learning never needed labels at test time. The data supervise themselves in the inner loop, and the labels did their work earlier, in the outer loop, by deciding what that self-supervision targets. Next-token prediction is another case of the same principle: the next token of the stream is the label for the tokens before it.</p>
+<p><strong>Honest scope.</strong> The toy uses a linear memory, one delta write per token, <span class="math inline">\(d=6\)</span>, and two pairs per episode, far below capacity, and the fixed mixing matrix <span class="math inline">\(R\)</span> is one that linear projections can undo exactly. It shows where the two error signals come from and that the outer loop decides what the inner loop stores. It does not show how well the scheme works with deep memories, long sequences, or language data, which is what TTT and Titans test at scale.</p>
+</section>
+<section id="references" class="level2">
+<h2 data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-behrouz2024titans" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">A. Behrouz, P. Zhong, and V. Mirrokni, <span>“Titans: Learning to memorize at test time,”</span> <em>arXiv preprint arXiv:2501.00663</em>, 2024, Available: <a href="https://arxiv.org/abs/2501.00663">https://arxiv.org/abs/2501.00663</a></div>
+</div>
+<div id="ref-finn2017model" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">C. Finn, P. Abbeel, and S. Levine, <span>“Model-agnostic meta-learning for fast adaptation of deep networks,”</span> in <em>International conference on machine learning (ICML)</em>, 2017. Available: <a href="https://arxiv.org/abs/1703.03400">https://arxiv.org/abs/1703.03400</a></div>
+</div>
+</div>
 
 
 </section>
@@ -1100,6 +1154,7 @@ no label was used to BUILD or QUERY the memory -- the tokens supervised themselv
     </div>
   </div>
 </footer>
+<style>main.content div#refs .csl-entry a { overflow-wrap: anywhere; }</style>
 
 
 

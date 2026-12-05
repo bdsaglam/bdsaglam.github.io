@@ -55,7 +55,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -72,9 +92,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../../site_libs/bootstrap/bootstrap-dark-fbb88e3de3605961310366f10073c04b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -162,7 +182,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="floating nav-fixed slimcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -370,20 +390,24 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Contents</h2>
    
   <ul>
-  <li><a href="#what-multi-frequency-means-here" id="toc-what-multi-frequency-means-here" class="nav-link active" data-scroll-target="#what-multi-frequency-means-here">1. What “multi-frequency” means here</a></li>
-  <li><a href="#does-the-continuum-help-comparing-single-frequencies" id="toc-does-the-continuum-help-comparing-single-frequencies" class="nav-link" data-scroll-target="#does-the-continuum-help-comparing-single-frequencies">2. Does the continuum help? Comparing single frequencies</a></li>
-  <li><a href="#what-this-shows-and-the-scope" id="toc-what-this-shows-and-the-scope" class="nav-link" data-scroll-target="#what-this-shows-and-the-scope">What this shows — and the scope</a></li>
+  <li><a href="#in-a-cms-each-level-updates-on-its-own-period" id="toc-in-a-cms-each-level-updates-on-its-own-period" class="nav-link active" data-scroll-target="#in-a-cms-each-level-updates-on-its-own-period">1. In a CMS, each level updates on its own period</a></li>
+  <li><a href="#three-levels-track-the-drift-slightly-better-than-one" id="toc-three-levels-track-the-drift-slightly-better-than-one" class="nav-link" data-scroll-target="#three-levels-track-the-drift-slightly-better-than-one">2. Three levels track the drift slightly better than one</a></li>
+  <li><a href="#what-this-shows" id="toc-what-this-shows" class="nav-link" data-scroll-target="#what-this-shows">What this shows</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -411,24 +435,31 @@ window.Quarto = {
 <figcaption>Open In Colab</figcaption>
 </figure>
 </div>
-<p><em>A companion to <a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-hope.html">NL-3</a>, built to answer one question: the <a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-aside-training-hope.html">HOPE-training aside</a> used a block it called “CMS” — but that was a single <code>Linear→GELU→Linear</code> MLP updated once per training step, i.e.&nbsp;the <strong>degenerate <span class="math inline">\(k\)</span>=1, single-frequency case</strong> (which is just a Transformer MLP, <a href="../../../../materials/continual-learning/tracks/nested-learning/nl2-levels-continuum-memory.html">NL-2</a> §4). It had no continuum of frequencies. So what does the real thing look like? Optional.</em></p>
-<p>This notebook builds it: <strong>a chain of memories that update <em>in-context</em> at genuinely different frequencies</strong> (<a href="https://arxiv.org/abs/2512.24695">NL</a> Eq. 70–71, and the head-wise variant of Eq. 74), instrumented so you can <em>see</em> the levels.</p>
-<p>The point to demonstrate concretely:</p>
-<ul>
-<li>the levels update at <strong>different cadences</strong> — a fast level rewrites itself every step, a slow level only at chunk boundaries;</li>
-<li>the fast level <strong>churns</strong> (large cumulative parameter movement) while the slow level stays nearly <strong>persistent</strong>;</li>
-<li>the multi-frequency system <strong>works</strong> on a non-stationary task, and the continuum modestly <strong>beats any single frequency</strong>.</li>
-</ul>
+<p><em>A companion to <a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-hope.html">NL-3</a>, built to answer one question: what does a real Continuum Memory System look like? The <a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-aside-training-hope.html">HOPE-training aside</a> used a block it called “CMS”, but that block was a single <code>Linear→GELU→Linear</code> MLP that only the outer optimizer updates. That is the degenerate case <span class="math inline">\(k=1\)</span> with update frequency 0, an ordinary Transformer MLP (<a href="../../../../materials/continual-learning/tracks/nested-learning/nl2-levels-continuum-memory.html">NL-2</a> §4), and it has no continuum of frequencies. Optional: read it when the HOPE-training aside points here.</em></p>
+<p>Runs in seconds on a laptop CPU.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled" title="Takeaway">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Three linear memories that read the same input and update every 1, 10, and 50 steps form a working CMS: over 600 steps the fastest level’s updates add up to a norm of 103.59 and the slowest level’s to 0.50. On a target that drifts at every step, the three levels together track it slightly better than either single frequency tested, with a mean error of 0.320 against 0.354 for the fast level alone.</p>
+</div>
+</div>
 <blockquote class="blockquote">
-<p>Grounding: <a href="https://arxiv.org/abs/2512.24695">NL</a> §7.1 (CMS; Eq. 71’s chunked per-level update; Eq. 74’s head-wise variant). Builds on <a href="../../../../materials/continual-learning/tracks/nested-learning/nl2-levels-continuum-memory.html">NL-2</a> (levels = update frequency) and <a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-hope.html">NL-3</a> (HOPE).</p>
+<p>Grounding: Nested Learning <span class="citation" data-cites="behrouz2025nested"><a href="#ref-behrouz2025nested" role="doc-biblioref">[1]</a></span> §7.1 (the CMS; Eq. 71, the chunked per-level update; Eq. 74, the head-wise variant). Builds on <a href="../../../../materials/continual-learning/tracks/nested-learning/nl2-levels-continuum-memory.html">NL-2</a>, where a level is an update frequency, and on <a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-hope.html">NL-3</a> (HOPE).</p>
 </blockquote>
-<section id="what-multi-frequency-means-here" class="level2">
-<h2 data-anchor-id="what-multi-frequency-means-here">1. What “multi-frequency” means here</h2>
-<p>A CMS is a set of memories <span class="math inline">\(\mathcal M^{(f_1)},\dots,\mathcal M^{(f_k)}\)</span> at <span class="math inline">\(k\)</span> different frequencies. In the <strong>head-wise variant</strong> (Eq. 74) they run on the same input and their outputs are combined:</p>
+<section id="in-a-cms-each-level-updates-on-its-own-period" class="level2 page-columns page-full">
+<h2 data-anchor-id="in-a-cms-each-level-updates-on-its-own-period">1. In a CMS, each level updates on its own period</h2>
+<p>A CMS is a set of <span class="math inline">\(k\)</span> memories <span class="math inline">\(\mathcal M^{(f_1)},\dots,\mathcal M^{(f_k)}\)</span>, each with its own update frequency. In the <strong>head-wise variant</strong> (Eq. 74) all of them read the same input, and an aggregation function combines their outputs:</p>
 <p><span class="math display">\[\mathbf y_t=\text{Agg}\big(\mathcal M^{(f_k)}(\mathbf x_t),\dots,\mathcal M^{(f_1)}(\mathbf x_t)\big)\]</span></p>
-<p>The paper leaves <span class="math inline">\(\text{Agg}(\cdot)\)</span> arbitrary and suggests a learnable weighted sum; we use a plain sum. Level <span class="math inline">\(\ell\)</span>’s parameters update only <strong>every <span class="math inline">\(C^{(\ell)}\)</span> steps</strong>, accumulating their update over the chunk and applying it at the boundary (Eq. 71). <span class="math inline">\(C^{(\ell)}=1\)</span> is the fastest level (rewrites every step); a large <span class="math inline">\(C^{(\ell)}\)</span> is a slow, persistent level.</p>
-<p>We learn <strong>online</strong> on a <em>non-stationary</em> target — a linear map <span class="math inline">\(W\)</span> that <strong>drifts a little every step</strong> — so there is something for a fast level to track and something for a slow level to stabilize. (We use a linear memory per level for clarity; the paper uses residual-MLP blocks (deep memories, NL-1), but the <em>frequency</em> structure is identical.)</p>
-<div id="f28af8e9" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-06-28T11:01:13.771140Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-06-28T11:01:13.771075Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-06-28T11:01:14.307279Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-06-28T11:01:14.306886Z&quot;}}">
+<p>The paper leaves <span class="math inline">\(\text{Agg}(\cdot)\)</span> open and suggests a learnable weighted sum; we use a plain sum. Level <span class="math inline">\(\ell\)</span> changes its parameters only every <span class="math inline">\(C^{(\ell)}\)</span> steps. It accumulates its gradient over the chunk and applies the update at the chunk boundary (Eq. 71).<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> A level with <span class="math inline">\(C^{(\ell)}=1\)</span> rewrites itself at every step, and a level with a large <span class="math inline">\(C^{(\ell)}\)</span> changes rarely and keeps what it stores for longer.</p>
+<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;Eq. 71 sums the gradients over a chunk, and the code below averages them. Averaging divides level <span class="math inline">\(\ell\)</span>’s step by <span class="math inline">\(C^{(\ell)}\)</span>, which is a choice of its learning rate <span class="math inline">\(\eta^{(\ell)}\)</span>.</p></div></div><p>The memory learns <strong>online</strong> on a non-stationary target: a linear map <span class="math inline">\(W\)</span> that moves a small step in a fixed random direction at every step (<code>drift=0.01</code>). The target never stops moving, so a fast level always has something to follow. Each level here is a linear map, which keeps the code short. The paper’s levels are MLP blocks, and the frequency structure is the same.</p>
+<div id="f28af8e9" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:08:38.545172Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:08:38.545097Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:08:39.000166Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:08:38.999783Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -485,17 +516,25 @@ window.Quarto = {
 mean tracking error over 2nd half: 0.320</code></pre>
 </div>
 </div>
-<p><strong>Read the counts:</strong> level 0 updates <strong>every step</strong> (600 updates) and its parameters move a lot (it is constantly rewriting itself to track the drift); level 2 updates only <strong>12 times</strong> and barely moves — a slow, persistent store. Three different frequencies, exactly <a href="../../../../materials/continual-learning/tracks/nested-learning/nl2-levels-continuum-memory.html">NL-2</a>’s definition of a level. Now plot the cumulative movement over time and the different cadences become a picture.</p>
-<div id="46eef8d8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-06-28T11:01:14.308536Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-06-28T11:01:14.308439Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-06-28T11:01:14.541349Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-06-28T11:01:14.541031Z&quot;}}" data-execution_count="2">
+<p>Level 0 updates at every step, 600 times in 600 steps, and the norms of its updates add up to 103.59 as it keeps rewriting itself to follow the drift. Level 1 updates 60 times and moves 3.83. Level 2 updates 12 times and moves 0.50, so what it stores barely changes. Three update periods give three levels in <a href="../../../../materials/continual-learning/tracks/nested-learning/nl2-levels-continuum-memory.html">NL-2</a>’s sense, where a level is defined by how often it updates. Figure 1 plots each level’s cumulative movement over time.</p>
+<div id="46eef8d8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:08:39.001459Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:08:39.001359Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:08:39.300774Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:08:39.300274Z&quot;}}" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="fl">6.4</span>, <span class="fl">3.6</span>))</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> l, Cl <span class="kw">in</span> <span class="bu">enumerate</span>(periods):</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    plt.plot(move_ts[l], label<span class="op">=</span><span class="ss">f"level </span><span class="sc">{</span>l<span class="sc">}</span><span class="ss">  (C=</span><span class="sc">{</span>Cl<span class="sc">}</span><span class="ss">)"</span>, lw<span class="op">=</span><span class="dv">2</span>)</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"step"</span>)<span class="op">;</span> plt.ylabel(<span class="st">"cumulative |Δθ|  (how much this level has changed)"</span>)</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Different levels update at different frequencies"</span>)</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>plt.legend()<span class="op">;</span> plt.tight_layout()<span class="op">;</span> plt.show()</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"fast level: smooth steady climb (updates every step)."</span>)</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"slow levels: flat plateaus broken by occasional steps (updates only at chunk boundaries)."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Course figure style: Okabe-Ito colors, transparent background (the page supplies the panel).</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>plt.rcParams.update({</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.prop_cycle"</span>: plt.cycler(color<span class="op">=</span>[<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>, <span class="st">"#009E73"</span>, <span class="st">"#7B3294"</span>, <span class="st">"#56B4E9"</span>, <span class="st">"#E69F00"</span>]),</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"figure.facecolor"</span>: <span class="st">"none"</span>, <span class="st">"axes.facecolor"</span>: <span class="st">"none"</span>, <span class="st">"savefig.transparent"</span>: <span class="va">True</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.spines.top"</span>: <span class="va">False</span>, <span class="st">"axes.spines.right"</span>: <span class="va">False</span>,</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="fl">6.4</span>, <span class="fl">3.6</span>))</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> l, Cl <span class="kw">in</span> <span class="bu">enumerate</span>(periods):</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    plt.plot(move_ts[l], label<span class="op">=</span><span class="ss">f"level </span><span class="sc">{</span>l<span class="sc">}</span><span class="ss">  (C=</span><span class="sc">{</span>Cl<span class="sc">}</span><span class="ss">)"</span>, lw<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>plt.yscale(<span class="st">"symlog"</span>, linthresh<span class="op">=</span><span class="fl">0.01</span>)  <span class="co"># log scale above 0.01, so the slow levels' small steps stay visible</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"step"</span>)<span class="op">;</span> plt.ylabel(<span class="st">"cumulative |Δθ| (log scale)"</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Different levels update at different frequencies"</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>plt.legend()<span class="op">;</span> plt.tight_layout()<span class="op">;</span> plt.show()</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"fast level: smooth steady climb (updates every step)."</span>)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"slow levels: flat plateaus broken by occasional steps (updates only at chunk boundaries)."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -508,11 +547,14 @@ mean tracking error over 2nd half: 0.320</code></pre>
 slow levels: flat plateaus broken by occasional steps (updates only at chunk boundaries).</code></pre>
 </div>
 </div>
+<div class="figure-caption">
+<p><strong>Figure 1. The fast level moves at every step; the slow levels move only at their chunk boundaries.</strong> Cumulative update norm <span class="math inline">\(\sum\lVert\Delta\theta\rVert\)</span> of each level over 600 steps, for update periods <span class="math inline">\(C\)</span> = 1, 10, and 50 (seed 1; the vertical axis is logarithmic above 0.01). Level 0 climbs smoothly to 103.59. Level 1 rises in 60 jumps to 3.83 and level 2 in 12 jumps to 0.50, and both stay flat between their updates.</p>
+</div>
 </section>
-<section id="does-the-continuum-help-comparing-single-frequencies" class="level2">
-<h2 data-anchor-id="does-the-continuum-help-comparing-single-frequencies">2. Does the continuum help? Comparing single frequencies</h2>
-<p>Compare the 3-level CMS against using only one frequency. On this fast-drifting target a <em>single slow</em> level can’t keep up; a single fast level does most of the work; and the <strong>continuum edges out the best single frequency</strong> by adding stable levels under the fast one.</p>
-<div id="68d1514a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-06-28T11:01:14.542550Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-06-28T11:01:14.542457Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-06-28T11:01:14.592193Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-06-28T11:01:14.591891Z&quot;}}" data-execution_count="3">
+<section id="three-levels-track-the-drift-slightly-better-than-one" class="level2">
+<h2 data-anchor-id="three-levels-track-the-drift-slightly-better-than-one">2. Three levels track the drift slightly better than one</h2>
+<p>The cell below runs four systems on the same drifting target: one fast level (<span class="math inline">\(C=1\)</span>), one slow level (<span class="math inline">\(C=50\)</span>), a two-level CMS, and the three-level CMS from §1. It reports the mean tracking error over the second half of the run, steps 300 to 599.</p>
+<div id="68d1514a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:08:39.301929Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:08:39.301812Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:08:39.352726Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:08:39.352221Z&quot;}}" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">'config'</span><span class="sc">:&gt;18}</span><span class="ss">  </span><span class="sc">{</span><span class="st">'mean tracking err (2nd half)'</span><span class="sc">:&gt;28}</span><span class="ss">  </span><span class="sc">{</span><span class="st">'updates/level'</span><span class="sc">:&gt;16}</span><span class="ss">"</span>)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, P <span class="kw">in</span> [(<span class="st">"fast only [1]"</span>, [<span class="dv">1</span>]), (<span class="st">"slow only [50]"</span>, [<span class="dv">50</span>]),</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>                (<span class="st">"CMS [1,50]"</span>, [<span class="dv">1</span>, <span class="dv">50</span>]), (<span class="st">"CMS [1,10,50]"</span>, [<span class="dv">1</span>, <span class="dv">10</span>, <span class="dv">50</span>])]:</span>
@@ -531,17 +573,24 @@ slow-only can't track the drift; fast-only does most of the work;
 the continuum [1,10,50] is best — fast level tracks the drift, slower levels add a stable backbone.</code></pre>
 </div>
 </div>
+<p>A single slow level cannot follow the drift, and its error is 4.049. A single fast level reaches 0.354. Adding a slow level under the fast one lowers the error to 0.347, and adding the middle level lowers it to 0.320, about 10% below the fast level alone. The fast level does most of the work, and the slower levels add a small improvement. The comparison covers two single frequencies, 1 and 50, and one seed.</p>
 </section>
-<section id="what-this-shows-and-the-scope" class="level2">
-<h2 data-anchor-id="what-this-shows-and-the-scope">What this shows — and the scope</h2>
-<ul>
-<li><strong>This is a continuum</strong> (<span class="math inline">\(k\ge 2\)</span>), not the <span class="math inline">\(k\)</span>=1 MLP: three memories updating in-context at three different frequencies (Eq. 71), instrumented so you can see the fast level churn and the slow levels persist. That is precisely the “levels (frequencies)” that the <a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-aside-training-hope.html">HOPE-training aside</a>’s block lacked.</li>
-<li><strong>It works and the continuum helps</strong> — on a non-stationary target the multi-frequency system tracks better than any single frequency, modestly.</li>
-</ul>
-<p><strong>Scope.</strong> The gain here is <em>modest</em>, and on a fast-drifting target the fast level does most of the work — adding levels is a small, consistent improvement, not a dramatic one. The <em>large</em> payoff CMS is built for — resisting <strong>catastrophic forgetting</strong> across many tasks over a long lifetime (§7.1) — is not something a small linear toy shows cleanly; it needs the full nonlinear, nested machinery, meta-learned initial states, and scale (the same caveat as <a href="../../../../materials/continual-learning/tracks/nested-learning/nl2-levels-continuum-memory.html">NL-2</a> §4 and <a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-hope.html">NL-3</a> §6). What this notebook <em>does</em> settle is the mechanical question: a CMS has multiple levels at multiple frequencies, and here they are, measured.</p>
+<section id="what-this-shows" class="level2">
+<h2 data-anchor-id="what-this-shows">What this shows</h2>
+<p>This is a continuum (<span class="math inline">\(k\ge 2\)</span>), which the <span class="math inline">\(k=1\)</span> MLP was not: three memories update within the context at three frequencies (Eq. 71), and the measurements show the fast level churning while the slow levels persist. These frequency levels are what the block in the <a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-aside-training-hope.html">HOPE-training aside</a> lacked. On a drifting target, the three levels together track better than either single frequency tested.</p>
+<p><strong>Honest scope.</strong> The gain is small: on a fast-drifting target the fast level does most of the work, and the extra levels lower the error by about 10%. The large payoff CMS is designed for, resisting <strong>catastrophic forgetting</strong> across many tasks over a long lifetime (§7.1), does not show cleanly in a small linear toy. It needs the nonlinear, nested machinery, meta-learned initial states (Eqs. 72–73), and scale, the same caveat as <a href="../../../../materials/continual-learning/tracks/nested-learning/nl2-levels-continuum-memory.html">NL-2</a> §4 and <a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-hope.html">NL-3</a> §6. This notebook settles the mechanical question: a CMS has several levels at several frequencies, and here they are, measured.</p>
+</section>
+<section id="references" class="level2">
+<h2 data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-behrouz2025nested" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">A. Behrouz, M. Razaviyayn, P. Zhong, and V. Mirrokni, <span>“Nested learning: The illusion of deep learning architectures,”</span> <em>arXiv preprint arXiv:2512.24695</em>, 2025, Available: <a href="https://arxiv.org/abs/2512.24695">https://arxiv.org/abs/2512.24695</a></div>
+</div>
+</div>
 
 
 </section>
+
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -964,6 +1013,7 @@ the continuum [1,10,50] is best — fast level tracks the drift, slower levels a
     </div>
   </div>
 </footer>
+<style>main.content div#refs .csl-entry a { overflow-wrap: anywhere; }</style>
 
 
 

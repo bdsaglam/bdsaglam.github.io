@@ -55,7 +55,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -72,9 +92,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../site_libs/bootstrap/bootstrap-dark-fbb88e3de3605961310366f10073c04b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -162,7 +182,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -370,18 +390,25 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Contents</h2>
    
   <ul>
-  <li><a href="#orthogonality-orthonormality" id="toc-orthogonality-orthonormality" class="nav-link active" data-scroll-target="#orthogonality-orthonormality">1. Orthogonality &amp; orthonormality</a></li>
-  <li><a href="#eigenvalues-svd-and-the-condition-number" id="toc-eigenvalues-svd-and-the-condition-number" class="nav-link" data-scroll-target="#eigenvalues-svd-and-the-condition-number">2. Eigenvalues, SVD, and the condition number</a></li>
-  <li><a href="#rank-and-effective-rank-memory-capacity" id="toc-rank-and-effective-rank-memory-capacity" class="nav-link" data-scroll-target="#rank-and-effective-rank-memory-capacity">3. Rank and <em>effective</em> rank = memory capacity</a></li>
-  <li><a href="#where-these-come-back" id="toc-where-these-come-back" class="nav-link" data-scroll-target="#where-these-come-back">Where these come back</a></li>
+  <li><a href="#orthonormal-keys-recall-exactly-overlapping-keys-leak" id="toc-orthonormal-keys-recall-exactly-overlapping-keys-leak" class="nav-link active" data-scroll-target="#orthonormal-keys-recall-exactly-overlapping-keys-leak">1. Orthonormal keys recall exactly; overlapping keys leak</a></li>
+  <li><a href="#the-condition-number-sets-how-slowly-gradient-descent-converges" id="toc-the-condition-number-sets-how-slowly-gradient-descent-converges" class="nav-link" data-scroll-target="#the-condition-number-sets-how-slowly-gradient-descent-converges">2. The condition number sets how slowly gradient descent converges</a>
+  <ul class="collapse">
+  <li><a href="#orthogonalizing-a-matrix-brings-its-condition-number-near-1" id="toc-orthogonalizing-a-matrix-brings-its-condition-number-near-1" class="nav-link" data-scroll-target="#orthogonalizing-a-matrix-brings-its-condition-number-near-1">Orthogonalizing a matrix brings its condition number near 1</a></li>
+  </ul></li>
+  <li><a href="#effective-rank-sets-how-many-pairs-a-memory-holds-cleanly" id="toc-effective-rank-sets-how-many-pairs-a-memory-holds-cleanly" class="nav-link" data-scroll-target="#effective-rank-sets-how-many-pairs-a-memory-holds-cleanly">3. Effective rank sets how many pairs a memory holds cleanly</a></li>
+  <li><a href="#where-it-comes-back" id="toc-where-it-comes-back" class="nav-link" data-scroll-target="#where-it-comes-back">Where it comes back</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -412,12 +439,25 @@ window.Quarto = {
 <figcaption>Open In Colab</figcaption>
 </figure>
 </div>
-<p><em>Orthogonality, eigen/SVD/condition number, effective rank — each with a runnable demo. Optional: read it when a foundations module points here.</em></p>
-<section id="orthogonality-orthonormality" class="level2">
-<h2 data-anchor-id="orthogonality-orthonormality">1. Orthogonality &amp; orthonormality</h2>
-<p>The <strong>inner product</strong> <span class="math inline">\(\mathbf u^\top\mathbf v=\sum_i u_i v_i=\lVert\mathbf u\rVert\lVert\mathbf v\rVert\cos\theta\)</span> measures alignment. Two non-zero vectors are <strong>orthogonal</strong> (<span class="math inline">\(\mathbf u\perp\mathbf v\)</span>) when <span class="math inline">\(\mathbf u^\top\mathbf v=0\)</span> — i.e.&nbsp;<span class="math inline">\(\theta=90^\circ\)</span>, <em>no shared component</em>. A set is <strong>orthonormal</strong> when every pair is orthogonal <strong>and</strong> each vector has unit length. An <strong>orthonormal basis</strong> is the nicest coordinate system there is: every vector decomposes as <span class="math inline">\(\mathbf x=\sum_i(\mathbf q_i^\top\mathbf x)\,\mathbf q_i\)</span>, and writing along one <span class="math inline">\(\mathbf q_i\)</span> leaves all the others untouched.</p>
-<p><strong>Why the course cares.</strong> An associative memory stores <span class="math inline">\(\mathcal M=\sum_i\mathbf v_i\mathbf k_i^\top\)</span> and reads with <span class="math inline">\(\mathcal M\mathbf k_j=\sum_i\mathbf v_i(\mathbf k_i^\top\mathbf k_j)\)</span>. If the keys are <strong>orthonormal</strong>, every cross term <span class="math inline">\(\mathbf k_i^\top\mathbf k_j\)</span> (<span class="math inline">\(i\neq j\)</span>) is <span class="math inline">\(0\)</span> and you get back exactly <span class="math inline">\(\mathbf v_j\)</span> — <strong>perfect recall</strong>. The moment keys overlap, those cross terms leak other values into the answer: <strong>crosstalk</strong>.</p>
-<div id="3918f651" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-06-26T14:23:13.294096Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-06-26T14:23:13.294027Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-06-26T14:23:13.329997Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-06-26T14:23:13.329640Z&quot;}}" data-execution_count="1">
+<p><em>Optional: read it when a module points here. It covers orthogonality, eigenvalues and the SVD, the condition number, and effective rank, each with a runnable demo, and it runs in seconds on a laptop CPU.</em></p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled" title="Takeaway">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A matrix memory recalls exactly when its keys are orthonormal, and every overlap between keys adds another stored value to the read. How many pairs it holds cleanly follows the effective rank of the key set, which can be far below the matrix rank, and a large condition number is what slows gradient descent into a zig-zag.</p>
+</div>
+</div>
+<section id="orthonormal-keys-recall-exactly-overlapping-keys-leak" class="level2">
+<h2 data-anchor-id="orthonormal-keys-recall-exactly-overlapping-keys-leak">1. Orthonormal keys recall exactly; overlapping keys leak</h2>
+<p>The <strong>inner product</strong> <span class="math inline">\(\mathbf u^\top\mathbf v=\sum_i u_i v_i=\lVert\mathbf u\rVert\lVert\mathbf v\rVert\cos\theta\)</span> measures how well two vectors align. Two non-zero vectors are <strong>orthogonal</strong>, <span class="math inline">\(\mathbf u\perp\mathbf v\)</span>, when <span class="math inline">\(\mathbf u^\top\mathbf v=0\)</span>: the angle between them is <span class="math inline">\(90^\circ\)</span> and they share no component. A set of vectors is <strong>orthonormal</strong> when every pair is orthogonal and every vector has unit length. In an <strong>orthonormal basis</strong> <span class="math inline">\(\{\mathbf q_i\}\)</span>, every vector decomposes as <span class="math inline">\(\mathbf x=\sum_i(\mathbf q_i^\top\mathbf x)\,\mathbf q_i\)</span>, and changing the coefficient along one <span class="math inline">\(\mathbf q_i\)</span> leaves all the others unchanged.</p>
+<p>An associative memory stores <span class="math inline">\(\mathcal M=\sum_i\mathbf v_i\mathbf k_i^\top\)</span> and reads with <span class="math inline">\(\mathcal M\mathbf k_j=\sum_i\mathbf v_i(\mathbf k_i^\top\mathbf k_j)\)</span>. If the keys are orthonormal, every cross term <span class="math inline">\(\mathbf k_i^\top\mathbf k_j\)</span> with <span class="math inline">\(i\neq j\)</span> is zero, and the read returns exactly <span class="math inline">\(\mathbf v_j\)</span>. Once keys overlap, the cross terms add other stored values to the answer. That leak is <strong>crosstalk</strong> (M1 §2). The cell below stores eight random values in an <span class="math inline">\(8\times8\)</span> memory twice, once under orthonormal keys and once under keys clustered around one shared direction.</p>
+<div id="3918f651" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:09:54.887777Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:09:54.887714Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:09:54.951457Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:09:54.951017Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>np.random.seed(<span class="dv">0</span>)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>d, N <span class="op">=</span> <span class="dv">8</span>, <span class="dv">8</span></span>
@@ -444,8 +484,9 @@ correlated keys  : max |kᵢ·kⱼ| = 0.866   mean recall err = 2.9458
 → orthonormal: zero cross terms → perfect recall.  correlated: cross terms leak → crosstalk.</code></pre>
 </div>
 </div>
-<p>The same fact, stated for <em>writing</em>: storing a new association along a direction orthogonal to an old one <strong>does not disturb</strong> the old readout. Overlap is exactly what causes interference — and, one level up, what makes “orthogonal tasks” the hardest case for an optimizer’s memory (M6 §2.1).</p>
-<div id="06b77c18" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-06-26T14:23:13.331270Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-06-26T14:23:13.331176Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-06-26T14:23:13.333673Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-06-26T14:23:13.333257Z&quot;}}" data-execution_count="2">
+<p>With orthonormal keys, the largest overlap <span class="math inline">\(|\mathbf k_i\cdot\mathbf k_j|\)</span> is 0.000 and the mean recall error <span class="math inline">\(\lVert\mathcal M\mathbf k_i-\mathbf v_i\rVert\)</span> is 0.0000. With clustered keys, the largest overlap is 0.866 and the mean error is 2.95. The stored values are standard normal vectors in <span class="math inline">\(\mathbb R^8\)</span>, with squared norm 8 on average, so an error of 2.95 is about the size of a stored value.</p>
+<p>The same fact holds for writing. A new pair stored under a key orthogonal to an old key leaves the old read unchanged, and overlap is what causes interference. In M6 §2.1 the same geometry works against the optimizer: a momentum buffer that has turned toward a new task’s gradient keeps no component along an orthogonal old task. The cell below stores <span class="math inline">\(\mathbf v_1\)</span> under <span class="math inline">\(\mathbf k_1\)</span> and then a second pair, once with <span class="math inline">\(\mathbf k_2\perp\mathbf k_1\)</span> and once with a <span class="math inline">\(\mathbf k_2\)</span> that overlaps <span class="math inline">\(\mathbf k_1\)</span>.</p>
+<div id="06b77c18" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:09:54.952663Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:09:54.952566Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:09:54.954929Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:09:54.954580Z&quot;}}" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>np.random.seed(<span class="dv">0</span>)</span>
@@ -463,53 +504,60 @@ k2 overlaps k1  : cos(k1,k2)=+0.89   ‖readout(k1) − v1‖ = 1.9282
 → an orthogonal second write is invisible to the first key; an overlapping one corrupts it.</code></pre>
 </div>
 </div>
+<p>With <span class="math inline">\(\mathbf k_2\perp\mathbf k_1\)</span>, the read of <span class="math inline">\(\mathbf k_1\)</span> misses <span class="math inline">\(\mathbf v_1\)</span> by 0.0000. With <span class="math inline">\(\cos(\mathbf k_1,\mathbf k_2)=0.89\)</span>, it misses by 1.93, because the read returns <span class="math inline">\(\mathbf v_1+0.89\,\mathbf v_2\)</span>.</p>
 </section>
-<section id="eigenvalues-svd-and-the-condition-number" class="level2">
-<h2 data-anchor-id="eigenvalues-svd-and-the-condition-number">2. Eigenvalues, SVD, and the condition number</h2>
-<p>A matrix <em>stretches</em> space by different amounts along different directions.</p>
+<section id="the-condition-number-sets-how-slowly-gradient-descent-converges" class="level2">
+<h2 data-anchor-id="the-condition-number-sets-how-slowly-gradient-descent-converges">2. The condition number sets how slowly gradient descent converges</h2>
+<p>A matrix stretches space by different amounts along different directions.</p>
 <ul>
-<li>For a <strong>symmetric</strong> matrix <span class="math inline">\(A\)</span> (e.g.&nbsp;a curvature/Hessian), the <strong>eigen-decomposition</strong> <span class="math inline">\(A=\sum_i\lambda_i\mathbf q_i\mathbf q_i^\top\)</span> gives orthonormal directions <span class="math inline">\(\mathbf q_i\)</span> each scaled by an eigenvalue <span class="math inline">\(\lambda_i\)</span>.</li>
-<li>For a <strong>general</strong> matrix <span class="math inline">\(M\)</span>, the <strong>SVD</strong> <span class="math inline">\(M=U\Sigma V^\top\)</span> does the same with <strong>singular values</strong> <span class="math inline">\(\sigma_i\ge0\)</span> (the <span class="math inline">\(\sigma_i\)</span> are the square roots of the eigenvalues of <span class="math inline">\(M^\top M\)</span>).</li>
-<li>The <strong>condition number</strong> <span class="math inline">\(\kappa=\sigma_{\max}/\sigma_{\min}\)</span> (or <span class="math inline">\(\lambda_{\max}/\lambda_{\min}\)</span>) measures how <em>lopsided</em> the stretch is. <span class="math inline">\(\kappa=1\)</span> = stretches everything equally (a sphere stays a sphere); large <span class="math inline">\(\kappa\)</span> = a long thin ellipse.</li>
+<li>For a <strong>symmetric</strong> matrix <span class="math inline">\(A\)</span>, such as a Hessian (the matrix of a loss’s second derivatives), the <strong>eigendecomposition</strong> <span class="math inline">\(A=\sum_i\lambda_i\mathbf q_i\mathbf q_i^\top\)</span> gives orthonormal directions <span class="math inline">\(\mathbf q_i\)</span>, each scaled by its eigenvalue <span class="math inline">\(\lambda_i\)</span>.</li>
+<li>For a <strong>general</strong> matrix <span class="math inline">\(M\)</span>, the <strong>singular value decomposition (SVD)</strong> <span class="math inline">\(M=U\Sigma V^\top\)</span> does the same with <strong>singular values</strong> <span class="math inline">\(\sigma_i\ge0\)</span>. The <span class="math inline">\(\sigma_i\)</span> are the square roots of the eigenvalues of <span class="math inline">\(M^\top M\)</span>.</li>
+<li>The <strong>condition number</strong> <span class="math inline">\(\kappa=\sigma_{\max}/\sigma_{\min}\)</span> (for a symmetric positive-definite matrix, <span class="math inline">\(\lambda_{\max}/\lambda_{\min}\)</span>) measures how uneven the stretch is. At <span class="math inline">\(\kappa=1\)</span> every direction stretches by the same amount and a sphere stays a sphere; a large <span class="math inline">\(\kappa\)</span> turns the sphere into a long, thin ellipse.</li>
 </ul>
-<p><strong>Where this bites in the course.</strong> On a quadratic loss <span class="math inline">\(\tfrac12\mathbf w^\top A\mathbf w\)</span>, gradient descent must keep its step size safe for the steepest direction (<span class="math inline">\(\lambda_{\max}\)</span>), so it crawls along the flattest one (<span class="math inline">\(\lambda_{\min}\)</span>): its convergence rate is <span class="math inline">\(\tfrac{\kappa-1}{\kappa+1}\)</span>, which <span class="math inline">\(\to1\)</span> (no progress) as <span class="math inline">\(\kappa\)</span> grows. That is the <strong>zig-zag</strong>, and it is <em>the</em> problem momentum and preconditioning exist to fix (M6).</p>
-<div id="b03ebc3c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-06-26T14:23:13.334595Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-06-26T14:23:13.334541Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-06-26T14:23:14.416516Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-06-26T14:23:14.416178Z&quot;}}">
+<p>The condition number matters in this course because it sets the speed of gradient descent. On a quadratic loss <span class="math inline">\(\tfrac12\mathbf w^\top A\mathbf w\)</span>, the step size has to stay small enough for the steepest direction (<span class="math inline">\(\lambda_{\max}\)</span>), so progress along the flattest direction (<span class="math inline">\(\lambda_{\min}\)</span>) is slow. With the best fixed step size, <span class="math inline">\(2/(\lambda_{\max}+\lambda_{\min})\)</span>, the distance to the minimum shrinks by a factor of <span class="math inline">\((\kappa-1)/(\kappa+1)\)</span> per step, and that factor approaches 1, meaning no progress, as <span class="math inline">\(\kappa\)</span> grows. The path bounces back and forth across the steep direction. This <strong>zig-zag</strong> is the problem that momentum and preconditioning exist to fix (M6). The cell below runs gradient descent with that step size on <span class="math inline">\(A=\mathrm{diag}(\kappa,1)\)</span>, starting from <span class="math inline">\(\mathbf w=(5,5)\)</span>, and counts the steps until the loss falls below <span class="math inline">\(10^{-8}\)</span>.</p>
+<div id="b03ebc3c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:09:54.955875Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:09:54.955812Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:09:55.470474Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:09:55.469856Z&quot;}}" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np, matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> gd_path(kappa, steps, th<span class="op">=</span><span class="fl">1e-12</span>):</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    A <span class="op">=</span> np.diag([kappa, <span class="fl">1.0</span>])</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    w <span class="op">=</span> np.array([<span class="fl">5.0</span>, <span class="fl">5.0</span>])</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    lr <span class="op">=</span> <span class="dv">2</span> <span class="op">/</span> (kappa <span class="op">+</span> <span class="dv">1</span>)</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    path <span class="op">=</span> [w.copy()]</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> <span class="va">None</span></span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(steps):</span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>        w <span class="op">=</span> w <span class="op">-</span> lr <span class="op">*</span> (A <span class="op">@</span> w)</span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>        path.append(w.copy())</span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> n <span class="kw">is</span> <span class="va">None</span> <span class="kw">and</span> <span class="fl">0.5</span> <span class="op">*</span> w <span class="op">@</span> A <span class="op">@</span> w <span class="op">&lt;</span> <span class="fl">1e-8</span>:</span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>            n <span class="op">=</span> t <span class="op">+</span> <span class="dv">1</span></span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array(path), n</span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> kappa <span class="kw">in</span> [<span class="fl">1.0</span>, <span class="fl">20.0</span>, <span class="fl">100.0</span>]:</span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>    _, n <span class="op">=</span> gd_path(kappa, <span class="dv">2000</span>)</span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"κ=</span><span class="sc">{</span>kappa<span class="sc">:&gt;5}</span><span class="ss">: rate (κ-1)/(κ+1) = </span><span class="sc">{</span>(kappa <span class="op">-</span> <span class="dv">1</span>) <span class="op">/</span> (kappa <span class="op">+</span> <span class="dv">1</span>)<span class="sc">:.3f}</span><span class="ss">   steps to loss&lt;1e-8 = </span><span class="sc">{</span>n<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a><span class="co"># visualize the zig-zag: ill-conditioned (κ=20) vs round bowl (κ=1)</span></span>
-<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">3.6</span>))</span>
-<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, kappa <span class="kw">in</span> <span class="bu">zip</span>(axes, [<span class="fl">1.0</span>, <span class="fl">20.0</span>]):</span>
-<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>    A <span class="op">=</span> np.diag([kappa, <span class="fl">1.0</span>])</span>
-<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>    path, _ <span class="op">=</span> gd_path(kappa, <span class="dv">40</span>)</span>
-<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>    xs <span class="op">=</span> np.linspace(<span class="op">-</span><span class="fl">5.5</span>, <span class="fl">5.5</span>, <span class="dv">200</span>)</span>
-<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>    ys <span class="op">=</span> np.linspace(<span class="op">-</span><span class="fl">5.5</span>, <span class="fl">5.5</span>, <span class="dv">200</span>)</span>
-<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>    X, Y <span class="op">=</span> np.meshgrid(xs, ys)</span>
-<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>    Z <span class="op">=</span> <span class="fl">0.5</span> <span class="op">*</span> (kappa <span class="op">*</span> X<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> Y<span class="op">**</span><span class="dv">2</span>)</span>
-<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>    ax.contour(X, Y, Z, levels<span class="op">=</span>np.logspace(<span class="op">-</span><span class="dv">1</span>, <span class="fl">2.5</span>, <span class="dv">12</span>), colors<span class="op">=</span><span class="st">"lightgray"</span>, linewidths<span class="op">=</span><span class="fl">0.7</span>)</span>
-<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>    ax.plot(path[:, <span class="dv">0</span>], path[:, <span class="dv">1</span>], <span class="st">"-o"</span>, ms<span class="op">=</span><span class="dv">3</span>, lw<span class="op">=</span><span class="dv">1</span>, color<span class="op">=</span><span class="st">"C3"</span>)</span>
-<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>    ax.set_title(<span class="ss">f"κ = </span><span class="sc">{</span>kappa<span class="sc">:g}</span><span class="ss">"</span> <span class="op">+</span> (<span class="st">"  (round bowl)"</span> <span class="cf">if</span> kappa <span class="op">==</span> <span class="dv">1</span> <span class="cf">else</span> <span class="st">"  (zig-zag)"</span>))</span>
-<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>    ax.set_aspect(<span class="st">"equal"</span>)</span>
-<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Course figure style: Okabe-Ito colors, transparent background (the page supplies the panel).</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>plt.rcParams.update({</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.prop_cycle"</span>: plt.cycler(color<span class="op">=</span>[<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>, <span class="st">"#009E73"</span>, <span class="st">"#7B3294"</span>, <span class="st">"#56B4E9"</span>, <span class="st">"#E69F00"</span>]),</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"figure.facecolor"</span>: <span class="st">"none"</span>, <span class="st">"axes.facecolor"</span>: <span class="st">"none"</span>, <span class="st">"savefig.transparent"</span>: <span class="va">True</span>,</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.spines.top"</span>: <span class="va">False</span>, <span class="st">"axes.spines.right"</span>: <span class="va">False</span>,</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> gd_path(kappa, steps, th<span class="op">=</span><span class="fl">1e-12</span>):</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    A <span class="op">=</span> np.diag([kappa, <span class="fl">1.0</span>])</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    w <span class="op">=</span> np.array([<span class="fl">5.0</span>, <span class="fl">5.0</span>])</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    lr <span class="op">=</span> <span class="dv">2</span> <span class="op">/</span> (kappa <span class="op">+</span> <span class="dv">1</span>)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    path <span class="op">=</span> [w.copy()]</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(steps):</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>        w <span class="op">=</span> w <span class="op">-</span> lr <span class="op">*</span> (A <span class="op">@</span> w)</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>        path.append(w.copy())</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> n <span class="kw">is</span> <span class="va">None</span> <span class="kw">and</span> <span class="fl">0.5</span> <span class="op">*</span> w <span class="op">@</span> A <span class="op">@</span> w <span class="op">&lt;</span> <span class="fl">1e-8</span>:</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>            n <span class="op">=</span> t <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> np.array(path), n</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> kappa <span class="kw">in</span> [<span class="fl">1.0</span>, <span class="fl">20.0</span>, <span class="fl">100.0</span>]:</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>    _, n <span class="op">=</span> gd_path(kappa, <span class="dv">2000</span>)</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"κ=</span><span class="sc">{</span>kappa<span class="sc">:&gt;5}</span><span class="ss">: rate (κ-1)/(κ+1) = </span><span class="sc">{</span>(kappa <span class="op">-</span> <span class="dv">1</span>) <span class="op">/</span> (kappa <span class="op">+</span> <span class="dv">1</span>)<span class="sc">:.3f}</span><span class="ss">   steps to loss&lt;1e-8 = </span><span class="sc">{</span>n<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a><span class="co"># visualize the zig-zag: ill-conditioned (κ=20) vs round bowl (κ=1)</span></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">3.6</span>))</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> ax, kappa <span class="kw">in</span> <span class="bu">zip</span>(axes, [<span class="fl">1.0</span>, <span class="fl">20.0</span>]):</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>    A <span class="op">=</span> np.diag([kappa, <span class="fl">1.0</span>])</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>    path, _ <span class="op">=</span> gd_path(kappa, <span class="dv">40</span>)</span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>    xs <span class="op">=</span> np.linspace(<span class="op">-</span><span class="fl">5.5</span>, <span class="fl">5.5</span>, <span class="dv">200</span>)</span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>    ys <span class="op">=</span> np.linspace(<span class="op">-</span><span class="fl">5.5</span>, <span class="fl">5.5</span>, <span class="dv">200</span>)</span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>    X, Y <span class="op">=</span> np.meshgrid(xs, ys)</span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>    Z <span class="op">=</span> <span class="fl">0.5</span> <span class="op">*</span> (kappa <span class="op">*</span> X<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> Y<span class="op">**</span><span class="dv">2</span>)</span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>    ax.contour(X, Y, Z, levels<span class="op">=</span>np.logspace(<span class="op">-</span><span class="dv">1</span>, <span class="fl">2.5</span>, <span class="dv">12</span>), colors<span class="op">=</span><span class="st">"lightgray"</span>, linewidths<span class="op">=</span><span class="fl">0.7</span>)</span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>    ax.plot(path[:, <span class="dv">0</span>], path[:, <span class="dv">1</span>], <span class="st">"-o"</span>, ms<span class="op">=</span><span class="dv">3</span>, lw<span class="op">=</span><span class="dv">1</span>, color<span class="op">=</span><span class="st">"C3"</span>)</span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>    ax.set_title(<span class="ss">f"κ = </span><span class="sc">{</span>kappa<span class="sc">:g}</span><span class="ss">"</span> <span class="op">+</span> (<span class="st">"  (round bowl)"</span> <span class="cf">if</span> kappa <span class="op">==</span> <span class="dv">1</span> <span class="cf">else</span> <span class="st">"  (zig-zag)"</span>))</span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>    ax.set_aspect(<span class="st">"equal"</span>)</span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>κ=  1.0: rate (κ-1)/(κ+1) = 0.000   steps to loss&lt;1e-8 = 1
 κ= 20.0: rate (κ-1)/(κ+1) = 0.905   steps to loss&lt;1e-8 = 120
@@ -523,8 +571,14 @@ k2 overlaps k1  : cos(k1,k2)=+0.89   ‖readout(k1) − v1‖ = 1.9282
 </div>
 </div>
 </div>
-<p><strong>Whitening / orthogonalization.</strong> Many fixes amount to <em>reshaping the ellipse back into a sphere</em> — mapping all singular values toward <span class="math inline">\(1\)</span>, i.e.&nbsp;driving <span class="math inline">\(\kappa\to1\)</span>. Adam and Newton do it with a preconditioner; <strong>Muon / Atlas</strong> do it directly on a matrix with the <strong>Newton–Schulz</strong> iteration, an approximate orthogonalization that pushes every <span class="math inline">\(\sigma_i\to1\)</span> without ever forming the SVD (NL-1 §Atlas, M6 §4).</p>
-<div id="38aaf130" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-06-26T14:23:14.417831Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-06-26T14:23:14.417720Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-06-26T14:23:14.420488Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-06-26T14:23:14.420175Z&quot;}}">
+<div class="figure-caption">
+<p><strong>Figure 1. At <span class="math inline">\(\kappa=1\)</span> gradient descent reaches the minimum in one step; at <span class="math inline">\(\kappa=20\)</span> it zig-zags.</strong> Forty steps of gradient descent with step size <span class="math inline">\(2/(\kappa+1)\)</span> on <span class="math inline">\(\tfrac12\mathbf w^\top\mathrm{diag}(\kappa,1)\mathbf w\)</span>, starting from <span class="math inline">\((5,5)\)</span>; the gray curves are contours of the loss. Left, <span class="math inline">\(\kappa=1\)</span>: the first step lands on the minimum. Right, <span class="math inline">\(\kappa=20\)</span>: each step flips the sign of the steep coordinate <span class="math inline">\(w_1\)</span> and shrinks both coordinates by the factor 0.905, so the path crosses the narrow valley again and again as it descends.</p>
+</div>
+<p>The step count grows with <span class="math inline">\(\kappa\)</span>: 1 step at <span class="math inline">\(\kappa=1\)</span>, 120 steps at <span class="math inline">\(\kappa=20\)</span>, where the factor per step is 0.905, and 640 steps at <span class="math inline">\(\kappa=100\)</span>, where it is 0.980.</p>
+<section id="orthogonalizing-a-matrix-brings-its-condition-number-near-1" class="level3">
+<h3 data-anchor-id="orthogonalizing-a-matrix-brings-its-condition-number-near-1">Orthogonalizing a matrix brings its condition number near 1</h3>
+<p>Many fixes for a large <span class="math inline">\(\kappa\)</span> reshape the ellipse back toward a sphere. They move every singular value toward 1, which drives <span class="math inline">\(\kappa\)</span> toward 1; this is called <strong>whitening</strong> or <strong>orthogonalization</strong>. Newton’s method and Adam rescale the gradient with a preconditioner, Adam only along the coordinate axes. Muon <span class="citation" data-cites="jordan2024muon"><a href="#ref-jordan2024muon" role="doc-biblioref">[1]</a></span>, an optimizer described in a 2024 blog post by Keller Jordan and colleagues, works on an update matrix directly: it runs a few steps of the <strong>Newton–Schulz</strong> iteration, a polynomial in <span class="math inline">\(XX^\top\)</span> that pushes the singular values toward 1 without computing an SVD. Atlas <span class="citation" data-cites="behrouz2025atlas"><a href="#ref-behrouz2025atlas" role="doc-biblioref">[2]</a></span> §5 (Eq. 32) applies the same iteration to its memory’s momentum term (NL-1 §4, M6 §4). The cell below applies five steps with Muon’s coefficients <span class="math inline">\((3.4445, -4.7750, 2.0315)\)</span> to a random <span class="math inline">\(6\times6\)</span> matrix.</p>
+<div id="38aaf130" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:09:55.472756Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:09:55.472639Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:09:55.483221Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:09:55.482633Z&quot;}}" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>np.random.seed(<span class="dv">0</span>)</span>
@@ -553,14 +607,16 @@ condition number κ : 9.37
 after Newton–Schulz: σ ∈ [0.746, 1.134]   κ = 1.52   (≈ 1 → ~orthogonal)</code></pre>
 </div>
 </div>
+<p>The random matrix has singular values from 0.506 to 4.74, so <span class="math inline">\(\kappa=9.37\)</span>. After five Newton–Schulz steps they lie between 0.746 and 1.134, and <span class="math inline">\(\kappa=1.52\)</span>. The result is approximately orthogonal. Muon’s coefficients trade exactness for speed: they were chosen so that a few steps bring every singular value into roughly <span class="math inline">\([0.7, 1.3]\)</span>, without converging to exactly 1, as the Muon post explains.</p>
 </section>
-<section id="rank-and-effective-rank-memory-capacity" class="level2">
-<h2 data-anchor-id="rank-and-effective-rank-memory-capacity">3. Rank and <em>effective</em> rank = memory capacity</h2>
-<p>The <strong>rank</strong> of a matrix is the number of independent directions its columns span. But for a memory, the binary “independent or not” is too crude — two keys at <span class="math inline">\(1°\)</span> apart are <em>technically</em> independent yet practically the same direction. What matters is the <strong>effective rank</strong>: how many directions are <em>meaningfully</em> used. A convenient measure is the <strong>participation ratio</strong> of the singular values,</p>
-<p><span class="math display">\[\text{eff.rank}(K)=\frac{\big(\sum_i\sigma_i^2\big)^2}{\sum_i\sigma_i^4},\]</span></p>
-<p>which equals the true count when directions are balanced (orthonormal) and collapses toward <span class="math inline">\(1\)</span> as they pile onto one axis.</p>
-<p><strong>Why the course cares.</strong> This <em>is</em> associative-memory capacity (M1, M2): you can store cleanly about as many associations as the <strong>effective rank of the key set</strong> — <em>not</em> the nominal matrix rank. Below, eight keys with full matrix-rank 8 but effective rank ~3 already overflow, exactly like eight near-parallel keys would.</p>
-<div id="d0f84d90" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-06-26T14:23:14.422000Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-06-26T14:23:14.421883Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-06-26T14:23:14.426340Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-06-26T14:23:14.425869Z&quot;}}">
+</section>
+<section id="effective-rank-sets-how-many-pairs-a-memory-holds-cleanly" class="level2">
+<h2 data-anchor-id="effective-rank-sets-how-many-pairs-a-memory-holds-cleanly">3. Effective rank sets how many pairs a memory holds cleanly</h2>
+<p>The <strong>rank</strong> of a matrix is the number of independent directions its columns span. For a memory, that yes-or-no count is too coarse: two keys <span class="math inline">\(1^\circ\)</span> apart are independent, yet they point in almost the same direction. What matters is how many directions the keys use in a meaningful amount, the <strong>effective rank</strong>. One common measure is the <strong>participation ratio</strong> of the singular values,</p>
+<p><span class="math display">\[\text{eff.rank}(K)=\frac{\big(\sum_i\sigma_i^2\big)^2}{\sum_i\sigma_i^4}.\]</span></p>
+<p>It equals the number of keys when the keys are orthonormal, because then all <span class="math inline">\(\sigma_i\)</span> are equal, and it falls toward 1 as the keys crowd onto one axis.</p>
+<p>The course uses effective rank as its measure of associative-memory capacity (M1, M2). As a rule of thumb, a memory stores about as many pairs cleanly as the effective rank of its key set, and the matrix rank can overstate that by a wide margin. The cell below compares four key sets in <span class="math inline">\(\mathbb R^8\)</span>: orthonormal sets of 4 and 8 keys, 8 keys clustered around one direction, and 14 random keys, more keys than dimensions.</p>
+<div id="d0f84d90" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:09:55.486009Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:09:55.485870Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:09:55.498183Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:09:55.496171Z&quot;}}" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>np.random.seed(<span class="dv">0</span>)</span>
@@ -609,16 +665,29 @@ random, OVER capacity (N&gt;d)       14            8       5.17      3.9580
 → clean recall tracks EFFECTIVE rank, not matrix rank: full-rank-but-correlated keys still overflow.</code></pre>
 </div>
 </div>
+<p>Both orthonormal sets have an effective rank equal to their size and zero recall error. The clustered set has full matrix rank 8 but effective rank 2.91, and its mean recall error is 4.08, higher than the 3.96 of the 14 random keys (effective rank 5.17), which outnumber the dimensions by six. The clustered and the orthonormal 8-key sets both have matrix rank 8, so only the effective rank tells them apart. The demo shows that full matrix rank does not guarantee clean recall; it does not measure an exact capacity.</p>
 </section>
-<section id="where-these-come-back" class="level2">
-<h2 data-anchor-id="where-these-come-back">Where these come back</h2>
+<section id="where-it-comes-back" class="level2">
+<h2 data-anchor-id="where-it-comes-back">Where it comes back</h2>
 <ul>
-<li><strong><a href="../../../materials/continual-learning/foundations/m1-associative-memory.html">M1 — Associative memory</a></strong> — orthonormal keys → clean recall; capacity ≈ effective rank of the key set (§1, §3).</li>
-<li><strong><a href="../../../materials/continual-learning/foundations/m2-fast-weight-programmers.html">M2 — Fast Weight Programmers</a></strong> — capacity law <span class="math inline">\(\approx d_{\text{key}}\)</span> is the same effective-rank statement (§3).</li>
-<li><strong><a href="../../../materials/continual-learning/foundations/m3-linear-attention.html">M3 — Linear attention</a></strong> — the feature map <span class="math inline">\(\phi\)</span> raises the effective dimension of the keys to buy capacity; softmax’s infinite-dim kernel is the orthogonality limit (§1, §3).</li>
-<li><strong><a href="../../../materials/continual-learning/foundations/m6-optimizers-as-memory.html">M6 — Optimizers as associative memories</a></strong> — ill-conditioning → zig-zag that momentum smooths (§2); orthogonal tasks = worst-case forgetting (§1); Muon = orthogonalizing the gradient; Adam/preconditioning drive <span class="math inline">\(\kappa\to1\)</span>.</li>
-<li><strong><a href="../../../materials/continual-learning/tracks/nested-learning/nl1-test-time-learning.html">Nested Learning · NL-1 — Test-time learning</a></strong> — Atlas’s Newton–Schulz orthogonalization (whitening the update, <span class="math inline">\(\kappa\to1\)</span>) (§2).</li>
+<li><a href="../../../materials/continual-learning/foundations/m1-associative-memory.html">M1, Associative memory</a> §2 and its crosstalk callout: orthonormal keys give clean recall, and capacity follows the effective rank of the key set (this primer’s §1 and §3).</li>
+<li><a href="../../../materials/continual-learning/foundations/m2-fast-weight-programmers.html">M2, Fast Weight Programmers</a> §4: the capacity law, capacity ≈ key dimension, which its Q callout restates as effective rank (§3).</li>
+<li><a href="../../../materials/continual-learning/foundations/m3-linear-attention.html">M3, Linear attention</a> §6: the feature map <span class="math inline">\(\phi\)</span> raises the effective dimension of the keys to buy capacity, and softmax’s exponential kernel corresponds to an infinite-dimensional feature map (§1, §3).</li>
+<li><a href="../../../materials/continual-learning/foundations/m6-optimizers-as-memory.html">M6, Optimizers as associative memories</a>: ill-conditioning causes the zig-zag that momentum smooths in §2 (this primer’s §2); orthogonal tasks are the worst case for a short momentum memory in §2.1 (§1); Muon orthogonalizes the update and Adam preconditions it in §4 (§2).</li>
+<li><a href="../../../materials/continual-learning/tracks/nested-learning/nl1-test-time-learning.html">NL-1, Test-time learning</a> §4: Atlas’s Newton–Schulz step whitens the update and drives <span class="math inline">\(\kappa\)</span> toward 1 (§2).</li>
+<li><a href="../../../materials/continual-learning/tracks/nested-learning/nl2-levels-continuum-memory.html">NL-2, Levels and the Continuum Memory System</a>: orthogonality and effective rank explain why stored pairs interfere (§1, §3).</li>
 </ul>
+</section>
+<section id="references" class="level2">
+<h2 data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-jordan2024muon" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">K. Jordan <em>et al.</em>, <span>“Muon: An optimizer for hidden layers in neural networks.”</span> Blog post, 2024. Available: <a href="https://kellerjordan.github.io/posts/muon/">https://kellerjordan.github.io/posts/muon/</a></div>
+</div>
+<div id="ref-behrouz2025atlas" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">A. Behrouz <em>et al.</em>, <span>“<span>ATLAS</span>: Learning to optimally memorize the context at test time,”</span> <em>arXiv preprint arXiv:2505.23735</em>, 2025, Available: <a href="https://arxiv.org/abs/2505.23735">https://arxiv.org/abs/2505.23735</a></div>
+</div>
+</div>
 
 
 </section>
@@ -1044,6 +1113,7 @@ random, OVER capacity (N&gt;d)       14            8       5.17      3.9580
     </div>
   </div>
 </footer>
+<style>main.content div#refs .csl-entry a { overflow-wrap: anywhere; }</style>
 
 
 

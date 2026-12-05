@@ -20,7 +20,27 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -37,9 +57,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../../site_libs/bootstrap/bootstrap-dark-fbb88e3de3605961310366f10073c04b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -127,7 +147,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -335,16 +355,20 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Contents</h2>
    
   <ul>
   <li><a href="#the-dial-setting" id="toc-the-dial-setting" class="nav-link active" data-scroll-target="#the-dial-setting">The dial setting</a></li>
   <li><a href="#the-modules" id="toc-the-modules" class="nav-link" data-scroll-target="#the-modules">The modules</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -370,21 +394,39 @@ window.Quarto = {
 </header>
 
 
-<p><a href="../../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a> built the bare delta rule — an error-correcting write with no forget gate (<span class="math inline">\(\alpha_t=1\)</span>) and a single scalar step size <span class="math inline">\(\beta_t\)</span>. Between late 2024 and late 2026, a fast-moving line of papers pushed that single recurrence to its architectural limits: adding scalar and channel-wise forgetting, decoupling erase from write, discovering and fixing non-normal state explosions, preconditioning the inner step, expanding past 2D matrices, and sneaking state feedback back in at chunk boundaries.</p>
 <section id="the-dial-setting" class="level2">
 <h2 data-anchor-id="the-dial-setting">The dial setting</h2>
 <p><a href="../../../../materials/continual-learning/foundations/m7-three-dials.html">M7</a> §3 puts every foundations module on one recurrence,</p>
 <p><span class="math display">\[\mathbf{S}_t=\alpha_t\,\mathbf{S}_{t-1}+\beta_t\,(\text{write}_t)\,\phi(\mathbf{k}_t)^\top,\qquad \mathbf{o}_t\propto\mathbf{S}_t\,\phi(\mathbf{q}_t).\]</span></p>
-<p>This track holds the <strong>optimizer</strong> dial at a single closed-form (or local) step per token — never turning the memory into a deep neural network trained by multi-step backprop inside the forward pass — and sweeps the <strong>gate</strong>, <strong>write rule</strong>, and <strong>state geometry</strong> across the 2024–2026 delta-rule lineage:</p>
+<p>This track holds the <strong>optimizer</strong> dial at one closed-form or local step per token: the memory never becomes a deep network trained by multi-step backpropagation inside the forward pass. It turns the <strong>gate</strong> and the <strong>write rule</strong>, and it changes the <strong>shape of the state</strong>, across the delta-rule papers of 2024–2026:</p>
 <ul>
-<li><strong>Gate <span class="math inline">\(\alpha_t\)</span>:</strong> from none (<span class="math inline">\(\alpha_t=1\)</span>, DeltaNet) to input-dependent scalar (<strong>Gated DeltaNet</strong>), to input-dependent channel-wise (<strong>KDA</strong>), to <strong>chunk-boundary state-dependent</strong> (<strong>SDG</strong>, reacting to <span class="math inline">\(\Delta\mathbf{S}_{[n]}\)</span> without breaking intra-chunk parallelism).</li>
-<li><strong>Write rule:</strong> from coupled scalar <span class="math inline">\(\beta_t\)</span> to decoupled channel-wise erase/write (<strong>GDN-2</strong> and <strong>Stable GDN-2</strong>), to key-norm-normalized and preconditioned steps (<strong>KLA</strong>, <strong>OSDN</strong>, <strong>MesaNet</strong>), to decoupled erase/write addresses (<strong>EDA</strong>) and two-sided key+value correction (<strong>Oja’s rule</strong> / <strong>GSA2</strong>).</li>
-<li><strong>State shape:</strong> from a single 2D matrix <span class="math inline">\(\mathbf{S}\in\mathbb{R}^{d\times d}\)</span> to 3D tensors (<strong>Triadic Linear Attention</strong>), logarithmic hierarchies (<strong>Log-Linear / Bilateral</strong>), recurrent-plus-exact-KV hybrids (<strong>HOLA</strong>), and sparse hashed tables (<strong>Delta N-gram</strong>).</li>
+<li><strong>Gate <span class="math inline">\(\alpha_t\)</span>:</strong> from none (<span class="math inline">\(\alpha_t=1\)</span>, DeltaNet) to an input-dependent scalar (Gated DeltaNet), then to an input-dependent channel-wise gate (KDA), then to a state-dependent gate applied at chunk boundaries (SDG), which reacts to the chunk’s change in memory <span class="math inline">\(\Delta\mathbf{S}_{[n]}\)</span> while keeping the computation inside each chunk parallel.</li>
+<li><strong>Write rule:</strong> from one scalar <span class="math inline">\(\beta_t\)</span> for both erase and write to separate channel-wise erase and write gates (Gated DeltaNet-2, and KDA+, which makes the erase symmetric again); to steps normalized by key norm or preconditioned (KLA, OSDN, MesaNet); to a separate erase direction (EDA); and to correction on both the key and the value side (an Oja-style rule in GSA2).</li>
+<li><strong>State shape:</strong> from one 2D matrix <span class="math inline">\(\mathbf{S}\in\mathbb{R}^{d\times d}\)</span> to 3D tensors (Triadic Linear Attention), logarithmic hierarchies of matrices (Log-Linear and Bilateral Log-Linear Attention), a recurrent state plus an exact key–value cache (HOLA), and sparse hashed tables (Delta N-gram).</li>
 </ul>
-<p>This track fills the remaining open dashes in M7 §5’s write-rule zoo — <strong>gated delta</strong>, <strong>channel-wise gated delta</strong>, and <strong>Oja’s rule</strong> — and extends the map through late 2026.</p>
-<p><strong>Prerequisites.</strong> Foundations only: <a href="../../../../materials/continual-learning/foundations/m1-associative-memory.html">M1</a>, <a href="../../../../materials/continual-learning/foundations/m3-linear-attention.html">M3</a>, <a href="../../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a>, and <a href="../../../../materials/continual-learning/foundations/m7-three-dials.html">M7</a> (plus the <a href="../../../../materials/continual-learning/primers/linear-algebra.html">linear algebra primer</a> if eigenvalues, operator norms, or effective rank feel rusty). No other track — tracks are siblings, never a sequence.</p>
-<p><strong>The papers.</strong> In roughly chronological order, each paper repairing a concrete failure the previous one exposed:</p>
+<p>In M7 §5’s write-rule zoo, these are the <strong>gated delta</strong>, <strong>channel-wise gated delta</strong>, <strong>decoupled gated delta</strong>, and <strong>Oja’s rule</strong> rows, and the track follows the line of work through late 2026.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled" title="Takeaway">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The delta rule of M4 has been extended in three separate directions: forget gates that clear stale memory, from a scalar to a per-channel gate to one that reads the state at chunk boundaries; better inner steps, from normalized and preconditioned steps to an exact least-squares solve and a correction on the key side; and state shapes that hold more than <span class="math inline">\(d\)</span> keys. Separating the erase gate from the write gate showed that a non-symmetric erase can grow the state exponentially with no new writes, and a symmetric erase removes that failure.</p>
+</div>
+</div>
+<p><strong>Prerequisites.</strong> Foundations only: <a href="../../../../materials/continual-learning/foundations/m1-associative-memory.html">M1</a>, <a href="../../../../materials/continual-learning/foundations/m3-linear-attention.html">M3</a>, <a href="../../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a>, and <a href="../../../../materials/continual-learning/foundations/m7-three-dials.html">M7</a>, plus the <a href="../../../../materials/continual-learning/primers/linear-algebra.html">linear-algebra primer</a> if eigenvalues, operator norms, or effective rank feel unfamiliar. No other track: tracks are siblings, never a sequence.</p>
+<p><strong>The papers.</strong> In order of their first arXiv version; most of them repair a failure that an earlier one exposed:</p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Date</th>
@@ -396,96 +438,97 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <td>Dec 2024</td>
-<td><a href="https://arxiv.org/abs/2412.06464">Gated DeltaNet</a></td>
+<td>Gated DeltaNet <span class="citation" data-cites="yang2025gated"><a href="#ref-yang2025gated" role="doc-biblioref">[1]</a></span></td>
 <td>Yang, Kautz &amp; Hatamizadeh</td>
-<td>adds a scalar forget gate <span class="math inline">\(\alpha_t\)</span> to DeltaNet so stale memory can clear</td>
+<td>a scalar forget gate <span class="math inline">\(\alpha_t\)</span> on DeltaNet, so stale memory can clear</td>
 </tr>
 <tr class="even">
 <td>Jun 2025</td>
-<td><a href="https://arxiv.org/abs/2506.04761">Log-Linear Attention</a></td>
+<td>Log-Linear Attention <span class="citation" data-cites="guo2025log"><a href="#ref-guo2025log" role="doc-biblioref">[2]</a></span></td>
 <td>Guo et al.</td>
-<td>replaces one fixed matrix with <span class="math inline">\(O(\log T)\)</span> hierarchical states</td>
+<td><span class="math inline">\(O(\log T)\)</span> hierarchical states in place of one fixed matrix</td>
 </tr>
 <tr class="odd">
 <td>Jun 2025</td>
-<td><a href="https://arxiv.org/abs/2506.05233">MesaNet</a></td>
+<td>MesaNet <span class="citation" data-cites="vonoswald2026mesanet"><a href="#ref-vonoswald2026mesanet" role="doc-biblioref">[3]</a></span></td>
 <td>von Oswald, Scherrer et al.</td>
-<td>replaces one SGD step with an exact regularized least-squares solve via CG</td>
+<td>an exact regularized least-squares solve by conjugate gradient in place of one SGD step</td>
 </tr>
 <tr class="even">
 <td>Oct 2025</td>
-<td><a href="https://arxiv.org/abs/2510.26692">Kimi Linear (KDA)</a></td>
+<td>Kimi Linear (KDA) <span class="citation" data-cites="kimi2025linear"><a href="#ref-kimi2025linear" role="doc-biblioref">[4]</a></span></td>
 <td>Kimi Team</td>
-<td>turns GDN’s scalar decay into a channel-wise diagonal gate <span class="math inline">\(\mathrm{diag}(\boldsymbol\alpha_t)\)</span></td>
+<td>a channel-wise diagonal gate <span class="math inline">\(\mathrm{diag}(\boldsymbol\alpha_t)\)</span> in place of Gated DeltaNet’s scalar decay</td>
 </tr>
 <tr class="odd">
 <td>May 2026</td>
-<td><a href="https://arxiv.org/abs/2605.08587">KLA</a> &amp; <a href="https://arxiv.org/abs/2605.13473">OSDN</a></td>
-<td>Zou et al.&nbsp;/ Zhou et al.</td>
-<td>key-norm-normalized Kaczmarz step &amp; online diagonal preconditioning</td>
+<td>KLA <span class="citation" data-cites="zou2026kaczmarz"><a href="#ref-zou2026kaczmarz" role="doc-biblioref">[5]</a></span> and OSDN <span class="citation" data-cites="zhou2026osdn"><a href="#ref-zhou2026osdn" role="doc-biblioref">[6]</a></span></td>
+<td>Zou et al.; Zhou et al.</td>
+<td>a step normalized by key norm (Kaczmarz), and an online diagonal preconditioner</td>
 </tr>
 <tr class="even">
 <td>May 2026</td>
-<td><a href="https://arxiv.org/abs/2605.22791">Gated DeltaNet-2</a></td>
+<td>Gated DeltaNet-2 <span class="citation" data-cites="hatamizadeh2026gdn2"><a href="#ref-hatamizadeh2026gdn2" role="doc-biblioref">[7]</a></span></td>
 <td>Hatamizadeh, Choi &amp; Kautz</td>
-<td>decouples channel-wise key erase <span class="math inline">\(\mathbf{b}_t\)</span> from value write <span class="math inline">\(\mathbf{w}_t\)</span></td>
+<td>separate channel-wise key-side erase <span class="math inline">\(\mathbf{b}_t\)</span> and value-side write <span class="math inline">\(\mathbf{w}_t\)</span></td>
 </tr>
 <tr class="odd">
 <td>Jun 2026</td>
-<td><a href="https://arxiv.org/abs/2606.26560">EDA</a></td>
+<td>EDA <span class="citation" data-cites="li2026eda"><a href="#ref-li2026eda" role="doc-biblioref">[8]</a></span></td>
 <td>Li et al.</td>
-<td>decouples the erase <em>address</em> from the write <em>address</em></td>
+<td>an erase direction chosen separately from the write direction</td>
 </tr>
 <tr class="even">
 <td>Jul 2026</td>
-<td><a href="https://arxiv.org/abs/2607.02303">HOLA</a></td>
+<td>HOLA <span class="citation" data-cites="cui2026hippocampus"><a href="#ref-cui2026hippocampus" role="doc-biblioref">[9]</a></span></td>
 <td>Cui</td>
-<td>pairs a compressive delta state with a bounded exact KV hippocampus</td>
+<td>a compressive delta state paired with a bounded exact key–value cache</td>
 </tr>
 <tr class="odd">
 <td>Sep 2026</td>
-<td><a href="https://arxiv.org/abs/2609.33093">How LA Remembers</a></td>
+<td>How Linear Attention Remembers <span class="citation" data-cites="lee2026linear"><a href="#ref-lee2026linear" role="doc-biblioref">[10]</a></span></td>
 <td>Lee et al.</td>
-<td>decomposes <span class="math inline">\(\mathbf{S}_t=\sum_i \mathbf{C}_i^{(t)}\)</span> to trace individual token writes</td>
+<td>an exact decomposition <span class="math inline">\(\mathbf{S}_t=\sum_i \mathbf{C}_i^{(t)}\)</span> that traces individual token writes</td>
 </tr>
 <tr class="even">
 <td>Sep 2026</td>
-<td><a href="https://arxiv.org/abs/2609.36529">Triadic Linear Attention</a></td>
+<td>Triadic Linear Attention <span class="citation" data-cites="sieberling2026triadic"><a href="#ref-sieberling2026triadic" role="doc-biblioref">[11]</a></span></td>
 <td>Sieberling et al.</td>
-<td>lifts 2D outer products <span class="math inline">\(\mathbf{k}\mathbf{v}^\top\)</span> to 3D tensor states <span class="math inline">\(\mathbf{k}\otimes\mathbf{k}'\otimes\mathbf{v}\)</span></td>
+<td>3D tensor states <span class="math inline">\(\mathbf{k}\otimes\mathbf{k}'\otimes\mathbf{v}\)</span> in place of 2D outer products <span class="math inline">\(\mathbf{k}\mathbf{v}^\top\)</span></td>
 </tr>
 <tr class="odd">
 <td>Oct 2026</td>
-<td><a href="https://arxiv.org/abs/2610.02816">GSA2</a></td>
+<td>GSA2 <span class="citation" data-cites="li2026gsa2"><a href="#ref-li2026gsa2" role="doc-biblioref">[12]</a></span></td>
 <td>Li et al.</td>
-<td>two-sided latent-slot correction: Gated Oja Rule-2 (keys) + Gated Delta Rule-2 (values)</td>
+<td>two-sided correction over latent slots: Gated Oja Rule-2 (keys) and Gated Delta Rule-2 (values)</td>
 </tr>
 <tr class="even">
 <td>Oct 2026</td>
-<td><a href="https://arxiv.org/abs/2610.31125">Delta N-gram</a></td>
-<td>Wu</td>
-<td>forward-only sparse hashed N-gram writes with state-dependent row gates</td>
+<td>SDG <span class="citation" data-cites="deng2026sdg"><a href="#ref-deng2026sdg" role="doc-biblioref">[13]</a></span></td>
+<td>Deng et al.</td>
+<td>element-wise state-dependent gating at chunk boundaries, keeping parallelism inside each chunk</td>
 </tr>
 <tr class="odd">
-<td>Oct/Nov 2026</td>
-<td><a href="https://arxiv.org/abs/2611.26637">SDG</a></td>
-<td>Deng et al.</td>
-<td>element-wise state-dependent gating at chunk boundaries, keeping intra-chunk parallelism</td>
+<td>Oct 2026</td>
+<td>Delta N-gram <span class="citation" data-cites="wu2026delta"><a href="#ref-wu2026delta" role="doc-biblioref">[14]</a></span></td>
+<td>Wu</td>
+<td>forward-only sparse writes into a hashed N-gram table, with gates that read the row’s state</td>
 </tr>
 <tr class="even">
 <td>Nov 2026</td>
-<td><a href="https://arxiv.org/abs/2611.18974">Bilateral Log-Linear</a></td>
+<td>Bilateral Log-Linear Attention <span class="citation" data-cites="islam2026bilateral"><a href="#ref-islam2026bilateral" role="doc-biblioref">[15]</a></span></td>
 <td>Islam &amp; Cong</td>
-<td>pairs query-anchored and origin-anchored logarithmic state hierarchies</td>
+<td>a second logarithmic hierarchy anchored at the sequence origin</td>
 </tr>
 <tr class="odd">
 <td>Nov 2026</td>
-<td><a href="https://arxiv.org/abs/2611.34051">Stable GDN-2</a></td>
+<td>KDA+ <span class="citation" data-cites="zhang2026kdaplus"><a href="#ref-zhang2026kdaplus" role="doc-biblioref">[16]</a></span></td>
 <td>Zhang et al.</td>
-<td>diagnoses GDN-2’s non-normal erase blow-up and fixes it with symmetric erasure</td>
+<td>a diagnosis of Gated DeltaNet-2’s non-normal erase growth, fixed with a symmetric erase</td>
 </tr>
 </tbody>
 </table>
+<p>Dates are arXiv v1. The two “Li et al.” rows are different groups. The KDA+ paper was titled <em>Stable Gated DeltaNet-2</em> in its first two arXiv versions.</p>
 </section>
 <section id="the-modules" class="level2">
 <h2 data-anchor-id="the-modules">The modules</h2>
@@ -500,26 +543,79 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <td>DM-1</td>
-<td><a href="../../../../materials/continual-learning/tracks/delta-memory/dm1-gated-deltanet-to-stable-gdn2.html">Gated DeltaNet to Stable GDN-2</a></td>
-<td>How do you add forgetting and decoupled erase/write to DeltaNet — and why did decoupling make the state explode?</td>
+<td><a href="../../../../materials/continual-learning/tracks/delta-memory/dm1-gated-deltanet-to-stable-gdn2.html">Gated DeltaNet to KDA+</a></td>
+<td>How do you add forgetting and separate erase and write gates to DeltaNet, and why did separating them make the state explode?</td>
 </tr>
 <tr class="even">
 <td>DM-2</td>
 <td><a href="../../../../materials/continual-learning/tracks/delta-memory/dm2-preconditioned-and-two-sided.html">Preconditioned &amp; two-sided writes</a></td>
-<td>One plain SGD step per token is slow and one-sided. How do KLA, OSDN, MesaNet, EDA, and GSA2 (Oja + Delta) fix it?</td>
+<td>One plain SGD step per token is slow and one-sided. How do KLA, OSDN, MesaNet, EDA, and GSA2 (Oja plus delta) change that?</td>
 </tr>
 <tr class="odd">
 <td>DM-3</td>
 <td><a href="../../../../materials/continual-learning/tracks/delta-memory/dm3-beyond-2d-matrices.html">Breaking the 2D matrix ceiling</a></td>
-<td>A <span class="math inline">\(d\times d\)</span> matrix saturates at rank <span class="math inline">\(d\)</span>. What are the four ways 2025–2026 layers escape it?</td>
+<td>A <span class="math inline">\(d\times d\)</span> matrix holds at most <span class="math inline">\(d\)</span> independent keys. What are the four ways 2025–2026 layers get past that limit?</td>
 </tr>
 <tr class="even">
 <td>DM-4</td>
 <td><a href="../../../../materials/continual-learning/tracks/delta-memory/dm4-state-dependent-gating.html">State-dependent gating &amp; memory forensics</a></td>
-<td>How do you let the forget gate see the memory state without destroying chunkwise parallelism — and how do you inspect what survived inside <span class="math inline">\(\mathbf{S}_t\)</span>?</td>
+<td>How can the forget gate see the memory state without breaking chunkwise parallelism, and how can you inspect what survived inside <span class="math inline">\(\mathbf{S}_t\)</span>?</td>
 </tr>
 </tbody>
 </table>
+</section>
+<section id="references" class="level2">
+<h2 data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-yang2025gated" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">S. Yang, J. Kautz, and A. Hatamizadeh, <span>“Gated delta networks: Improving Mamba2 with delta rule,”</span> in <em>International conference on learning representations (ICLR)</em>, 2025. Available: <a href="https://arxiv.org/abs/2412.06464">https://arxiv.org/abs/2412.06464</a></div>
+</div>
+<div id="ref-guo2025log" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">H. Guo, S. Yang, T. Goel, E. P. Xing, T. Dao, and Y. Kim, <span>“Log-linear attention,”</span> <em>arXiv preprint arXiv:2506.04761</em>, 2025, Available: <a href="https://arxiv.org/abs/2506.04761">https://arxiv.org/abs/2506.04761</a></div>
+</div>
+<div id="ref-vonoswald2026mesanet" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">J. von Oswald <em>et al.</em>, <span>“<span>MesaNet</span>: Sequence modeling by locally optimal test-time training,”</span> in <em>International conference on learning representations (ICLR)</em>, 2026. Available: <a href="https://arxiv.org/abs/2506.05233">https://arxiv.org/abs/2506.05233</a></div>
+</div>
+<div id="ref-kimi2025linear" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">Kimi Team <em>et al.</em>, <span>“Kimi linear: An expressive, efficient attention architecture,”</span> <em>arXiv preprint arXiv:2510.26692</em>, 2025, Available: <a href="https://arxiv.org/abs/2510.26692">https://arxiv.org/abs/2510.26692</a></div>
+</div>
+<div id="ref-zou2026kaczmarz" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">J. Zou, R. Ren, and Y. Liu, <span>“Kaczmarz linear attention,”</span> <em>arXiv preprint arXiv:2605.08587</em>, 2026, Available: <a href="https://arxiv.org/abs/2605.08587">https://arxiv.org/abs/2605.08587</a></div>
+</div>
+<div id="ref-zhou2026osdn" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">C. Zhou, H. Li, Y. Liu, J. Lin, D. Ge, and Y. Ye, <span>“<span>OSDN</span>: Improving delta rule with provable online preconditioning in linear attention,”</span> <em>arXiv preprint arXiv:2605.13473</em>, 2026, Available: <a href="https://arxiv.org/abs/2605.13473">https://arxiv.org/abs/2605.13473</a></div>
+</div>
+<div id="ref-hatamizadeh2026gdn2" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div><div class="csl-right-inline">A. Hatamizadeh, Y. Choi, and J. Kautz, <span>“Gated <span>DeltaNet-2</span>: Decoupling erase and write in linear attention,”</span> in <em>Advances in neural information processing systems (NeurIPS)</em>, 2026. Available: <a href="https://arxiv.org/abs/2605.22791">https://arxiv.org/abs/2605.22791</a></div>
+</div>
+<div id="ref-li2026eda" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[8] </div><div class="csl-right-inline">X. Li <em>et al.</em>, <span>“Erase-then-delta attention: Decoupling erase and write addresses in delta-rule linear attention,”</span> <em>arXiv preprint arXiv:2606.26560</em>, 2026, Available: <a href="https://arxiv.org/abs/2606.26560">https://arxiv.org/abs/2606.26560</a></div>
+</div>
+<div id="ref-cui2026hippocampus" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[9] </div><div class="csl-right-inline">W. Cui, <span>“A hippocampus for linear attention: An exact memory for what the recurrent state forgets,”</span> <em>arXiv preprint arXiv:2607.02303</em>, 2026, Available: <a href="https://arxiv.org/abs/2607.02303">https://arxiv.org/abs/2607.02303</a></div>
+</div>
+<div id="ref-lee2026linear" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[10] </div><div class="csl-right-inline">K. Lee, J. Park, S. Kim, and J. Ko, <span>“How linear attention remembers,”</span> <em>arXiv preprint arXiv:2609.33093</em>, 2026, Available: <a href="https://arxiv.org/abs/2609.33093">https://arxiv.org/abs/2609.33093</a></div>
+</div>
+<div id="ref-sieberling2026triadic" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[11] </div><div class="csl-right-inline">O. Sieberling, B. Runwal, D. Jin, R. Chin, R. Panda, and Y. Kim, <span>“Triadic linear attention: Three-dimensional recurrent states for long-context sequence modeling,”</span> <em>arXiv preprint arXiv:2609.36529</em>, 2026, Available: <a href="https://arxiv.org/abs/2609.36529">https://arxiv.org/abs/2609.36529</a></div>
+</div>
+<div id="ref-li2026gsa2" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[12] </div><div class="csl-right-inline">R. Li <em>et al.</em>, <span>“Gated slot attention-2: Two-sided associative memory correction in linear attention,”</span> <em>arXiv preprint arXiv:2610.02816</em>, 2026, Available: <a href="https://arxiv.org/abs/2610.02816">https://arxiv.org/abs/2610.02816</a></div>
+</div>
+<div id="ref-deng2026sdg" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[13] </div><div class="csl-right-inline">R. Deng, Y. Liu, Y. He, X. Wang, and K. Yuan, <span>“<span>SDG</span>: State-dependent gating at chunk boundaries for linear attention,”</span> <em>arXiv preprint arXiv:2611.26637</em>, 2026, Available: <a href="https://arxiv.org/abs/2611.26637">https://arxiv.org/abs/2611.26637</a></div>
+</div>
+<div id="ref-wu2026delta" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[14] </div><div class="csl-right-inline">H. Wu, <span>“Delta n-gram: Forward-only continual writing into a language model’s native n-gram memory,”</span> <em>arXiv preprint arXiv:2610.31125</em>, 2026, Available: <a href="https://arxiv.org/abs/2610.31125">https://arxiv.org/abs/2610.31125</a></div>
+</div>
+<div id="ref-islam2026bilateral" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[15] </div><div class="csl-right-inline">K. A. Islam and G. Cong, <span>“Bilateral log-linear attention,”</span> <em>arXiv preprint arXiv:2611.18974</em>, 2026, Available: <a href="https://arxiv.org/abs/2611.18974">https://arxiv.org/abs/2611.18974</a></div>
+</div>
+<div id="ref-zhang2026kdaplus" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[16] </div><div class="csl-right-inline">X. Zhang <em>et al.</em>, <span>“<span>KDA</span>+: Understanding and mitigating recurrent state instability,”</span> <em>arXiv preprint arXiv:2611.34051</em>, 2026, Available: <a href="https://arxiv.org/abs/2611.34051">https://arxiv.org/abs/2611.34051</a></div>
+</div>
+</div>
 
 
 </section>
@@ -945,6 +1041,7 @@ window.Quarto = {
     </div>
   </div>
 </footer>
+<style>main.content div#refs .csl-entry a { overflow-wrap: anywhere; }</style>
 
 
 

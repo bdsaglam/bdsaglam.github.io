@@ -55,7 +55,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -72,9 +92,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../../site_libs/bootstrap/bootstrap-dark-fbb88e3de3605961310366f10073c04b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -162,7 +182,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="floating nav-fixed slimcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -370,9 +390,8 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Contents</h2>
    
   <ul>
@@ -381,16 +400,21 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#reading" id="toc-reading" class="nav-link" data-scroll-target="#reading">Reading</a></li>
   </ul></li>
-  <li><a href="#the-gate-axis-from-none-to-channel-wise" id="toc-the-gate-axis-from-none-to-channel-wise" class="nav-link" data-scroll-target="#the-gate-axis-from-none-to-channel-wise">1. The gate axis, from none to channel-wise</a></li>
-  <li><a href="#the-second-axis-the-write-and-the-map-it-completes" id="toc-the-second-axis-the-write-and-the-map-it-completes" class="nav-link" data-scroll-target="#the-second-axis-the-write-and-the-map-it-completes">2. The second axis: the write, and the map it completes</a></li>
-  <li><a href="#one-recurrence-the-gate-set-three-ways" id="toc-one-recurrence-the-gate-set-three-ways" class="nav-link" data-scroll-target="#one-recurrence-the-gate-set-three-ways">3. One recurrence, the gate set three ways</a></li>
-  <li><a href="#two-of-the-three-dials" id="toc-two-of-the-three-dials" class="nav-link" data-scroll-target="#two-of-the-three-dials">4. Two of the three dials</a></li>
+  <li><a href="#the-gate-asks-two-questions-input-dependent-and-per-channel" id="toc-the-gate-asks-two-questions-input-dependent-and-per-channel" class="nav-link" data-scroll-target="#the-gate-asks-two-questions-input-dependent-and-per-channel">1. The gate asks two questions: input-dependent, and per channel</a></li>
+  <li><a href="#the-write-rule-is-a-second-axis-and-the-two-make-a-grid" id="toc-the-write-rule-is-a-second-axis-and-the-two-make-a-grid" class="nav-link" data-scroll-target="#the-write-rule-is-a-second-axis-and-the-two-make-a-grid">2. The write rule is a second axis, and the two make a grid</a></li>
+  <li><a href="#moving-only-the-gate-changes-what-the-memory-keeps" id="toc-moving-only-the-gate-changes-what-the-memory-keeps" class="nav-link" data-scroll-target="#moving-only-the-gate-changes-what-the-memory-keeps">3. Moving only the gate changes what the memory keeps</a></li>
+  <li><a href="#the-grid-is-two-of-m7s-three-dials-the-optimizer-stays-fixed" id="toc-the-grid-is-two-of-m7s-three-dials-the-optimizer-stays-fixed" class="nav-link" data-scroll-target="#the-grid-is-two-of-m7s-three-dials-the-optimizer-stays-fixed">4. The grid is two of M7’s three dials; the optimizer stays fixed</a></li>
   <li><a href="#exit-check" id="toc-exit-check" class="nav-link" data-scroll-target="#exit-check">Exit check</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -419,73 +443,84 @@ window.Quarto = {
 </figure>
 </div>
 <p><strong>The question:</strong> linear attention, RetNet, S4, Mamba, Gated DeltaNet — how many gates is that, really?</p>
-<p>Prerequisites: <a href="../../../../materials/continual-learning/tracks/state-space-models/ssm3-mamba2-ssd.html">SSM-3</a>, <a href="../../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a>, <a href="../../../../materials/continual-learning/foundations/m7-three-dials.html">M7</a>.</p>
-<p>The track turned one dial four times. S4 set the gate to a fixed structured decay, Mamba let each token choose it channel by channel, and Mamba-2 narrowed that choice to a single scalar and watched the recurrence turn into an attention matrix. Every move was on the gate, and every module left the write untouched. This one stops moving and looks back down the axis. Linear attention, RetNet, S4, Mamba, GLA, Gated DeltaNet and KDA all run on the same recurrence, and the gate alone tells most of them apart. Read across its range, from a gate that does nothing to one that fades the memory per channel at the token’s command, and that list of names becomes five settings of one number. The write rule supplies a second axis, the additive-or-delta choice M4 turned, and the two together make a grid with a slot for every model here.</p>
-<blockquote class="blockquote">
-<p>Grounding: a synthesis of the track and the foundations. The map is M7 §5’s write-rule zoo read down its gate column, with the delta-side rows from M4 §6. Its two named-but-not-built anchors, <a href="https://arxiv.org/abs/2307.08621">RetNet</a> (Sun et al., 2023) and <a href="https://arxiv.org/abs/2312.06635">GLA</a> (Yang et al., 2023), are checked against their own papers below; every other model is cited to the module that builds it.</p>
-</blockquote>
+<p>State-space models track, module 4 of 4 · runs in seconds on a laptop CPU. Prerequisites: <a href="../../../../materials/continual-learning/tracks/state-space-models/ssm3-mamba2-ssd.html">SSM-3</a>, <a href="../../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a>, <a href="../../../../materials/continual-learning/foundations/m7-three-dials.html">M7</a>.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled" title="Takeaway">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Linear attention, RetNet, S4, Mamba-2, Mamba, and GLA run one recurrence with an additive write, and two questions about its gate <span class="math inline">\(\alpha_t\)</span> place each of them: does the gate depend on the input, and is it one scalar or one factor per channel. M4’s delta write is a second axis, and DeltaNet, Gated DeltaNet, and KDA take the same gate settings on it. In the demo, gate 1 reproduces M3’s linear attention and a per-token scalar gate reproduces SSM-3’s masked attention to within 2e-06, while a gate per channel can keep an older key over a newer one, which no scalar gate can do.</p>
+</div>
+</div>
+<p>The track turned one dial three times. S4 set the gate to a structured decay that ignores the input, Mamba let each token choose the decay for each channel, and Mamba-2 narrowed that choice to one scalar per step, which turned the recurrence into an attention matrix. Every move was on the gate, and the write stayed additive. This module reads the gate as one axis, with the write rule as a second axis across it.</p>
 <section id="objective" class="level2">
 <h2 data-anchor-id="objective">Objective</h2>
 <p>After this module you should be able to:</p>
 <ul>
-<li>Read the gate as one axis with two questions behind it: does the decay depend on the input, and does it act as one scalar or one factor per channel. Name the setting at each rung: none (<a href="../../../../materials/continual-learning/foundations/m3-linear-attention.html">M3</a> linear attention), fixed scalar (RetNet), fixed structured diagonal (S4), input-dependent scalar (Mamba-2), input-dependent channel-wise (Mamba, GLA).</li>
-<li>Add the write dial from <a href="../../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a> as a second axis, additive against delta, and place the DeltaNet family beside the SSMs on the resulting grid: DeltaNet at delta with no gate, Gated DeltaNet at delta with a scalar gate, KDA at delta with a channel-wise gate.</li>
-<li>Run one parametrized recurrence with the gate set three ways and watch the gate value, and nothing else, change what the memory keeps.</li>
-<li>Recover M3’s linear attention at gate <span class="math inline">\(1\)</span> and SSM-3’s masked-attention output at a scalar gate as exact numerical identities, which anchor the axis to the modules that built its endpoints.</li>
-<li>Read the whole picture as two of <a href="../../../../materials/continual-learning/foundations/m7-three-dials.html">M7</a>’s three dials, and say why the third, the optimizer, is the one this track never turned.</li>
+<li>Read the gate as one axis with two questions behind it: does the decay depend on the input, and does it act as one scalar or as one factor per channel. Name the model at each setting: none (<a href="../../../../materials/continual-learning/foundations/m3-linear-attention.html">M3</a>’s linear attention), fixed scalar (RetNet), fixed structured diagonal (S4), input-dependent scalar (Mamba-2), and input-dependent per channel (Mamba, GLA).</li>
+<li>Add the write dial from <a href="../../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a> as a second axis, additive or delta, and place the DeltaNet family beside the SSMs on the resulting grid: DeltaNet at delta with no gate, Gated DeltaNet at delta with a scalar gate, and KDA at delta with a gate per channel.</li>
+<li>Run one recurrence with the gate set three ways and see that the gate alone changes what the memory keeps.</li>
+<li>Recover M3’s linear attention at gate 1 and SSM-3’s masked-attention output at a scalar gate as exact numerical identities, which tie the ends of the axis to the modules that built them.</li>
+<li>Read the picture as two of <a href="../../../../materials/continual-learning/foundations/m7-three-dials.html">M7</a>’s three dials, and say why the third, the optimizer, is the one this track never turned.</li>
 </ul>
 </section>
 <section id="why-it-exists-the-role-it-plays" class="level2">
 <h2 data-anchor-id="why-it-exists-the-role-it-plays">Why it exists (the role it plays)</h2>
-<p>Every earlier module in this track repaired the one before it. S4’s fixed gate could not select, so Mamba made it input-dependent; Mamba lost the convolution, so Mamba-2 restricted the gate to a scalar and bought back a closed form. This module repairs nothing. It stops adding and starts organizing.</p>
-<p>The reason to stop is that the track has quietly built a coordinate rather than a chain. Four modules moved a single dial across its range, and the range holds more than the four points the track happened to land on. RetNet sits between linear attention and S4. GLA sits beside Mamba. Gated DeltaNet and KDA sit one axis over, on the delta write. Left as a list, these are seven papers with seven notations. Placed on the gate axis with the write axis crossing it, they are a grid you can read in one glance, and the grid is the one M7 drew as its write-rule zoo, now filled in and sorted by the dial this track turns.</p>
-<p>That is the role a synthesis module plays. It does not add a mechanism; it fixes where the mechanisms you already have sit relative to each other, so the next paper you meet arrives with a coordinate instead of a fresh vocabulary.</p>
+<p>Each earlier module in this track repaired the one before it. S4’s gate could not select, so Mamba made it input-dependent; Mamba lost the convolution, so Mamba-2 narrowed the gate to a scalar and regained a closed form. This module repairs nothing. It organizes what the track built.</p>
+<p>The track moved one dial across its range, and the range holds more models than the track built. RetNet sits between linear attention and S4, GLA sits beside Mamba, and Gated DeltaNet and KDA use the same gates on the delta write. As a list, these are separate papers, each in its own notation. On a grid with the gate down one side and the write across the other, each model takes one cell, and the grid is M7 §5’s write-rule zoo sorted by the gate. A model you meet later can then be placed by its two settings before you learn its notation.</p>
 <section id="reading" class="level3">
 <h3 data-anchor-id="reading">Reading</h3>
 <ul>
-<li><a href="https://arxiv.org/abs/2512.24695">Nested Learning</a> §5 for the master recurrence and the gate settings it lists (“<em>either is 1, learnable, channel-wise, and/or input-dependent</em>”); the map here is <a href="../../../../materials/continual-learning/foundations/m7-three-dials.html">M7</a> §5’s zoo read down that gate column. The delta-side members are M4 §4 and §6 (DeltaNet, Gated DeltaNet, KDA). The two anchors checked against their own papers are <a href="https://arxiv.org/abs/2307.08621">RetNet</a> (Sun et al., 2023) §2.1 Eq. 6 and §2.2 Eq. 8, for a decay <span class="math inline">\(\gamma\)</span> that is a fixed scalar per head, and <a href="https://arxiv.org/abs/2312.06635">GLA</a> (Yang et al., 2023) §4.1 Eq. 3, for a data-dependent gate that acts per channel. The SSM rungs are cited to the modules that build them: S4 to SSM-1, Mamba to SSM-2, Mamba-2 to SSM-3.</li>
+<li>Nested Learning <span class="citation" data-cites="behrouz2025nested"><a href="#ref-behrouz2025nested" role="doc-biblioref">[1]</a></span> §5 (Eq. 64), for the Hebbian form of the master recurrence and the gate settings it lists: “either is 1, learnable, channel-wise, and/or input-dependent”. The map in this module is <a href="../../../../materials/continual-learning/foundations/m7-three-dials.html">M7</a> §5’s zoo read down that gate column.</li>
+<li>RetNet <span class="citation" data-cites="sun2023retentive"><a href="#ref-sun2023retentive" role="doc-biblioref">[2]</a></span> §2.1 (Eq. 6) and §2.2 (Eq. 8), for a decay <span class="math inline">\(\gamma\)</span> that is a fixed scalar per head, and GLA <span class="citation" data-cites="yang2023gla"><a href="#ref-yang2023gla" role="doc-biblioref">[3]</a></span> §4.1 (Eq. 3), for an input-dependent gate that acts per channel. The course names these two models and builds neither, so this module checks them against their own papers.</li>
+<li>The other models are cited to the modules that build them: S4 to SSM-1, Mamba to SSM-2, Mamba-2 to SSM-3, DeltaNet to M4, Gated DeltaNet to M4 §4, and KDA to M4 §6.</li>
 </ul>
 </section>
 </section>
-<section id="the-gate-axis-from-none-to-channel-wise" class="level2">
-<h2 data-anchor-id="the-gate-axis-from-none-to-channel-wise">1. The gate axis, from none to channel-wise</h2>
-<p>The master recurrence is the one M7 wrote and the track has been setting:</p>
+<section id="the-gate-asks-two-questions-input-dependent-and-per-channel" class="level2 page-columns page-full">
+<h2 data-anchor-id="the-gate-asks-two-questions-input-dependent-and-per-channel">1. The gate asks two questions: input-dependent, and per channel</h2>
+<p>The master recurrence is the one M7 wrote and this track has been setting:</p>
 <p><span class="math display">\[\mathbf{S}_t=\alpha_t\,\mathbf{S}_{t-1}+\beta_t\,(\text{write}_t)\,\phi(\mathbf{k}_t)^\top,\qquad \mathbf{o}_t\propto\mathbf{S}_t\,\phi(\mathbf{q}_t).\]</span></p>
-<p>The gate is <span class="math inline">\(\alpha_t\)</span>, the factor that multiplies the old memory before the new write lands (M7 §2, dial 2). It is the only term that touches what is already stored, so it alone decides what fades. Reading it across its range means asking two questions of that factor, and the two are independent.</p>
-<p>First, does <span class="math inline">\(\alpha_t\)</span> depend on the input? A gate fixed at training time applies the same decay schedule to every sequence. An input-dependent gate lets the current token set the decay, which is what SSM-2 called selectivity.</p>
-<p>Second, is <span class="math inline">\(\alpha_t\)</span> one number or many? A scalar gate fades the whole state by a single factor. A channel-wise gate carries one factor per coordinate of the state, so it can hold some directions and drop others in the same step. The two write as <span class="math inline">\(\alpha_t\mathbf{S}_{t-1}\)</span> and <span class="math inline">\(\mathrm{diag}(\boldsymbol\alpha_t)\mathbf{S}_{t-1}\)</span>.</p>
-<p>Two yes-or-no questions make four corners, plus the origin where the gate is switched off. Each is a named model.</p>
+<p>The gate is <span class="math inline">\(\alpha_t\)</span>, the factor that multiplies the old memory before the new write is added (M7 §2, dial 2). It is the only term that acts on what is already stored, so it alone decides what fades. Two independent questions describe it.</p>
+<p>First, does <span class="math inline">\(\alpha_t\)</span> depend on the input? A gate fixed at training time applies the same decay schedule to every sequence. An input-dependent gate lets the current token set the decay, which SSM-2 called selectivity.</p>
+<p>Second, is <span class="math inline">\(\alpha_t\)</span> one number or one number per channel? A scalar gate fades the whole state by one factor. A channel-wise gate has one factor per coordinate of the state, so it can hold some directions and drop others in the same step. The two act as <span class="math inline">\(\alpha_t\mathbf{S}_{t-1}\)</span> and <span class="math inline">\(\mathrm{diag}(\boldsymbol\alpha_t)\mathbf{S}_{t-1}\)</span>.</p>
+<p>Two yes-or-no questions give four settings, plus the setting where the gate is off. Each has a named model.</p>
 <ul>
-<li><strong>None, <span class="math inline">\(\alpha_t=1\)</span>.</strong> Nothing fades; the memory only appends. This is M3 linear attention, the Hebbian memory the whole course starts from (<a href="https://arxiv.org/abs/2006.16236">linear attention</a>, Katharopoulos et al., 2020).</li>
-<li><strong>Fixed, scalar.</strong> A single constant <span class="math inline">\(\gamma\in(0,1)\)</span> fades everything by the same factor every step, set once and shared across the sequence. This is <a href="https://arxiv.org/abs/2307.08621">RetNet</a>’s retention, <span class="math inline">\(\mathbf{S}_n=\gamma\mathbf{S}_{n-1}+\mathbf{k}_n^\top\mathbf{v}_n\)</span> with <span class="math inline">\(\gamma\)</span> a fixed scalar, and a different fixed <span class="math inline">\(\gamma\)</span> per head for a spread of timescales (RetNet §2.1 Eq. 6, §2.2 Eq. 8).</li>
-<li><strong>Fixed, channel-wise.</strong> A structured diagonal <span class="math inline">\(\bar A\)</span>, set at training time, gives each mode its own fixed decay. This is S4, the model SSM-1 built: the gate is <span class="math inline">\(\alpha_t=\bar A\)</span>, and the reason it is structured rather than random is that a random diagonal forgets (<a href="https://arxiv.org/abs/2111.00396">S4</a>, Gu et al., 2021).</li>
-<li><strong>Input-dependent, scalar.</strong> One number per token, chosen by the token, fading the entire state. This is Mamba-2, the model SSM-3 built: <span class="math inline">\(\alpha_t=a_t\)</span> with <span class="math inline">\(a_t=\exp(\Delta_t A)\)</span> a function of the input, restricted to a scalar so the recurrence keeps its attention form (<a href="https://arxiv.org/abs/2405.21060">Mamba-2</a> §5.1).</li>
-<li><strong>Input-dependent, channel-wise.</strong> One factor per coordinate, each chosen by the token. This is Mamba, the model SSM-2 built, where <span class="math inline">\(\bar A_t=\exp(\Delta_t A)\)</span> is diagonal and input-dependent (<a href="https://arxiv.org/abs/2312.00752">Mamba</a> §3). It is also GLA, reached from the linear-attention side rather than the state-space side: its gate is a vector <span class="math inline">\(\boldsymbol\alpha_t\in(0,1)^{d_k}\)</span> produced by a low-rank map and a sigmoid on the token, applied as <span class="math inline">\(\mathrm{diag}(\boldsymbol\alpha_t)\)</span> (GLA §4.1 Eq. 3, §4.4).</li>
+<li><strong>None, <span class="math inline">\(\alpha_t=1\)</span>.</strong> Nothing fades, and the memory only adds. This is M3’s linear attention <span class="citation" data-cites="katharopoulos2020transformers"><a href="#ref-katharopoulos2020transformers" role="doc-biblioref">[4]</a></span>, the Hebbian memory the course starts from.</li>
+<li><strong>Fixed scalar.</strong> One constant <span class="math inline">\(\gamma\in(0,1)\)</span> fades the whole state by the same factor at every step. This is RetNet’s retention <span class="citation" data-cites="sun2023retentive"><a href="#ref-sun2023retentive" role="doc-biblioref">[2]</a></span>, <span class="math inline">\(\mathbf{S}_n=\gamma\mathbf{S}_{n-1}+\mathbf{k}_n^\top\mathbf{v}_n\)</span>, with a different fixed <span class="math inline">\(\gamma\)</span> per head to cover a range of timescales (RetNet §2.1 Eq. 6, §2.2 Eq. 8).</li>
+<li><strong>Fixed, per channel.</strong> A structured diagonal <span class="math inline">\(\bar A\)</span>, learned in training and independent of the input, gives each mode its own decay. This is S4 <span class="citation" data-cites="gu2022efficiently"><a href="#ref-gu2022efficiently" role="doc-biblioref">[5]</a></span>, the model SSM-1 built, with <span class="math inline">\(\alpha_t=\bar A\)</span>; SSM-1 §4 explains why the diagonal is structured rather than random.</li>
+<li><strong>Input-dependent scalar.</strong> The token chooses one number that fades the whole state. This is Mamba-2 <span class="citation" data-cites="dao2024transformers"><a href="#ref-dao2024transformers" role="doc-biblioref">[6]</a></span>, the model SSM-3 built: <span class="math inline">\(\alpha_t=a_t\)</span> with <span class="math inline">\(a_t=\exp(\Delta_tA)\)</span> a function of the input, restricted to a scalar so that the recurrence keeps its attention form (Mamba-2 §5.1).</li>
+<li><strong>Input-dependent, per channel.</strong> The token chooses one factor per coordinate. This is Mamba <span class="citation" data-cites="gu2023mamba"><a href="#ref-gu2023mamba" role="doc-biblioref">[7]</a></span>, the model SSM-2 built, where <span class="math inline">\(\bar A_t=\exp(\Delta_tA)\)</span> is diagonal and depends on the input (Mamba §2 Eq. 4, §3.2 Algorithm 2). It is also GLA <span class="citation" data-cites="yang2023gla"><a href="#ref-yang2023gla" role="doc-biblioref">[3]</a></span>, which arrives from the linear-attention side: its gate is a vector <span class="math inline">\(\boldsymbol\alpha_t\in(0,1)^{d_k}\)</span>, computed from the token by a low-rank linear map and a sigmoid and applied as <span class="math inline">\(\mathrm{diag}(\boldsymbol\alpha_t)\)</span> (GLA §4.1 Eq. 3, §4.4).<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></li>
 </ul>
-<p>The last rung is where the two families the track has been joining meet once more. GLA arrives from M3’s linear attention by attaching a forget gate to the Hebbian write; Mamba arrives from SSM-1’s state space by making the diagonal transition input-dependent. They land on the same setting, an additive write with an input-dependent per-channel gate. GLA’s own paper draws the map from its side: it describes Mamba-2 as the more restricted case with a scalar gate <span class="math inline">\(\gamma_t\mathbf{1}\mathbf{1}^\top\)</span> in place of GLA’s per-channel one (GLA §4.1), which is exactly the step from this rung up to the one above it.</p>
+<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;GLA’s Table 1 draws one more distinction. Mamba’s gate varies over both dimensions of the state, with one decay per key–value pair of coordinates, while GLA’s gate varies over the key dimension only and is shared across values. The course counts both as per channel.</p></div></div><p>In the last setting, the two families this track has been joining meet again. GLA starts from M3’s linear attention and adds a forget gate to the Hebbian write; Mamba starts from SSM-1’s state space and makes the diagonal transition input-dependent. Both end at an additive write with an input-dependent gate per channel. GLA’s paper draws the same map from its side: it describes Mamba-2 as the more restricted case, with a scalar gate <span class="math inline">\(\gamma_t\mathbf{1}^\top\mathbf{1}\)</span> in place of GLA’s gate per channel (GLA §4.1). That is the step from this setting to the one above it.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Q: Is the gate really one axis, or a 2-by-2 grid dressed as a line?
+<span class="screen-reader-only">Note</span>Q: Is the gate really one axis, or a 2-by-2 grid drawn as a line?
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Two independent bits, input-dependence and granularity, make four settings, so the picture is a 2-by-2 with an off corner, not a totally ordered line. RetNet’s fixed scalar and S4’s fixed diagonal are not one strictly above the other; they differ on the granularity bit while sharing the fixed bit. Same for Mamba-2 and Mamba on the input-dependent side.</p>
-<p>The line in §1 is a reading path through those corners, chosen so each step adds one capability: switch the gate on (none to fixed scalar), let it act per channel (to fixed diagonal), let the token set it (to input scalar), then both at once (to input channel-wise). It is a tour, not a ranking, and the demo in §3 slides along it precisely because the endpoints, gate <span class="math inline">\(1\)</span> and a scalar gate, are the exact recurrences M3 and SSM-3 already pinned down.</p>
+<p>It is a 2-by-2 grid plus an off setting. Input-dependence and granularity are independent, so the settings have no single order. RetNet’s fixed scalar and S4’s fixed diagonal share the fixed bit and differ in granularity, and neither is above the other. The same holds for Mamba-2 and Mamba on the input-dependent side.</p>
+<p>The list in §1 is one reading path through the grid, from the simplest gate to the most flexible. Not every step on it adds a capability: the step from S4’s fixed diagonal to Mamba-2’s input-dependent scalar gains input-dependence and gives up granularity. The path orders the settings for reading and does not rank them. The demo in §3 uses it because two of its settings, gate 1 and a scalar gate, are exact recurrences that M3 and SSM-3 already checked.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="the-second-axis-the-write-and-the-map-it-completes" class="level2">
-<h2 data-anchor-id="the-second-axis-the-write-and-the-map-it-completes">2. The second axis: the write, and the map it completes</h2>
-<p>The gate is one dial. The write rule is a different one, and it is the axis that separates the SSM family from the DeltaNet family.</p>
-<p>The write is the vector paired with the key in the outer product (M7 §2, dial 1). Two choices matter here. The <strong>additive</strong> or Hebbian write stores the value as handed in, <span class="math inline">\(\text{write}_t=\mathbf{v}_t\)</span>, and never reads the memory first (M1, M3). The <strong>delta</strong> write reads the memory at the current key and stores only the error, <span class="math inline">\(\text{write}_t=\mathbf{v}_t-\mathbf{S}_{t-1}\phi(\mathbf{k}_t)\)</span>, so a revisited key is edited rather than piled onto (M4 §3). Every SSM in this track uses the additive write; DeltaNet and its descendants use the delta write. That choice, not the gate, is what makes them different families.</p>
-<p>Now cross the two axes. The gate runs down the rows, from no gate to an input-dependent per-channel gate; the write runs across the columns, additive or delta. Every model the course has named lands in one cell.</p>
+<section id="the-write-rule-is-a-second-axis-and-the-two-make-a-grid" class="level2">
+<h2 data-anchor-id="the-write-rule-is-a-second-axis-and-the-two-make-a-grid">2. The write rule is a second axis, and the two make a grid</h2>
+<p>The write rule is a different dial from the gate, and it separates the SSM family from the DeltaNet family.</p>
+<p>The write is the vector paired with the key in the outer product (M7 §2, dial 1). Two choices matter here. The <strong>additive</strong>, or Hebbian, write stores the value as it arrives, <span class="math inline">\(\text{write}_t=\mathbf{v}_t\)</span>, and never reads the memory first (M1, M3). The <strong>delta</strong> write reads the memory at the current key and stores only the error, <span class="math inline">\(\text{write}_t=\mathbf{v}_t-\mathbf{S}_{t-1}\phi(\mathbf{k}_t)\)</span>, so a revisited key is corrected instead of written again on top of its old value (M4 §3). Every SSM in this track uses the additive write, and DeltaNet and its descendants use the delta write. The write is what separates the two families, and the gate settings are shared between them.</p>
+<p>Put the gate down the rows and the write across the columns. Every model the course has named lands in one cell:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -495,45 +530,45 @@ window.Quarto = {
 <thead>
 <tr class="header">
 <th>gate <span class="math inline">\(\alpha_t\)</span> ↓ · write →</th>
-<th><strong>additive</strong> <span class="math inline">\(\;\mathbf{v}_t\)</span></th>
-<th><strong>delta</strong> <span class="math inline">\(\;\mathbf{v}_t-\mathbf{S}_{t-1}\phi(\mathbf{k}_t)\)</span></th>
+<th>additive <span class="math inline">\(\;\mathbf{v}_t\)</span></th>
+<th>delta <span class="math inline">\(\;\mathbf{v}_t-\mathbf{S}_{t-1}\phi(\mathbf{k}_t)\)</span></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>none</strong> <span class="math inline">\(\;\alpha_t=1\)</span></td>
-<td>linear attention</td>
-<td>DeltaNet</td>
+<td>none <span class="math inline">\(\;\alpha_t=1\)</span></td>
+<td>linear attention <span class="citation" data-cites="katharopoulos2020transformers"><a href="#ref-katharopoulos2020transformers" role="doc-biblioref">[4]</a></span></td>
+<td>DeltaNet <span class="citation" data-cites="schlag2021linear"><a href="#ref-schlag2021linear" role="doc-biblioref">[8]</a></span></td>
 </tr>
 <tr class="even">
-<td><strong>fixed scalar</strong> <span class="math inline">\(\;\gamma\)</span></td>
-<td>RetNet</td>
+<td>fixed scalar <span class="math inline">\(\;\gamma\)</span></td>
+<td>RetNet <span class="citation" data-cites="sun2023retentive"><a href="#ref-sun2023retentive" role="doc-biblioref">[2]</a></span></td>
 <td>—</td>
 </tr>
 <tr class="odd">
-<td><strong>fixed diagonal</strong> <span class="math inline">\(\;\bar A\)</span></td>
-<td>S4</td>
+<td>fixed diagonal <span class="math inline">\(\;\bar A\)</span></td>
+<td>S4 <span class="citation" data-cites="gu2022efficiently"><a href="#ref-gu2022efficiently" role="doc-biblioref">[5]</a></span></td>
 <td>—</td>
 </tr>
 <tr class="even">
-<td><strong>input-dep. scalar</strong> <span class="math inline">\(\;a_t\)</span></td>
-<td>Mamba-2</td>
-<td>Gated DeltaNet</td>
+<td>input-dependent scalar <span class="math inline">\(\;a_t\)</span></td>
+<td>Mamba-2 <span class="citation" data-cites="dao2024transformers"><a href="#ref-dao2024transformers" role="doc-biblioref">[6]</a></span></td>
+<td>Gated DeltaNet <span class="citation" data-cites="yang2025gated"><a href="#ref-yang2025gated" role="doc-biblioref">[9]</a></span></td>
 </tr>
 <tr class="odd">
-<td><strong>input-dep. channel-wise</strong> <span class="math inline">\(\;\mathrm{diag}(\boldsymbol\alpha_t)\)</span></td>
-<td>Mamba / S6, GLA</td>
-<td>KDA</td>
+<td>input-dependent diagonal <span class="math inline">\(\;\mathrm{diag}(\boldsymbol\alpha_t)\)</span></td>
+<td>Mamba / S6 <span class="citation" data-cites="gu2023mamba"><a href="#ref-gu2023mamba" role="doc-biblioref">[7]</a></span>, GLA <span class="citation" data-cites="yang2023gla"><a href="#ref-yang2023gla" role="doc-biblioref">[3]</a></span></td>
+<td>KDA <span class="citation" data-cites="kimi2025linear"><a href="#ref-kimi2025linear" role="doc-biblioref">[10]</a></span></td>
 </tr>
 </tbody>
 </table>
-<p>Read down the additive column and you get this track, S4 to Mamba, one move per row. Read down the delta column and you get the DeltaNet family: DeltaNet with no gate, Gated DeltaNet once a scalar gate is added, KDA once that gate goes channel-wise (M4 §4, §6). The two columns are the same ladder of gates built on two different writes, which is why Gated DeltaNet reads as the RetNet-and-Mamba-2 gate on a delta write and KDA as the Mamba gate on a delta write. The gate axis this track turned is the axis the DeltaNet family climbs too; only the write underneath it differs. The empty cells are real gaps: the course names no model with a fixed, data-independent gate on a delta write.</p>
+<p>The additive column is this track, from linear attention to Mamba. The delta column is the DeltaNet family: DeltaNet with no gate, Gated DeltaNet with a scalar gate, and KDA with a gate per channel (M4 §4, §6). The two columns use the same gate settings on different writes, so Gated DeltaNet is Mamba-2’s gate on a delta write and KDA is Mamba’s gate on a delta write. The cells with a dash are settings for which the course names no model: a fixed gate that ignores the input, on a delta write.</p>
 </section>
-<section id="one-recurrence-the-gate-set-three-ways" class="level2">
-<h2 data-anchor-id="one-recurrence-the-gate-set-three-ways">3. One recurrence, the gate set three ways</h2>
-<p>The grid claims the gate is a real axis, a single argument you can slide with named models at its settings. To check that, build one recurrence, hold the write and the keys and values fixed, and move only the gate. If the axis is real, gate <span class="math inline">\(1\)</span> should reproduce M3’s linear attention exactly, a scalar gate should reproduce SSM-3’s masked-attention output exactly, and a channel-wise gate should give a memory neither of those can.</p>
-<p>The recurrence is the master one with the gate passed in. When the gate is a length-<span class="math inline">\(T\)</span> vector of per-step scalars it fades the whole state; when it is a <span class="math inline">\(T\times N\)</span> array it fades each of the <span class="math inline">\(N\)</span> state channels on its own. Everything else is held constant.</p>
-<div id="ssm4cell06" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-07-23T14:56:03.905417Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-07-23T14:56:03.905342Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-07-23T14:56:04.782580Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-07-23T14:56:04.782138Z&quot;}}" data-execution_count="1">
+<section id="moving-only-the-gate-changes-what-the-memory-keeps" class="level2">
+<h2 data-anchor-id="moving-only-the-gate-changes-what-the-memory-keeps">3. Moving only the gate changes what the memory keeps</h2>
+<p>The grid treats the gate as one argument with named models at its settings. To test that, build one recurrence, hold the write, keys, and values fixed, and change only the gate. Gate 1 should reproduce M3’s linear attention exactly, a scalar gate should reproduce SSM-3’s masked-attention output exactly, and a gate per channel should give a memory different from both.</p>
+<p>The recurrence is the master recurrence with the gate passed in. A length-<span class="math inline">\(T\)</span> vector of per-step scalars fades the whole state, and a <span class="math inline">\(T\times N\)</span> array fades each of the <span class="math inline">\(N\)</span> state channels separately. Everything else stays fixed.</p>
+<div id="ssm4cell06" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:10:40.533344Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:10:40.533268Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:10:40.965393Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:10:40.964856Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">0</span>)</span>
@@ -588,36 +623,43 @@ gate = a_t       -&gt; SSM-3 masked attention | max diff 1.9e-06
 gate = diag(a_t) -&gt; channel-wise SSM       | differs from the scalar gate by 7.82</code></pre>
 </div>
 </div>
-<p>The two asserts hold to floating-point tolerance, so the endpoints of the axis are not analogies. At gate <span class="math inline">\(1\)</span> the recurrence is M3’s linear attention exactly, the append-only memory with no forgetting. At a per-token scalar gate it is SSM-3’s masked linear attention exactly, the decay-masked <span class="math inline">\(CB^\top\)</span> that module derived from Mamba-2’s scalar restriction. One function, one argument apart, sits at two named points the course reached from opposite directions. The channel-wise run is a third memory neither endpoint can produce, because a single number cannot fade one state channel while holding another; the last print shows the two outputs are simply different functions of the same inputs.</p>
-<div id="ssm4cell08" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-07-23T14:56:04.783714Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-07-23T14:56:04.783620Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-07-23T14:56:05.137773Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-07-23T14:56:05.137321Z&quot;}}" data-execution_count="2">
+<p>Both asserts hold. Gate 1 matches M3’s linear attention to within 1.2e-06, and the per-token scalar gate matches SSM-3’s masked attention <span class="math inline">\((L\circ(CB^\top))X\)</span> to within 1.9e-06. One function, with one argument changed, reproduces two models the course reached from opposite directions. The gate per channel gives outputs that differ from the scalar gate’s by up to 7.82 on the same inputs, so it computes a different function. The next cell shows how the three gates differ in what they keep.</p>
+<div id="ssm4cell08" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:10:40.966933Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:10:40.966808Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:10:41.169992Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:10:41.169666Z&quot;}}" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># One retention task, three gates. Orthogonal keys, so recall is exact and the gate is the</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># only thing acting: write value v_i at key e_i, then read every key back at the final step.</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">3</span>)</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>Tr <span class="op">=</span> <span class="dv">16</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>keys <span class="op">=</span> torch.eye(Tr)                       <span class="co"># e_0 ... e_{Tr-1}: orthonormal, so state dim N = Tr</span></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>vals <span class="op">=</span> torch.randn(Tr, P)</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>gates <span class="op">=</span> {</span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">"none  (alpha = 1)"</span>:            torch.ones(Tr),</span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"input scalar  (alpha = a_t)"</span>:  torch.sigmoid(torch.randn(Tr)) <span class="op">*</span> <span class="fl">0.25</span> <span class="op">+</span> <span class="fl">0.70</span>,      <span class="co"># per token</span></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">"input channel-wise (diag)"</span>:    torch.sigmoid(torch.randn(Tr, Tr)) <span class="op">*</span> <span class="fl">0.25</span> <span class="op">+</span> <span class="fl">0.70</span>,  <span class="co"># per channel</span></span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Course figure style: Okabe-Ito colors, transparent background (the page supplies the panel).</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>plt.rcParams.update({</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.prop_cycle"</span>: plt.cycler(color<span class="op">=</span>[<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>, <span class="st">"#009E73"</span>, <span class="st">"#7B3294"</span>, <span class="st">"#56B4E9"</span>, <span class="st">"#E69F00"</span>]),</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"figure.facecolor"</span>: <span class="st">"none"</span>, <span class="st">"axes.facecolor"</span>: <span class="st">"none"</span>, <span class="st">"savefig.transparent"</span>: <span class="va">True</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.spines.top"</span>: <span class="va">False</span>, <span class="st">"axes.spines.right"</span>: <span class="va">False</span>,</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"># One retention task, three gates. Orthogonal keys, so recall is exact and the gate is the</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co"># only thing acting: write value v_i at key e_i, then read every key back at the final step.</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">3</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>Tr <span class="op">=</span> <span class="dv">16</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>keys <span class="op">=</span> torch.eye(Tr)                       <span class="co"># e_0 ... e_{Tr-1}: orthonormal, so state dim N = Tr</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>vals <span class="op">=</span> torch.randn(Tr, P)</span>
 <span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">3.6</span>))</span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, gate <span class="kw">in</span> gates.items():</span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    S <span class="op">=</span> torch.zeros(Tr, P)</span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(Tr):</span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>        g <span class="op">=</span> gate[t]<span class="op">;</span> g <span class="op">=</span> g[:, <span class="va">None</span>] <span class="cf">if</span> g.dim() <span class="op">==</span> <span class="dv">1</span> <span class="cf">else</span> g</span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>        S <span class="op">=</span> g <span class="op">*</span> S <span class="op">+</span> torch.outer(keys[t], vals[t])</span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    retained <span class="op">=</span> torch.stack([(keys[i] <span class="op">@</span> S).norm() <span class="op">/</span> vals[i].norm() <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(Tr)])</span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    ax.plot(<span class="bu">range</span>(Tr), retained.tolist(), marker<span class="op">=</span><span class="st">"o"</span>, ms<span class="op">=</span><span class="dv">4</span>, label<span class="op">=</span>name)</span>
-<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"key age  (0 = written first, 15 = written last)"</span>)</span>
-<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"fraction of the value still recalled"</span>)</span>
-<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"what each gate keeps: recall of orthogonal keys at the final step"</span>)</span>
-<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>ax.legend(fontsize<span class="op">=</span><span class="dv">8</span>)<span class="op">;</span> ax.grid(alpha<span class="op">=</span><span class="fl">0.3</span>)<span class="op">;</span> plt.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>gates <span class="op">=</span> {</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">"none  (alpha = 1)"</span>:            torch.ones(Tr),</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    <span class="st">"input scalar  (alpha = a_t)"</span>:  torch.sigmoid(torch.randn(Tr)) <span class="op">*</span> <span class="fl">0.25</span> <span class="op">+</span> <span class="fl">0.70</span>,      <span class="co"># per token</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">"input channel-wise (diag)"</span>:    torch.sigmoid(torch.randn(Tr, Tr)) <span class="op">*</span> <span class="fl">0.25</span> <span class="op">+</span> <span class="fl">0.70</span>,  <span class="co"># per channel</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>gate_colors <span class="op">=</span> <span class="bu">dict</span>(<span class="bu">zip</span>(gates, [<span class="st">"#D55E00"</span>, <span class="st">"#009E73"</span>, <span class="st">"#7B3294"</span>]))  <span class="co"># course entity colors</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">3.6</span>))</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, gate <span class="kw">in</span> gates.items():</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    S <span class="op">=</span> torch.zeros(Tr, P)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(Tr):</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>        g <span class="op">=</span> gate[t]<span class="op">;</span> g <span class="op">=</span> g[:, <span class="va">None</span>] <span class="cf">if</span> g.dim() <span class="op">==</span> <span class="dv">1</span> <span class="cf">else</span> g</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>        S <span class="op">=</span> g <span class="op">*</span> S <span class="op">+</span> torch.outer(keys[t], vals[t])</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>    retained <span class="op">=</span> torch.stack([(keys[i] <span class="op">@</span> S).norm() <span class="op">/</span> vals[i].norm() <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(Tr)])</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>    ax.plot(<span class="bu">range</span>(Tr), retained.tolist(), marker<span class="op">=</span><span class="st">"o"</span>, ms<span class="op">=</span><span class="dv">4</span>, label<span class="op">=</span>name, color<span class="op">=</span>gate_colors[name])</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>ax.set_xlabel(<span class="st">"key age  (0 = written first, 15 = written last)"</span>)</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>ax.set_ylabel(<span class="st">"fraction of the value still recalled"</span>)</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"what each gate keeps: recall of orthogonal keys at the final step"</span>)</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>ax.legend(fontsize<span class="op">=</span><span class="dv">8</span>)<span class="op">;</span> ax.grid(alpha<span class="op">=</span><span class="fl">0.3</span>)<span class="op">;</span> plt.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -626,14 +668,23 @@ gate = diag(a_t) -&gt; channel-wise SSM       | differs from the scalar gate by 
 </div>
 </div>
 </div>
-<p>The three curves share every key, every value and every readout; only the gate differs, and the memory keeps something different in each. With no gate the memory recalls every key at full strength no matter how old, which is linear attention’s append-only behaviour and, past a point, its failure mode. The input scalar gate fades recall smoothly with age: every channel shares one per-step factor, so a key’s retention is set by how long ago it was written and nothing else. The channel-wise gate breaks that tie. Its curve is jagged because each key rides its own channel’s accumulated gate, so two keys written the same distance back are kept and dropped differently, which is the content-dependent forgetting selectivity buys. The axis in §1 is this plot: one argument, slid from the top curve to the bottom, is the difference between the models the grid names.</p>
-<p><strong>Scope.</strong> This is a map, not a benchmark. The two asserts settle exact identities, that gate <span class="math inline">\(1\)</span> is M3’s linear attention and a scalar gate is SSM-3’s masked attention, and the plot shows three gate settings producing visibly different retention on one synthetic recall task with orthogonal keys at <span class="math inline">\(T=16\)</span>. It locates models on the gate axis; it ranks nothing. Nothing here compares Mamba to GLA on a real task, measures speed, or trains a parameter: the named models differ in how their gates and writes are parameterized and learned at scale, which this toy either holds fixed or sets by hand. What the toy does establish is the module’s one claim, that the gate is a single real axis with the course’s models at settings of it, and that its endpoints are the exact recurrences earlier modules built.</p>
+<div class="figure-caption">
+<p><strong>Figure 1. With no gate every key is recalled in full, a scalar gate fades keys in order of age, and a gate per channel breaks that order.</strong> Fraction of each value still recalled at the final step, for 16 values written at the orthonormal keys <span class="math inline">\(\mathbf{e}_0,\dots,\mathbf{e}_{15}\)</span>, so the gate is the only source of loss. Key 0 was written first. The gates are random draws between 0.70 and 0.95, one per step for the scalar gate and one per step and channel for the gate per channel (seed 3).</p>
+</div>
+<p>The three curves share every key, value, and readout, and only the gate differs. With no gate, every key is recalled at 1.000 however old it is. That is linear attention’s append-only memory, which M1 showed fills up once the number of keys passes the dimension. The scalar gate fades recall in order of age, from 1.000 for the newest key to 0.058 for the oldest, because every key written before a step is scaled by that step’s factor. The gate per channel breaks that order. Each key sits in its own channel and is scaled only by that channel’s gates, so an older key can outlast a newer one: key 4 keeps 0.179 while key 6 keeps 0.118, and key 7 keeps 0.277 while key 8 keeps 0.258. Control over which stored directions fade is what a gate per channel adds. Changing one argument moves the memory from one curve to another, and that argument is what separates the models on the grid.</p>
+<details>
+<summary>
+Where the retention numbers come from
+</summary>
+<p>With orthonormal keys, key <span class="math inline">\(i\)</span> is written once, at step <span class="math inline">\(i\)</span>, into channel <span class="math inline">\(i\)</span>, and after that the gate only scales it. At the final step <span class="math inline">\(T-1\)</span> its recall is <span class="math inline">\(\prod_{t=i+1}^{T-1}\alpha_t\)</span> for a scalar gate and <span class="math inline">\(\prod_{t=i+1}^{T-1}\alpha_{t,i}\)</span> for a gate per channel. The scalar product gains one factor below 1 for each step of age, so it falls as age grows. The per-channel product takes its factors from channel <span class="math inline">\(i\)</span> alone, so two keys of neighboring age multiply different factors and can come out in either order. Key 15, written last, is never scaled and keeps 1.000 under every gate.</p>
+</details>
+<p><strong>Honest scope.</strong> This module draws a map and benchmarks nothing. The two asserts settle exact identities: gate 1 is M3’s linear attention, and a scalar gate is SSM-3’s masked attention. The plot shows three gate settings giving different retention on one synthetic recall task, with orthogonal keys and <span class="math inline">\(T=16\)</span>. It places models on the gate axis and ranks none of them. Nothing here compares Mamba with GLA on a real task, measures speed, or trains a parameter: the named models differ in how they parameterize and learn their gates and writes at scale, and the toy holds those fixed or sets them by hand. The gates are random draws rather than functions of the content, so the plot shows what a gate per channel can express, not what a trained one learns. What the toy does establish is the module’s claim: the gate is one argument, the course’s models sit at settings of it, and two of those settings are the exact recurrences earlier modules built.</p>
 </section>
-<section id="two-of-the-three-dials" class="level2">
-<h2 data-anchor-id="two-of-the-three-dials">4. Two of the three dials</h2>
-<p>Step back and the grid is not new. Its two axes are two of M7’s three dials. The columns are dial 1, the write rule, the axis M4 turned from additive to delta. The rows are dial 2, the gate, the axis this track turned from none to channel-wise. The whole track has been filling in one face of the three-dial coordinate M7 laid out, the face where the write stays additive and the gate sweeps its range, while M4’s family fills in the neighbouring face where the write is delta.</p>
-<p>The third dial, the optimizer, is the one nothing in this track touched. Every model on the grid applies its write in a single plain step at some rate <span class="math inline">\(\beta_t\)</span> (M7 §2, dial 3). Turn that dial and the write can take many steps, carry momentum, or precondition, which is where the memory stops being a matrix and becomes a small network trained at inference time. That is another track’s departure point, not this one’s.</p>
-<p>So the placement of any model here is three coordinates: a write, a gate, and an optimizer.</p>
+<section id="the-grid-is-two-of-m7s-three-dials-the-optimizer-stays-fixed" class="level2">
+<h2 data-anchor-id="the-grid-is-two-of-m7s-three-dials-the-optimizer-stays-fixed">4. The grid is two of M7’s three dials; the optimizer stays fixed</h2>
+<p>The grid’s two axes are two of M7’s three dials. The columns are dial 1, the write rule, which M4 turned from additive to delta. The rows are dial 2, the gate, which this track turned from none to per channel. This track filled in the part of M7’s three-dial space where the write is additive and the gate takes every setting, and M4’s family fills in the neighboring part where the write is delta.</p>
+<p>The third dial, the optimizer, is the one this track never touched. Every model on the grid applies its write as a single plain step at some rate <span class="math inline">\(\beta_t\)</span> (M7 §2, dial 3). Turning that dial lets the write take many steps, carry momentum, or use a preconditioner, and then the memory can stop being a matrix and become a small network trained at inference time. That is where the <a href="../../../../materials/continual-learning/tracks/nested-learning/index.html">Nested Learning track</a> starts.</p>
+<p>Each model here is therefore three settings: a write, a gate, and an optimizer.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -671,13 +722,13 @@ gate = diag(a_t) -&gt; channel-wise SSM       | differs from the scalar gate by 
 <tr class="even">
 <td>Mamba-2</td>
 <td>additive</td>
-<td>input scalar <span class="math inline">\(a_t\)</span></td>
+<td>input-dependent scalar <span class="math inline">\(a_t\)</span></td>
 <td>plain step, rate <span class="math inline">\(1\)</span></td>
 </tr>
 <tr class="odd">
 <td>Mamba / S6, GLA</td>
 <td>additive</td>
-<td>input channel-wise</td>
+<td>input-dependent diagonal</td>
 <td>plain step, rate <span class="math inline">\(1\)</span></td>
 </tr>
 <tr class="even">
@@ -689,32 +740,68 @@ gate = diag(a_t) -&gt; channel-wise SSM       | differs from the scalar gate by 
 <tr class="odd">
 <td>Gated DeltaNet</td>
 <td>delta</td>
-<td>input scalar</td>
+<td>input-dependent scalar</td>
 <td>plain step, rate <span class="math inline">\(\beta_t\)</span></td>
 </tr>
 <tr class="even">
 <td>KDA</td>
 <td>delta</td>
-<td>input channel-wise</td>
+<td>input-dependent diagonal</td>
 <td>plain step, rate <span class="math inline">\(\beta_t\)</span></td>
 </tr>
 </tbody>
 </table>
-<p>The optimizer column is constant down the whole table: every model here lives at one setting of dial 3, a single plain step. That is the map’s edge. Name those three coordinates — write, gate, and optimizer — and any model you meet after this course arrives already half-read, because you have turned each dial by hand and watched what it does.</p>
+<p>The optimizer column is a single plain step in every row, so the table covers one setting of dial 3, and that is where this map ends. A model you meet after this course can be read by its three settings, and you have turned each of the three dials by hand.</p>
 </section>
 <section id="exit-check" class="level2">
 <h2 data-anchor-id="exit-check">Exit check</h2>
 <p>You have the map when you can:</p>
 <ol type="1">
-<li>Say the gate’s two questions, whether it depends on the input and whether it is scalar or channel-wise, and name the model at each setting: linear attention at none, RetNet at fixed scalar, S4 at fixed diagonal, Mamba-2 at input scalar, Mamba and GLA at input channel-wise.</li>
-<li>Add the write axis and place the delta family beside the SSMs: DeltaNet, Gated DeltaNet and KDA are the none, scalar and channel-wise gates built on a delta write instead of an additive one.</li>
-<li>Explain why gate <span class="math inline">\(1\)</span> is exactly M3’s linear attention and a scalar gate is exactly SSM-3’s masked attention, and why a channel-wise gate is a memory neither can express.</li>
-<li>Read the grid as two of M7’s three dials, and say why the optimizer, the third, is the one this track left alone.</li>
+<li>State the gate’s two questions, whether it depends on the input and whether it is one scalar or one factor per channel, and name the model at each setting: linear attention at none, RetNet at fixed scalar, S4 at fixed diagonal, Mamba-2 at input-dependent scalar, and Mamba and GLA at input-dependent per channel.</li>
+<li>Add the write axis and place the delta family beside the SSMs: DeltaNet, Gated DeltaNet, and KDA are the settings with no gate, a scalar gate, and a gate per channel, on a delta write.</li>
+<li>Explain why gate 1 is exactly M3’s linear attention and a scalar gate is exactly SSM-3’s masked attention, and why a gate per channel can keep an older key over a newer one when a scalar gate cannot.</li>
+<li>Read the grid as two of M7’s three dials, and say why the optimizer, the third, is the one this track left fixed.</li>
 </ol>
-<p><strong>Next →</strong> back to <a href="../../../../materials/continual-learning/foundations/m7-three-dials.html">M7 — the three dials</a>, the coordinate system this track has been filling in. The gate column of its write-rule zoo (§5) is the axis this track walked; the <a href="../../../../materials/continual-learning/tracks/state-space-models/ssm4-aside-hybrid-models.html">hybrid-models aside</a> steps off it to ask why frontier models still interleave these gated SSM blocks with full attention.</p>
+<p><strong>Next →</strong> back to <a href="../../../../materials/continual-learning/foundations/m7-three-dials.html">M7, the three dials</a>, the coordinate system this track has been filling in; this track walked the gate column of its write-rule zoo (§5). The <a href="../../../../materials/continual-learning/tracks/state-space-models/ssm4-aside-hybrid-models.html">hybrid-models aside</a> steps off the axis to ask why recent hybrid language models still interleave gated SSM blocks with attention.</p>
+</section>
+<section id="references" class="level2">
+<h2 data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-behrouz2025nested" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">A. Behrouz, M. Razaviyayn, P. Zhong, and V. Mirrokni, <span>“Nested learning: The illusion of deep learning architectures,”</span> <em>arXiv preprint arXiv:2512.24695</em>, 2025, Available: <a href="https://arxiv.org/abs/2512.24695">https://arxiv.org/abs/2512.24695</a></div>
+</div>
+<div id="ref-sun2023retentive" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">Y. Sun <em>et al.</em>, <span>“Retentive network: A successor to transformer for large language models,”</span> <em>arXiv preprint arXiv:2307.08621</em>, 2023, Available: <a href="https://arxiv.org/abs/2307.08621">https://arxiv.org/abs/2307.08621</a></div>
+</div>
+<div id="ref-yang2023gla" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">S. Yang, B. Wang, Y. Shen, R. Panda, and Y. Kim, <span>“Gated linear attention transformers with hardware-efficient training,”</span> <em>arXiv preprint arXiv:2312.06635</em>, 2023, Available: <a href="https://arxiv.org/abs/2312.06635">https://arxiv.org/abs/2312.06635</a></div>
+</div>
+<div id="ref-katharopoulos2020transformers" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">A. Katharopoulos, A. Vyas, N. Pappas, and F. Fleuret, <span>“Transformers are <span>RNNs</span>: Fast autoregressive transformers with linear attention,”</span> in <em>International conference on machine learning (ICML)</em>, 2020. Available: <a href="https://arxiv.org/abs/2006.16236">https://arxiv.org/abs/2006.16236</a></div>
+</div>
+<div id="ref-gu2022efficiently" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">A. Gu, K. Goel, and C. Ré, <span>“Efficiently modeling long sequences with structured state spaces,”</span> in <em>International conference on learning representations (ICLR)</em>, 2022. Available: <a href="https://arxiv.org/abs/2111.00396">https://arxiv.org/abs/2111.00396</a></div>
+</div>
+<div id="ref-dao2024transformers" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">T. Dao and A. Gu, <span>“Transformers are <span>SSMs</span>: Generalized models and efficient algorithms through structured state space duality,”</span> in <em>International conference on machine learning (ICML)</em>, 2024. Available: <a href="https://arxiv.org/abs/2405.21060">https://arxiv.org/abs/2405.21060</a></div>
+</div>
+<div id="ref-gu2023mamba" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div><div class="csl-right-inline">A. Gu and T. Dao, <span>“Mamba: Linear-time sequence modeling with selective state spaces,”</span> <em>arXiv preprint arXiv:2312.00752</em>, 2023, Available: <a href="https://arxiv.org/abs/2312.00752">https://arxiv.org/abs/2312.00752</a></div>
+</div>
+<div id="ref-schlag2021linear" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[8] </div><div class="csl-right-inline">I. Schlag, K. Irie, and J. Schmidhuber, <span>“Linear transformers are secretly fast weight programmers,”</span> <em>arXiv preprint arXiv:2102.11174</em>, 2021, Available: <a href="https://arxiv.org/abs/2102.11174">https://arxiv.org/abs/2102.11174</a></div>
+</div>
+<div id="ref-yang2025gated" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[9] </div><div class="csl-right-inline">S. Yang, J. Kautz, and A. Hatamizadeh, <span>“Gated delta networks: Improving Mamba2 with delta rule,”</span> in <em>International conference on learning representations (ICLR)</em>, 2025. Available: <a href="https://arxiv.org/abs/2412.06464">https://arxiv.org/abs/2412.06464</a></div>
+</div>
+<div id="ref-kimi2025linear" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[10] </div><div class="csl-right-inline">Kimi Team <em>et al.</em>, <span>“Kimi linear: An expressive, efficient attention architecture,”</span> <em>arXiv preprint arXiv:2510.26692</em>, 2025, Available: <a href="https://arxiv.org/abs/2510.26692">https://arxiv.org/abs/2510.26692</a></div>
+</div>
+</div>
 
 
 </section>
+
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -1137,6 +1224,7 @@ gate = diag(a_t) -&gt; channel-wise SSM       | differs from the scalar gate by 
     </div>
   </div>
 </footer>
+<style>main.content div#refs .csl-entry a { overflow-wrap: anywhere; }</style>
 
 
 

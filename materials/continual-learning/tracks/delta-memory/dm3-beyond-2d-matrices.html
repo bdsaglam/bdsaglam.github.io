@@ -55,7 +55,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -72,9 +92,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../../site_libs/bootstrap/bootstrap-dark-fbb88e3de3605961310366f10073c04b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -162,7 +182,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="floating nav-fixed slimcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -370,9 +390,8 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Contents</h2>
    
   <ul>
@@ -381,14 +400,19 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#reading" id="toc-reading" class="nav-link" data-scroll-target="#reading">Reading</a></li>
   </ul></li>
-  <li><a href="#triadic-3d-state-vs.-2d-deltanet-past-the-rank-wall" id="toc-triadic-3d-state-vs.-2d-deltanet-past-the-rank-wall" class="nav-link" data-scroll-target="#triadic-3d-state-vs.-2d-deltanet-past-the-rank-wall">1. Triadic 3D state vs.&nbsp;2D DeltaNet past the rank wall</a></li>
-  <li><a href="#sparse-tables-the-hot-row-collision-trap-delta-n-gram" id="toc-sparse-tables-the-hot-row-collision-trap-delta-n-gram" class="nav-link" data-scroll-target="#sparse-tables-the-hot-row-collision-trap-delta-n-gram">2. Sparse tables &amp; the hot-row collision trap (Delta N-gram)</a></li>
+  <li><a href="#a-3d-state-and-an-exact-cache-both-hold-more-than-d-pairs" id="toc-a-3d-state-and-an-exact-cache-both-hold-more-than-d-pairs" class="nav-link" data-scroll-target="#a-3d-state-and-an-exact-cache-both-hold-more-than-d-pairs">1. A 3D state and an exact cache both hold more than <span class="math inline">\(d\)</span> pairs</a></li>
+  <li><a href="#a-sparse-table-avoids-interference-until-frequent-rows-drift" id="toc-a-sparse-table-avoids-interference-until-frequent-rows-drift" class="nav-link" data-scroll-target="#a-sparse-table-avoids-interference-until-frequent-rows-drift">2. A sparse table avoids interference until frequent rows drift</a></li>
   <li><a href="#exit-check" id="toc-exit-check" class="nav-link" data-scroll-target="#exit-check">Exit check</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -412,120 +436,145 @@ window.Quarto = {
 
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="https://colab.research.google.com/github/bdsaglam/bdsaglam.github.io/blob/main/materials/continual-learning/tracks/delta-memory/dm3-beyond-2d-matrices.ipynb"><img src="https://colab.research.google.com/github/bdsaglam/bdsaglam.github.io/blob/main/materials/continual-learning/tracks/delta-memory/dm3-beyond-2d-matrices.ipynb" class="img-fluid figure-img"></a></p>
+<p><a href="https://colab.research.google.com/github/bdsaglam/bdsaglam.github.io/blob/main/materials/continual-learning/tracks/delta-memory/dm3-beyond-2d-matrices.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" class="img-fluid figure-img"></a></p>
 <figcaption>Open In Colab</figcaption>
 </figure>
 </div>
-<p><strong>The question:</strong> a <span class="math inline">\(d\times d\)</span> matrix saturates at rank <span class="math inline">\(d\)</span>. What are the four ways 2025–2026 layers escape it?</p>
-<p>Prerequisites: <a href="../../../../materials/continual-learning/foundations/m1-associative-memory.html">M1</a>, <a href="../../../../materials/continual-learning/foundations/m3-linear-attention.html">M3</a>, <a href="../../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a>, <a href="../../../../materials/continual-learning/foundations/m7-three-dials.html">M7</a> · Runtime: ~3 seconds on CPU.</p>
-<p>Even with MesaNet’s exact least-squares solve, a linear matrix <span class="math inline">\(\mathbf{S} \in \mathbb{R}^{d_v \times d_k}\)</span> has a hard geometric ceiling: it can store at most <span class="math inline">\(d_k\)</span> linearly independent key–value pairs without interference. Push past <span class="math inline">\(d_k\)</span> distinct writes and <em>every</em> 2D linear update rule hits the wall.</p>
-<p>Between June 2025 and November 2026, four distinct architectural escapes emerged — each trading a different resource (tensor order, logarithmic state count, a small exact cache, or sparse table rows) to break the 2D rank wall:</p>
-<ol type="1">
-<li><strong>Triadic Linear Attention</strong> (Sep 2026): lift the 2D matrix <span class="math inline">\(\mathbf{k}\mathbf{v}^\top\)</span> to a <strong>3D tensor</strong> <span class="math inline">\(\mathbf{k} \otimes \mathbf{k}' \otimes \mathbf{v}\)</span>, multiplying capacity by <span class="math inline">\(E\)</span> with only two tiny extra projections.</li>
-<li><strong>Log-Linear &amp; Bilateral Log-Linear Attention</strong> (Jun 2025 / Nov 2026): replace one matrix with a Fenwick-tree hierarchy of <span class="math inline">\(O(\log T)\)</span> matrices (plus a second origin-anchored hierarchy in Bilateral).</li>
-<li><strong>HOLA — A Hippocampus for Linear Attention</strong> (Jul 2026): pair a compressive delta-rule matrix <span class="math inline">\(\mathbf{S}_t\)</span> with a bounded <strong>exact KV cache</strong> <span class="math inline">\(\mathcal{A}_t\)</span> for items that shouldn’t be compressed.</li>
-<li><strong>Delta N-gram</strong> (Oct 2026): replace the dense matrix with a <strong>sparse hashed N-gram table</strong> <span class="math inline">\(\mathbf{T}^0 + \Delta\)</span> updated by a state-dependent row delta rule — which breaks dense rank limits cleanly, yet exposes a new failure mode (<em>hot-row collisions</em>).</li>
-</ol>
+<p><strong>The question:</strong> a <span class="math inline">\(d\times d\)</span> matrix can hold at most <span class="math inline">\(d\)</span> independent keys. What are the four ways 2025–2026 layers get past that limit?</p>
+<p>Modern Delta Memory track, module 3 of 4 · runs in seconds on a laptop CPU.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled" title="Takeaway">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A better write rule can approach the <span class="math inline">\(d_k\)</span>-key limit of a matrix memory but cannot pass it; passing it takes a different state. In the toy with <span class="math inline">\(d = 16\)</span> and 48 stored pairs, a 3D tensor state with a second key of size 4 (Triadic) cuts mean recall error from 1.02 to 0.57, and a 16-slot exact cache next to the matrix (a HOLA-style hybrid) recalls every pair perfectly until the cache fills, then rises to 0.76. A sparse hashed table (Delta N-gram) removes interference between rows, but bounded rows still drift: under a Zipfian stream, the five frequently hit rows reach 5.44 times the norm of their pretrained values while rare rows reach 0.68.</p>
+</div>
+</div>
 <blockquote class="blockquote">
-<p>Grounding: <a href="https://arxiv.org/abs/2506.04761">Log-Linear Attention</a> (Guo et al., Jun 2025); <a href="https://arxiv.org/abs/2607.02303">HOLA</a> (Cui, Jul 2026); <a href="https://arxiv.org/abs/2609.36529">Triadic Linear Attention</a> (Sieberling et al., Sep 2026) Eqs. 2–5; <a href="https://arxiv.org/abs/2610.31125">Delta N-gram</a> (Wu, Oct 2026) Eqs. 5, 8 &amp; §8; <a href="https://arxiv.org/abs/2611.18974">Bilateral Log-Linear Attention</a> (Islam &amp; Cong, Nov 2026).</p>
+<p><strong>Prerequisites.</strong> <a href="../../../../materials/continual-learning/foundations/m1-associative-memory.html">M1</a> (capacity of a matrix memory), <a href="../../../../materials/continual-learning/foundations/m3-linear-attention.html">M3</a> (linear attention), <a href="../../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a> (the delta rule), and <a href="../../../../materials/continual-learning/foundations/m7-three-dials.html">M7</a> (the three dials).</p>
 </blockquote>
+<p>Even with MesaNet’s exact least-squares solve <span class="citation" data-cites="vonoswald2026mesanet"><a href="#ref-vonoswald2026mesanet" role="doc-biblioref">[1]</a></span>, a linear matrix memory <span class="math inline">\(\mathbf{S} \in \mathbb{R}^{d_v \times d_k}\)</span> can store at most <span class="math inline">\(d_k\)</span> key–value pairs with arbitrary values and no interference, because it can tell apart at most <span class="math inline">\(d_k\)</span> linearly independent keys. Past <span class="math inline">\(d_k\)</span> distinct keys, every update rule for a 2D matrix runs into this limit.</p>
+<p>Between June 2025 and November 2026, four papers changed the shape of the state to get past it, each spending a different resource:</p>
+<ol type="1">
+<li><strong>Triadic Linear Attention</strong> (Sep 2026) lifts the outer product <span class="math inline">\(\mathbf{k}\mathbf{v}^\top\)</span> to a <strong>3D tensor</strong> <span class="math inline">\(\mathbf{k} \otimes \mathbf{k}' \otimes \mathbf{v}\)</span>. A second key of size <span class="math inline">\(E\)</span> multiplies the state size by <span class="math inline">\(E\)</span> and adds only two projections.</li>
+<li><strong>Log-Linear Attention</strong> (Jun 2025) replaces one matrix with <span class="math inline">\(O(\log T)\)</span> matrices arranged in a Fenwick-tree hierarchy, and <strong>Bilateral Log-Linear Attention</strong> (Nov 2026) adds a second hierarchy anchored at the start of the sequence.</li>
+<li><strong>HOLA</strong>, <em>A Hippocampus for Linear Attention</em> (Jul 2026), pairs a compressive delta-rule matrix <span class="math inline">\(\mathbf{S}_t\)</span> with a bounded <strong>exact key–value cache</strong> for associations that the matrix should not have to compress.</li>
+<li><strong>Delta N-gram</strong> (Oct 2026) replaces the dense matrix with a <strong>sparse hashed N-gram table</strong> <span class="math inline">\(\mathbf{T}^0 + \Delta\)</span>, updated by a row-wise delta rule whose gate reads the row’s state. It removes interference between rows, and its paper reports a new failure, drift on rows that frequent N-grams hit.</li>
+</ol>
 <section id="objective" class="level2">
 <h2 data-anchor-id="objective">Objective</h2>
 <p>After this module you should be able to:</p>
 <ul>
-<li>Explain why <em>no</em> 2D linear update rule can store more than <span class="math inline">\(d_k\)</span> arbitrary key–value pairs without error.</li>
-<li>Write the <strong>Triadic Linear Attention</strong> 3D state update <span class="math inline">\(\mathbf{S}_t = \mathbf{S}_{t-1} + \mathbf{k}_t \otimes \mathbf{k}'_t \otimes \mathbf{v}_t\)</span> and verify that a second key of dimension <span class="math inline">\(E\)</span> multiplies capacity by <span class="math inline">\(E\)</span>.</li>
-<li>Explain the intuition of <strong>Log-Linear / Bilateral</strong> hierarchies (<span class="math inline">\(O(\log T)\)</span> multi-scale states) and <strong>HOLA</strong> (compressive RNN + exact KV hippocampus).</li>
-<li>Implement <strong>Delta N-gram</strong>’s sparse convex row update and reproduce the <strong>hot-row collision</strong> pathology Wu (2026) candidly reports.</li>
+<li>Explain why no update rule for a 2D linear memory can store more than <span class="math inline">\(d_k\)</span> arbitrary key–value pairs without error.</li>
+<li>Write the <strong>Triadic Linear Attention</strong> update <span class="math inline">\(\mathbf{S}_t = \mathbf{S}_{t-1} + \mathbf{k}_t \otimes \mathbf{k}'_t \otimes \mathbf{v}_t\)</span> and show that a second key of dimension <span class="math inline">\(E\)</span> multiplies the effective key dimension by <span class="math inline">\(E\)</span>.</li>
+<li>Explain the idea of <strong>Log-Linear and Bilateral</strong> hierarchies (<span class="math inline">\(O(\log T)\)</span> states at different time scales) and of <strong>HOLA</strong> (a compressive recurrent state plus an exact key–value cache).</li>
+<li>Implement <strong>Delta N-gram</strong>’s bounded row update and reproduce the <strong>hot-row</strong> drift that Wu reports.</li>
 </ul>
 </section>
 <section id="why-it-exists-the-limitation-it-fixes" class="level2">
 <h2 data-anchor-id="why-it-exists-the-limitation-it-fixes">Why it exists (the limitation it fixes)</h2>
-<p>Think of a <span class="math inline">\(d_k \times d_v\)</span> matrix as a room with <span class="math inline">\(d_k\)</span> orthogonal axes. You can hang one value on each axis cleanly. Hang a <span class="math inline">\((d_k + 1)\)</span>-th distinct key and it <em>must</em> be a linear combination of the first <span class="math inline">\(d_k\)</span> keys — so writing to it unavoidably smears across earlier memories. Improving the write rule (DM-1, DM-2) helps you approach <span class="math inline">\(d_k\)</span> cleanly, but it cannot push past <span class="math inline">\(d_k\)</span>. To store more, you have to change <strong>the shape of the state object itself</strong>.</p>
+<p>A <span class="math inline">\(d_v \times d_k\)</span> matrix memory maps the <span class="math inline">\(d_k\)</span>-dimensional key space linearly to values. It can give <span class="math inline">\(d_k\)</span> linearly independent keys any values we like. A <span class="math inline">\((d_k + 1)\)</span>-th key must be a linear combination of the first <span class="math inline">\(d_k\)</span>, so its read-out is fixed by theirs, and writing a new value at it disturbs the earlier pairs. Better write rules (DM-1, DM-2) bring a memory closer to <span class="math inline">\(d_k\)</span> clean pairs; none of them can go past <span class="math inline">\(d_k\)</span>. To store more, the state itself has to change shape.</p>
 <section id="reading" class="level3">
 <h3 data-anchor-id="reading">Reading</h3>
 <ul>
-<li><a href="https://arxiv.org/abs/2609.36529">Triadic Linear Attention</a> (Sieberling et al., Sep 2026): shows that contracting two key axes <span class="math inline">\((\mathbf{q}_t, \mathbf{q}'_t)\)</span> is mathematically equivalent to using the Kronecker-product key <span class="math inline">\(\boldsymbol\kappa_t = \mathbf{k}_t \otimes \mathbf{k}'_t \in \mathbb{R}^{d_k E}\)</span> — giving <span class="math inline">\(E\times\)</span> capacity with only two small projections!</li>
-<li><a href="https://arxiv.org/abs/2506.04761">Log-Linear Attention</a> &amp; <a href="https://arxiv.org/abs/2611.18974">Bilateral Log-Linear</a>: <span class="math inline">\(O(\log T)\)</span> states in a Fenwick tree; Bilateral adds a second tree anchored at the start of the sequence so early context isn’t over-compressed.</li>
-<li><a href="https://arxiv.org/abs/2607.02303">HOLA</a> (Cui, Jul 2026): readout <span class="math inline">\(\mathbf{o}_t = \mathbf{q}_t^\top \mathbf{S}_t + \lambda_t g_{\text{attn},t}(\mathbf{q}_t)\)</span> combines compressive delta state with exact KV lookup.</li>
-<li><a href="https://arxiv.org/abs/2610.31125">Delta N-gram</a> (Wu, Oct 2026): retrofits a frozen LLM’s hashed N-gram table with a 4.1M state-dependent writer; proves <span class="math inline">\(\|\Delta_j\| \le V\)</span>, yet shows 8 shared format rows grow to <span class="math inline">\(4.4\text{–}11.7\times \|\mathbf{T}_j^0\|\)</span> and zero-shot LoCoMo QA fails (0.44 vs.&nbsp;56.79 F1).</li>
+<li>Triadic Linear Attention <span class="citation" data-cites="sieberling2026triadic"><a href="#ref-sieberling2026triadic" role="doc-biblioref">[2]</a></span> §2 (Eqs. 2–5). Eq. 5 shows that contracting both key axes with two queries is the same as Gated DeltaNet with the Kronecker-product key <span class="math inline">\(\boldsymbol\kappa_t = \mathbf{k}_t \otimes \mathbf{k}'_t \in \mathbb{R}^{d_k E}\)</span>, so an <span class="math inline">\(E\)</span>-dimensional second key gives an <span class="math inline">\(E\)</span>-fold larger state for two extra projections.</li>
+<li>Log-Linear Attention <span class="citation" data-cites="guo2025log"><a href="#ref-guo2025log" role="doc-biblioref">[3]</a></span> keeps <span class="math inline">\(O(\log T)\)</span> states in a Fenwick-tree partition of the past. Bilateral Log-Linear Attention <span class="citation" data-cites="islam2026bilateral"><a href="#ref-islam2026bilateral" role="doc-biblioref">[4]</a></span> adds a second hierarchy anchored at the sequence origin, so early context is not compressed into ever coarser summaries; on multi-query associative recall it raises mean accuracy from 76.37% to 96.12% over the forward hierarchy alone.</li>
+<li>HOLA <span class="citation" data-cites="cui2026hippocampus"><a href="#ref-cui2026hippocampus" role="doc-biblioref">[5]</a></span> Eq. 3: the read-out <span class="math inline">\(\mathbf{o}_t = \mathbf{q}_t^\top \mathbf{S}_t + \lambda_t g_t(\mathbf{q}_t)\)</span> adds an exact lookup <span class="math inline">\(g_t\)</span> in the cache to the compressive state’s estimate. The cache keeps the tokens with the largest committed residual <span class="math inline">\(\beta\|\mathbf{e}\|\)</span>, with no learned eviction module.</li>
+<li>Delta N-gram <span class="citation" data-cites="wu2026delta"><a href="#ref-wu2026delta" role="doc-biblioref">[6]</a></span> Eqs. 5 and 8, Proposition 1, and §8: a 4.1M-parameter writer that writes into a pretrained model’s hashed N-gram table without changing the pretrained table. The paper proves <span class="math inline">\(\|\Delta_j\| \le V\)</span> for every row, yet shows eight shared format rows growing to 4.4–11.7 times their pretrained values, and reports that zero-shot question answering on LoCoMo fails (F1 0.44, against 56.79 with the whole dialogue in context).</li>
 </ul>
 </section>
 </section>
-<section id="triadic-3d-state-vs.-2d-deltanet-past-the-rank-wall" class="level2">
-<h2 data-anchor-id="triadic-3d-state-vs.-2d-deltanet-past-the-rank-wall">1. Triadic 3D state vs.&nbsp;2D DeltaNet past the rank wall</h2>
-<p>Here is the core trick of <strong>Triadic Linear Attention</strong> (Sieberling et al., Sep 2026). Instead of projecting each token to one key <span class="math inline">\(\mathbf{k}_t \in \mathbb{R}^{d_k}\)</span>, project it to <em>two</em> keys: <span class="math inline">\(\mathbf{k}_t \in \mathbb{R}^{d_k}\)</span> and a small second key <span class="math inline">\(\mathbf{k}'_t \in \mathbb{R}^{E}\)</span> (say <span class="math inline">\(E=4\)</span>). Their outer product <span class="math inline">\(\boldsymbol\kappa_t = \mathbf{k}_t \otimes \mathbf{k}'_t\)</span> lives in <span class="math inline">\(\mathbb{R}^{d_k \cdot E}\)</span>!</p>
+<section id="a-3d-state-and-an-exact-cache-both-hold-more-than-d-pairs" class="level2">
+<h2 data-anchor-id="a-3d-state-and-an-exact-cache-both-hold-more-than-d-pairs">1. A 3D state and an exact cache both hold more than <span class="math inline">\(d\)</span> pairs</h2>
+<p>Triadic Linear Attention <span class="citation" data-cites="sieberling2026triadic"><a href="#ref-sieberling2026triadic" role="doc-biblioref">[2]</a></span> projects each token to two keys instead of one: <span class="math inline">\(\mathbf{k}_t \in \mathbb{R}^{d_k}\)</span> and a small second key <span class="math inline">\(\mathbf{k}'_t \in \mathbb{R}^{E}\)</span>, say <span class="math inline">\(E=4\)</span>. The state becomes a third-order tensor:</p>
 <p><span class="math display">\[\mathbf{S}_t = \mathbf{S}_{t-1} + \mathbf{k}_t \otimes \mathbf{k}'_t \otimes \mathbf{v}_t, \qquad \mathbf{o}_t = \mathbf{S}_t \times_1 \mathbf{q}_t \times_2 \mathbf{q}'_t.\]</span></p>
-<p>Unpacking the 3D symbols: - <span class="math inline">\(\otimes\)</span>: the 3-way outer product — entry <span class="math inline">\((a, b, c)\)</span> of <span class="math inline">\(\mathbf{k}_t \otimes \mathbf{k}'_t \otimes \mathbf{v}_t\)</span> is simply <span class="math inline">\(k_{t,a} \cdot k'_{t,b} \cdot v_{t,c}\)</span>. - <span class="math inline">\(\mathbf{k}_t \in \mathbb{R}^{d_k}\)</span> and <span class="math inline">\(\mathbf{k}'_t \in \mathbb{R}^E\)</span>: the primary key and small secondary key; flattening <span class="math inline">\(\boldsymbol\kappa_t = \mathbf{k}_t \otimes \mathbf{k}'_t\)</span> gives an effective key dimension of <span class="math inline">\(d_k \cdot E\)</span>, multiplying linear rank by <span class="math inline">\(E\)</span> with only two tiny <span class="math inline">\(d \times E\)</span> projections. - <span class="math inline">\(\times_1 \mathbf{q}_t \times_2 \mathbf{q}'_t\)</span>: contracts both key axes with the two query vectors at read time — 100% compatible with the delta rule and chunkwise parallelism (Triadic Eq. 5).</p>
-<p>Let’s test 2D DeltaNet (<span class="math inline">\(d_k = 16\)</span>) against Triadic 3D DeltaNet (<span class="math inline">\(d_k = 16, E = 4 \Rightarrow\)</span> effective key dim <span class="math inline">\(64\)</span>) and a <strong>HOLA-style hybrid</strong> (2D DeltaNet + a small exact KV buffer of size 16) as we write <span class="math inline">\(N = 4\)</span> up to <span class="math inline">\(N = 48\)</span> distinct pairs!</p>
-<div id="3f643944" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T21:36:50.713037Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T21:36:50.712983Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T21:36:51.290195Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T21:36:51.289695Z&quot;}}" data-execution_count="1">
+<p>Entry <span class="math inline">\((a, b, c)\)</span> of the three-way outer product <span class="math inline">\(\mathbf{k}_t \otimes \mathbf{k}'_t \otimes \mathbf{v}_t\)</span> is <span class="math inline">\(k_{t,a}\, k'_{t,b}\, v_{t,c}\)</span>. At read time, <span class="math inline">\(\times_1 \mathbf{q}_t \times_2 \mathbf{q}'_t\)</span> contracts the two key axes with two query vectors. Flattening the pair of keys into <span class="math inline">\(\boldsymbol\kappa_t = \mathbf{k}_t \otimes \mathbf{k}'_t\)</span> gives an ordinary matrix memory with key dimension <span class="math inline">\(d_k E\)</span>, so the delta rule and chunkwise parallel training apply unchanged (Eq. 5). The extra cost in parameters is two projections of size <span class="math inline">\(d \times E\)</span>.</p>
+<p>The cell below writes <span class="math inline">\(N\)</span> distinct pairs, from 4 up to 48, into three memories with <span class="math inline">\(d_k = 16\)</span>, all using the delta rule with <span class="math inline">\(\beta = 0.9\)</span>:</p>
+<ul>
+<li>a 2D DeltaNet matrix;</li>
+<li>a Triadic memory with <span class="math inline">\(E = 4\)</span>, stored flattened as a <span class="math inline">\(16 \times 64\)</span> matrix with unit-norm Kronecker keys;</li>
+<li>a <strong>HOLA-style hybrid</strong>: the same 2D matrix plus an exact cache of the 16 most recent pairs. A query whose key matches a cached key with cosine similarity above 0.95 reads the cached value; any other query reads the matrix.</li>
+</ul>
+<p>Every fourth write, it measures the mean recall error over all pairs stored so far.</p>
+<div id="3f643944" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:11:44.493353Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:11:44.493293Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:11:45.157060Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:11:45.156690Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn.functional <span class="im">as</span> F</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">0</span>)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> <span class="dv">16</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>E <span class="op">=</span> <span class="dv">4</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>N_max <span class="op">=</span> <span class="dv">48</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>keys1 <span class="op">=</span> F.normalize(torch.randn(N_max, d), dim<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>keys2 <span class="op">=</span> F.normalize(torch.randn(N_max, E), dim<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>vals  <span class="op">=</span> F.normalize(torch.randn(N_max, d), dim<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>S_2d <span class="op">=</span> torch.zeros(d, d)              <span class="co"># capacity ~ 16</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>S_3d <span class="op">=</span> torch.zeros(d, d <span class="op">*</span> E)          <span class="co"># triadic unfolded: capacity ~ 64</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>S_hola <span class="op">=</span> torch.zeros(d, d)            <span class="co"># 2D delta + exact KV cache of last 16 items</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>kv_buf_k, kv_buf_v <span class="op">=</span> [], []</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>buf_cap <span class="op">=</span> <span class="dv">16</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Course figure style: Okabe-Ito colors, transparent background (the page supplies the panel).</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>plt.rcParams.update({</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.prop_cycle"</span>: plt.cycler(color<span class="op">=</span>[<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>, <span class="st">"#009E73"</span>, <span class="st">"#7B3294"</span>, <span class="st">"#56B4E9"</span>, <span class="st">"#E69F00"</span>]),</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"figure.facecolor"</span>: <span class="st">"none"</span>, <span class="st">"axes.facecolor"</span>: <span class="st">"none"</span>, <span class="st">"savefig.transparent"</span>: <span class="va">True</span>,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.spines.top"</span>: <span class="va">False</span>, <span class="st">"axes.spines.right"</span>: <span class="va">False</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">0</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> <span class="dv">16</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>E <span class="op">=</span> <span class="dv">4</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>N_max <span class="op">=</span> <span class="dv">48</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>keys1 <span class="op">=</span> F.normalize(torch.randn(N_max, d), dim<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>keys2 <span class="op">=</span> F.normalize(torch.randn(N_max, E), dim<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>vals  <span class="op">=</span> F.normalize(torch.randn(N_max, d), dim<span class="op">=</span><span class="dv">1</span>)</span>
 <span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>err_2d, err_3d, err_hola <span class="op">=</span> [], [], []</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>checkpoints <span class="op">=</span> <span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">4</span>, N_max <span class="op">+</span> <span class="dv">1</span>, <span class="dv">4</span>))</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(N_max):</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    k1, k2, v <span class="op">=</span> keys1[t], keys2[t], vals[t]</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    kappa <span class="op">=</span> torch.outer(k1, k2).reshape(<span class="op">-</span><span class="dv">1</span>)  <span class="co"># unit-norm Kronecker key in R^{d*E}</span></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 2D DeltaNet</span></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    S_2d <span class="op">=</span> S_2d <span class="op">+</span> <span class="fl">0.9</span> <span class="op">*</span> torch.outer(v <span class="op">-</span> S_2d <span class="op">@</span> k1, k1)</span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Triadic 3D DeltaNet</span></span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    S_3d <span class="op">=</span> S_3d <span class="op">+</span> <span class="fl">0.9</span> <span class="op">*</span> torch.outer(v <span class="op">-</span> S_3d <span class="op">@</span> kappa, kappa)</span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    <span class="co"># HOLA-style: write to 2D delta AND keep exact KV for recent/high-error items</span></span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    S_hola <span class="op">=</span> S_hola <span class="op">+</span> <span class="fl">0.9</span> <span class="op">*</span> torch.outer(v <span class="op">-</span> S_hola <span class="op">@</span> k1, k1)</span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    kv_buf_k.append(k1)<span class="op">;</span> kv_buf_v.append(v)</span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">len</span>(kv_buf_k) <span class="op">&gt;</span> buf_cap:</span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>        kv_buf_k.pop(<span class="dv">0</span>)<span class="op">;</span> kv_buf_v.pop(<span class="dv">0</span>)</span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (t <span class="op">+</span> <span class="dv">1</span>) <span class="kw">in</span> checkpoints:</span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>        n <span class="op">=</span> t <span class="op">+</span> <span class="dv">1</span></span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>        e2 <span class="op">=</span> <span class="bu">sum</span>((S_2d <span class="op">@</span> keys1[j] <span class="op">-</span> vals[j]).norm().item() <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(n)) <span class="op">/</span> n</span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>        e3 <span class="op">=</span> <span class="bu">sum</span>((S_3d <span class="op">@</span> torch.outer(keys1[j], keys2[j]).reshape(<span class="op">-</span><span class="dv">1</span>) <span class="op">-</span> vals[j]).norm().item() <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(n)) <span class="op">/</span> n</span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>        <span class="co"># HOLA readout: use exact KV cache if max cosine sim &gt; 0.95, else fall back to S_hola</span></span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>        K_mat <span class="op">=</span> torch.stack(kv_buf_k)  <span class="co"># (buf, d)</span></span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>        V_mat <span class="op">=</span> torch.stack(kv_buf_v)  <span class="co"># (buf, d)</span></span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>        eh <span class="op">=</span> <span class="fl">0.0</span></span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(n):</span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>            sims <span class="op">=</span> K_mat <span class="op">@</span> keys1[j]</span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> sims.<span class="bu">max</span>().item() <span class="op">&gt;</span> <span class="fl">0.95</span>:</span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>                out <span class="op">=</span> V_mat[sims.argmax()]</span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>            <span class="cf">else</span>:</span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>                out <span class="op">=</span> S_hola <span class="op">@</span> keys1[j]</span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>            eh <span class="op">+=</span> (out <span class="op">-</span> vals[j]).norm().item()</span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>        eh <span class="op">/=</span> n</span>
-<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>        err_2d.append(e2)<span class="op">;</span> err_3d.append(e3)<span class="op">;</span> err_hola.append(eh)</span>
-<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Mean recall error across all </span><span class="sc">{</span>N_max<span class="sc">}</span><span class="ss"> stored pairs (2D rank ceiling d=</span><span class="sc">{</span>d<span class="sc">}</span><span class="ss">):"</span>)</span>
-<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  2D DeltaNet (d=16)          : </span><span class="sc">{</span>err_2d[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">  (saturated past N=16)"</span>)</span>
-<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  HOLA hybrid (+16 exact KV)  : </span><span class="sc">{</span>err_hola[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">  (exact on buffered, lossy on evicted)"</span>)</span>
-<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Triadic 3D (d=16, E=4 -&gt; 64): </span><span class="sc">{</span>err_3d[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">  (stays clean up to N=48)"</span>)</span>
-<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="fl">6.8</span>, <span class="fl">3.0</span>))</span>
-<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>plt.plot(checkpoints, err_2d,   <span class="st">"o-"</span>, label<span class="op">=</span><span class="st">"2D DeltaNet (rank 16)"</span>, color<span class="op">=</span><span class="st">"#c85a53"</span>)</span>
-<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>plt.plot(checkpoints, err_hola, <span class="st">"s-"</span>, label<span class="op">=</span><span class="st">"HOLA hybrid (2D + 16 exact KV)"</span>, color<span class="op">=</span><span class="st">"#2563eb"</span>)</span>
-<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>plt.plot(checkpoints, err_3d,   <span class="st">"^-"</span>, label<span class="op">=</span><span class="st">"Triadic 3D (d=16, E=4 -&gt; 64)"</span>, color<span class="op">=</span><span class="st">"#1f6f66"</span>, lw<span class="op">=</span><span class="fl">2.2</span>)</span>
-<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>plt.axvline(d, ls<span class="op">=</span><span class="st">"--"</span>, color<span class="op">=</span><span class="st">"gray"</span>, alpha<span class="op">=</span><span class="fl">0.6</span>, label<span class="op">=</span><span class="st">"2D rank ceiling (N=d)"</span>)</span>
-<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"number of distinct stored pairs N"</span>)<span class="op">;</span> plt.ylabel(<span class="st">"mean recall error"</span>)</span>
-<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Breaking the 2D matrix ceiling: Triadic 3D &amp; HOLA vs. 2D DeltaNet"</span>)</span>
-<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>plt.legend(fontsize<span class="op">=</span><span class="dv">8</span>)<span class="op">;</span> plt.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>S_2d <span class="op">=</span> torch.zeros(d, d)              <span class="co"># capacity ~ 16</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>S_3d <span class="op">=</span> torch.zeros(d, d <span class="op">*</span> E)          <span class="co"># triadic unfolded: capacity ~ 64</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>S_hola <span class="op">=</span> torch.zeros(d, d)            <span class="co"># 2D delta + exact KV cache of last 16 items</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>kv_buf_k, kv_buf_v <span class="op">=</span> [], []</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>buf_cap <span class="op">=</span> <span class="dv">16</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>err_2d, err_3d, err_hola <span class="op">=</span> [], [], []</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>checkpoints <span class="op">=</span> <span class="bu">list</span>(<span class="bu">range</span>(<span class="dv">4</span>, N_max <span class="op">+</span> <span class="dv">1</span>, <span class="dv">4</span>))</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(N_max):</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    k1, k2, v <span class="op">=</span> keys1[t], keys2[t], vals[t]</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    kappa <span class="op">=</span> torch.outer(k1, k2).reshape(<span class="op">-</span><span class="dv">1</span>)  <span class="co"># unit-norm Kronecker key in R^{d*E}</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 2D DeltaNet</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    S_2d <span class="op">=</span> S_2d <span class="op">+</span> <span class="fl">0.9</span> <span class="op">*</span> torch.outer(v <span class="op">-</span> S_2d <span class="op">@</span> k1, k1)</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Triadic 3D DeltaNet</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>    S_3d <span class="op">=</span> S_3d <span class="op">+</span> <span class="fl">0.9</span> <span class="op">*</span> torch.outer(v <span class="op">-</span> S_3d <span class="op">@</span> kappa, kappa)</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>    <span class="co"># HOLA-style: write to 2D delta AND keep exact KV for recent/high-error items</span></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>    S_hola <span class="op">=</span> S_hola <span class="op">+</span> <span class="fl">0.9</span> <span class="op">*</span> torch.outer(v <span class="op">-</span> S_hola <span class="op">@</span> k1, k1)</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>    kv_buf_k.append(k1)<span class="op">;</span> kv_buf_v.append(v)</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">len</span>(kv_buf_k) <span class="op">&gt;</span> buf_cap:</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>        kv_buf_k.pop(<span class="dv">0</span>)<span class="op">;</span> kv_buf_v.pop(<span class="dv">0</span>)</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (t <span class="op">+</span> <span class="dv">1</span>) <span class="kw">in</span> checkpoints:</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>        n <span class="op">=</span> t <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>        e2 <span class="op">=</span> <span class="bu">sum</span>((S_2d <span class="op">@</span> keys1[j] <span class="op">-</span> vals[j]).norm().item() <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(n)) <span class="op">/</span> n</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>        e3 <span class="op">=</span> <span class="bu">sum</span>((S_3d <span class="op">@</span> torch.outer(keys1[j], keys2[j]).reshape(<span class="op">-</span><span class="dv">1</span>) <span class="op">-</span> vals[j]).norm().item() <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(n)) <span class="op">/</span> n</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>        <span class="co"># HOLA readout: use exact KV cache if max cosine sim &gt; 0.95, else fall back to S_hola</span></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>        K_mat <span class="op">=</span> torch.stack(kv_buf_k)  <span class="co"># (buf, d)</span></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>        V_mat <span class="op">=</span> torch.stack(kv_buf_v)  <span class="co"># (buf, d)</span></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>        eh <span class="op">=</span> <span class="fl">0.0</span></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(n):</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>            sims <span class="op">=</span> K_mat <span class="op">@</span> keys1[j]</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> sims.<span class="bu">max</span>().item() <span class="op">&gt;</span> <span class="fl">0.95</span>:</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>                out <span class="op">=</span> V_mat[sims.argmax()]</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>            <span class="cf">else</span>:</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>                out <span class="op">=</span> S_hola <span class="op">@</span> keys1[j]</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>            eh <span class="op">+=</span> (out <span class="op">-</span> vals[j]).norm().item()</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>        eh <span class="op">/=</span> n</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>        err_2d.append(e2)<span class="op">;</span> err_3d.append(e3)<span class="op">;</span> err_hola.append(eh)</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Mean recall error across all </span><span class="sc">{</span>N_max<span class="sc">}</span><span class="ss"> stored pairs (2D rank ceiling d=</span><span class="sc">{</span>d<span class="sc">}</span><span class="ss">):"</span>)</span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  2D DeltaNet (d=16)          : </span><span class="sc">{</span>err_2d[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">  (saturated past N=16)"</span>)</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  HOLA hybrid (+16 exact KV)  : </span><span class="sc">{</span>err_hola[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">  (exact on buffered, lossy on evicted)"</span>)</span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Triadic 3D (d=16, E=4 -&gt; 64): </span><span class="sc">{</span>err_3d[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">  (stays clean up to N=48)"</span>)</span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="fl">6.8</span>, <span class="fl">3.0</span>))</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>plt.plot(checkpoints, err_2d,   <span class="st">"o-"</span>, label<span class="op">=</span><span class="st">"2D DeltaNet (rank 16)"</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>plt.plot(checkpoints, err_hola, <span class="st">"s-"</span>, label<span class="op">=</span><span class="st">"HOLA hybrid (2D + 16 exact KV)"</span>, color<span class="op">=</span><span class="st">"#E69F00"</span>)</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>plt.plot(checkpoints, err_3d,   <span class="st">"^-"</span>, label<span class="op">=</span><span class="st">"Triadic 3D (d=16, E=4 -&gt; 64)"</span>, color<span class="op">=</span><span class="st">"#7B3294"</span>, lw<span class="op">=</span><span class="fl">2.2</span>)</span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>plt.axvline(d, ls<span class="op">=</span><span class="st">"--"</span>, color<span class="op">=</span><span class="st">"#6C757D"</span>, alpha<span class="op">=</span><span class="fl">0.6</span>, label<span class="op">=</span><span class="st">"2D rank ceiling (N=d)"</span>)</span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"number of distinct stored pairs N"</span>)<span class="op">;</span> plt.ylabel(<span class="st">"mean recall error"</span>)</span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Breaking the 2D matrix ceiling: Triadic 3D &amp; HOLA vs. 2D DeltaNet"</span>)</span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>plt.legend(fontsize<span class="op">=</span><span class="dv">8</span>)<span class="op">;</span> plt.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Mean recall error across all 48 stored pairs (2D rank ceiling d=16):
   2D DeltaNet (d=16)          : 1.023  (saturated past N=16)
@@ -540,36 +589,38 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>Look at the vertical dashed line at <span class="math inline">\(N = d = 16\)</span>: right there, 2D DeltaNet bends upward sharply. HOLA delays the damage by holding exact copies of the buffered items (in real HOLA, a learned gate <span class="math inline">\(\lambda_t\)</span> blends the two readouts smoothly), while Triadic 3D sails straight past <span class="math inline">\(N = 16\)</span> because its unfolded key space has dimension <span class="math inline">\(d \cdot E = 64\)</span>.</p>
+<div class="figure-caption">
+<p><strong>Figure 1. The 3D state stays below the 2D matrix at every load, and the exact cache recalls perfectly until it fills.</strong> Mean recall error over all stored pairs as the number of distinct pairs <span class="math inline">\(N\)</span> grows, <span class="math inline">\(d_k=16\)</span>, delta rule with <span class="math inline">\(\beta=0.9\)</span>, seed 0. The dashed line marks <span class="math inline">\(N=d=16\)</span>. 2D DeltaNet rises steadily, from 0.23 at <span class="math inline">\(N=4\)</span> to 0.69 at <span class="math inline">\(N=16\)</span> and 1.02 at <span class="math inline">\(N=48\)</span>. The HOLA-style hybrid is exact (error 0) while all pairs fit in its 16-slot cache and climbs to 0.76 once older pairs fall back to the matrix. Triadic (<span class="math inline">\(E=4\)</span>, effective key dimension 64) rises from 0.17 to 0.34 at <span class="math inline">\(N=16\)</span> and 0.57 at <span class="math inline">\(N=48\)</span>.</p>
+</div>
+<p>At <span class="math inline">\(N = 48\)</span>, three times the 2D key dimension, the 2D matrix’s mean error is 1.02, as bad as an empty memory. Figure 1 shows that its error does not bend at <span class="math inline">\(N = 16\)</span> but grows from the start, because random keys are not orthogonal and each write disturbs the others. The HOLA-style hybrid is exact up to <span class="math inline">\(N = 16\)</span>, while every pair is in the cache; after that the evicted pairs are read from the same 2D matrix, and the error reaches 0.76. The real HOLA mixes the two read-outs with a learned coefficient <span class="math inline">\(\lambda_t\)</span> and keeps the tokens with the largest committed residual rather than the most recent ones; the paper reports that this choice beats a matched recency cache on perplexity and long-context retrieval, so our recency buffer is the weaker variant. Triadic ends at 0.57. Its error is lower than the 2D matrix’s at every load and lower than the hybrid’s from <span class="math inline">\(N = 28\)</span> on, but it is not zero: the 48 Kronecker keys are random, not orthogonal, in their 64-dimensional space.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Q: Why doesn’t everyone just make <span class="math inline">\(d_k\)</span> 4× larger instead of using Triadic 3D?
+<span class="screen-reader-only">Note</span>Q: Why not just make <span class="math inline">\(d_k\)</span> four times larger instead of adding a second key?
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Making <span class="math inline">\(d_k\)</span> 4× larger inflates the slow projection matrices <span class="math inline">\(W_k, W_q\)</span> by 4× in parameters and FLOPs. Triadic 3D gets a <span class="math inline">\(4\times\)</span> larger state matrix while adding only two tiny <span class="math inline">\(d \times 4\)</span> projections — though you still pay the <span class="math inline">\(4\times\)</span> memory bandwidth for storing and reading the larger state tensor.</p>
+<p>A four times larger <span class="math inline">\(d_k\)</span> makes the projections <span class="math inline">\(W_k\)</span> and <span class="math inline">\(W_q\)</span> four times larger, in parameters and in FLOPs. Triadic gets a four times larger state while adding only two projections of size <span class="math inline">\(d \times 4\)</span>, and its paper reports that it outperforms alternatives that enlarge the state. The state itself is still four times larger, so storing and reading it costs four times the memory bandwidth either way.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="sparse-tables-the-hot-row-collision-trap-delta-n-gram" class="level2">
-<h2 data-anchor-id="sparse-tables-the-hot-row-collision-trap-delta-n-gram">2. Sparse tables &amp; the hot-row collision trap (Delta N-gram)</h2>
+<section id="a-sparse-table-avoids-interference-until-frequent-rows-drift" class="level2 page-columns page-full">
+<h2 data-anchor-id="a-sparse-table-avoids-interference-until-frequent-rows-drift">2. A sparse table avoids interference until frequent rows drift</h2>
 <blockquote class="blockquote">
-<p><strong>New to N-grams or hashed lookup tables?</strong> Read the optional <a href="../../../../materials/continual-learning/primers/ngram-memory.html">N-gram memory primer</a> first — it builds bigrams, multi-head hashing, and exact-match addressing from scratch.</p>
+<p><strong>New to N-grams or hashed lookup tables?</strong> The optional <a href="../../../../materials/continual-learning/primers/ngram-memory.html">N-gram memory primer</a> builds bigrams, multi-head hashing, and exact-match addressing from scratch.</p>
 </blockquote>
-<p>What if you abandon dense matrices altogether and write into a <strong>sparse hashed lookup table</strong> <span class="math inline">\(\mathbf{T} = \mathbf{T}^0 + \Delta\)</span> with <span class="math inline">\(R\)</span> rows (say <span class="math inline">\(R = 10{,}000\)</span>), where each token’s local N-gram hashes to one row <span class="math inline">\(j\)</span>?</p>
-<p>That is <strong>Delta N-gram</strong> (Wu, Oct 2026). Because only row <span class="math inline">\(j\)</span> is touched on a write, different N-grams never interfere — unless they hash to the same row or share the same frequent N-gram! Its block-averaged row update is a convex combination:</p>
+<p>Delta N-gram <span class="citation" data-cites="wu2026delta"><a href="#ref-wu2026delta" role="doc-biblioref">[6]</a></span> gives up the dense matrix and writes into a <strong>sparse hashed lookup table</strong> <span class="math inline">\(\mathbf{T} = \mathbf{T}^0 + \Delta\)</span> with <span class="math inline">\(R\)</span> rows, where each token’s local N-gram hashes to one row <span class="math inline">\(j\)</span>. The pretrained table <span class="math inline">\(\mathbf{T}^0\)</span> is never changed; writes go into the patch <span class="math inline">\(\Delta\)</span>. A write touches only row <span class="math inline">\(j\)</span>, so two N-grams interfere only when they hash to the same row. The paper derives the row update from DeltaNet with one-hot keys and averages the writes within a block (Eqs. 5 and 8):</p>
 <p><span class="math display">\[\Delta_j^+ = (1 - w_j)\Delta_j + A_j, \qquad \beta_a = \sigma\big(B_\theta[\mathbf{x}_a, \Delta_j, \mathbf{v}_a - \Delta_j, \log(1 + c_j)]\big).\]</span></p>
-<p>Unpacking the two equations: - <span class="math inline">\(\Delta_j, \Delta_j^+\)</span>: the sparse patch vector at hashed row <span class="math inline">\(j\)</span> before and after a write block. - <span class="math inline">\(w_j = \frac{1}{n_j}\sum_{a \to j} \beta_a \in [0, 1]\)</span> and <span class="math inline">\(A_j = \frac{1}{n_j}\sum_{a \to j} \beta_a \mathbf{v}_a\)</span>: the block-averaged erase weight and gated target over all <span class="math inline">\(n_j\)</span> tokens in the block that hashed to row <span class="math inline">\(j\)</span>. Because <span class="math inline">\((1 - w_j)\)</span> and <span class="math inline">\(w_j\)</span> sum to <span class="math inline">\(1\)</span>, this is a <strong>convex combination</strong>. - <span class="math inline">\(B_\theta[\mathbf{x}_a, \Delta_j, \mathbf{v}_a - \Delta_j, \log(1 + c_j)]\)</span>: a small learned gate network fed four signals — the token hidden state <span class="math inline">\(\mathbf{x}_a\)</span>, what is currently stored in row <span class="math inline">\(j\)</span> (<span class="math inline">\(\Delta_j\)</span>), the write residual (<span class="math inline">\(\mathbf{v}_a - \Delta_j\)</span>), and how many times row <span class="math inline">\(j\)</span> has already been written (<span class="math inline">\(\log(1 + c_j)\)</span>).</p>
-<p>Notice two remarkable things about this equation: 1. <strong>State-dependent gate:</strong> <span class="math inline">\(\beta_a\)</span> explicitly reads the current row state <span class="math inline">\(\Delta_j\)</span> and its write count <span class="math inline">\(c_j\)</span>. 2. <strong>Boundedness:</strong> because <span class="math inline">\(w_j \in [0, 1]\)</span> is a convex weight, <span class="math inline">\(\|\Delta_j\|\)</span> is provably bounded by the target norm <span class="math inline">\(V\)</span>.</p>
-<p>So why did Delta N-gram still suffer <strong>176–198% layer-2 drift</strong> on math probes after 35,000 writes? Because natural language is <abbr title="Following Zipf's law: a steep power-law frequency distribution where the r-th most common item appears ~1/r as often as the #1 item — so a tiny handful of frequent tokens/bigrams account for a huge share of all occurrences, while most others are rare.">Zipfian</abbr>: frequent format bigrams like <code>(:, \n)</code> get hit thousands of times, driving those <strong>hot rows</strong> up to <span class="math inline">\(4.4\text{–}11.7\times \|\mathbf{T}_j^0\|\)</span> even though each individual write is bounded! Let’s simulate that <abbr title="Following Zipf's law: a steep power-law frequency distribution where the r-th most common item appears ~1/r as often as the #1 item — so a tiny handful of frequent tokens/bigrams account for a huge share of all occurrences, while most others are rare.">Zipfian</abbr> hot-row effect in 15 lines.</p>
-<div id="8d51b30d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T21:36:51.291215Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T21:36:51.291099Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T21:36:51.320698Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T21:36:51.320279Z&quot;}}" data-execution_count="2">
+<p>Here <span class="math inline">\(\Delta_j\)</span> and <span class="math inline">\(\Delta_j^+\)</span> are the patch at row <span class="math inline">\(j\)</span> before and after a block of writes. Of the <span class="math inline">\(n_j\)</span> write events in the block that hashed to row <span class="math inline">\(j\)</span>, <span class="math inline">\(w_j = \frac{1}{n_j}\sum_{a \to j} \beta_a \in [0, 1]\)</span> is the average gate and <span class="math inline">\(A_j = \frac{1}{n_j}\sum_{a \to j} \beta_a \mathbf{v}_a\)</span> the average gated target. The new row is therefore a <strong>convex combination</strong> of the old row and the gated targets. The gate <span class="math inline">\(\beta_a\)</span> comes from a small learned network <span class="math inline">\(B_\theta\)</span> that reads four signals: the event’s features <span class="math inline">\(\mathbf{x}_a\)</span>, the current row <span class="math inline">\(\Delta_j\)</span>, the residual <span class="math inline">\(\mathbf{v}_a - \Delta_j\)</span>, and <span class="math inline">\(\log(1 + c_j)\)</span>, where <span class="math inline">\(c_j\)</span> counts the blocks that have already written row <span class="math inline">\(j\)</span>.</p>
+<p>Two properties follow. The gate depends on the state, because it reads the current row and its write count. And the rows are bounded: if every target has <span class="math inline">\(\|\mathbf{v}_a\| \le V\)</span>, then <span class="math inline">\(\|\Delta_j\| \le V\)</span> at all times (Proposition 1).</p>
+<p>The rows stay bounded, yet over 35,000 writes on the paper’s seven-task chain the layer-2 drift on math inputs reaches 176% for the writer that reads its own memory and 188% for the plain writer. The cause is the word-frequency distribution of language, which is Zipfian<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>. Format bigrams that appear in every example write to the same few rows again and again, and the paper finds eight such rows whose patches reach 4.4–11.7 times their pretrained values; zeroing those eight rows removes over 98% of the layer-2 drift on math inputs (§8). The cell below simulates this effect on a table of 500 rows: five “format” rows receive 40% of the writes, each with a consistent target direction, and the other 495 rows share the rest. Every write uses <span class="math inline">\(\beta = 0.1\)</span> and a target of norm <span class="math inline">\(V = 6\)</span>.</p>
+<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;Under Zipf’s law the <span class="math inline">\(r\)</span>-th most frequent item occurs about <span class="math inline">\(1/r\)</span> as often as the most frequent one, so a few items account for a large share of all occurrences and most items are rare.</p></div></div><div id="8d51b30d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:11:45.158252Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:11:45.158152Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:11:45.192629Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:11:45.192302Z&quot;}}" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">0</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>R, d <span class="op">=</span> <span class="dv">500</span>, <span class="dv">16</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>T0 <span class="op">=</span> torch.randn(R, d) <span class="op">*</span> <span class="fl">0.25</span>        <span class="co"># pretrained N-gram table (small norm ~ 1.0)</span></span>
@@ -602,21 +653,45 @@ window.Quarto = {
   Mean ||Delta_j|| / ||T0_j|| on 495 rare rows     : 0.68x</code></pre>
 </div>
 </div>
-<p>Even though every row obeys the strict bound <span class="math inline">\(\|\Delta_j\| \le V\)</span>, the hot format rows saturate toward <span class="math inline">\(V\)</span> while rare rows barely move — producing a <span class="math inline">\(4\times\)</span>–<span class="math inline">\(10\times\)</span> relative perturbation right on the punctuation/formatting tokens that every downstream prompt uses.</p>
-<p><strong>Honest scope.</strong> We skipped coding Log-Linear / Bilateral’s Fenwick-tree scan to keep the notebook short; its idea is clean in one sentence (keep <span class="math inline">\(O(\log T)\)</span> exponentially coarser summary states, plus a second origin-anchored tree in Bilateral so the beginning of a long document stays sharp). The four escapes here show the fundamental trade-off: <strong>tensor order</strong> (Triadic), <strong>logarithmic state count</strong> (Log-Linear), <strong>exact cache hybrid</strong> (HOLA), or <strong>sparse addressing</strong> (Delta N-gram).</p>
+<p>The loop runs 1,500 writes; the printed header says 2,000, and the code comment’s bound of 4.0 should read 6.0, the <code>V_target</code> the code uses. Every row obeys <span class="math inline">\(\|\Delta_j\| \le V = 6\)</span>. The five hot rows, about 120 writes each, end with patches 5.44 times the norm of their pretrained rows, close to the bound. The rare rows, about 2 writes each, end at 0.68 times. The drift sits on the rows that every downstream input reads, which is the pattern the paper reports at 4.4–11.7 times.</p>
+<p><strong>Honest scope.</strong> We did not code Log-Linear or Bilateral attention’s Fenwick-tree scan, to keep the notebook short; the idea fits in one sentence: keep <span class="math inline">\(O(\log T)\)</span> summary states that cover exponentially longer stretches of the past, and in Bilateral add a second hierarchy anchored at the start so the beginning of a long document stays sharp. The Triadic and HOLA memories in §1 are untrained toys with random keys, and the N-gram simulation uses a fixed gate in place of the learned writer. The four approaches differ in what they spend: tensor order (Triadic), a logarithmic number of states (Log-Linear), an exact cache (HOLA), or sparse addressing (Delta N-gram).</p>
 </section>
 <section id="exit-check" class="level2">
 <h2 data-anchor-id="exit-check">Exit check</h2>
 <ol type="1">
-<li>How does Triadic Linear Attention get an <span class="math inline">\(E\)</span>-fold increase in effective rank while adding only two tiny projections?</li>
-<li>What failure of standard Log-Linear Attention does <strong>Bilateral</strong> Log-Linear Attention fix?</li>
-<li>How does HOLA combine a compressive delta state with an exact KV cache at readout?</li>
-<li>Why can a sparse table with provably bounded rows (<span class="math inline">\(\|\Delta_j\| \le V\)</span>) still corrupt a frozen LLM’s general math performance?</li>
+<li>How does Triadic Linear Attention get an <span class="math inline">\(E\)</span>-fold larger effective key dimension while adding only two projections?</li>
+<li>What weakness of Log-Linear Attention does Bilateral Log-Linear Attention fix?</li>
+<li>How does HOLA combine a compressive delta state with an exact key–value cache at read-out, and which tokens does its cache keep?</li>
+<li>Why can a sparse table with provably bounded rows (<span class="math inline">\(\|\Delta_j\| \le V\)</span>) still change a frozen model’s behavior on general math inputs?</li>
 </ol>
-<p><strong>Next →</strong> <a href="../../../../materials/continual-learning/tracks/delta-memory/dm4-state-dependent-gating.html">DM-4 — State-dependent gating &amp; memory forensics</a></p>
+<p><strong>Next →</strong> <a href="../../../../materials/continual-learning/tracks/delta-memory/dm4-state-dependent-gating.html">DM-4, State-dependent gating and memory forensics</a>.</p>
+</section>
+<section id="references" class="level2">
+<h2 data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-vonoswald2026mesanet" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">J. von Oswald <em>et al.</em>, <span>“<span>MesaNet</span>: Sequence modeling by locally optimal test-time training,”</span> in <em>International conference on learning representations (ICLR)</em>, 2026. Available: <a href="https://arxiv.org/abs/2506.05233">https://arxiv.org/abs/2506.05233</a></div>
+</div>
+<div id="ref-sieberling2026triadic" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">O. Sieberling, B. Runwal, D. Jin, R. Chin, R. Panda, and Y. Kim, <span>“Triadic linear attention: Three-dimensional recurrent states for long-context sequence modeling,”</span> <em>arXiv preprint arXiv:2609.36529</em>, 2026, Available: <a href="https://arxiv.org/abs/2609.36529">https://arxiv.org/abs/2609.36529</a></div>
+</div>
+<div id="ref-guo2025log" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">H. Guo, S. Yang, T. Goel, E. P. Xing, T. Dao, and Y. Kim, <span>“Log-linear attention,”</span> <em>arXiv preprint arXiv:2506.04761</em>, 2025, Available: <a href="https://arxiv.org/abs/2506.04761">https://arxiv.org/abs/2506.04761</a></div>
+</div>
+<div id="ref-islam2026bilateral" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">K. A. Islam and G. Cong, <span>“Bilateral log-linear attention,”</span> <em>arXiv preprint arXiv:2611.18974</em>, 2026, Available: <a href="https://arxiv.org/abs/2611.18974">https://arxiv.org/abs/2611.18974</a></div>
+</div>
+<div id="ref-cui2026hippocampus" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">W. Cui, <span>“A hippocampus for linear attention: An exact memory for what the recurrent state forgets,”</span> <em>arXiv preprint arXiv:2607.02303</em>, 2026, Available: <a href="https://arxiv.org/abs/2607.02303">https://arxiv.org/abs/2607.02303</a></div>
+</div>
+<div id="ref-wu2026delta" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">H. Wu, <span>“Delta n-gram: Forward-only continual writing into a language model’s native n-gram memory,”</span> <em>arXiv preprint arXiv:2610.31125</em>, 2026, Available: <a href="https://arxiv.org/abs/2610.31125">https://arxiv.org/abs/2610.31125</a></div>
+</div>
+</div>
 
 
 </section>
+
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -1039,6 +1114,7 @@ window.Quarto = {
     </div>
   </div>
 </footer>
+<style>main.content div#refs .csl-entry a { overflow-wrap: anywhere; }</style>
 
 
 

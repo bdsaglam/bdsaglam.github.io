@@ -55,7 +55,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -72,9 +92,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../../site_libs/bootstrap/bootstrap-dark-fbb88e3de3605961310366f10073c04b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -162,7 +182,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -370,21 +390,25 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Contents</h2>
    
   <ul>
-  <li><a href="#the-task-associative-recall" id="toc-the-task-associative-recall" class="nav-link active" data-scroll-target="#the-task-associative-recall">1. The task: associative recall</a></li>
-  <li><a href="#making-the-block-trainable" id="toc-making-the-block-trainable" class="nav-link" data-scroll-target="#making-the-block-trainable">2. Making the block trainable</a></li>
-  <li><a href="#train-it" id="toc-train-it" class="nav-link" data-scroll-target="#train-it">3. Train it</a></li>
-  <li><a href="#did-it-learn-accuracy-the-loss-curve-and-an-ablation" id="toc-did-it-learn-accuracy-the-loss-curve-and-an-ablation" class="nav-link" data-scroll-target="#did-it-learn-accuracy-the-loss-curve-and-an-ablation">4. Did it learn? — accuracy, the loss curve, and an ablation</a></li>
-  <li><a href="#it-generalizes-to-longer-contexts-than-it-trained-on" id="toc-it-generalizes-to-longer-contexts-than-it-trained-on" class="nav-link" data-scroll-target="#it-generalizes-to-longer-contexts-than-it-trained-on">5. It generalizes to longer contexts than it trained on</a></li>
-  <li><a href="#watch-one-recall-happen" id="toc-watch-one-recall-happen" class="nav-link" data-scroll-target="#watch-one-recall-happen">6. Watch one recall happen</a></li>
+  <li><a href="#the-task-recall-the-value-stored-with-the-query-key" id="toc-the-task-recall-the-value-stored-with-the-query-key" class="nav-link active" data-scroll-target="#the-task-recall-the-value-stored-with-the-query-key">1. The task: recall the value stored with the query key</a></li>
+  <li><a href="#a-trainable-block-needs-a-local-convolution-and-an-outer-loss" id="toc-a-trainable-block-needs-a-local-convolution-and-an-outer-loss" class="nav-link" data-scroll-target="#a-trainable-block-needs-a-local-convolution-and-an-outer-loss">2. A trainable block needs a local convolution and an outer loss</a></li>
+  <li><a href="#training-drives-the-recall-loss-to-zero-within-300-steps" id="toc-training-drives-the-recall-loss-to-zero-within-300-steps" class="nav-link" data-scroll-target="#training-drives-the-recall-loss-to-zero-within-300-steps">3. Training drives the recall loss to zero within 300 steps</a></li>
+  <li><a href="#the-block-recalls-every-query-and-without-memory-it-falls-to-0.32" id="toc-the-block-recalls-every-query-and-without-memory-it-falls-to-0.32" class="nav-link" data-scroll-target="#the-block-recalls-every-query-and-without-memory-it-falls-to-0.32">4. The block recalls every query, and without memory it falls to 0.32</a></li>
+  <li><a href="#trained-on-4-pairs-the-block-recalls-from-lists-of-6-and-8" id="toc-trained-on-4-pairs-the-block-recalls-from-lists-of-6-and-8" class="nav-link" data-scroll-target="#trained-on-4-pairs-the-block-recalls-from-lists-of-6-and-8">5. Trained on 4 pairs, the block recalls from lists of 6 and 8</a></li>
+  <li><a href="#one-recall-decoded" id="toc-one-recall-decoded" class="nav-link" data-scroll-target="#one-recall-decoded">6. One recall, decoded</a></li>
   <li><a href="#what-this-shows" id="toc-what-this-shows" class="nav-link" data-scroll-target="#what-this-shows">What this shows</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -415,19 +439,30 @@ window.Quarto = {
 <figcaption>Open In Colab</figcaption>
 </figure>
 </div>
-<p><em>A companion to <a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-hope.html">NL-3</a>, built to answer one question: §5 assembled a HOPE block but only ran it</em> forward <em>: does the thing actually <strong>learn</strong>? This trains one end to end on a real task, small enough for a laptop CPU. Optional: read it when NL-3 §5 points here.</em></p>
-<p>Runs on CPU in seconds under <code>OMP_NUM_THREADS=1</code>, minutes without it. The tensors here are small enough that torch’s intra-op parallelism costs far more than it saves; see the <a href="../../../../materials/continual-learning/index.html">course front page</a>’s runtime note. Pure PyTorch, no GPU.</p>
-<p><strong>The task: associative recall.</strong> The model sees a list of key→value pairs, then a query key, and must output the matching value:</p>
+<p><em>A companion to <a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-hope.html">NL-3</a>, built to answer one question: §5 assembled a HOPE block but only ran it forward, so does the block learn? This aside trains one end to end on a real task, small enough for a laptop CPU. Optional: read it when NL-3 §5 points here.</em></p>
+<p>Runs on a laptop CPU in seconds under <code>OMP_NUM_THREADS=1</code> and in minutes without it, because the tensors are small enough that torch’s intra-op parallelism costs far more than it saves (see the runtime note on the <a href="../../../../materials/continual-learning/index.html">course front page</a>). Pure PyTorch, no GPU.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled" title="Takeaway">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A HOPE block trained with ordinary backpropagation solves associative recall: it answers all 512 test queries correctly with 4 stored pairs, and still answers all of them with 6 and 8 pairs, more than it saw in training. With the in-context memory disabled, the same block reaches only 0.320 accuracy, so the memory does the recall.</p>
+</div>
+</div>
+<p><strong>The task is associative recall.</strong> The model sees a list of key→value pairs, then a query key, and must output the value stored with that key:</p>
 <pre><code>k₃ v₇  k₁ v₂  k₅ v₉  k₂ v₄   k₅     →     v₉
 └────── pairs to store ──────┘  query    recall</code></pre>
-<p>This isolates exactly what HOPE is built for: <strong>write associations into an in-context memory, then read one back.</strong> A model with no memory cannot do it; HOPE should learn it to ~100% and even generalize to longer lists than it trained on.</p>
-<p>It is the synthetic probe (MQAR) behind the <em>in-context recall</em> suite the paper reports in §9.4 — and a laptop-scale cousin of the needle-in-a-haystack tasks of §9.2, which are a different benchmark family (RULER) built on the same instinct.</p>
-<blockquote class="blockquote">
-<p>Reuses every piece of the course: the in-context store (M1), projections (M2), the delta/gated write (M4, NL-1), in-context <span class="math inline">\(\eta,\alpha\)</span> and the self-generated target (NL-3 §2), the DGD-flavored write (M6), a persistent feed-forward block (the <span class="math inline">\(k\)</span>=1 single-frequency CMS — see the <a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-aside-continuum-memory.html">continuum-memory aside</a> for the real multi-frequency version). And it reuses the <strong>outer recall loss as the anchor</strong> that keeps the self-generated target from collapsing (NL-3 §3). Plus a local convolution (<a href="https://arxiv.org/abs/2512.24695">NL</a> §8.3).</p>
-</blockquote>
-<section id="the-task-associative-recall" class="level2">
-<h2 data-anchor-id="the-task-associative-recall">1. The task: associative recall</h2>
-<p>Keys and values are tokens from two disjoint id ranges. A sequence interleaves <span class="math inline">\(N\)</span> pairs, then appends one of the keys as the query; the label is that key’s value.</p>
+<p>The task isolates what HOPE is built for: write associations into an in-context memory, then read one back.</p>
+<p>This is single-query associative recall; Zoology <span class="citation" data-cites="arora2023zoology"><a href="#ref-arora2023zoology" role="doc-biblioref">[1]</a></span> extends it to many queries per sequence (MQAR). Nested Learning <span class="citation" data-cites="behrouz2025nested"><a href="#ref-behrouz2025nested" role="doc-biblioref">[2]</a></span> §9.4 reports two related evaluations: recall tasks on real documents and the MAD synthetic benchmark <span class="citation" data-cites="poli2024mechanistic"><a href="#ref-poli2024mechanistic" role="doc-biblioref">[3]</a></span>, whose tasks include in-context recall. The needle-in-a-haystack tasks of §9.2, from RULER, are a different benchmark family that also asks a model to retrieve something stored earlier in its context.</p>
+<p>The block reuses the in-context store (M1), the projections (M2), the gated delta write (M4, NL-1), the in-context <span class="math inline">\(\eta\)</span> and <span class="math inline">\(\alpha\)</span> and the self-generated target (NL-3 §2), and a persistent feed-forward block, the <span class="math inline">\(k=1\)</span> single-frequency CMS (the <a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-aside-continuum-memory.html">continuum-memory aside</a> builds the multi-frequency version). The outer recall loss is the anchor that keeps the self-generated target from collapsing (NL-3 §3). The one new piece is a local convolution, from Nested Learning §8.3.</p>
+<section id="the-task-recall-the-value-stored-with-the-query-key" class="level2">
+<h2 data-anchor-id="the-task-recall-the-value-stored-with-the-query-key">1. The task: recall the value stored with the query key</h2>
+<p>Keys and values are tokens from two disjoint id ranges, 8 key ids and 12 value ids. A sequence interleaves <span class="math inline">\(N\)</span> pairs with distinct keys and then repeats one of the keys as the query. The label is the value stored with that key.</p>
 <div id="6b4a58b3" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-06-27T07:58:34.509935Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-06-27T07:58:34.509877Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-06-27T07:58:35.048154Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-06-27T07:58:35.047793Z&quot;}}" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
@@ -466,10 +501,11 @@ query is the last token; correct answer: v8
 chance accuracy = 1/NV = 0.083</code></pre>
 </div>
 </div>
+<p>In the example, the query <code>k4</code> was stored with <code>v8</code>, so the answer is <code>v8</code>. A model that guesses among the 12 values scores <span class="math inline">\(1/12=0.083\)</span>.</p>
 </section>
-<section id="making-the-block-trainable" class="level2">
-<h2 data-anchor-id="making-the-block-trainable">2. Making the block trainable</h2>
-<p>This is <a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-hope.html">NL-3</a> §5’s block, made trainable and given the two things a real recall model needs: a <strong>local causal convolution</strong> (§8.3 uses a window of 4) so a value position can “see” the key just before it, and an <strong>outer cross-entropy loss</strong> on the recalled value, which trains all the slow weights <em>and</em> anchors the self-generated target (NL-3 §3). Without the conv, the per-token memory only ever binds a token to <em>itself</em> and can’t link key→value across positions.</p>
+<section id="a-trainable-block-needs-a-local-convolution-and-an-outer-loss" class="level2">
+<h2 data-anchor-id="a-trainable-block-needs-a-local-convolution-and-an-outer-loss">2. A trainable block needs a local convolution and an outer loss</h2>
+<p>This is <a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-hope.html">NL-3</a> §5’s block, made trainable, with two additions a recall model needs. A <strong>local causal convolution</strong> with a window of 4, as in Nested Learning §8.3, mixes each token with the three before it, so the position of a value token also carries the key just before it. Without it, the per-token memory binds each token only to itself and cannot link a key to the value at the next position. An <strong>outer cross-entropy loss</strong> on the recalled value trains all the slow weights and anchors the self-generated target (NL-3 §3). The code comments name the module each line comes from.</p>
 <div id="d6b0a5fc" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-06-27T07:58:35.049380Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-06-27T07:58:35.049289Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-06-27T07:58:35.052672Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-06-27T07:58:35.052319Z&quot;}}" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> HopeRecall(nn.Module):</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, d<span class="op">=</span><span class="dv">48</span>, memory<span class="op">=</span><span class="va">True</span>):</span>
@@ -513,9 +549,9 @@ chance accuracy = 1/NV = 0.083</code></pre>
 </div>
 </div>
 </section>
-<section id="train-it" class="level2">
-<h2 data-anchor-id="train-it">3. Train it</h2>
-<p>Plain supervised training: cross-entropy on the recalled value, Adam on all parameters. The outer loop trains the slow weights (projections, gates, <span class="math inline">\(\mathcal M_v\)</span>, the feed-forward block, head); the <strong>fast</strong> memory <span class="math inline">\(M\)</span> is written in-context inside each forward pass and reset per sequence.</p>
+<section id="training-drives-the-recall-loss-to-zero-within-300-steps" class="level2">
+<h2 data-anchor-id="training-drives-the-recall-loss-to-zero-within-300-steps">3. Training drives the recall loss to zero within 300 steps</h2>
+<p>Training is plain supervised learning: cross-entropy on the recalled value and Adam on all parameters, for 700 steps of 64 sequences with 4 pairs each. The outer loop trains the slow weights: the projections, the gates, <span class="math inline">\(\mathcal M_v\)</span>, the feed-forward block, and the head. The <strong>fast</strong> memory <span class="math inline">\(M\)</span> is written inside each forward pass and starts from zero for every sequence.</p>
 <div id="a19eb51f" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-06-27T07:58:35.053572Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-06-27T07:58:35.053516Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-06-27T08:00:09.226937Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-06-27T08:00:09.226551Z&quot;}}" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> train(memory, steps, N<span class="op">=</span><span class="dv">4</span>, B<span class="op">=</span><span class="dv">64</span>, lr<span class="op">=</span><span class="fl">3e-3</span>, seed<span class="op">=</span><span class="dv">1</span>):</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    torch.manual_seed(seed)</span>
@@ -549,9 +585,11 @@ chance accuracy = 1/NV = 0.083</code></pre>
   step  600: loss 0.000</code></pre>
 </div>
 </div>
+<p>The loss starts at 2.484, close to <span class="math inline">\(\ln 12 = 2.485\)</span>, the loss of a uniform guess over the 12 values. It falls to 0.863 at step 100 and 0.005 at step 200, and prints as 0.000 from step 300 on.</p>
 </section>
-<section id="did-it-learn-accuracy-the-loss-curve-and-an-ablation" class="level2">
-<h2 data-anchor-id="did-it-learn-accuracy-the-loss-curve-and-an-ablation">4. Did it learn? — accuracy, the loss curve, and an ablation</h2>
+<section id="the-block-recalls-every-query-and-without-memory-it-falls-to-0.32" class="level2">
+<h2 data-anchor-id="the-block-recalls-every-query-and-without-memory-it-falls-to-0.32">4. The block recalls every query, and without memory it falls to 0.32</h2>
+<p>The cell below measures recall accuracy on 512 test sequences with 4 pairs. It also trains an ablation for 500 steps: the same block with the in-context memory disabled, so that only the convolution, the projections, the feed-forward block, and the head remain.</p>
 <div id="20fda149" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-06-27T08:00:09.228103Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-06-27T08:00:09.227998Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-06-27T08:01:11.290404Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-06-27T08:01:11.290020Z&quot;}}" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> accuracy(model, N, n<span class="op">=</span><span class="dv">512</span>, seed<span class="op">=</span><span class="dv">999</span>):</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> torch.no_grad():</span>
@@ -571,6 +609,7 @@ HOPE (in-context memory)       : 1.000
 memory DISABLED (conv only)    : 0.320</code></pre>
 </div>
 </div>
+<p>The trained block recalls the right value for all 512 test sequences (accuracy 1.000). The ablation reaches 0.320, against a chance level of 0.083. Our reading of that 0.320 is a recency shortcut: at the query position the convolution sees the query and the three tokens before it, which include the whole last pair. A model that answers correctly whenever the query is the last stored key, one time in four, and guesses otherwise scores <span class="math inline">\(0.25+0.75/12\approx0.31\)</span>, close to what the ablation measures. The notebook does not break accuracy down by query position, so this reading is untested. Figure 1 shows the training loss of the full block.</p>
 <div id="846a9072" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -591,11 +630,14 @@ memory DISABLED (conv only)    : 0.320</code></pre>
 </div>
 </div>
 </div>
-<p>HOPE reaches <strong>~100%</strong> recall (loss → 0); the <strong>memory-disabled</strong> ablation stalls far lower. The local conv lets it catch a query about the <em>most recent</em> pair (a recency shortcut), but only the <strong>in-context memory</strong> can recall an <em>arbitrary</em> earlier pair. The memory is doing the work the whole course built toward — and the <strong>outer recall loss is exactly the anchor of <a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-hope.html">NL-3</a> §3</strong>: the self-generated target <span class="math inline">\(\hat{\mathbf v}=\mathcal M_v(\mathbf v)\)</span> doesn’t collapse here because it is wrapped in a loss that scores real recall.</p>
+<div class="figure-caption">
+<p><strong>Figure 1. The recall loss reaches zero by step 300.</strong> Cross-entropy of the HOPE block on associative recall with 4 pairs, logged every 100 steps of Adam (batch 64, learning rate <span class="math inline">\(3\times10^{-3}\)</span>, seed 1). The loss drops from 2.484 at step 0 to 0.863 at step 100 and 0.005 at step 200, and stays on the dotted zero line from step 300 to 600.</p>
+</div>
+<p>Only the in-context memory can recall an arbitrary earlier pair, so the memory is what turns 0.320 into 1.000. The outer recall loss is the anchor from <a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-hope.html">NL-3</a> §3: the self-generated target <span class="math inline">\(\hat{\mathbf v}=\mathcal M_v(\mathbf v)\)</span> does not collapse, because the loss that trains <span class="math inline">\(\mathcal M_v\)</span> scores real recall.</p>
 </section>
-<section id="it-generalizes-to-longer-contexts-than-it-trained-on" class="level2">
-<h2 data-anchor-id="it-generalizes-to-longer-contexts-than-it-trained-on">5. It generalizes to longer contexts than it trained on</h2>
-<p>The model trained on <strong>4 pairs</strong>. A recurrent in-context memory should handle <em>more</em> pairs at test time without retraining. The same write rule just runs for more steps. This is the small-scale shadow of HOPE’s long-context result (holding recall far past the trained length).</p>
+<section id="trained-on-4-pairs-the-block-recalls-from-lists-of-6-and-8" class="level2">
+<h2 data-anchor-id="trained-on-4-pairs-the-block-recalls-from-lists-of-6-and-8">5. Trained on 4 pairs, the block recalls from lists of 6 and 8</h2>
+<p>The model trained on 4 pairs. A recurrent in-context memory can take more pairs at test time without retraining, because the same write rule runs for more steps. The cell tests 6 and 8 pairs.</p>
 <div id="75313201" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-06-27T08:01:11.291624Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-06-27T08:01:11.291531Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-06-27T08:01:11.457603Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-06-27T08:01:11.457202Z&quot;}}" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"trained on N=4 pairs; tested on longer sequences (no retraining):"</span>)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> N <span class="kw">in</span> [<span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">8</span>]:</span>
@@ -607,9 +649,10 @@ memory DISABLED (conv only)    : 0.320</code></pre>
   N=8 pairs  (seq len 17):  recall acc 1.000</code></pre>
 </div>
 </div>
+<p>Recall stays at 1.000 for 6 and 8 pairs, sequences of 13 and 17 tokens. This is a small-scale counterpart of HOPE’s long-context results, where recall holds far past the training length (<a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-hope.html">NL-3</a> §6). With 8 key ids, 8 pairs use every key once, so <code>NK</code> caps this test; the last paragraph below suggests raising it.</p>
 </section>
-<section id="watch-one-recall-happen" class="level2">
-<h2 data-anchor-id="watch-one-recall-happen">6. Watch one recall happen</h2>
+<section id="one-recall-decoded" class="level2">
+<h2 data-anchor-id="one-recall-decoded">6. One recall, decoded</h2>
 <div id="59d11bf7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-06-27T08:01:11.458844Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-06-27T08:01:11.458775Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-06-27T08:01:11.466012Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-06-27T08:01:11.465668Z&quot;}}" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>seq, tgt <span class="op">=</span> make_batch(<span class="dv">1</span>, <span class="dv">4</span>, torch.Generator().manual_seed(<span class="dv">123</span>))</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> torch.no_grad():</span>
@@ -624,17 +667,28 @@ query key: k2
 HOPE says: v11    correct: v11    ✓</code></pre>
 </div>
 </div>
+<p>The sequence stores <code>k2</code> with <code>v11</code>, and for the query <code>k2</code> the block answers <code>v11</code>.</p>
 </section>
 <section id="what-this-shows" class="level2">
 <h2 data-anchor-id="what-this-shows">What this shows</h2>
-<ul>
-<li><strong>HOPE trains end to end on a real task</strong> with ordinary backprop, and solves associative recall to ~100%. The in-context memory writes pair associations during the forward pass and reads the right one back at the query.</li>
-<li><strong>The pieces matter, concretely:</strong> disable the memory and recall collapses to a recency shortcut; the local conv is what lets a value position bind to the preceding key; L2-normalized keys keep the writes from crosstalking (the <a href="../../../../materials/continual-learning/primers/linear-algebra.html">linear-algebra primer</a>; M1’s capacity law).</li>
-<li><strong>The anchor is real:</strong> the self-generated target <span class="math inline">\(\hat{\mathbf v}=\mathcal M_v(\mathbf v)\)</span> trains fine <em>because</em> the outer recall loss supervises it: no collapse, exactly as argued in <a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-hope.html">NL-3</a> §3.</li>
-<li><strong>Recurrence generalizes:</strong> trained on 4 pairs, it recalls from longer lists unchanged. The laptop-scale shadow of HOPE’s long-context behavior.</li>
-</ul>
-<p><strong>Scope.</strong> This is a deliberately tiny instance: a single matrix memory (not a deep MLP memory), a single feed-forward block trained as an ordinary slow weight — the <span class="math inline">\(k\)</span>=1 single-frequency CMS (a plain MLP), <strong>not</strong> the real multi-frequency continuum (built in the <a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-aside-continuum-memory.html">continuum-memory aside</a>) — full BPTT over short sequences (not the chunk-wise parallel training HOPE uses at scale, §8.2), and a synthetic task. It demonstrates that the assembled block <em>trains and works</em>, and that each ingredient earns its place — not the paper’s full-scale results.</p>
-<p><strong>Things to tinker with:</strong> raise <code>NK</code>/<code>N</code> until recall degrades (you’ve hit the single matrix memory’s capacity — M1’s effective-rank limit); turn off the conv and watch recall fall to the recency shortcut; swap the self-generated target <code>self.Mv(v)</code> for the raw value <code>v</code> and compare; print <code>eta</code>/<code>alpha</code> per token to see the in-context update rule vary (<a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-hope.html">NL-3</a> §2).</p>
+<p>HOPE trains end to end with ordinary backpropagation and solves associative recall: the in-context memory writes the pairs during the forward pass and reads the right one back at the query. The memory is necessary, because without it accuracy falls to 0.320. The self-generated target <span class="math inline">\(\hat{\mathbf v}=\mathcal M_v(\mathbf v)\)</span> trains without collapse because the outer recall loss supervises it, as <a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-hope.html">NL-3</a> §3 argues. The recurrence carries over to longer lists: trained on 4 pairs, the block recalls from 8 unchanged.</p>
+<p>The notebook ablates only the memory. §2 explains why the convolution is needed, and the L2-normalized keys keep each delta write bounded, as in M1’s code walkthrough, but neither is switched off here.</p>
+<p><strong>Honest scope.</strong> This is a deliberately small instance. It has a single matrix memory where HOPE uses deep MLP memories, and a single feed-forward block trained as an ordinary slow weight: the <span class="math inline">\(k=1\)</span> single-frequency CMS, which is a plain MLP, where HOPE uses the multi-frequency continuum built in the <a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-aside-continuum-memory.html">continuum-memory aside</a>. It trains with full backpropagation through short sequences, where HOPE at scale uses chunk-wise parallel training (§8.2), and the task is synthetic. It shows that the assembled block trains and solves the task, and that the in-context memory is necessary for it. It does not reproduce the paper’s full-scale results.</p>
+<p><strong>Things to try.</strong> Raise <code>NK</code> and <code>N</code> until recall degrades: you have reached the capacity of the single matrix memory, M1’s effective-rank limit. Remove the convolution and recall falls even with the memory on, because each token then binds only to itself (§2). Replace the self-generated target <code>self.Mv(v)</code> with the raw value <code>v</code> and compare. Print <code>eta</code> and <code>alpha</code> per token to see the in-context update rule vary (<a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-hope.html">NL-3</a> §2).</p>
+</section>
+<section id="references" class="level2">
+<h2 data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-arora2023zoology" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">S. Arora <em>et al.</em>, <span>“Zoology: Measuring and improving recall in efficient language models,”</span> <em>arXiv preprint arXiv:2312.04927</em>, 2023, Available: <a href="https://arxiv.org/abs/2312.04927">https://arxiv.org/abs/2312.04927</a></div>
+</div>
+<div id="ref-behrouz2025nested" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">A. Behrouz, M. Razaviyayn, P. Zhong, and V. Mirrokni, <span>“Nested learning: The illusion of deep learning architectures,”</span> <em>arXiv preprint arXiv:2512.24695</em>, 2025, Available: <a href="https://arxiv.org/abs/2512.24695">https://arxiv.org/abs/2512.24695</a></div>
+</div>
+<div id="ref-poli2024mechanistic" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">M. Poli <em>et al.</em>, <span>“Mechanistic design and scaling of hybrid architectures,”</span> <em>arXiv preprint arXiv:2403.17844</em>, 2024, Available: <a href="https://arxiv.org/abs/2403.17844">https://arxiv.org/abs/2403.17844</a></div>
+</div>
+</div>
 
 
 </section>
@@ -1060,6 +1114,7 @@ HOPE says: v11    correct: v11    ✓</code></pre>
     </div>
   </div>
 </footer>
+<style>main.content div#refs .csl-entry a { overflow-wrap: anywhere; }</style>
 
 
 

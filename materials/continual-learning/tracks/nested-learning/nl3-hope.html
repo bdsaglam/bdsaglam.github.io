@@ -55,7 +55,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -72,9 +92,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../../site_libs/bootstrap/bootstrap-dark-fbb88e3de3605961310366f10073c04b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -162,7 +182,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -370,24 +390,32 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Contents</h2>
    
   <ul>
-  <li><a href="#why-this-module-exists-what-hope-is-built-to-fix" id="toc-why-this-module-exists-what-hope-is-built-to-fix" class="nav-link active" data-scroll-target="#why-this-module-exists-what-hope-is-built-to-fix">Why this module exists — what HOPE is built to fix</a></li>
-  <li><a href="#the-assembly-every-module-in-its-place" id="toc-the-assembly-every-module-in-its-place" class="nav-link" data-scroll-target="#the-assembly-every-module-in-its-place">1. The assembly — every module in its place</a></li>
-  <li><a href="#self-modification-where-the-memory-writes-its-own-targets" id="toc-self-modification-where-the-memory-writes-its-own-targets" class="nav-link" data-scroll-target="#self-modification-where-the-memory-writes-its-own-targets">2. Self-modification — where the memory writes its own targets</a></li>
-  <li><a href="#why-the-self-referential-loop-doesnt-collapse" id="toc-why-the-self-referential-loop-doesnt-collapse" class="nav-link" data-scroll-target="#why-the-self-referential-loop-doesnt-collapse">3. Why the self-referential loop doesn’t collapse</a></li>
-  <li><a href="#the-two-pieces-are-complementary-and-dgd-lives-inside" id="toc-the-two-pieces-are-complementary-and-dgd-lives-inside" class="nav-link" data-scroll-target="#the-two-pieces-are-complementary-and-dgd-lives-inside">4. The two pieces are complementary — and DGD lives inside</a></li>
-  <li><a href="#the-whole-block-assembled" id="toc-the-whole-block-assembled" class="nav-link" data-scroll-target="#the-whole-block-assembled">5. The whole block, assembled</a></li>
-  <li><a href="#what-hope-buys-and-the-caveats" id="toc-what-hope-buys-and-the-caveats" class="nav-link" data-scroll-target="#what-hope-buys-and-the-caveats">6. What HOPE buys — and the caveats</a></li>
-  <li><a href="#the-course-in-one-breath" id="toc-the-course-in-one-breath" class="nav-link" data-scroll-target="#the-course-in-one-breath">7. The course in one breath</a></li>
-  <li><a href="#code-walkthrough-where-this-lives" id="toc-code-walkthrough-where-this-lives" class="nav-link" data-scroll-target="#code-walkthrough-where-this-lives">Code walkthrough — where this lives</a></li>
+  <li><a href="#objective" id="toc-objective" class="nav-link active" data-scroll-target="#objective">Objective</a></li>
+  <li><a href="#why-it-exists-the-limitation-it-fixes" id="toc-why-it-exists-the-limitation-it-fixes" class="nav-link" data-scroll-target="#why-it-exists-the-limitation-it-fixes">Why it exists (the limitation it fixes)</a></li>
+  <li><a href="#the-assembly-every-part-comes-from-an-earlier-module" id="toc-the-assembly-every-part-comes-from-an-earlier-module" class="nav-link" data-scroll-target="#the-assembly-every-part-comes-from-an-earlier-module">1. The assembly: every part comes from an earlier module</a></li>
+  <li><a href="#self-modification-the-memory-writes-its-own-targets" id="toc-self-modification-the-memory-writes-its-own-targets" class="nav-link" data-scroll-target="#self-modification-the-memory-writes-its-own-targets">2. Self-modification: the memory writes its own targets</a>
+  <ul class="collapse">
+  <li><a href="#backpropagation-also-generates-its-own-values-but-by-a-fixed-rule" id="toc-backpropagation-also-generates-its-own-values-but-by-a-fixed-rule" class="nav-link" data-scroll-target="#backpropagation-also-generates-its-own-values-but-by-a-fixed-rule">Backpropagation also generates its own values, but by a fixed rule</a></li>
+  </ul></li>
+  <li><a href="#an-outer-loss-keeps-the-self-referential-loop-from-collapsing" id="toc-an-outer-loss-keeps-the-self-referential-loop-from-collapsing" class="nav-link" data-scroll-target="#an-outer-loss-keeps-the-self-referential-loop-from-collapsing">3. An outer loss keeps the self-referential loop from collapsing</a></li>
+  <li><a href="#the-two-halves-complement-each-other-and-dgd-runs-inside" id="toc-the-two-halves-complement-each-other-and-dgd-runs-inside" class="nav-link" data-scroll-target="#the-two-halves-complement-each-other-and-dgd-runs-inside">4. The two halves complement each other, and DGD runs inside</a></li>
+  <li><a href="#the-whole-block-in-one-forward-pass" id="toc-the-whole-block-in-one-forward-pass" class="nav-link" data-scroll-target="#the-whole-block-in-one-forward-pass">5. The whole block in one forward pass</a></li>
+  <li><a href="#what-hope-buys-and-the-caveats" id="toc-what-hope-buys-and-the-caveats" class="nav-link" data-scroll-target="#what-hope-buys-and-the-caveats">6. What HOPE buys, and the caveats</a></li>
+  <li><a href="#the-course-in-one-breath-each-idea-repairs-an-earlier-one" id="toc-the-course-in-one-breath-each-idea-repairs-an-earlier-one" class="nav-link" data-scroll-target="#the-course-in-one-breath-each-idea-repairs-an-earlier-one">7. The course in one breath: each idea repairs an earlier one</a></li>
+  <li><a href="#code-walkthrough-hope-in-two-community-repos" id="toc-code-walkthrough-hope-in-two-community-repos" class="nav-link" data-scroll-target="#code-walkthrough-hope-in-two-community-repos">Code walkthrough: HOPE in two community repos</a></li>
   <li><a href="#exit-check" id="toc-exit-check" class="nav-link" data-scroll-target="#exit-check">Exit check</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -419,29 +447,45 @@ window.Quarto = {
 </figure>
 </div>
 <p><strong>The question:</strong> how do the pieces combine into one continual-learning architecture?</p>
-<p>The Nested Learning paper’s own architecture. Prerequisites: foundations M1–M7, <a href="../../../../materials/continual-learning/tracks/nested-learning/nl1-test-time-learning.html">NL-1</a>, <a href="../../../../materials/continual-learning/tracks/nested-learning/nl2-levels-continuum-memory.html">NL-2</a>.</p>
-<p>This is the capstone. Everything before it was a part; HOPE is the machine you get when you snap them together. By the end you should be able to:</p>
-<ul>
-<li>State HOPE’s two halves (a <strong>self-modifying (“self-referential”) Titans</strong> memory followed by a <strong>Continuum Memory System</strong>) and say which module each piece comes from.</li>
-<li>Explain what makes a memory <strong>self-modifying</strong> rather than merely adaptive: it generates <strong>its own write targets</strong>, not just its own contents.</li>
-<li>Say why the self-referential loop <strong>doesn’t collapse</strong> to a trivial solution (the inner self-targets are wrapped in an outer loop that sees real labels).</li>
-<li>Read HOPE as NL’s <strong>existence proof</strong>: “add nested levels” yields one uniform stack of feed-forward memories that continually learns, dissolving the attention-vs-MLP split.</li>
-</ul>
+<p>Nested Learning track, module 3 of 4 · runs in seconds on a laptop CPU. Prerequisites: foundations M1–M7, <a href="../../../../materials/continual-learning/tracks/nested-learning/nl1-test-time-learning.html">NL-1</a>, and <a href="../../../../materials/continual-learning/tracks/nested-learning/nl2-levels-continuum-memory.html">NL-2</a>.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled" title="Takeaway">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>HOPE is a self-modifying Titans memory followed by a Continuum Memory System, and each of its parts comes from an earlier module. The memory counts as self-modifying because it generates its own write targets; in a small linear test, a memory trained only toward such targets collapses to a constant output, and adding an outer loss on real targets prevents the collapse. The paper reports HOPE’s continual-learning, long-context, and language-modeling results at up to 1.3B parameters trained from scratch; this module reproduces none of them and builds an untrained forward-pass toy whose point is legibility.</p>
+</div>
+</div>
 <blockquote class="blockquote">
-<p>Grounding: <a href="https://arxiv.org/abs/2512.24695">Nested Learning</a> (Behrouz, Razaviyayn, Zhong &amp; Mirrokni, Dec 2025) §8 (the HOPE architecture) and §9. HOPE is that paper’s own architecture — the thing the paradigm was written to produce.</p>
+<p>Grounding: Nested Learning <span class="citation" data-cites="behrouz2025nested"><a href="#ref-behrouz2025nested" role="doc-biblioref">[1]</a></span> §8 (the HOPE architecture: §8.1 self-referential Titans, §8.3 the HOPE module) and §9 (experiments). HOPE is the paper’s own architecture, the one its framework was written to produce.</p>
 </blockquote>
-<section id="why-this-module-exists-what-hope-is-built-to-fix" class="level2">
-<h2 data-anchor-id="why-this-module-exists-what-hope-is-built-to-fix">Why this module exists — what HOPE is built to fix</h2>
-<p>Through the NL lens, a <strong>Transformer is only a two-level system</strong> (<a href="../../../../materials/continual-learning/tracks/nested-learning/nl2-levels-continuum-memory.html">NL-2</a>): attention does in-context learning at frequency <span class="math inline">\(\infty\)</span>, while the projections <span class="math inline">\(W_k,W_v,W_q\)</span> and the MLP are frozen at frequency <span class="math inline">\(0\)</span> after pre-training. §8 opens by naming the two limitations that follow:</p>
-<ol type="1">
-<li><strong>Frozen contextualization.</strong> Because <span class="math inline">\(W_k,W_v,W_q\)</span> are fixed after pre-training, “<em>the Transformer’s ability to contextualize and map tokens is bounded by the knowledge stored in these blocks</em>.” It cannot modify itself in-context.</li>
-<li><strong>Limited computational depth.</strong> Two levels only (NL-2 §5), which §8 ties to the state-tracking literature.</li>
-</ol>
-<p>HOPE removes both. Its goal: let <strong>every component perform in-context learning and modify itself</strong>, and replace the single frozen MLP with a <strong>spectrum</strong> of memories. It does this by combining two pieces — and every piece is something we already built.</p>
+<section id="objective" class="level2">
+<h2 data-anchor-id="objective">Objective</h2>
+<p>After this module you should be able to:</p>
+<ul>
+<li>Name HOPE’s two halves, a <strong>self-modifying</strong> (self-referential) <strong>Titans</strong> memory followed by a <strong>Continuum Memory System</strong>, and the module each piece comes from.</li>
+<li>Explain what makes a memory <strong>self-modifying</strong> rather than adaptive: it generates its own write targets as well as its own contents.</li>
+<li>Explain why the self-referential loop does not collapse to a trivial solution: the inner self-targets sit inside an outer loop that sees real labels.</li>
+<li>Read HOPE as Nested Learning’s existence proof: adding nested levels gives one uniform stack of feed-forward memories that learns continually, with no separate roles for attention and the MLP.</li>
+</ul>
 </section>
-<section id="the-assembly-every-module-in-its-place" class="level2">
-<h2 data-anchor-id="the-assembly-every-module-in-its-place">1. The assembly — every module in its place</h2>
-<p>HOPE = <strong>self-modifying Titans → Continuum Memory System</strong> (§8.3). Each part is a course module:</p>
+<section id="why-it-exists-the-limitation-it-fixes" class="level2">
+<h2 data-anchor-id="why-it-exists-the-limitation-it-fixes">Why it exists (the limitation it fixes)</h2>
+<p>In Nested Learning’s terms, a Transformer is a two-level system (<a href="../../../../materials/continual-learning/tracks/nested-learning/nl2-levels-continuum-memory.html">NL-2</a>). Attention does in-context learning at frequency <span class="math inline">\(\infty\)</span>, and the projections <span class="math inline">\(W_k,W_v,W_q\)</span> and the MLP stay frozen at frequency <span class="math inline">\(0\)</span> after pre-training. §8 opens by naming two limitations that follow:</p>
+<ol type="1">
+<li><strong>Limited computational depth.</strong> Two levels bound the depth of computation (NL-2 §5), and §8 cites the state-tracking literature for this.</li>
+<li><strong>Frozen contextualization.</strong> Because <span class="math inline">\(W_k,W_v,W_q\)</span> are fixed after pre-training, “<em>the Transformer’s ability to contextualize and map tokens is bounded by the knowledge stored in these blocks</em>”. The model cannot modify itself in context.</li>
+</ol>
+<p>HOPE is built to remove both. It lets every component learn in context and modify itself, and it replaces the single frozen MLP with a range of memories at different update frequencies. It does this with two pieces, and the course has already built every part of each.</p>
+</section>
+<section id="the-assembly-every-part-comes-from-an-earlier-module" class="level2">
+<h2 data-anchor-id="the-assembly-every-part-comes-from-an-earlier-module">1. The assembly: every part comes from an earlier module</h2>
+<p>HOPE is a self-modifying Titans <span class="citation" data-cites="behrouz2024titans"><a href="#ref-behrouz2024titans" role="doc-biblioref">[2]</a></span> memory followed by a Continuum Memory System (Nested Learning §8.3). Each part maps to a course module:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -459,53 +503,53 @@ window.Quarto = {
 <tr class="odd">
 <td>in-context memory <span class="math inline">\(\mathcal M_t\)</span>, written per token</td>
 <td>the fast associative store</td>
-<td><strong>M1</strong> (Hebbian write), <strong>M3</strong> (linear attn = fast weights)</td>
+<td><strong>M1</strong> (Hebbian write), <strong>M3</strong> (linear attention as fast weights)</td>
 </tr>
 <tr class="even">
-<td>projections <span class="math inline">\(\mathbf k,\mathbf v\)</span>, produced by their <em>own</em> in-context memories</td>
-<td>contextualization that moves with the context</td>
-<td><strong>M2</strong> (FWP), <strong>M5</strong> (meta-learned init)</td>
+<td>projections <span class="math inline">\(\mathbf k,\mathbf v\)</span>, each produced by its <em>own</em> in-context memory</td>
+<td>contextualization that changes with the context</td>
+<td><strong>M2</strong> (fast weight programmers), <strong>M5</strong> (meta-learned initial state)</td>
 </tr>
 <tr class="odd">
-<td>in-context <span class="math inline">\(\eta_t,\alpha_t\)</span>, the write rule’s own knobs, per token</td>
+<td>in-context <span class="math inline">\(\eta_t,\alpha_t\)</span>: the write rule’s step size and forget gate, set per token</td>
 <td>write hard when surprised, gently once learned</td>
-<td><strong>M4</strong> (learned rate <span class="math inline">\(\beta_t\)</span>), <strong>NL-1</strong> (Titans’ surprise gate)</td>
+<td><strong>M4</strong> (learned rate <span class="math inline">\(\beta_t\)</span>), <strong>NL-1</strong> (Titans’ surprise-based gate)</td>
 </tr>
 <tr class="even">
-<td><strong>delta / gated write</strong></td>
-<td>erase-then-write, bounded norm</td>
+<td><strong>delta or gated write</strong></td>
+<td>erase, then write; the norm stays bounded</td>
 <td><strong>M4</strong> (DeltaNet), <strong>NL-1</strong> (Titans)</td>
 </tr>
 <tr class="odd">
 <td><strong>self-modifying</strong> update: each memory generates its own <em>target</em> <span class="math inline">\(\hat{\mathbf v}_{\square,t}\)</span></td>
-<td>learns <em>what to write</em>, not just what it was handed</td>
-<td><strong>M5</strong> (SRWM self-reference)</td>
+<td>learns what to write, beyond what it was given</td>
+<td><strong>M5</strong> (self-referential weight matrix)</td>
 </tr>
 <tr class="even">
-<td>inner optimizer = <strong>DGD + weight decay</strong></td>
-<td>correlated-token-aware write</td>
+<td>inner optimizer: <strong>DGD with weight decay</strong></td>
+<td>a write that accounts for correlated tokens</td>
 <td><strong>M6</strong> (DGD)</td>
 </tr>
 <tr class="odd">
 <td><strong>CMS</strong> after the memory: a chain of MLP blocks at <span class="math inline">\(k\)</span> frequencies</td>
-<td>large, persistent, multi-timescale storage</td>
-<td><strong>NL-2</strong> (levels + CMS)</td>
+<td>large, persistent storage at several timescales</td>
+<td><strong>NL-2</strong> (levels and the CMS)</td>
 </tr>
 </tbody>
 </table>
-<p>One asymmetry is easy to misread: <span class="math inline">\(\mathbf k\)</span> and <span class="math inline">\(\mathbf v\)</span> get their own memories, but <span class="math inline">\(\mathbf q\)</span> does not. §8.1 states plainly that “<em><span class="math inline">\(\mathbf q_t=\mathbf x_tW_q\)</span> is the only non-adaptive projection</em>”. (The paper is not quite self-consistent here: its Eq. 85 still ranges over <span class="math inline">\(\mathbf q\)</span>, but the prose is unambiguous.)</p>
-<p>Two halves, complementary by design: <strong>self-modifying Titans = small capacity, expressive learning rule; CMS = large capacity, simple rule, persistent storage</strong> (§8.3). The rest of this module zooms into the one genuinely new idea, <em>self-modification</em>, then snaps the whole thing together.</p>
+<p>One asymmetry is easy to misread: <span class="math inline">\(\mathbf k\)</span> and <span class="math inline">\(\mathbf v\)</span> get their own memories, and <span class="math inline">\(\mathbf q\)</span> does not. §8.1 states that “<em><span class="math inline">\(\mathbf q_t=\mathbf x_tW_{\mathbf q}\)</span> is the only non-adaptive projection</em>”. The paper is not consistent on this point. Eq. 85 still lists <span class="math inline">\(\mathbf q\)</span> among the memories, and the ablation in §9.6 (Table 6) removes an “inner-projection <span class="math inline">\(\mathbf q\)</span>”. The prose of §8.1 is unambiguous, and this module follows it.</p>
+<p>§8.3 calls the two halves complementary. The self-modifying Titans memory has a small capacity and an expressive, learned write rule; the CMS has a large capacity, a simple rule, and persistent storage. The rest of this module examines the one new idea, self-modification, and then assembles the block.</p>
 </section>
-<section id="self-modification-where-the-memory-writes-its-own-targets" class="level2">
-<h2 data-anchor-id="self-modification-where-the-memory-writes-its-own-targets">2. Self-modification — where the memory writes its own targets</h2>
-<p>Test-time training already let a memory write itself at test time. HOPE pushes further along M5’s self-reference axis, and §8.1 climbs there in three rungs. They separate cleanly, because only the third earns the name:</p>
+<section id="self-modification-the-memory-writes-its-own-targets" class="level2">
+<h2 data-anchor-id="self-modification-the-memory-writes-its-own-targets">2. Self-modification: the memory writes its own targets</h2>
+<p>Test-time training already let a memory change itself at test time. HOPE goes further along M5’s self-reference axis, and §8.1 gets there in three stages. They separate cleanly, and only the third earns the name self-modifying:</p>
 <ol type="1">
-<li><strong>Plain</strong> (Eq. 76). <span class="math inline">\(\mathbf k,\mathbf v,\mathbf q,\eta_t,\alpha_t\)</span> all come from static projections: <span class="math inline">\(\eta_t=\mathbf x_tW_\eta\)</span>, and so on. The knobs already depend on the token, but the maps that produce them never move.</li>
-<li><strong>Adaptive</strong> (Eq. 79). Each of those is produced instead by <em>its own in-context memory</em>: <span class="math inline">\(\eta_t=\mathcal M_{\eta,t-1}(\mathbf x_t)\)</span>, and the same for <span class="math inline">\(\alpha_t,\mathbf k,\mathbf v,\mathbf q\)</span>. The rule’s knobs are now set by something that itself learns while the sequence runs. The paper calls this “<em>a fully adaptive memory, where all the components can adapt themselves in-context</em>.”</li>
-<li><strong>Self-modifying</strong> (Eq. 83–85). Adaptive is still <em>not</em> self-modification. The paper says so outright: that design “<em>still lacks self-modification</em>”. The step that earns the name is that each memory <strong>generates its own target</strong>, <span class="math inline">\(\hat{\mathbf v}_{\square,t}=\mathcal M_{\square,t-1}(\mathbf v_t)\)</span> for <span class="math inline">\(\square\in\{\mathbf k,\mathbf v,\eta,\alpha,\text{memory}\}\)</span> (“<em>Generating its own values for each memory</em>”) instead of being handed one, and stops sharing a single key/value pair across all of them.</li>
+<li><strong>Plain</strong> (Eq. 76). <span class="math inline">\(\mathbf k,\mathbf v,\mathbf q,\eta_t,\alpha_t\)</span> all come from static projections, such as <span class="math inline">\(\eta_t=\mathbf x_tW_\eta\)</span>. The step size and gate already depend on the token, but the maps that produce them never change.</li>
+<li><strong>Adaptive</strong> (Eq. 79). Each of these values comes instead from its own in-context memory: <span class="math inline">\(\eta_t=\mathcal M_{\eta,t-1}(\mathbf x_t)\)</span>, and likewise for <span class="math inline">\(\alpha_t,\mathbf k,\mathbf v,\mathbf q\)</span>. The write rule’s settings now come from components that themselves learn while the sequence runs. The paper calls this “<em>a fully adaptive memory, where all the components can adapt themselves in-context</em>”.</li>
+<li><strong>Self-modifying</strong> (Eqs. 83–85). The paper says the adaptive design “<em>still lacks self-modification</em>”. The step that earns the name is that each memory <strong>generates its own target</strong>, <span class="math inline">\(\hat{\mathbf v}_{\square,t}=\mathcal M_{\square,t-1}(\mathbf v_t)\)</span> for <span class="math inline">\(\square\in\{\mathbf k,\mathbf v,\eta,\alpha,\text{memory}\}\)</span> (Eq. 84, “<em>Generating its own values for each memory</em>”), instead of receiving one, and the memories no longer share a single key–value pair.</li>
 </ol>
-<p>Rung 2 is the tangible one, and it is what the demo shows: the update rule’s own knobs are produced from the input, so the memory writes <strong>aggressively when a context is surprising and conservatively once it’s learned</strong> — a learned learning algorithm rather than a fixed schedule. The demo ties <span class="math inline">\(\eta_t,\alpha_t\)</span> to the running surprise (Titans-style) and presents the same token repeatedly: watch <span class="math inline">\(\eta_t\)</span> ease off as the memory learns it.</p>
-<p>Rung 3, the self-generated target, is what §3 takes up, because it is also where the obvious objection lives.</p>
+<p>The demo shows stage 2, the one that fits in a few lines. The write rule’s settings are computed from the input, so the memory writes hard when a context surprises it and gently once it has learned it. The cell ties <span class="math inline">\(\eta_t\)</span> and <span class="math inline">\(\alpha_t\)</span> to the current surprise <span class="math inline">\(\lVert\mathcal M\mathbf a-\mathbf v_A\rVert\)</span>, in the style of Titans, and presents the same token <span class="math inline">\(\mathbf a\)</span> eight times.</p>
+<p>Stage 3, the self-generated target, is the subject of §3, because it raises the obvious objection.</p>
 <div id="564b5656" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-06-26T19:43:53.003528Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-06-26T19:43:53.003445Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-06-26T19:43:53.457620Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-06-26T19:43:53.457178Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
@@ -545,17 +589,21 @@ step 0: high surprise → η=0.77 (write hard).  once learned: surprise falls �
 and α (retention) rises 0.63→0.70.  The memory modulates its OWN update rule by context.</code></pre>
 </div>
 </div>
-<p><strong>How is this different from backprop, which <em>also</em> generates its own values (M6 §1.1)?</strong> The paper never draws this comparison directly, but it supplies both halves. §4.1 reads backpropagation as a self-referential associative memory (“<em>the update rule in backpropagation is a self-referential process … where the values of the associative memory is generated by itself</em>”), and §8.1 builds HOPE’s self-generated targets. Two differences:</p>
+<p>At step 0 the memory is empty, the surprise is 1.103, and the cell sets <span class="math inline">\(\eta_t=0.770\)</span> and <span class="math inline">\(\alpha_t=0.625\)</span>. One write drops the surprise to 0.254, so <span class="math inline">\(\eta_t\)</span> falls to 0.380 and <span class="math inline">\(\alpha_t\)</span> rises to 0.718. The surprise does not reach zero. From step 4 on it holds at 0.434, with <span class="math inline">\(\eta_t=0.467\)</span> and <span class="math inline">\(\alpha_t=0.697\)</span>, because each step’s gate shrinks the memory by the factor <span class="math inline">\(\alpha_t\)</span> and the write restores what the gate removed. The step size follows the surprise in both directions. In this cell the two functions that map surprise to <span class="math inline">\(\eta_t\)</span> and <span class="math inline">\(\alpha_t\)</span> are fixed by hand; in HOPE they are memories trained by the outer loop.</p>
+<section id="backpropagation-also-generates-its-own-values-but-by-a-fixed-rule" class="level3">
+<h3 data-anchor-id="backpropagation-also-generates-its-own-values-but-by-a-fixed-rule">Backpropagation also generates its own values, but by a fixed rule</h3>
+<p><a href="../../../../materials/continual-learning/foundations/m6-optimizers-as-memory.html">M6</a> §1.1 showed that backpropagation generates the values it stores. Nested Learning never compares that with HOPE directly, but it supplies both halves. §4.1 reads backpropagation as a self-referential associative memory (“<em>the update rule in backpropagation is a self-referential process … where the values of the associative memory is generated by itself</em>”), and §8.1 builds HOPE’s self-generated targets. The two differ in two ways:</p>
 <ol type="1">
-<li><strong>Backprop’s self-value carries the truth every step.</strong> §4.5 writes it as <span class="math inline">\(\mathbf v_t=-\nabla_{y_t}\mathcal L(W_t;\mathbf x_t)\)</span>, an error <span class="math inline">\(\approx(\text{predicted}-\text{true})\)</span>, so it references the external target on every update. HOPE’s inner self-target <span class="math inline">\(\hat{\mathbf v}_\square=\mathcal M_\square(\mathbf v)\)</span> is a <em>pure learned transform of the input</em> — <strong>no target subtracted</strong>; truth enters only via the outer loss.</li>
-<li><strong>Backprop’s value-generating rule is fixed</strong> (differentiation, forever); <strong>HOPE’s is a memory</strong>, meta-learned, and updated in-context as the sequence runs. Backprop is self-referential in <em>state</em>; HOPE is self-referential in <em>state <strong>and</strong> rule</em>.</li>
+<li><strong>Backpropagation’s self-generated value contains the true target at every step.</strong> §4.5 writes it as <span class="math inline">\(\mathbf v_t=-\nabla_{\mathbf y_t}\mathcal L(W_t;\mathbf x_t)\)</span> (Eq. 58). For a squared loss that is the negative of (prediction − target), so every update refers to the external target. HOPE’s inner self-target <span class="math inline">\(\hat{\mathbf v}_\square=\mathcal M_\square(\mathbf v)\)</span> is a learned transform of the input with no target subtracted; the truth enters only through the outer loss.</li>
+<li><strong>Backpropagation’s value-generating rule is fixed</strong>: it is differentiation, always. <strong>HOPE’s is a memory</strong>, meta-learned and updated in context as the sequence runs. Backpropagation is self-referential in its state; HOPE is self-referential in its state and in its rule.</li>
 </ol>
-<p>That second point is the whole upgrade, and it is exactly the optimizer→architecture lift from M6: §4.5’s <em>Generalized</em> Gradient Descent (Def. 5) frees the value-generating function <span class="math inline">\(\mathbf f_{W_t}(\cdot)\)</span> to be something other than the gradient; HOPE puts a learned one <strong>inside the architecture</strong>.</p>
+<p>The second difference repeats M6’s move from optimizer to architecture. §4.5’s Generalized Gradient Descent (Def. 5) lets the value-generating function <span class="math inline">\(\mathbf f_{W_t}(\cdot)\)</span> be something other than the gradient, and HOPE puts a learned one inside the architecture.</p>
 </section>
-<section id="why-the-self-referential-loop-doesnt-collapse" class="level2">
-<h2 data-anchor-id="why-the-self-referential-loop-doesnt-collapse">3. Why the self-referential loop doesn’t collapse</h2>
-<p>A memory trained toward <em>its own</em> outputs has an obvious failure mode: map everything to a constant: the inner loss is zero, and the memory is useless. So why doesn’t HOPE collapse?</p>
-<p>Because <strong>the self-generated targets are an inner mechanism wrapped inside an outer loop that does have ground truth.</strong> The demo shows both sides: train a memory whose target is self-generated (<span class="math inline">\(\hat{\mathbf v}=\mathcal M_v(\mathbf v)\)</span>, both learned), once with the inner objective <em>only</em>, once with an outer next-token loss added.</p>
+</section>
+<section id="an-outer-loss-keeps-the-self-referential-loop-from-collapsing" class="level2">
+<h2 data-anchor-id="an-outer-loss-keeps-the-self-referential-loop-from-collapsing">3. An outer loss keeps the self-referential loop from collapsing</h2>
+<p>A memory trained toward its own outputs has an obvious failure mode. If it maps every input to one constant, the inner loss is zero and the memory is useless. Why does HOPE not collapse?</p>
+<p>The self-generated targets are an inner mechanism inside an outer loop that has ground truth. The cell below tests both sides. A linear memory <span class="math inline">\(M\)</span> chases a target produced by a second linear map <span class="math inline">\(M_v\)</span>, and both are trained together on 200 inputs whose true targets come from a fixed random linear map. It trains once with the inner objective only and once with an outer loss on the true targets added, each time for 600 Adam steps with weight decay 0.01.</p>
 <div id="44733315" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-06-26T19:43:53.459051Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-06-26T19:43:53.458925Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-06-26T19:43:54.098284Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-06-26T19:43:54.097762Z&quot;}}" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
@@ -604,23 +652,24 @@ inner-only → output COLLAPSES to a constant (var≈0) and predicts truth at ch
 outer anchor → memory stays expressive (var&gt;0) and predicts far better than chance.</code></pre>
 </div>
 </div>
-<p>So self-modification is safe for the same reason MAML and TTT (M5, NL-1) are: the <strong>inner adaptation has no labels, but it is a learned procedure validated by an outer loop that does.</strong> Four things hold it in place: (1) the output still predicts <strong>real tokens</strong> through the LM head; (2) the value-generating functions and <strong>initial states are meta-learned</strong> against that real loss; (3) inputs are <strong>real data</strong>, so each self-target transforms real signal; (4) the update is <strong>bounded</strong>, one gated step per token from the meta-learned init.</p>
-<p>Only the second is the paper’s own argument, and it is emphatic: §8.1 calls meta-learning the initial states “<em>essential for both fast-adaption, training stability, robustness to noise in the data</em>.” The other three are our reading of the design — <a href="https://arxiv.org/abs/2512.24695">NL</a> never raises collapse as a failure mode, so it names no defence against it. But note what the paper’s own sentence concedes: its stability rests on design choices, not a guarantee.</p>
+<p>Predicting zero for every input gives an error of 0.984 against the true targets. With the inner objective alone, the memory’s output variance falls to 0.0000 and its error is 0.984: the output has collapsed to a constant and carries no information about the targets. With the outer loss added, the output keeps a variance of 0.0509 and the error drops to 0.358.</p>
+<p>Self-modification is safe for the same reason MAML <span class="citation" data-cites="finn2017model"><a href="#ref-finn2017model" role="doc-biblioref">[3]</a></span> and test-time training <span class="citation" data-cites="sun2024learning"><a href="#ref-sun2024learning" role="doc-biblioref">[4]</a></span> are (M5, NL-1): the inner adaptation has no labels, but it is a learned procedure that an outer loop with labels evaluates and trains. Four things hold HOPE’s loop in place: (1) the output still predicts <strong>real tokens</strong> through the language-model head; (2) the value-generating functions and the <strong>initial states are meta-learned</strong> against that real loss; (3) the inputs are <strong>real data</strong>, so each self-target transforms a real signal; (4) the update is <strong>bounded</strong>, one gated step per token from the meta-learned initial state.</p>
+<p>Only the second is the paper’s own argument. §8.1 calls meta-learning the initial states “<em>essential for both fast-adaption, training stability, robustness to noise in the data</em>”. The other three are our reading of the design: Nested Learning never raises collapse as a failure mode, so it names no defence against it. The paper’s sentence also concedes that HOPE’s stability rests on design choices and comes with no guarantee.</p>
 </section>
-<section id="the-two-pieces-are-complementary-and-dgd-lives-inside" class="level2">
-<h2 data-anchor-id="the-two-pieces-are-complementary-and-dgd-lives-inside">4. The two pieces are complementary — and DGD lives inside</h2>
-<p>Why bolt a CMS onto the self-modifying memory at all? Because they cover for each other’s weakness (§8.3):</p>
+<section id="the-two-halves-complement-each-other-and-dgd-runs-inside" class="level2">
+<h2 data-anchor-id="the-two-halves-complement-each-other-and-dgd-runs-inside">4. The two halves complement each other, and DGD runs inside</h2>
+<p>Why put a CMS after the self-modifying memory? §8.3 argues that each covers the other’s weakness:</p>
 <ul>
-<li><strong>Self-modifying Titans</strong>: <em>small</em> capacity, but an <em>expressive, learned</em> write rule. Great at fast, clever, in-context adaptation; too small to be the model’s knowledge store.</li>
-<li><strong>CMS</strong> (<a href="../../../../materials/continual-learning/tracks/nested-learning/nl2-levels-continuum-memory.html">NL-2</a>): <em>large</em> capacity, a <em>simple</em> rule, <em>persistent</em> multi-frequency storage. Great at holding knowledge across time; not adaptive on its own.</li>
+<li>The <strong>self-modifying Titans</strong> memory has a <em>small</em> capacity and an <em>expressive, learned</em> write rule. It adapts fast in context but is too small to hold the model’s knowledge.</li>
+<li>The <strong>CMS</strong> (<a href="../../../../materials/continual-learning/tracks/nested-learning/nl2-levels-continuum-memory.html">NL-2</a>) has a <em>large</em> capacity, a <em>simple</em> rule, and <em>persistent</em> storage at several frequencies. It holds knowledge over time but does not adapt on its own.</li>
 </ul>
-<p>Fast-and-clever in front, big-and-persistent behind. And inside the memory, the inner optimizer is <strong>DGD + weight decay</strong> (<a href="../../../../materials/continual-learning/foundations/m6-optimizers-as-memory.html">M6</a>), <em>not</em> plain GD. §8.1 gives the reason in one line: gradient descent’s write “<em>is solely based on the input and does not incorporate the previous data samples</em>”, but “<em>when performing optimization in the token space … we know tokens are highly correlated</em>.” So the delta-rule write manages a correlation that a dot-product/GD write would smear into interference. Every “why this and not the obvious thing” in HOPE is a limitation we already hit and fixed earlier in the course.</p>
+<p>Inside the memory, the inner optimizer is DGD with weight decay (<a href="../../../../materials/continual-learning/foundations/m6-optimizers-as-memory.html">M6</a>) rather than plain gradient descent. §8.1 gives the reason: the gradient-descent write “<em>is solely based on the input and does not incorporate the previous data samples</em>”, while “<em>when performing optimization in the token space … we know tokens are highly correlated</em>”. DGD’s update multiplies the memory by <span class="math inline">\((\alpha_t\mathbf I-\eta_t\mathbf k_t\mathbf k_t^\top)\)</span> (Eq. 88), so each write also depends on what the memory already holds along the current key; a gradient-descent write on the dot-product objective ignores the memory’s state. Each of HOPE’s choices of this kind answers a limitation that an earlier module ran into.</p>
 </section>
-<section id="the-whole-block-assembled" class="level2">
-<h2 data-anchor-id="the-whole-block-assembled">5. The whole block, assembled</h2>
-<p>Here is a <strong>minimal HOPE block</strong> (self-modifying memory → CMS) in one forward pass. It is a toy (forward-pass only, untrained) whose point is <em>legibility</em>: every line is a piece from an earlier module, and they compose into one object that runs end to end.</p>
+<section id="the-whole-block-in-one-forward-pass" class="level2">
+<h2 data-anchor-id="the-whole-block-in-one-forward-pass">5. The whole block in one forward pass</h2>
+<p>Here is a minimal HOPE block, a self-modifying memory followed by a CMS, in one forward pass. It is a toy: forward pass only, and untrained. Its point is legibility. Every line is a piece from an earlier module, and together they run end to end. It skips the chunk-wise parallel training of §8.2, and it uses one linear map <span class="math inline">\(\mathcal M_v\)</span> for the self-generated target instead of a memory per component.</p>
 <blockquote class="blockquote">
-<p><strong>Want to see it <em>learn</em>?</strong> The companion <a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-aside-training-hope.html">aside — training a HOPE block</a> trains this block end-to-end on associative recall (CPU: seconds with <code>OMP_NUM_THREADS=1</code>, minutes without): it reaches ~100% recall, generalizes to longer contexts, and shows the outer loss anchoring the self-generated target (§3 above) in practice.</p>
+<p><strong>Want to see it learn?</strong> The companion aside, <a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-aside-training-hope.html">training a HOPE block</a>, trains a block of this design end to end on associative recall. On a 14-core machine it takes 23 seconds with <code>OMP_NUM_THREADS=1</code> and 9 minutes without (the course README has the measurement). It reaches a recall accuracy of 1.000, keeps 1.000 on lists twice as long as the ones it trained on, and shows the outer loss anchoring the self-generated target (§3) in practice.</p>
 </blockquote>
 <div id="47b62e62" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-06-26T19:43:54.099741Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-06-26T19:43:54.099633Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-06-26T19:43:54.108435Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-06-26T19:43:54.108060Z&quot;}}">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -678,43 +727,79 @@ output all finite: True   output std: 0.097
 Every line traces to a module — M1 store, M2 projections, M4+M6 write, M4/NL-1 in-context η,α, NL-3 self-target, NL-2 CMS.</code></pre>
 </div>
 </div>
+<p>The block maps a (32, 16) input to a (32, 16) output, every value is finite, and the output’s standard deviation is 0.097. Over 32 steps the period-1 CMS level counts 32 updates and the period-8 level counts 4. The counts only record when each level’s update would fire: this toy never changes the CMS weights.</p>
 </section>
 <section id="what-hope-buys-and-the-caveats" class="level2">
-<h2 data-anchor-id="what-hope-buys-and-the-caveats">6. What HOPE buys — and the caveats</h2>
-<p>The paper’s experiments (§9) back the assembly with results, and the ablations are what make them interpretable:</p>
+<h2 data-anchor-id="what-hope-buys-and-the-caveats">6. What HOPE buys, and the caveats</h2>
+<p>The paper’s experiments (§9) report results for the assembled architecture, and its comparisons between variants show where the gains come from:</p>
 <ul>
-<li><strong>Continual learning.</strong> On class-incremental tasks HOPE beats ICL, EWC, and even the external-learner InCA; under a continual setup where plain ICL <em>catastrophically forgets</em> a new language, <strong>HOPE-3 almost recovers ICL’s own non-continual score</strong> (the CMS multi-frequency retention, NL-2).</li>
-<li><strong>Long context.</strong> Trained from scratch, HOPE leads attention-free models on needle-in-a-haystack recall, and on BABILong it holds to <strong>~10M tokens</strong> where large Transformers fail by ~128K–256K and even Titans/ARMT drop after 1M, “<em>mainly due to its CMS design</em>.”</li>
-<li><strong>Language modeling.</strong> Best average across common-sense benchmarks at 760M and 1.3B params.</li>
-<li><strong>The ablations localize the credit:</strong> gains over ICL come from <em>multiple levels / CMS</em>; gains over Titans come from <em>self-reference + CMS</em>; and <strong>Hope-Attention &gt; Transformer</strong> (HOPE with the self-modifying memory swapped out for plain softmax attention) isolates CMS as helpful on its own.</li>
+<li><strong>Continual learning</strong> (§9.1). On class-incremental text classification (CLINC, Banking, DBpedia), HOPE beats in-context learning (ICL), EWC <span class="citation" data-cites="kirkpatrick2017overcoming"><a href="#ref-kirkpatrick2017overcoming" role="doc-biblioref">[5]</a></span>, and InCA <span class="citation" data-cites="momeni2024incontext"><a href="#ref-momeni2024incontext" role="doc-biblioref">[6]</a></span>, which uses an external continual learner. In a continual translation task where ICL catastrophically forgets two newly learned languages, HOPE-3 nearly recovers ICL’s score from the setting without continual learning. These models are not trained from scratch. They start from pre-trained Llama-3 models (8B and 3B) whose MLP blocks become CMS levels (§7.3), followed by continual pre-training on 15B tokens, and §9.2 calls this configuration Hope-Attention.</li>
+<li><strong>Long context</strong> (§9.2). Trained from scratch on about 50B tokens, HOPE has the highest or tied-highest score among attention-free models in 16 of the 18 needle-in-a-haystack settings of Table 1; Titans is ahead in two single-needle settings at 4K tokens. On BABILong <span class="citation" data-cites="kuratov2024babilong"><a href="#ref-kuratov2024babilong" role="doc-biblioref">[7]</a></span>, after fine-tuning on the benchmark, HOPE keeps its accuracy up to 10M tokens. GPT-4 and GPT-4o-mini fail around 128K–256K tokens, and Titans and ARMT drop after 1M. The paper attributes HOPE’s result “<em>mainly due to its CMS design</em>” and notes that all small models, HOPE included, drop without fine-tuning.</li>
+<li><strong>Language modeling</strong> (§9.3). HOPE has the best average accuracy on the common-sense benchmarks at both scales: 52.28 at 760M parameters (30B tokens) and 58.04 at 1.3B parameters (100B tokens), against 51.68 and 56.82 for Titans, the next best at both scales.</li>
+<li><strong>Where the gains come from.</strong> The paper credits the gains over ICL to multiple levels (the CMS) and the gains over Titans to self-reference together with the CMS. Hope-Attention, HOPE with softmax attention in place of the self-modifying memory, scores higher than a Transformer in 11 of Table 1’s 18 settings, ties in 1, and scores lower in 6, which the paper reads as evidence that the CMS helps on its own. The ablation in Table 6 removes one component at a time. Every removal lowers reasoning accuracy, and every removal raises perplexity except removing the inner projection for <span class="math inline">\(\mathbf q\)</span> (12.19 against 12.24).</li>
 </ul>
-<p><strong>Two caveats.</strong> HOPE is a <strong>single instantiation</strong>, so the <em>paradigm’s</em> contribution is hard to fully separate from this architecture’s engineering (the ablations are the mitigation). For language modeling, scale tops out at <strong>1.3B params / 100B tokens</strong>, which matters because §8 <em>opens</em> by granting the very thing that scale would test: parametric memories “<em>are not expected to outperform softmax attention when the model size and data scales</em>.” HOPE is built to dodge that premise by not being a plain parametric memory; whether it does at frontier scale is not settled here. And §8.1’s own “<em>essential for … training stability</em>” (§3 above) says the bilevel training is delicate enough to need securing.</p>
+<p><strong>Caveats worth keeping honest.</strong> HOPE is one instantiation, so the framework’s contribution is hard to separate from this architecture’s engineering; the comparisons between variants are the paper’s mitigation. Language modeling from scratch stops at 1.3B parameters and 100B tokens. That matters because §8 opens by conceding the point that scale would test: parametric memories “<em>are not expected to outperform softmax attention when the model size and data scales</em>”. HOPE is designed to avoid that premise by not being a plain parametric memory, and whether it succeeds at frontier scale is not settled here. Finally, §8.1 calls meta-learned initial states “<em>essential for … training stability</em>” (§3 above), which says the two-level training needs that support to stay stable.</p>
 </section>
-<section id="the-course-in-one-breath" class="level2">
-<h2 data-anchor-id="the-course-in-one-breath">7. The course in one breath</h2>
-<p>Start with one primitive: a memory you write with an outer product and read with a matrix–vector product (<strong>M1</strong>). Make the writes programmable and you get fast-weight programmers (<strong>M2</strong>), which <em>are</em> linear attention (<strong>M3</strong>). Swap the additive write for an error-correcting one and you get the delta rule / DeltaNet (<strong>M4</strong>). Let the memory supply its own keys, values and write rate (ask who writes the writer) and you get meta-learning and self-referential weights (<strong>M5</strong>). Then notice the <em>optimizer</em> was an associative memory over the gradient stream all along, and that M4’s fix applies to it too (<strong>M6</strong>). Collapse all six into one recurrence with three dials (<strong>M7</strong>). Now turn the write dial until the write rule is a full learner trained at inference, and you get TTT → Titans → Miras → Atlas (<strong>NL-1</strong>); order every memory by how often it updates and you get levels and a continuum of timescales (<strong>NL-2</strong>); stack the self-modifying memory onto that continuum, optimized with the delta-rule optimizer, anchored by an outer loss, and you get <strong>HOPE</strong> (<strong>NL-3</strong>): one uniform stack of feed-forward memories that continually learns. Then ask what every memory in that stack was actually optimizing, and find that the answer, shared by all of them and argued for by none, is itself a dial (<strong>NL-4</strong>).</p>
-<p>The dense paper now reads as <em>inevitable</em>: each idea is the obvious fix to the limitation of one that came before.</p>
-<p><strong>Where to go from here.</strong> The open threads are the caveats turned into questions. Does the paradigm hold at frontier scale, the thing §8’s own premise says should be hard? Can the bilevel training be stabilized without leaning on meta-learned initial states? And one the paper does not raise: the two axes of computational depth from <a href="../../../../materials/continual-learning/tracks/nested-learning/nl2-levels-continuum-memory.html">NL-2</a> §5. NL buys depth with <strong>nested levels</strong>, extra computation inside a single forward pass, while reasoning models buy it in <strong>token space</strong>, by generating more and thinking longer. Whether those are the same quantity bought in two places, or genuinely different things, is open — and this framing is unusually well placed to ask it, since it is the one that made “how many levels?” a countable question in the first place. (That last thread is ours, not the paper’s: <a href="https://arxiv.org/abs/2512.24695">NL</a> never discusses chain-of-thought or test-time compute scaling.) These are live, paper-independent questions; this course gives you the machinery to take them on. A fourth is not left open at all: <a href="../../../../materials/continual-learning/tracks/nested-learning/nl4-end-to-end-ttt.html">end-to-end TTT</a> takes up the objective every memory here descends on, and asks (from outside this group, using this group’s own construction) whether it was ever needed.</p>
+<section id="the-course-in-one-breath-each-idea-repairs-an-earlier-one" class="level2">
+<h2 data-anchor-id="the-course-in-one-breath-each-idea-repairs-an-earlier-one">7. The course in one breath: each idea repairs an earlier one</h2>
+<p>Start with one operation: a memory you write with an outer product and read with a matrix–vector product (<strong>M1</strong>). Let a network program the writes and you get fast weight programmers (<strong>M2</strong>), which are linear attention (<strong>M3</strong>). Replace the additive write with an error-correcting one and you get the delta rule and DeltaNet (<strong>M4</strong>). Let the memory supply its own keys, values, and write rate, which asks who writes the writer, and you get meta-learning and self-referential weights (<strong>M5</strong>). The <em>optimizer</em> turns out to be an associative memory over the gradient stream as well, and M4’s fix applies to it too (<strong>M6</strong>). All six collapse into one recurrence with three dials (<strong>M7</strong>). Turn the write dial until the write rule is a full learner trained at inference, and you get TTT <span class="citation" data-cites="sun2024learning"><a href="#ref-sun2024learning" role="doc-biblioref">[4]</a></span>, Titans, Miras <span class="citation" data-cites="behrouz2025miras"><a href="#ref-behrouz2025miras" role="doc-biblioref">[8]</a></span>, and Atlas <span class="citation" data-cites="behrouz2025atlas"><a href="#ref-behrouz2025atlas" role="doc-biblioref">[9]</a></span> (<strong>NL-1</strong>). Order every memory by how often it updates, and you get levels and a continuum of timescales (<strong>NL-2</strong>). Put the self-modifying memory in front of that continuum, train it with the delta-rule optimizer, and anchor it with an outer loss, and you get <strong>HOPE</strong> (<strong>NL-3</strong>): one uniform stack of feed-forward memories that learns continually. Then ask what every memory in that stack was optimizing, and the answer, shared by all of them and argued for by none, turns out to be a dial too (<strong>NL-4</strong>).</p>
+<p>Read in this order, each idea in the paper is a fix for a limitation of an idea before it.</p>
+<p><strong>Where to go from here.</strong> The open questions are the caveats restated. Does the framework hold at frontier scale, which §8’s own premise says should be hard? Can the two-level training be stabilized without relying on meta-learned initial states? A third question, which the paper does not raise, comes from the two axes of computational depth in <a href="../../../../materials/continual-learning/tracks/nested-learning/nl2-levels-continuum-memory.html">NL-2</a> §5. Nested Learning buys depth with nested levels, extra computation inside one forward pass, while reasoning models buy it in token space by generating more tokens. Whether these are the same quantity bought in two places or two different things is open. This framework made “how many levels?” a question you can answer by counting, so it is well placed to ask. That question is ours: Nested Learning never discusses chain-of-thought or the scaling of test-time compute. A fourth question does not stay open. <a href="../../../../materials/continual-learning/tracks/nested-learning/nl4-end-to-end-ttt.html">NL-4</a> takes up the objective that every memory here descends on and asks whether it was ever needed, from outside this group of authors but with their own construction.</p>
 </section>
-<section id="code-walkthrough-where-this-lives" class="level2">
-<h2 data-anchor-id="code-walkthrough-where-this-lives">Code walkthrough — where this lives</h2>
+<section id="code-walkthrough-hope-in-two-community-repos" class="level2">
+<h2 data-anchor-id="code-walkthrough-hope-in-two-community-repos">Code walkthrough: HOPE in two community repos</h2>
+<p>The Nested Learning paper has no official code release. Two independent community reimplementations stand in for it.</p>
 <ul>
-<li><a href="https://github.com/kmccleary3301/nested_learning/blob/main/src/nested_learning/hope/block.py"><code>hope/block.py</code></a> — the full HOPE block. <code>HOPEBlock</code> composes the Titans memory, the CMS, the self-modifier and a per-level optimizer manager; its forward pass is the faithful counterpart of §5’s toy. It is also where the CMS’s chunked per-level updates (NL-2’s Eq. 71) actually run, not in <code>cms.py</code>, where you would look first.</li>
-<li><a href="https://github.com/kmccleary3301/nested_learning/blob/main/src/nested_learning/hope/self_mod.py"><code>hope/self_mod.py</code></a> — the <code>SelfModifier</code>, forty lines: an MLP over <code>[key, value, error_signal]</code> whose output is subtracted from the teach signal to form the memory’s target. The “generate your own target” mechanism of §2, in the flesh.</li>
-<li><a href="https://github.com/kmccleary3301/nested_learning/blob/main/src/nested_learning/titan/self_modifying.py"><code>titan/self_modifying.py</code></a> — the self-referential Titans memory: a residual-MLP memory that computes its own gradients (via <code>torch.func.grad</code>/<code>vmap</code>) and applies its own chunked updates with meta-learned rates.</li>
-<li><a href="https://github.com/kmccleary3301/nested_learning/blob/main/src/nested_learning/cms.py"><code>cms.py</code></a> — the continuum. <a href="https://github.com/kmccleary3301/nested_learning/blob/main/src/nested_learning/optim/m3.py"><code>optim/m3.py</code></a>: the paper’s <strong>M3 optimizer</strong> (<em>Multi-scale Momentum Muon</em>, §7.2, Algorithm 1), which applies the CMS idea to momentum instead of memory: a fast momentum every step, a slow one every hundred, both orthogonalized Newton–Schulz-style. Its name collides with this course’s module M3 (linear attention); the collision is the paper’s and they are unrelated.</li>
-<li><a href="https://github.com/obekt/HOPE-nested-learning/blob/main/train_hope.py"><code>train_hope.py</code></a> + <a href="https://github.com/obekt/HOPE-nested-learning/blob/main/generate.py"><code>generate.py</code></a> — a small from-scratch HOPE (~86M params, attention-free) you can read end to end and sample from on a laptop. <em>Training</em> it is a real GPU job rather than a laptop one: its self-modifying layer is a Python loop over 512 timesteps per forward pass.</li>
+<li><a href="https://github.com/kmccleary3301/nested_learning/blob/56463f3853552f17791bc10a40c534864724d614/src/nested_learning/hope/block.py"><code>hope/block.py</code></a> in kmccleary3301/nested_learning holds three block classes. <a href="https://github.com/kmccleary3301/nested_learning/blob/56463f3853552f17791bc10a40c534864724d614/src/nested_learning/hope/block.py#L745"><code>HOPESelfModBlock</code></a>, whose docstring calls it the “Paper-defined HOPE block (Eqs. 94–97)”, runs a <code>SelfModifyingTitans</code> memory followed by the <code>CMS</code>; it is the full counterpart of §5’s toy. <a href="https://github.com/kmccleary3301/nested_learning/blob/56463f3853552f17791bc10a40c534864724d614/src/nested_learning/hope/block.py#L151"><code>HOPEAttentionBlock</code></a> is Hope-Attention: softmax attention followed by the CMS. <a href="https://github.com/kmccleary3301/nested_learning/blob/56463f3853552f17791bc10a40c534864724d614/src/nested_learning/hope/block.py#L1298"><code>HOPEBlock</code></a> combines attention, a <code>TitanMemory</code>, the <code>CMS</code>, a <code>SelfModifier</code>, and a per-level optimizer manager. The CMS’s chunked per-level updates (NL-2’s Eq. 71) run in this file, in each class’s <code>_cms_forward_online</code>, and not in <code>cms.py</code>, where you would look first.</li>
+<li><a href="https://github.com/kmccleary3301/nested_learning/blob/56463f3853552f17791bc10a40c534864724d614/src/nested_learning/hope/self_mod.py"><code>hope/self_mod.py</code></a> defines the 40-line <code>SelfModifier</code>, an MLP over <code>[key, value, error_signal]</code>. <code>HOPEBlock</code> subtracts the teach signal from that output to form the Titans memory’s regression target, <code>modifier - teach_signal</code> (<a href="https://github.com/kmccleary3301/nested_learning/blob/56463f3853552f17791bc10a40c534864724d614/src/nested_learning/hope/block.py#L1669"><code>block.py</code> L1669</a>). This is §2’s self-generated target in a simplified form: the paper computes the target from the value alone (Eq. 84), while this MLP also sees the key and the error.</li>
+<li><a href="https://github.com/kmccleary3301/nested_learning/blob/56463f3853552f17791bc10a40c534864724d614/src/nested_learning/titan/self_modifying.py#L129"><code>titan/self_modifying.py</code></a> is the self-referential Titans memory. It keeps a residual-MLP memory (Eq. 91) for each of <span class="math inline">\(\mathbf k,\mathbf v,\mathbf q,\eta,\alpha\)</span> and the output, with meta-learned initial states, computes their gradients with <code>torch.func.grad</code> and <code>vmap</code>, and applies chunked DGD-style updates (Eqs. 90 and 93). Queries come from a static projection unless <code>adaptive_q</code> is set, which matches §8.1.</li>
+<li><a href="https://github.com/kmccleary3301/nested_learning/blob/56463f3853552f17791bc10a40c534864724d614/src/nested_learning/cms.py"><code>cms.py</code></a> is the continuum: <code>CMS</code> chains one residual <code>CMSBlock</code> per level. <a href="https://github.com/kmccleary3301/nested_learning/blob/56463f3853552f17791bc10a40c534864724d614/src/nested_learning/optim/m3.py"><code>optim/m3.py</code></a> implements the paper’s <strong>M3 optimizer</strong> (<em>Multi-scale Momentum Muon</em>, §7.2, Algorithm 1), which applies the CMS idea to momentum instead of memory: a fast momentum updated at every step and a slow one updated every <code>slow_chunk</code> steps (100 by default), both orthogonalized with Newton–Schulz iterations. Its name collides with this course’s module M3 (linear attention); the collision comes from the paper, and the two are unrelated.</li>
+<li><a href="https://github.com/obekt/HOPE-nested-learning/blob/599244e65fedf26f4db9844beb631c3dbca41188/train_hope.py"><code>train_hope.py</code></a> and <a href="https://github.com/obekt/HOPE-nested-learning/blob/599244e65fedf26f4db9844beb631c3dbca41188/generate.py"><code>generate.py</code></a> in obekt/HOPE-nested-learning are a small from-scratch HOPE, about 86M parameters by default and with no attention, that you can read end to end and sample from on a laptop. Its fast memory, <a href="https://github.com/obekt/HOPE-nested-learning/blob/599244e65fedf26f4db9844beb631c3dbca41188/train_hope.py#L161"><code>SelfModifyingLayer</code></a>, is a gated delta-rule layer with per-token <span class="math inline">\(\alpha_t\)</span> and <span class="math inline">\(\beta_t\)</span>; it does not generate its own targets. For sequences longer than one token it calls <a href="https://github.com/obekt/HOPE-nested-learning/blob/599244e65fedf26f4db9844beb631c3dbca41188/train_hope.py#L98"><code>_chunked_delta_scan</code></a>, an exact chunk-parallel form of the same recurrence, and the repository’s <a href="https://github.com/obekt/HOPE-nested-learning/blob/599244e65fedf26f4db9844beb631c3dbca41188/README.md">README</a> documents a 15-hour training run on one Mac (48k steps, about 786M tokens).</li>
 </ul>
-<p>The two repos are independent community reimplementations, not the authors’ code.</p>
 </section>
 <section id="exit-check" class="level2">
 <h2 data-anchor-id="exit-check">Exit check</h2>
-<p><strong>1. What are HOPE’s two halves, and what is each good at?</strong> A <strong>self-modifying (“self-referential”) Titans</strong> memory followed by a <strong>Continuum Memory System</strong> (§8.3). The self-modifying memory has <em>small capacity but an expressive, learned write rule</em>, fast, clever, in-context adaptation; the CMS has <em>large capacity, a simple rule, and persistent multi-frequency storage</em> (NL-2), the knowledge store. Fast-and-clever in front, big-and-persistent behind; they cover each other’s weakness.</p>
-<p><strong>2. What makes a memory “self-modifying” rather than just “adaptive”?</strong> Not the in-context <span class="math inline">\(\eta_t,\alpha_t\)</span> — those are already there in the <em>adaptive</em> design (Eq. 79), and in weaker form even in the plain one (Eq. 76). What earns the name is that each memory <strong>generates its own write target</strong>, <span class="math inline">\(\hat{\mathbf v}_{\square,t}=\mathcal M_{\square,t-1}(\mathbf v_t)\)</span>, rather than being handed one (Eq. 83–85). The paper is explicit that the merely adaptive design “<em>still lacks self-modification</em>” (§2). It is self-referential in <em>state and rule</em>, where backprop is self-referential only in state.</p>
-<p><strong>3. Why doesn’t the self-referential loop collapse to a trivial solution?</strong> Because the self-generated targets are an inner mechanism <strong>wrapped in an outer loop that has ground truth</strong> (§3). Inner-only training collapses (the demo: output variance → 0, prediction at chance), but the real LM next-token loss, meta-learned initial states, real-data inputs, and a bounded gated update together anchor it — the same MAML/TTT trick (M5, NL-1): a label-free inner procedure <em>validated by a labeled outer loop</em>. Note this is our reading, not the paper’s: it never raises collapse, and only the meta-learned initial states are its own stated requirement.</p>
-<p><strong>4. In what sense is HOPE the payoff of the whole course?</strong> It is NL’s <strong>existence proof</strong> that “add nested levels” yields one <em>uniform stack of feed-forward memories</em> that continually learns — dissolving the attention-vs-MLP split into a spectrum of frequencies (§7). Every piece is an earlier module: the associative store, the programmable and linear-attention writes, delta correction, self-reference, the delta-rule optimizer inside, the test-time write, and the continuum it sits in. The dense paper becomes the inevitable assembly of pieces you built yourself.</p>
+<p><strong>1. What are HOPE’s two halves, and what is each good at?</strong> A self-modifying (self-referential) Titans memory followed by a Continuum Memory System (§8.3). The self-modifying memory has a small capacity and an expressive, learned write rule, so it adapts fast in context. The CMS has a large capacity, a simple rule, and persistent storage at several frequencies (NL-2), so it holds the model’s knowledge. Each covers the other’s weakness (§4).</p>
+<p><strong>2. What makes a memory self-modifying rather than adaptive?</strong> The in-context <span class="math inline">\(\eta_t\)</span> and <span class="math inline">\(\alpha_t\)</span> do not: the adaptive design (Eq. 79) already has them, and the plain design (Eq. 76) has a weaker form of them. What earns the name is that each memory generates its own write target, <span class="math inline">\(\hat{\mathbf v}_{\square,t}=\mathcal M_{\square,t-1}(\mathbf v_t)\)</span>, instead of receiving one (Eqs. 83–85). The paper says the adaptive design “<em>still lacks self-modification</em>” (§2). HOPE is self-referential in its state and its rule; backpropagation is self-referential in its state only.</p>
+<p><strong>3. Why does the self-referential loop not collapse to a trivial solution?</strong> The self-generated targets are an inner mechanism inside an outer loop that has ground truth (§3). In the demo, training on the inner objective alone collapses the output: its variance is 0.0000 and its error is 0.984, the same as predicting zero. Four things anchor HOPE: the real next-token loss, meta-learned initial states, real-data inputs, and a bounded gated update. This is the arrangement of MAML and test-time training (M5, NL-1): a label-free inner procedure trained by a labeled outer loop. The four-part account is our reading. The paper never raises collapse, and of the four it states only the meta-learned initial states as a requirement.</p>
+<p><strong>4. In what sense is HOPE the payoff of the whole course?</strong> HOPE is Nested Learning’s existence proof that adding nested levels gives one uniform stack of feed-forward memories that learns continually, with a range of update frequencies in place of the split between attention and MLP (§7). Every piece is an earlier module: the associative store, the programmable and linear-attention writes, the delta correction, self-reference, the delta-rule optimizer inside, the test-time write, and the continuum around it.</p>
 <hr>
-<p><strong>Next → <a href="../../../../materials/continual-learning/tracks/nested-learning/nl4-end-to-end-ttt.html">NL-4</a>.</strong> You have now built every memory this track names, from a single outer-product store up to HOPE, each idea the repair of an earlier one. They have one thing in common that none of them argues for: every one learns by predicting a token’s value from its key. NL-4 is the paper that names that objective from outside (calls it <em>KV Binding</em>, files this whole track under it) and asks whether the binding was ever the point. Take §6 and §7’s open questions with you; the next module adds one they do not raise.</p>
+<p><strong>Next → <a href="../../../../materials/continual-learning/tracks/nested-learning/nl4-end-to-end-ttt.html">NL-4</a>.</strong> You have built every memory this track names, from a single outer-product store up to HOPE, each one the repair of an earlier one. They share one thing that none of them argues for: each learns by predicting a token’s value from its key. NL-4 covers the paper <span class="citation" data-cites="tandon2025end"><a href="#ref-tandon2025end" role="doc-biblioref">[10]</a></span> that names that objective from outside, as <em>KV Binding</em>, files this whole track under it, and asks whether the binding was ever needed. Take the open questions of §6 and §7 with you; NL-4 adds one they do not raise.</p>
+</section>
+<section id="references" class="level2">
+<h2 data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-behrouz2025nested" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">A. Behrouz, M. Razaviyayn, P. Zhong, and V. Mirrokni, <span>“Nested learning: The illusion of deep learning architectures,”</span> <em>arXiv preprint arXiv:2512.24695</em>, 2025, Available: <a href="https://arxiv.org/abs/2512.24695">https://arxiv.org/abs/2512.24695</a></div>
+</div>
+<div id="ref-behrouz2024titans" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">A. Behrouz, P. Zhong, and V. Mirrokni, <span>“Titans: Learning to memorize at test time,”</span> <em>arXiv preprint arXiv:2501.00663</em>, 2024, Available: <a href="https://arxiv.org/abs/2501.00663">https://arxiv.org/abs/2501.00663</a></div>
+</div>
+<div id="ref-finn2017model" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">C. Finn, P. Abbeel, and S. Levine, <span>“Model-agnostic meta-learning for fast adaptation of deep networks,”</span> in <em>International conference on machine learning (ICML)</em>, 2017. Available: <a href="https://arxiv.org/abs/1703.03400">https://arxiv.org/abs/1703.03400</a></div>
+</div>
+<div id="ref-sun2024learning" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">Y. Sun <em>et al.</em>, <span>“Learning to (learn at test time): <span>RNNs</span> with expressive hidden states,”</span> <em>arXiv preprint arXiv:2407.04620</em>, 2024, Available: <a href="https://arxiv.org/abs/2407.04620">https://arxiv.org/abs/2407.04620</a></div>
+</div>
+<div id="ref-kirkpatrick2017overcoming" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">J. Kirkpatrick <em>et al.</em>, <span>“Overcoming catastrophic forgetting in neural networks,”</span> <em>Proceedings of the National Academy of Sciences</em>, vol. 114, no. 13, pp. 3521–3526, 2017, doi: <a href="https://doi.org/10.1073/pnas.1611835114">10.1073/pnas.1611835114</a>.</div>
+</div>
+<div id="ref-momeni2024incontext" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">S. Momeni, S. Mazumder, Z. Ke, and B. Liu, <span>“In-context continual learning assisted by an external continual learner,”</span> <em>arXiv preprint arXiv:2412.15563</em>, 2024, Available: <a href="https://arxiv.org/abs/2412.15563">https://arxiv.org/abs/2412.15563</a></div>
+</div>
+<div id="ref-kuratov2024babilong" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div><div class="csl-right-inline">Y. Kuratov <em>et al.</em>, <span>“<span>BABILong</span>: Testing the limits of <span>LLMs</span> with long context reasoning-in-a-haystack,”</span> in <em>Advances in neural information processing systems (NeurIPS), datasets and benchmarks track</em>, 2024. Available: <a href="https://arxiv.org/abs/2406.10149">https://arxiv.org/abs/2406.10149</a></div>
+</div>
+<div id="ref-behrouz2025miras" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[8] </div><div class="csl-right-inline">A. Behrouz, M. Razaviyayn, P. Zhong, and V. Mirrokni, <span>“It’s all connected: A journey through test-time memorization, attentional bias, retention, and online optimization,”</span> <em>arXiv preprint arXiv:2504.13173</em>, 2025, Available: <a href="https://arxiv.org/abs/2504.13173">https://arxiv.org/abs/2504.13173</a></div>
+</div>
+<div id="ref-behrouz2025atlas" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[9] </div><div class="csl-right-inline">A. Behrouz <em>et al.</em>, <span>“<span>ATLAS</span>: Learning to optimally memorize the context at test time,”</span> <em>arXiv preprint arXiv:2505.23735</em>, 2025, Available: <a href="https://arxiv.org/abs/2505.23735">https://arxiv.org/abs/2505.23735</a></div>
+</div>
+<div id="ref-tandon2025end" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[10] </div><div class="csl-right-inline">A. Tandon <em>et al.</em>, <span>“End-to-end test-time training for long context,”</span> <em>arXiv preprint arXiv:2512.23675</em>, 2025, Available: <a href="https://arxiv.org/abs/2512.23675">https://arxiv.org/abs/2512.23675</a></div>
+</div>
+</div>
 
 
 </section>
@@ -1140,6 +1225,7 @@ Every line traces to a module — M1 store, M2 projections, M4+M6 write, M4/NL-1
     </div>
   </div>
 </footer>
+<style>main.content div#refs .csl-entry a { overflow-wrap: anywhere; }</style>
 
 
 

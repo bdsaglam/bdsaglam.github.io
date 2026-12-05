@@ -55,7 +55,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -72,9 +92,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../../site_libs/bootstrap/bootstrap-dark-fbb88e3de3605961310366f10073c04b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -162,7 +182,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -370,9 +390,8 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Contents</h2>
    
   <ul>
@@ -381,11 +400,16 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#reading" id="toc-reading" class="nav-link" data-scroll-target="#reading">Reading</a></li>
   </ul></li>
-  <li><a href="#kla-vs.-mesanet-on-correlated-unequal-norm-keys" id="toc-kla-vs.-mesanet-on-correlated-unequal-norm-keys" class="nav-link" data-scroll-target="#kla-vs.-mesanet-on-correlated-unequal-norm-keys">1. KLA vs.&nbsp;MesaNet on correlated, unequal-norm keys</a></li>
-  <li><a href="#two-sided-memory-ojas-rule-gated-slot-attention-2-gsa2" id="toc-two-sided-memory-ojas-rule-gated-slot-attention-2-gsa2" class="nav-link" data-scroll-target="#two-sided-memory-ojas-rule-gated-slot-attention-2-gsa2">2. Two-sided memory: Oja’s rule &amp; Gated Slot Attention-2 (GSA2)</a></li>
+  <li><a href="#on-correlated-keys-an-exact-least-squares-solve-beats-one-step-per-key" id="toc-on-correlated-keys-an-exact-least-squares-solve-beats-one-step-per-key" class="nav-link" data-scroll-target="#on-correlated-keys-an-exact-least-squares-solve-beats-one-step-per-key">1. On correlated keys, an exact least-squares solve beats one step per key</a></li>
+  <li><a href="#ojas-rule-corrects-the-keys-so-memory-addresses-can-adapt" id="toc-ojas-rule-corrects-the-keys-so-memory-addresses-can-adapt" class="nav-link" data-scroll-target="#ojas-rule-corrects-the-keys-so-memory-addresses-can-adapt">2. Oja’s rule corrects the keys, so memory addresses can adapt</a></li>
   <li><a href="#exit-check" id="toc-exit-check" class="nav-link" data-scroll-target="#exit-check">Exit check</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -412,129 +436,156 @@ window.Quarto = {
 
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="https://colab.research.google.com/github/bdsaglam/bdsaglam.github.io/blob/main/materials/continual-learning/tracks/delta-memory/dm2-preconditioned-and-two-sided.ipynb"><img src="https://colab.research.google.com/github/bdsaglam/bdsaglam.github.io/blob/main/materials/continual-learning/tracks/delta-memory/dm2-preconditioned-and-two-sided.ipynb" class="img-fluid figure-img"></a></p>
+<p><a href="https://colab.research.google.com/github/bdsaglam/bdsaglam.github.io/blob/main/materials/continual-learning/tracks/delta-memory/dm2-preconditioned-and-two-sided.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" class="img-fluid figure-img"></a></p>
 <figcaption>Open In Colab</figcaption>
 </figure>
 </div>
-<p><strong>The question:</strong> one plain SGD step per token is slow on correlated keys and only edits values. How do KLA, OSDN, MesaNet, EDA, and GSA2 (Oja + Delta) fix it?</p>
-<p>Prerequisites: <a href="../../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a>, <a href="../../../../materials/continual-learning/foundations/m6-optimizers-as-memory.html">M6</a>, <a href="../../../../materials/continual-learning/foundations/m7-three-dials.html">M7</a> · Runtime: ~3 seconds on CPU.</p>
-<p><a href="../../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a> showed that one delta-rule update is one step of plain SGD on <span class="math inline">\(\tfrac12\|\mathbf{S}\mathbf{k}_t - \mathbf{v}_t\|^2\)</span> with a learned scalar step size <span class="math inline">\(\beta_t\)</span>. Once you see the delta rule as an inner optimizer, four limitations jump off the page:</p>
-<ol type="1">
-<li><strong>Unnormalized key lengths</strong> make a fixed step size overshoot on long keys and crawl on short keys → <strong>Kaczmarz Linear Attention (KLA)</strong> normalizes <span class="math inline">\(\beta_t = \eta_t / (\|\mathbf{k}_t\|_2^2 + \varepsilon)\)</span>.</li>
-<li><strong>Correlated, anisotropic keys</strong> make single-step SGD zig-zag and forget earlier associations → <strong>OSDN</strong> maintains an online diagonal preconditioner, and <strong>MesaNet</strong> skips SGD altogether to solve the <em>exact</em> regularized least-squares problem via Conjugate Gradient.</li>
-<li><strong>Coupled erase/write addresses</strong> mean you can only erase at the key you are currently writing → <strong>Erase-then-Delta Attention (EDA)</strong> picks a separate erase address <span class="math inline">\(\mathbf{k}_t^{\text{erase}}\)</span>.</li>
-<li><strong>Value-only correction</strong> never adjusts the keys themselves → <strong>Oja’s rule</strong> (1982) corrects the <em>key</em> side, and <strong>Gated Slot Attention-2 (GSA2)</strong> runs both in two stages: Gated Oja Rule-2 for keys + Gated Delta Rule-2 for values.</li>
-</ol>
+<p><strong>The question:</strong> one plain SGD step per token is slow on correlated keys and edits only values. How do KLA, OSDN, MesaNet, EDA, and GSA2 (Oja plus delta) change that?</p>
+<p>Modern Delta Memory track, module 2 of 4 · runs in seconds on a laptop CPU.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled" title="Takeaway">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Seen as an inner optimizer, the delta rule can be improved in two separate places. On the value side, normalizing the step by the key’s squared norm (KLA) keeps the write stable at any key length, and solving the regularized least-squares problem over all past keys (MesaNet) removes the interference that single steps leave: on 16 correlated keys with norms from 0.3 to 3.0, mean recall error is 8.92 for plain DeltaNet, 0.97 for KLA, and 0.06 for MesaNet. On the key side, an Oja-style correction lets the memory’s addresses themselves move toward the incoming keys while staying near unit norm, which is the half of GSA2 that the delta rule does not cover.</p>
+</div>
+</div>
 <blockquote class="blockquote">
-<p>Grounding: <a href="https://arxiv.org/abs/2506.05233">MesaNet</a> (von Oswald, Scherrer et al., ICLR 2026) §3 Eqs. 4–10; <a href="https://arxiv.org/abs/2605.08587">KLA</a> (Zou et al., May 2026) Eqs. 4–6; <a href="https://arxiv.org/abs/2605.13473">OSDN</a> (Zhou et al., May 2026) Eqs. 2–5; <a href="https://arxiv.org/abs/2606.26560">EDA</a> (Li et al., Jun 2026); <a href="https://arxiv.org/abs/2610.02816">GSA2</a> (Li et al., Oct 2026) Eqs. 1–6; <a href="https://doi.org/10.1007/BF00275687">Oja (1982)</a>.</p>
+<p><strong>Prerequisites.</strong> <a href="../../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a> (the delta rule as one SGD step), <a href="../../../../materials/continual-learning/foundations/m6-optimizers-as-memory.html">M6</a> (optimizers as memory), and <a href="../../../../materials/continual-learning/foundations/m7-three-dials.html">M7</a> (the three dials).</p>
 </blockquote>
+<p><a href="../../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a> showed that one delta-rule update is one step of plain SGD on <span class="math inline">\(\tfrac12\|\mathbf{S}\mathbf{k}_t - \mathbf{v}_t\|^2\)</span>, with a learned scalar step size <span class="math inline">\(\beta_t\)</span>. Once the delta rule is read as an inner optimizer, four limitations follow, and each has a 2025–2026 paper that addresses it:</p>
+<ol type="1">
+<li><strong>Key lengths vary.</strong> A fixed step size overshoots on long keys and moves too little on short ones. Kaczmarz Linear Attention (KLA) divides the step by the key’s squared norm, <span class="math inline">\(\beta_t = \eta_t / (\|\mathbf{k}_t\|_2^2 + \varepsilon)\)</span>.</li>
+<li><strong>Keys are correlated.</strong> A single SGD step along <span class="math inline">\(\mathbf{k}_t\)</span> pushes earlier, correlated keys off their targets. OSDN keeps an online diagonal preconditioner, and MesaNet replaces the SGD step with an exact solve of the regularized least-squares problem by conjugate gradient.</li>
+<li><strong>Erase and write share one address.</strong> The delta rule can erase only at the key it is writing. Erase-then-Delta Attention (EDA) chooses a separate erase direction.</li>
+<li><strong>Only values get corrected.</strong> The delta rule never adjusts the keys themselves. Gated Slot Attention-2 (GSA2) adds a key-side correction with the algebraic form of Oja’s rule and runs it alongside a value-side delta correction.</li>
+</ol>
 <section id="objective" class="level2">
 <h2 data-anchor-id="objective">Objective</h2>
 <p>After this module you should be able to:</p>
 <ul>
-<li>Derive <strong>KLA</strong>’s Kaczmarz step size <span class="math inline">\(\beta_t = \eta_t / (\|\mathbf{k}_t\|_2^2 + \varepsilon)\)</span> from the exact projection <span class="math inline">\(\min_{\mathbf{S}} \tfrac12\|\mathbf{S} - \mathbf{S}_{t-1}\|_F^2\)</span> subject to <span class="math inline">\(\mathbf{S}\mathbf{k}_t = \mathbf{v}_t\)</span>.</li>
-<li>Contrast first-order delta updates with <strong>MesaNet</strong>’s locally optimal least-squares readout <span class="math inline">\(\mathbf{G}_t(\mathbf{H}_t + \Lambda)^{-1}\mathbf{q}_t\)</span> and explain why Conjugate Gradient replaces unstable Sherman–Morrison inversion.</li>
-<li>Explain <strong>OSDN</strong>’s online diagonal preconditioner and <strong>EDA</strong>’s decoupled erase address in one sentence each.</li>
-<li>Write <strong>Oja’s rule</strong> (key-side correction) and see how <strong>GSA2</strong> pairs Gated Oja Rule-2 with Gated Delta Rule-2 over latent slots.</li>
+<li>Derive <strong>KLA</strong>’s step size <span class="math inline">\(\beta_t = \eta_t / (\|\mathbf{k}_t\|_2^2 + \varepsilon)\)</span> from the projection <span class="math inline">\(\min_{\mathbf{S}} \tfrac12\|\mathbf{S} - \mathbf{S}_{t-1}\|_F^2\)</span> subject to <span class="math inline">\(\mathbf{S}\mathbf{k}_t = \mathbf{v}_t\)</span>.</li>
+<li>Contrast first-order delta updates with <strong>MesaNet</strong>’s least-squares readout <span class="math inline">\(\mathbf{G}_t(\mathbf{H}_t + \Lambda)^{-1}\mathbf{q}_t\)</span>, and explain why MesaNet solves it by conjugate gradient instead of updating an inverse with the Sherman–Morrison formula.</li>
+<li>Explain <strong>OSDN</strong>’s online diagonal preconditioner and <strong>EDA</strong>’s separate erase direction in one sentence each.</li>
+<li>Write the <strong>Oja-style</strong> key-side correction and describe how <strong>GSA2</strong> pairs Gated Oja Rule-2 (keys) with Gated Delta Rule-2 (values) through shared latent slots.</li>
 </ul>
 </section>
 <section id="why-it-exists-the-limitation-it-fixes" class="level2">
 <h2 data-anchor-id="why-it-exists-the-limitation-it-fixes">Why it exists (the limitation it fixes)</h2>
-<p>In <a href="../../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a>, we normalized keys to unit length by hand (<code>k = F.normalize(...)</code>) and sampled them nearly orthogonal. Real transformer hidden states are neither: key norms vary across tokens, and tokens from the same topic have strongly correlated keys. Under correlated keys, one plain SGD step along <span class="math inline">\(\mathbf{k}_t\)</span> reduces the error on token <span class="math inline">\(t\)</span> while pushing earlier correlated keys <em>off</em> their targets — so recall degrades even well below rank <span class="math inline">\(d\)</span>.</p>
+<p>In <a href="../../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a> we normalized keys to unit length by hand (<code>k = F.normalize(...)</code>) and drew them close to orthogonal. Keys in a trained transformer are neither: their norms vary from token to token, and tokens on the same topic have strongly correlated keys. With correlated keys, one SGD step along <span class="math inline">\(\mathbf{k}_t\)</span> lowers the error on token <span class="math inline">\(t\)</span> and raises it on earlier keys that point in a similar direction, so recall degrades even with far fewer than <span class="math inline">\(d\)</span> stored pairs.</p>
 <section id="reading" class="level3">
 <h3 data-anchor-id="reading">Reading</h3>
 <ul>
-<li><a href="https://arxiv.org/abs/2605.08587">KLA</a> (Zou et al., May 2026): derives the Kaczmarz projection step; 0.4B LM PPL drops 8.50 → 8.09 vs.&nbsp;GDN and stays stable to 65K.</li>
-<li><a href="https://arxiv.org/abs/2605.13473">OSDN</a> (Zhou et al., May 2026): adds a hypergradient-updated diagonal preconditioner <span class="math inline">\(\mathbf{d}_t\)</span> while preserving chunkwise parallelism.</li>
-<li><a href="https://arxiv.org/abs/2506.05233">MesaNet</a> (von Oswald et al., ICLR 2026): stores <span class="math inline">\((\mathbf{G}_t, \mathbf{H}_t)\)</span> and solves <span class="math inline">\((\mathbf{H}_t + \Lambda)^{-1}\mathbf{q}_t\)</span> via CG; beats GDN on in-context recall though still trails full softmax attention at 1B (41.79 vs.&nbsp;52.27).</li>
-<li><a href="https://arxiv.org/abs/2610.02816">GSA2</a> (Li et al., Oct 2026): two-stage latent-slot memory combining Gated Oja Rule-2 (key-side) and Gated Delta Rule-2 (value-side).</li>
+<li>KLA <span class="citation" data-cites="zou2026kaczmarz"><a href="#ref-zou2026kaczmarz" role="doc-biblioref">[1]</a></span> §3.1 (Eqs. 1–3): the Kaczmarz projection and the relaxed step. At 0.4B parameters and a 1B-token budget it reports validation perplexity 8.09 against 8.50 for Gated DeltaNet, and stable training up to 65K tokens.</li>
+<li>OSDN <span class="citation" data-cites="zhou2026osdn"><a href="#ref-zhou2026osdn" role="doc-biblioref">[2]</a></span> §4 (Eqs. 2–5): a diagonal preconditioner <span class="math inline">\(\mathbf{d}_t\)</span> updated by hypergradient feedback, which keeps DeltaNet’s chunkwise parallel training.</li>
+<li>MesaNet <span class="citation" data-cites="vonoswald2026mesanet"><a href="#ref-vonoswald2026mesanet" role="doc-biblioref">[3]</a></span> §2 (Eqs. 7–8): the two states <span class="math inline">\((\mathbf{G}_t, \mathbf{H}_t)\)</span> and the solve <span class="math inline">\((\mathbf{H}_t + \Lambda)^{-1}\mathbf{q}_t\)</span> by conjugate gradient. At 1B parameters (Table 3b) its in-context recall score is 41.79, against 39.54 for Gated DeltaNet and 52.27 for a softmax Transformer.</li>
+<li>EDA <span class="citation" data-cites="li2026eda"><a href="#ref-li2026eda" role="doc-biblioref">[4]</a></span> §3 (Eq. 8): an erase step along a learned direction <span class="math inline">\(\mathbf{e}_t\)</span>, applied before the delta write.</li>
+<li>GSA2 <span class="citation" data-cites="li2026gsa2"><a href="#ref-li2026gsa2" role="doc-biblioref">[5]</a></span> §3 (Eqs. 8–12): Gated Oja Rule-2 on the key side and Gated Delta Rule-2 on the value side, coupled through latent slots. The key-side correction takes its form from Oja’s rule <span class="citation" data-cites="oja1982simplified"><a href="#ref-oja1982simplified" role="doc-biblioref">[6]</a></span>.</li>
 </ul>
 </section>
 </section>
-<section id="kla-vs.-mesanet-on-correlated-unequal-norm-keys" class="level2">
-<h2 data-anchor-id="kla-vs.-mesanet-on-correlated-unequal-norm-keys">1. KLA vs.&nbsp;MesaNet on correlated, unequal-norm keys</h2>
-<p>Suppose we want to store <span class="math inline">\(N &lt; d\)</span> key–value pairs where the keys have <strong>unequal norms</strong> and <strong>strong pairwise correlation</strong> (like words in the same semantic cluster).</p>
-<ul>
-<li><strong>Plain DeltaNet:</strong> <span class="math inline">\(\mathbf{S}_t = \mathbf{S}_{t-1} + \beta (\mathbf{v}_t - \mathbf{S}_{t-1}\mathbf{k}_t)\mathbf{k}_t^\top\)</span>. If <span class="math inline">\(\|\mathbf{k}_t\|^2 &gt; 2/\beta\)</span>, a single step overshoots and diverges!</li>
-<li><strong>KLA (Kaczmarz projection):</strong> asks for the <em>smallest</em> change to <span class="math inline">\(\mathbf{S}_{t-1}\)</span> that satisfies <span class="math inline">\(\mathbf{S}_t\mathbf{k}_t = \mathbf{v}_t\)</span> exactly:</li>
-</ul>
+<section id="on-correlated-keys-an-exact-least-squares-solve-beats-one-step-per-key" class="level2">
+<h2 data-anchor-id="on-correlated-keys-an-exact-least-squares-solve-beats-one-step-per-key">1. On correlated keys, an exact least-squares solve beats one step per key</h2>
+<p>Suppose we store <span class="math inline">\(N &lt; d\)</span> key–value pairs whose keys have <strong>unequal norms</strong> and <strong>strong pairwise correlation</strong>, like the keys of words from one topic. Three write rules handle them differently.</p>
+<p><strong>Plain DeltaNet</strong> writes <span class="math inline">\(\mathbf{S}_t = \mathbf{S}_{t-1} + \beta (\mathbf{v}_t - \mathbf{S}_{t-1}\mathbf{k}_t)\mathbf{k}_t^\top\)</span>. Along <span class="math inline">\(\mathbf{k}_t\)</span> this multiplies the old error by <span class="math inline">\(1 - \beta\|\mathbf{k}_t\|^2\)</span>, so once <span class="math inline">\(\|\mathbf{k}_t\|^2 &gt; 2/\beta\)</span> each step overshoots and the error grows.</p>
+<p><strong>KLA</strong> asks for the smallest change to <span class="math inline">\(\mathbf{S}_{t-1}\)</span> that makes the new key read out its value exactly, <span class="math inline">\(\mathbf{S}_t\mathbf{k}_t = \mathbf{v}_t\)</span>. The answer is the delta rule with the step</p>
 <p><span class="math display">\[\beta_t = \frac{\eta_t}{\|\mathbf{k}_t\|_2^2 + \varepsilon}.\]</span></p>
-<p>Here <span class="math inline">\(\|\mathbf{k}_t\|_2^2\)</span> cancels the key’s length so the erase factor <span class="math inline">\((\mathbf{I} - \beta_t \mathbf{k}_t \mathbf{k}_t^\top)\)</span> scales <span class="math inline">\(\mathbf{k}_t\)</span> by <span class="math inline">\((1 - \eta_t)\)</span> regardless of whether <span class="math inline">\(\|\mathbf{k}_t\|\)</span> is <span class="math inline">\(0.3\)</span> or <span class="math inline">\(3.0\)</span>; <span class="math inline">\(\eta_t \in (0, 2)\)</span> is the learned relaxation step; and <span class="math inline">\(\varepsilon &gt; 0\)</span> guards against division by zero. - <strong>MesaNet (locally optimal RLS):</strong> instead of taking one greedy step per token, accumulate the sufficient statistics of the <em>entire</em> sequence so far:</p>
-<p><span class="math display">\[\mathbf{G}_t = \gamma_t \mathbf{G}_{t-1} + \beta_t \mathbf{v}_t \mathbf{k}_t^\top, \qquad \mathbf{H}_t = \gamma_t \mathbf{H}_{t-1} + \beta_t \mathbf{k}_t \mathbf{k}_t^\top, \qquad \mathbf{o}_t = \mathbf{G}_t (\mathbf{H}_t + \lambda \mathbf{I})^{-1} \mathbf{q}_t.\]</span></p>
-<p>Reading the three pieces: - <span class="math inline">\(\mathbf{G}_t \in \mathbb{R}^{d_v \times d_k}\)</span>: the weighted <strong>value–key cross-covariance</strong> (identical to a gated Hebbian memory!). - <span class="math inline">\(\mathbf{H}_t \in \mathbb{R}^{d_k \times d_k}\)</span>: the weighted <strong>key Gram matrix</strong>, recording how all past keys correlate with one another. - <span class="math inline">\((\mathbf{H}_t + \lambda \mathbf{I})^{-1}\mathbf{q}_t\)</span>: <strong>whitens (decorrelates) the query</strong> against all past keys before reading <span class="math inline">\(\mathbf{G}_t\)</span>, where <span class="math inline">\(\lambda \mathbf{I}\)</span> keeps the matrix strictly positive-definite so Conjugate Gradient converges reliably (avoiding the numerical blow-up of Sherman–Morrison inverse updates).</p>
-<p>Let’s pit all three against each other on the exact same stream of correlated, unequal-norm keys!</p>
-<div id="66f5e11a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T21:36:49.178298Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T21:36:49.178238Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T21:36:49.885411Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T21:36:49.885108Z&quot;}}" data-execution_count="1">
+<p>Dividing by <span class="math inline">\(\|\mathbf{k}_t\|_2^2\)</span> cancels the key’s length, so the erase factor <span class="math inline">\((\mathbf{I} - \beta_t \mathbf{k}_t \mathbf{k}_t^\top)\)</span> scales <span class="math inline">\(\mathbf{k}_t\)</span> by <span class="math inline">\(1 - \eta_t\)</span> whether <span class="math inline">\(\|\mathbf{k}_t\|\)</span> is 0.3 or 3.0. The relaxation gate <span class="math inline">\(\eta_t\)</span> is a sigmoid output in <span class="math inline">\((0, 1)\)</span>, with <span class="math inline">\(\eta_t = 1\)</span> giving the exact projection, and <span class="math inline">\(\varepsilon &gt; 0\)</span> prevents division by zero.</p>
+<details>
+<summary>
+Derive the Kaczmarz step
+</summary>
+<p>Minimize <span class="math inline">\(\tfrac12\|\mathbf{S} - \mathbf{S}_{t-1}\|_F^2\)</span> subject to <span class="math inline">\(\mathbf{S}\mathbf{k}_t = \mathbf{v}_t\)</span>. The constraint fixes only how <span class="math inline">\(\mathbf{S}\)</span> acts on <span class="math inline">\(\mathbf{k}_t\)</span>, so the smallest change has the form <span class="math inline">\(\mathbf{S} = \mathbf{S}_{t-1} + \mathbf{c}\,\mathbf{k}_t^\top\)</span> for some vector <span class="math inline">\(\mathbf{c}\)</span>. Substituting into the constraint gives <span class="math inline">\(\mathbf{S}_{t-1}\mathbf{k}_t + \mathbf{c}\,\|\mathbf{k}_t\|_2^2 = \mathbf{v}_t\)</span>, so <span class="math inline">\(\mathbf{c} = (\mathbf{v}_t - \mathbf{S}_{t-1}\mathbf{k}_t)/\|\mathbf{k}_t\|_2^2\)</span> and</p>
+<p><span class="math display">\[\mathbf{S}_t = \mathbf{S}_{t-1} + \frac{1}{\|\mathbf{k}_t\|_2^2}(\mathbf{v}_t - \mathbf{S}_{t-1}\mathbf{k}_t)\mathbf{k}_t^\top.\]</span></p>
+<p>This is the delta rule with <span class="math inline">\(\beta_t = 1/\|\mathbf{k}_t\|_2^2\)</span>. KLA’s Eq. 3 multiplies it by the gate <span class="math inline">\(\eta_t\)</span> and adds <span class="math inline">\(\varepsilon\)</span> to the denominator. The paper writes the same derivation in the transposed convention, <span class="math inline">\(\mathbf{S}^\top\mathbf{k}_t = \mathbf{v}_t\)</span> (Eqs. 1–2).</p>
+</details>
+<p><strong>MesaNet</strong> takes no greedy step. It accumulates two statistics of everything written so far (Eq. 8) and solves for the readout (Eq. 7):</p>
+<p><span class="math display">\[\mathbf{G}_t = \gamma_t \mathbf{G}_{t-1} + \beta_t \mathbf{v}_t \mathbf{k}_t^\top, \qquad \mathbf{H}_t = \gamma_t \mathbf{H}_{t-1} + \beta_t \mathbf{k}_t \mathbf{k}_t^\top, \qquad \mathbf{o}_t = \mathbf{G}_t (\mathbf{H}_t + \Lambda)^{-1} \mathbf{q}_t.\]</span></p>
+<p><span class="math inline">\(\mathbf{G}_t \in \mathbb{R}^{d_v \times d_k}\)</span> is the weighted value–key cross-covariance, the same matrix a gated Hebbian memory stores. <span class="math inline">\(\mathbf{H}_t \in \mathbb{R}^{d_k \times d_k}\)</span> is the weighted Gram matrix of the keys, which records how all past keys correlate. Multiplying the query by <span class="math inline">\((\mathbf{H}_t + \Lambda)^{-1}\)</span> decorrelates it against the past keys before <span class="math inline">\(\mathbf{G}_t\)</span> reads it. The regularizer <span class="math inline">\(\Lambda\)</span> (the toy uses <span class="math inline">\(\lambda\mathbf{I}\)</span>) keeps the matrix positive definite, so conjugate gradient converges. The paper chose conjugate gradient over a Sherman–Morrison recursion for the inverse because that recursion becomes numerically unstable with small forget gates <span class="math inline">\(\gamma_t\)</span> and cannot be parallelized over the sequence for training (Appendix H).</p>
+<p>The cell below runs all three on the same 16 keys in <span class="math inline">\(d = 24\)</span>: each key is mostly a shared direction plus a small random part, and the norms rise from 0.3 to 3.0. DeltaNet uses <span class="math inline">\(\beta = 0.35\)</span>, KLA uses <span class="math inline">\(\eta = 0.95\)</span>, and MesaNet uses <span class="math inline">\(\lambda = 10^{-3}\)</span> with 15 conjugate-gradient iterations and no gates. After each write, it measures the mean recall error over all keys written so far.</p>
+<div id="66f5e11a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:11:41.605251Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:11:41.605125Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:11:42.545976Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:11:42.545547Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn.functional <span class="im">as</span> F</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">7</span>)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> <span class="dv">24</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> <span class="dv">16</span>  <span class="co"># strictly below d, so an exact solution exists!</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Build strongly correlated keys with wildly varying norms (0.3 to 3.0)</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>shared <span class="op">=</span> F.normalize(torch.randn(d), dim<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>keys <span class="op">=</span> []</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(N):</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    k <span class="op">=</span> <span class="fl">0.75</span> <span class="op">*</span> shared <span class="op">+</span> <span class="fl">0.25</span> <span class="op">*</span> F.normalize(torch.randn(d), dim<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    scale <span class="op">=</span> <span class="fl">0.3</span> <span class="op">+</span> <span class="fl">2.7</span> <span class="op">*</span> (i <span class="op">/</span> (N <span class="op">-</span> <span class="dv">1</span>))</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    keys.append(F.normalize(k, dim<span class="op">=</span><span class="dv">0</span>) <span class="op">*</span> scale)</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>vals <span class="op">=</span> [F.normalize(torch.randn(d), dim<span class="op">=</span><span class="dv">0</span>) <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(N)]</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> cg_solve(A, b, n_iter<span class="op">=</span><span class="dv">15</span>):</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> torch.zeros_like(b)</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> b <span class="op">-</span> A <span class="op">@</span> x</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> r.clone()</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    rs_old <span class="op">=</span> r <span class="op">@</span> r</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(n_iter):</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> rs_old <span class="op">&lt;</span> <span class="fl">1e-12</span>:</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>            <span class="cf">break</span></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>        Ap <span class="op">=</span> A <span class="op">@</span> p</span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>        alpha <span class="op">=</span> rs_old <span class="op">/</span> (p <span class="op">@</span> Ap <span class="op">+</span> <span class="fl">1e-12</span>)</span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>        x <span class="op">=</span> x <span class="op">+</span> alpha <span class="op">*</span> p</span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>        r <span class="op">=</span> r <span class="op">-</span> alpha <span class="op">*</span> Ap</span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>        rs_new <span class="op">=</span> r <span class="op">@</span> r</span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>        p <span class="op">=</span> r <span class="op">+</span> (rs_new <span class="op">/</span> (rs_old <span class="op">+</span> <span class="fl">1e-12</span>)) <span class="op">*</span> p</span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>        rs_old <span class="op">=</span> rs_new</span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> x</span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>S_delta <span class="op">=</span> torch.zeros(d, d)</span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>S_kla   <span class="op">=</span> torch.zeros(d, d)</span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>G_mesa  <span class="op">=</span> torch.zeros(d, d)</span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>H_mesa  <span class="op">=</span> torch.zeros(d, d)</span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>err_delta, err_kla, err_mesa <span class="op">=</span> [], [], []</span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(N):</span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>    k, v <span class="op">=</span> keys[t], vals[t]</span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 1. Plain DeltaNet (fixed beta=0.35; larger beta explodes on norm=3 keys)</span></span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>    S_delta <span class="op">=</span> S_delta <span class="op">+</span> <span class="fl">0.35</span> <span class="op">*</span> torch.outer(v <span class="op">-</span> S_delta <span class="op">@</span> k, k)</span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 2. KLA: Kaczmarz key-norm normalized step</span></span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>    beta_kla <span class="op">=</span> <span class="fl">0.95</span> <span class="op">/</span> (k <span class="op">@</span> k <span class="op">+</span> <span class="fl">1e-4</span>)</span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>    S_kla <span class="op">=</span> S_kla <span class="op">+</span> beta_kla <span class="op">*</span> torch.outer(v <span class="op">-</span> S_kla <span class="op">@</span> k, k)</span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 3. MesaNet: accumulate G and H, solve (H + lam I)^{-1} q via CG</span></span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>    G_mesa <span class="op">=</span> G_mesa <span class="op">+</span> torch.outer(v, k)</span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>    H_mesa <span class="op">=</span> H_mesa <span class="op">+</span> torch.outer(k, k)</span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Evaluate mean recall error across ALL keys written up to step t</span></span>
-<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>    e_d <span class="op">=</span> <span class="bu">sum</span>((S_delta <span class="op">@</span> keys[j] <span class="op">-</span> vals[j]).norm().item() <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(t<span class="op">+</span><span class="dv">1</span>)) <span class="op">/</span> (t<span class="op">+</span><span class="dv">1</span>)</span>
-<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>    e_k <span class="op">=</span> <span class="bu">sum</span>((S_kla   <span class="op">@</span> keys[j] <span class="op">-</span> vals[j]).norm().item() <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(t<span class="op">+</span><span class="dv">1</span>)) <span class="op">/</span> (t<span class="op">+</span><span class="dv">1</span>)</span>
-<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>    lam <span class="op">=</span> <span class="fl">1e-3</span> <span class="op">*</span> torch.eye(d)</span>
-<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>    e_m <span class="op">=</span> <span class="bu">sum</span>((G_mesa <span class="op">@</span> cg_solve(H_mesa <span class="op">+</span> lam, keys[j]) <span class="op">-</span> vals[j]).norm().item() <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(t<span class="op">+</span><span class="dv">1</span>)) <span class="op">/</span> (t<span class="op">+</span><span class="dv">1</span>)</span>
-<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>    err_delta.append(e_d)<span class="op">;</span> err_kla.append(e_k)<span class="op">;</span> err_mesa.append(e_m)</span>
-<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Mean recall error after </span><span class="sc">{</span>N<span class="sc">}</span><span class="ss"> correlated unequal-norm writes:"</span>)</span>
-<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Plain DeltaNet (beta=0.35) : </span><span class="sc">{</span>err_delta[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.4f}</span><span class="ss">  (diverges on long keys!)"</span>)</span>
-<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  KLA (Kaczmarz normalized)  : </span><span class="sc">{</span>err_kla[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.4f}</span><span class="ss">  (stable, still 1st-order interference)"</span>)</span>
-<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  MesaNet (CG exact RLS)     : </span><span class="sc">{</span>err_mesa[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.4f}</span><span class="ss">  (near-zero interference)"</span>)</span>
-<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="fl">6.8</span>, <span class="fl">3.0</span>))</span>
-<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>plt.plot(err_delta, label<span class="op">=</span><span class="st">"Plain DeltaNet (fixed beta)"</span>, color<span class="op">=</span><span class="st">"#c85a53"</span>)</span>
-<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>plt.plot(err_kla,   label<span class="op">=</span><span class="st">"KLA (Kaczmarz normalized)"</span>, color<span class="op">=</span><span class="st">"#2563eb"</span>, lw<span class="op">=</span><span class="dv">2</span>)</span>
-<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>plt.plot(err_mesa,  label<span class="op">=</span><span class="st">"MesaNet (RLS via CG)"</span>, color<span class="op">=</span><span class="st">"#1f6f66"</span>, lw<span class="op">=</span><span class="fl">2.2</span>)</span>
-<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>plt.yscale(<span class="st">"log"</span>)</span>
-<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"number of stored correlated pairs"</span>)<span class="op">;</span> plt.ylabel(<span class="st">"mean recall error (log)"</span>)</span>
-<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Correlated, unequal-norm keys: DeltaNet vs. KLA vs. MesaNet"</span>)</span>
-<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>plt.legend()<span class="op">;</span> plt.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Course figure style: Okabe-Ito colors, transparent background (the page supplies the panel).</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>plt.rcParams.update({</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.prop_cycle"</span>: plt.cycler(color<span class="op">=</span>[<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>, <span class="st">"#009E73"</span>, <span class="st">"#7B3294"</span>, <span class="st">"#56B4E9"</span>, <span class="st">"#E69F00"</span>]),</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"figure.facecolor"</span>: <span class="st">"none"</span>, <span class="st">"axes.facecolor"</span>: <span class="st">"none"</span>, <span class="st">"savefig.transparent"</span>: <span class="va">True</span>,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.spines.top"</span>: <span class="va">False</span>, <span class="st">"axes.spines.right"</span>: <span class="va">False</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">7</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> <span class="dv">24</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>N <span class="op">=</span> <span class="dv">16</span>  <span class="co"># strictly below d, so an exact solution exists!</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Build strongly correlated keys with wildly varying norms (0.3 to 3.0)</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>shared <span class="op">=</span> F.normalize(torch.randn(d), dim<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>keys <span class="op">=</span> []</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(N):</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    k <span class="op">=</span> <span class="fl">0.75</span> <span class="op">*</span> shared <span class="op">+</span> <span class="fl">0.25</span> <span class="op">*</span> F.normalize(torch.randn(d), dim<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    scale <span class="op">=</span> <span class="fl">0.3</span> <span class="op">+</span> <span class="fl">2.7</span> <span class="op">*</span> (i <span class="op">/</span> (N <span class="op">-</span> <span class="dv">1</span>))</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    keys.append(F.normalize(k, dim<span class="op">=</span><span class="dv">0</span>) <span class="op">*</span> scale)</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>vals <span class="op">=</span> [F.normalize(torch.randn(d), dim<span class="op">=</span><span class="dv">0</span>) <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(N)]</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> cg_solve(A, b, n_iter<span class="op">=</span><span class="dv">15</span>):</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> torch.zeros_like(b)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    r <span class="op">=</span> b <span class="op">-</span> A <span class="op">@</span> x</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> r.clone()</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    rs_old <span class="op">=</span> r <span class="op">@</span> r</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(n_iter):</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> rs_old <span class="op">&lt;</span> <span class="fl">1e-12</span>:</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>            <span class="cf">break</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>        Ap <span class="op">=</span> A <span class="op">@</span> p</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>        alpha <span class="op">=</span> rs_old <span class="op">/</span> (p <span class="op">@</span> Ap <span class="op">+</span> <span class="fl">1e-12</span>)</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>        x <span class="op">=</span> x <span class="op">+</span> alpha <span class="op">*</span> p</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>        r <span class="op">=</span> r <span class="op">-</span> alpha <span class="op">*</span> Ap</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>        rs_new <span class="op">=</span> r <span class="op">@</span> r</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>        p <span class="op">=</span> r <span class="op">+</span> (rs_new <span class="op">/</span> (rs_old <span class="op">+</span> <span class="fl">1e-12</span>)) <span class="op">*</span> p</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>        rs_old <span class="op">=</span> rs_new</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> x</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>S_delta <span class="op">=</span> torch.zeros(d, d)</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>S_kla   <span class="op">=</span> torch.zeros(d, d)</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>G_mesa  <span class="op">=</span> torch.zeros(d, d)</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>H_mesa  <span class="op">=</span> torch.zeros(d, d)</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>err_delta, err_kla, err_mesa <span class="op">=</span> [], [], []</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(N):</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>    k, v <span class="op">=</span> keys[t], vals[t]</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 1. Plain DeltaNet (fixed beta=0.35; larger beta explodes on norm=3 keys)</span></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>    S_delta <span class="op">=</span> S_delta <span class="op">+</span> <span class="fl">0.35</span> <span class="op">*</span> torch.outer(v <span class="op">-</span> S_delta <span class="op">@</span> k, k)</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 2. KLA: Kaczmarz key-norm normalized step</span></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>    beta_kla <span class="op">=</span> <span class="fl">0.95</span> <span class="op">/</span> (k <span class="op">@</span> k <span class="op">+</span> <span class="fl">1e-4</span>)</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>    S_kla <span class="op">=</span> S_kla <span class="op">+</span> beta_kla <span class="op">*</span> torch.outer(v <span class="op">-</span> S_kla <span class="op">@</span> k, k)</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 3. MesaNet: accumulate G and H, solve (H + lam I)^{-1} q via CG</span></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>    G_mesa <span class="op">=</span> G_mesa <span class="op">+</span> torch.outer(v, k)</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>    H_mesa <span class="op">=</span> H_mesa <span class="op">+</span> torch.outer(k, k)</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Evaluate mean recall error across ALL keys written up to step t</span></span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>    e_d <span class="op">=</span> <span class="bu">sum</span>((S_delta <span class="op">@</span> keys[j] <span class="op">-</span> vals[j]).norm().item() <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(t<span class="op">+</span><span class="dv">1</span>)) <span class="op">/</span> (t<span class="op">+</span><span class="dv">1</span>)</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>    e_k <span class="op">=</span> <span class="bu">sum</span>((S_kla   <span class="op">@</span> keys[j] <span class="op">-</span> vals[j]).norm().item() <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(t<span class="op">+</span><span class="dv">1</span>)) <span class="op">/</span> (t<span class="op">+</span><span class="dv">1</span>)</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>    lam <span class="op">=</span> <span class="fl">1e-3</span> <span class="op">*</span> torch.eye(d)</span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>    e_m <span class="op">=</span> <span class="bu">sum</span>((G_mesa <span class="op">@</span> cg_solve(H_mesa <span class="op">+</span> lam, keys[j]) <span class="op">-</span> vals[j]).norm().item() <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(t<span class="op">+</span><span class="dv">1</span>)) <span class="op">/</span> (t<span class="op">+</span><span class="dv">1</span>)</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>    err_delta.append(e_d)<span class="op">;</span> err_kla.append(e_k)<span class="op">;</span> err_mesa.append(e_m)</span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Mean recall error after </span><span class="sc">{</span>N<span class="sc">}</span><span class="ss"> correlated unequal-norm writes:"</span>)</span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Plain DeltaNet (beta=0.35) : </span><span class="sc">{</span>err_delta[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.4f}</span><span class="ss">  (diverges on long keys!)"</span>)</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  KLA (Kaczmarz normalized)  : </span><span class="sc">{</span>err_kla[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.4f}</span><span class="ss">  (stable, still 1st-order interference)"</span>)</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  MesaNet (CG exact RLS)     : </span><span class="sc">{</span>err_mesa[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.4f}</span><span class="ss">  (near-zero interference)"</span>)</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="fl">6.8</span>, <span class="fl">3.0</span>))</span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>plt.plot(err_delta, label<span class="op">=</span><span class="st">"Plain DeltaNet (fixed beta)"</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>plt.plot(err_kla,   label<span class="op">=</span><span class="st">"KLA (Kaczmarz normalized)"</span>, color<span class="op">=</span><span class="st">"#7B3294"</span>, lw<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>plt.plot(err_mesa,  label<span class="op">=</span><span class="st">"MesaNet (RLS via CG)"</span>, color<span class="op">=</span><span class="st">"#6C757D"</span>, lw<span class="op">=</span><span class="fl">2.2</span>)</span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>plt.yscale(<span class="st">"log"</span>)</span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"number of stored correlated pairs"</span>)<span class="op">;</span> plt.ylabel(<span class="st">"mean recall error (log)"</span>)</span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Correlated, unequal-norm keys: DeltaNet vs. KLA vs. MesaNet"</span>)</span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>plt.legend()<span class="op">;</span> plt.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Mean recall error after 16 correlated unequal-norm writes:
   Plain DeltaNet (beta=0.35) : 8.9151  (diverges on long keys!)
@@ -549,20 +600,25 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>Look at the separation: plain DeltaNet blows up as soon as key norms cross <span class="math inline">\(\sqrt{2/\beta}\)</span>. KLA stays rock-solid with one scalar division, but because it is still a <em>single-pass first-order</em> projection, writing key <span class="math inline">\(t\)</span> partially disturbs earlier correlated keys. MesaNet’s <span class="math inline">\((\mathbf{H}_t + \lambda \mathbf{I})^{-1}\)</span> orthogonalizes the entire history simultaneously, driving recall error down by orders of magnitude — at the cost of storing a second <span class="math inline">\(d\times d\)</span> matrix <span class="math inline">\(\mathbf{H}_t\)</span> and running CG at read time.</p>
-<p><strong>Where OSDN sits between them:</strong> <a href="https://arxiv.org/abs/2605.13473">OSDN</a> (May 2026) keeps a single matrix <span class="math inline">\(\mathbf{S}_t\)</span> (no <span class="math inline">\(\mathbf{H}_t\)</span>, no CG) and instead maintains a cheap <em>diagonal</em> preconditioner vector <span class="math inline">\(\mathbf{d}_t \in \mathbb{R}^{d_k}\)</span> updated online via hypergradient feedback, scaling the write key to <span class="math inline">\(\tilde{\mathbf{k}}_t = \mathbf{d}_t \odot \mathbf{k}_t\)</span>. That captures per-feature curvature while staying 100% compatible with GDN’s chunkwise parallel kernel.</p>
+<div class="figure-caption">
+<p><strong>Figure 1. On correlated keys of growing norm, DeltaNet diverges, KLA stays bounded near the error of an empty memory, and MesaNet keeps the error below 0.07.</strong> Mean recall error over all pairs written so far, on a log scale; the horizontal axis is the step index <span class="math inline">\(t\)</span>, so <span class="math inline">\(t+1\)</span> pairs are stored. Values have unit norm, so an error of 1 is what an empty memory scores. DeltaNet (<span class="math inline">\(\beta=0.35\)</span>) climbs once key norms pass <span class="math inline">\(\sqrt{2/\beta}\approx2.4\)</span> and ends at 8.92; KLA ends at 0.97; MesaNet ends at 0.06. <span class="math inline">\(d=24\)</span>, 16 keys, seed 7.</p>
+</div>
+<p>After 16 writes, plain DeltaNet’s mean recall error is 8.92. As Figure 1 shows, it stays near 1 until the key norms pass <span class="math inline">\(\sqrt{2/\beta} \approx 2.4\)</span> and then grows with every write. KLA never diverges, but its error ends at 0.97, close to the 1.0 of an empty memory: each write comes close to an exact fit of the newest key (<span class="math inline">\(\eta = 0.95\)</span>), and in doing so it pushes the earlier, correlated keys off their targets. MesaNet’s <span class="math inline">\((\mathbf{H}_t + \lambda \mathbf{I})^{-1}\)</span> accounts for all past keys at once and ends at 0.06, about 16 times lower than KLA. It pays for that with a second <span class="math inline">\(d \times d\)</span> matrix <span class="math inline">\(\mathbf{H}_t\)</span> and conjugate-gradient iterations at every read.</p>
+<p>OSDN <span class="citation" data-cites="zhou2026osdn"><a href="#ref-zhou2026osdn" role="doc-biblioref">[2]</a></span> sits between the two. It keeps a single matrix <span class="math inline">\(\mathbf{S}_t\)</span>, with no <span class="math inline">\(\mathbf{H}_t\)</span> and no conjugate gradient, and maintains a diagonal preconditioner <span class="math inline">\(\mathbf{d}_t \in \mathbb{R}^{d_k}\)</span> that it updates online from hypergradient feedback. Preconditioning the gradient from the right equals scaling the write-side key, <span class="math inline">\(\tilde{\mathbf{k}}_t = \mathbf{d}_t \odot \mathbf{k}_t\)</span> (Eq. 2), so the preconditioner captures per-feature curvature and DeltaNet’s chunkwise kernel still applies with <span class="math inline">\(\mathbf{K}\)</span> replaced by <span class="math inline">\(\tilde{\mathbf{K}}\)</span> on the storage side (Eqs. 5–6).</p>
 </section>
-<section id="two-sided-memory-ojas-rule-gated-slot-attention-2-gsa2" class="level2">
-<h2 data-anchor-id="two-sided-memory-ojas-rule-gated-slot-attention-2-gsa2">2. Two-sided memory: Oja’s rule &amp; Gated Slot Attention-2 (GSA2)</h2>
-<p>Every delta rule so far has been <strong>one-sided</strong>: it holds the keys fixed and updates the values stored at those keys. What if you store memory in <span class="math inline">\(M\)</span> <strong>latent slots</strong> (think of <span class="math inline">\(M\)</span> reusable folders, where <span class="math inline">\(M \ll T\)</span>), and you want the <em>folder labels</em> (the keys in slot memory <span class="math inline">\(\mathbf{S}^{(1)}\)</span>) to adapt to the incoming stream as well as the <em>folder contents</em> (the values in <span class="math inline">\(\mathbf{S}^{(2)}\)</span>)?</p>
-<p>That is the architecture of <strong>Gated Slot Attention-2 (GSA2)</strong> (Li et al., Oct 2026):</p>
-<p><span class="math display">\[\mathbf{k}_t \xleftarrow[\text{key-side correction}]{\text{Gated Oja Rule-2}} \mathbf{w}_t \xrightarrow[\text{value-side correction}]{\text{Gated Delta Rule-2}} \mathbf{v}_t.\]</span></p>
-<p>Here <span class="math inline">\(\mathbf{w}_t \in \mathbb{R}^M\)</span> is the soft slot-assignment vector for token <span class="math inline">\(t\)</span>. - On the <strong>value side</strong> (<span class="math inline">\(\mathbf{S}^{(2)} \in \mathbb{R}^{d_v \times M}\)</span>), GSA2 runs Gated Delta Rule-2: given slot weights <span class="math inline">\(\mathbf{w}_t\)</span>, correct the stored value toward <span class="math inline">\(\mathbf{v}_t\)</span>. - On the <strong>key side</strong> (<span class="math inline">\(\mathbf{S}^{(1)} \in \mathbb{R}^{M \times d_k}\)</span>), GSA2 runs <strong>Gated Oja Rule-2</strong> (filling the open <strong>Oja’s rule</strong> dash in <a href="../../../../materials/continual-learning/foundations/m7-three-dials.html">M7 §5</a>). In its simplest form:</p>
+<section id="ojas-rule-corrects-the-keys-so-memory-addresses-can-adapt" class="level2">
+<h2 data-anchor-id="ojas-rule-corrects-the-keys-so-memory-addresses-can-adapt">2. Oja’s rule corrects the keys, so memory addresses can adapt</h2>
+<p>Every delta rule so far is <strong>one-sided</strong>: it holds the keys fixed and corrects the values stored at them. GSA2 <span class="citation" data-cites="li2026gsa2"><a href="#ref-li2026gsa2" role="doc-biblioref">[5]</a></span> stores memory in <span class="math inline">\(M\)</span> <strong>latent slots</strong>, with <span class="math inline">\(M\)</span> much smaller than the sequence length, in two matrices. The first, <span class="math inline">\(\mathbf{S}^{(1)} \in \mathbb{R}^{M \times d_k}\)</span>, holds a key for each slot; the second, <span class="math inline">\(\mathbf{S}^{(2)} \in \mathbb{R}^{d_v \times M}\)</span>, holds a value for each slot. A soft slot-assignment vector <span class="math inline">\(\mathbf{w}_t \in \mathbb{R}^M\)</span> connects them. GSA2 corrects both sides:</p>
+<ul>
+<li>On the <strong>value side</strong>, <span class="math inline">\(\mathbf{S}^{(2)}\)</span> runs Gated Delta Rule-2 from Gated DeltaNet-2 <span class="citation" data-cites="hatamizadeh2026gdn2"><a href="#ref-hatamizadeh2026gdn2" role="doc-biblioref">[7]</a></span>, with <span class="math inline">\(\mathbf{w}_t\)</span> as the address: given the slot weights, it corrects the stored value toward <span class="math inline">\(\mathbf{v}_t\)</span> (Eq. 12).</li>
+<li>On the <strong>key side</strong>, <span class="math inline">\(\mathbf{S}^{(1)}\)</span> runs <strong>Gated Oja Rule-2</strong> (Eq. 11), which corrects the key stored at the active slots toward <span class="math inline">\(\mathbf{k}_t\)</span>.</li>
+</ul>
+<p>Without gates, the key-side correction is one gradient step on <span class="math inline">\(\tfrac12\|\mathbf{k}_t - \mathbf{S}^{(1)\top}\mathbf{w}_t\|^2\)</span> (GSA2 Eqs. 7–8, with <span class="math inline">\(\mathbf{w}_t\)</span> in place of the value):</p>
 <p><span class="math display">\[\mathbf{S}_t^{(1)} = \mathbf{S}_{t-1}^{(1)} + \eta \,\mathbf{w}_t\big(\mathbf{k}_t^\top - \mathbf{w}_t^\top \mathbf{S}_{t-1}^{(1)}\big).\]</span></p>
-<p>Reading the residual: <span class="math inline">\(\mathbf{w}_t \in \mathbb{R}^M\)</span> is the soft slot-assignment vector; <span class="math inline">\(\mathbf{w}_t^\top \mathbf{S}_{t-1}^{(1)}\)</span> is the current slots’ weighted reconstruction of the key <span class="math inline">\(\mathbf{k}_t\)</span>; and subtracting that reconstruction pulls active slots toward <span class="math inline">\(\mathbf{k}_t\)</span> while automatically canceling radial norm growth.</p>
-<p>Meanwhile, <strong>Erase-then-Delta Attention (EDA)</strong> (Li et al., Jun 2026) makes a complementary move on a single matrix: instead of forcing the erase to happen at the current write key <span class="math inline">\(\mathbf{k}_t\)</span>, it predicts a separate erase address <span class="math inline">\(\mathbf{e}_t\)</span> so a token can say <em>“clear old topic A, then write new topic B.”</em></p>
-<p>Let’s run a small toy showing Oja’s key-side rule pulling slot prototypes onto streaming key clusters while keeping their norms stable (where a plain Hebbian key update explodes).</p>
-<div id="fedf407d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T21:36:49.886637Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T21:36:49.886537Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T21:36:49.898283Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T21:36:49.897903Z&quot;}}" data-execution_count="2">
+<p>Here <span class="math inline">\(\mathbf{w}_t^\top \mathbf{S}_{t-1}^{(1)}\)</span> is the slots’ current reconstruction of <span class="math inline">\(\mathbf{k}_t\)</span>. Subtracting it moves the active slots toward <span class="math inline">\(\mathbf{k}_t\)</span> and stops their norms from growing without bound. GSA2 names the update after Oja’s rule <span class="citation" data-cites="oja1982simplified"><a href="#ref-oja1982simplified" role="doc-biblioref">[6]</a></span>, a normalized Hebbian rule that has the same algebraic form. The delta rule uses a key to correct its value; this correction uses a slot assignment to correct its key.</p>
+<p>EDA <span class="citation" data-cites="li2026eda"><a href="#ref-li2026eda" role="doc-biblioref">[4]</a></span> makes a different change on a single matrix. The delta rule erases only at the current write key <span class="math inline">\(\mathbf{k}_t\)</span>. EDA first erases along a separately learned direction <span class="math inline">\(\mathbf{e}_t\)</span> and then performs the usual delta write, <span class="math inline">\(\mathbf{S}_t = (\mathbf{I} - \beta_t\mathbf{k}_t\mathbf{k}_t^\top)(\mathbf{I} - \gamma_t\mathbf{e}_t\mathbf{e}_t^\top)\mathbf{D}_t\mathbf{S}_{t-1} + \beta_t\mathbf{k}_t\mathbf{v}_t^\top\)</span> (Eq. 8), so one token can clear an old topic and write a new one at a different address.</p>
+<p>The cell below tests the key-side rule alone. Four slots start at random unit vectors and track a stream of keys drawn around four cluster centers in <span class="math inline">\(d = 12\)</span>, with soft assignment <code>softmax(5 * S1 @ k)</code> and <span class="math inline">\(\eta = 0.08\)</span>. One copy adds the key with no correction (a Hebbian key update); the other applies the Oja-style correction.</p>
+<div id="fedf407d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:11:42.547344Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:11:42.547218Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:11:42.563956Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:11:42.563639Z&quot;}}" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">0</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>d, M <span class="op">=</span> <span class="dv">12</span>, <span class="dv">4</span>  <span class="co"># 4 latent slots tracking 4 streaming clusters</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>centers <span class="op">=</span> F.normalize(torch.randn(M, d), dim<span class="op">=</span><span class="dv">1</span>)</span>
@@ -604,18 +660,44 @@ window.Quarto = {
   Oja slot-cluster cos   : 0.826  (slots locked onto cluster keys)</code></pre>
 </div>
 </div>
-<p>Oja’s rule keeps every slot prototype near unit norm automatically (<code>k - w^T S1</code> cancels radial growth) while steering the slot keys toward the incoming data clusters — and once the slot keys are clean, the second stage (Gated Delta Rule-2) binds values to those slots with far less key collision.</p>
-<p><strong>Honest scope.</strong> Our MesaNet toy solves exact CG at every query without chunked parallelism, and our Oja toy uses softmax routing rather than GSA2’s full gated recurrence. What the two toys settle is the <em>mechanical distinction</em>: KLA/OSDN/MesaNet improve the <strong>value-regression optimizer</strong> inside the write, whereas Oja/GSA2 add a <strong>key-adaptation side</strong> so the memory’s addressing coordinates can move too.</p>
+<p>After 200 steps the Hebbian slots’ mean norm has grown from 1 to 3.77, and it keeps rising with every step. The Oja slots stay at mean norm 0.92, because the term <code>k - w^T S1</code> cancels growth along the slot’s own direction. Their mean cosine with the nearest cluster center is 0.826, so the slots have moved toward the clusters in the stream. In GSA2 these slot keys are the addresses that the value-side Gated Delta Rule-2 writes to; the paper’s design reasons that cleaner addresses make value writes collide less, which this toy does not measure.</p>
+<p><strong>Honest scope.</strong> The MesaNet toy runs conjugate gradient at every query, with no chunkwise parallelism and no gates. The Oja toy uses softmax routing in place of GSA2’s full gated recurrence, and it does not run the value side. What the two toys show is the distinction in mechanism: KLA, OSDN, and MesaNet improve the optimizer that fits values inside the write, while the Oja correction in GSA2 adds a second side, so the memory’s addresses can move too.</p>
 </section>
 <section id="exit-check" class="level2">
 <h2 data-anchor-id="exit-check">Exit check</h2>
 <ol type="1">
-<li>Why does plain DeltaNet with a fixed <span class="math inline">\(\beta\)</span> diverge when key norms grow, and how does KLA fix it in one scalar division?</li>
-<li>What two matrices does MesaNet maintain, and why does it use Conjugate Gradient instead of Sherman–Morrison inverse updates?</li>
-<li>What is the difference between GDN-2’s decoupled erase/write <em>gates</em> and EDA’s decoupled erase/write <em>addresses</em>?</li>
+<li>Why does plain DeltaNet with a fixed <span class="math inline">\(\beta\)</span> diverge when key norms grow, and how does KLA fix it with one scalar division?</li>
+<li>Which two matrices does MesaNet maintain, and why does it use conjugate gradient instead of Sherman–Morrison inverse updates?</li>
+<li>What is the difference between Gated DeltaNet-2’s separate erase and write <em>gates</em> and EDA’s separate erase and write <em>directions</em>?</li>
 <li>In GSA2, which side of an association does Gated Oja Rule-2 correct, and which side does Gated Delta Rule-2 correct?</li>
 </ol>
-<p><strong>Next →</strong> <a href="../../../../materials/continual-learning/tracks/delta-memory/dm3-beyond-2d-matrices.html">DM-3 — Breaking the 2D matrix ceiling</a></p>
+<p><strong>Next →</strong> <a href="../../../../materials/continual-learning/tracks/delta-memory/dm3-beyond-2d-matrices.html">DM-3, Breaking the 2D matrix ceiling</a>.</p>
+</section>
+<section id="references" class="level2">
+<h2 data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-zou2026kaczmarz" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">J. Zou, R. Ren, and Y. Liu, <span>“Kaczmarz linear attention,”</span> <em>arXiv preprint arXiv:2605.08587</em>, 2026, Available: <a href="https://arxiv.org/abs/2605.08587">https://arxiv.org/abs/2605.08587</a></div>
+</div>
+<div id="ref-zhou2026osdn" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">C. Zhou, H. Li, Y. Liu, J. Lin, D. Ge, and Y. Ye, <span>“<span>OSDN</span>: Improving delta rule with provable online preconditioning in linear attention,”</span> <em>arXiv preprint arXiv:2605.13473</em>, 2026, Available: <a href="https://arxiv.org/abs/2605.13473">https://arxiv.org/abs/2605.13473</a></div>
+</div>
+<div id="ref-vonoswald2026mesanet" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">J. von Oswald <em>et al.</em>, <span>“<span>MesaNet</span>: Sequence modeling by locally optimal test-time training,”</span> in <em>International conference on learning representations (ICLR)</em>, 2026. Available: <a href="https://arxiv.org/abs/2506.05233">https://arxiv.org/abs/2506.05233</a></div>
+</div>
+<div id="ref-li2026eda" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">X. Li <em>et al.</em>, <span>“Erase-then-delta attention: Decoupling erase and write addresses in delta-rule linear attention,”</span> <em>arXiv preprint arXiv:2606.26560</em>, 2026, Available: <a href="https://arxiv.org/abs/2606.26560">https://arxiv.org/abs/2606.26560</a></div>
+</div>
+<div id="ref-li2026gsa2" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">R. Li <em>et al.</em>, <span>“Gated slot attention-2: Two-sided associative memory correction in linear attention,”</span> <em>arXiv preprint arXiv:2610.02816</em>, 2026, Available: <a href="https://arxiv.org/abs/2610.02816">https://arxiv.org/abs/2610.02816</a></div>
+</div>
+<div id="ref-oja1982simplified" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">E. Oja, <span>“Simplified neuron model as a principal component analyzer,”</span> <em>Journal of Mathematical Biology</em>, vol. 15, no. 3, pp. 267–273, 1982, doi: <a href="https://doi.org/10.1007/BF00275687">10.1007/BF00275687</a>.</div>
+</div>
+<div id="ref-hatamizadeh2026gdn2" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div><div class="csl-right-inline">A. Hatamizadeh, Y. Choi, and J. Kautz, <span>“Gated <span>DeltaNet-2</span>: Decoupling erase and write in linear attention,”</span> in <em>Advances in neural information processing systems (NeurIPS)</em>, 2026. Available: <a href="https://arxiv.org/abs/2605.22791">https://arxiv.org/abs/2605.22791</a></div>
+</div>
+</div>
 
 
 </section>
@@ -1041,6 +1123,7 @@ window.Quarto = {
     </div>
   </div>
 </footer>
+<style>main.content div#refs .csl-entry a { overflow-wrap: anywhere; }</style>
 
 
 

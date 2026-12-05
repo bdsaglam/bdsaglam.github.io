@@ -20,7 +20,27 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -37,9 +57,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../../site_libs/bootstrap/bootstrap-dark-fbb88e3de3605961310366f10073c04b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -127,7 +147,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -335,16 +355,20 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Contents</h2>
    
   <ul>
   <li><a href="#the-dial-setting" id="toc-the-dial-setting" class="nav-link active" data-scroll-target="#the-dial-setting">The dial setting</a></li>
   <li><a href="#the-modules" id="toc-the-modules" class="nav-link" data-scroll-target="#the-modules">The modules</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -353,7 +377,7 @@ window.Quarto = {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Track — Plasticity, Capacity &amp; Consolidation</h1>
-<p class="subtitle lead">Why networks and fast weights stop learning new things — from Dohare’s loss of plasticity to utility-guided renewal, fast-weight SNR collapse, and offline sleep.</p>
+<p class="subtitle lead">Why networks and fast weights stop learning new things: loss of plasticity, utility-guided renewal, fast-weight decay, and offline sleep.</p>
 </div>
 
 
@@ -370,19 +394,39 @@ window.Quarto = {
 </header>
 
 
-<p>Most continual-learning discussions focus on <strong>catastrophic forgetting</strong>: whether a model still remembers task 1 after learning task 50. This track studies the mirror-image failure that hits just as hard: <strong>loss of plasticity</strong> — a network (or fast-weight memory) gradually losing its ability to learn <em>new</em> things at all, even when you no longer care about the old ones.</p>
+<p>This track turns the <strong>gate</strong> dial <span class="math inline">\(\alpha_t\)</span> from uniform to utility-selective, and adds a slower timescale for offline consolidation. It applies that setting to slow weights trained by backpropagation and to fast weights written in the forward pass, and asks what keeps either kind able to learn after hundreds or thousands of writes.</p>
+<p>Most continual-learning work studies <strong>catastrophic forgetting</strong>: whether a model still remembers task 1 after learning task 50. This track studies the other failure, <strong>loss of plasticity</strong>: a network or a fast-weight memory gradually loses the ability to learn <em>new</em> things, even when nobody tests it on the old ones.</p>
 <section id="the-dial-setting" class="level2">
 <h2 data-anchor-id="the-dial-setting">The dial setting</h2>
 <p><a href="../../../../materials/continual-learning/foundations/m7-three-dials.html">M7</a> §3 puts every foundations module on one recurrence,</p>
 <p><span class="math display">\[\mathbf{S}_t=\alpha_t\,\mathbf{S}_{t-1}+\beta_t\,(\text{write}_t)\,\phi(\mathbf{k}_t)^\top,\qquad \mathbf{o}_t\propto\mathbf{S}_t\,\phi(\mathbf{q}_t).\]</span></p>
-<p>This track asks what happens to <strong>both</strong> slow weights <span class="math inline">\(\theta\)</span> (updated by backprop, as in <a href="../../../../materials/continual-learning/foundations/m6-optimizers-as-memory.html">M6</a>) and fast weights <span class="math inline">\(\mathbf{S}_t\)</span> (updated in the forward pass, as in <a href="../../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a>) when a write stream runs for hundreds or thousands of steps without resetting:</p>
+<p>This track asks what happens to <strong>both</strong> slow weights <span class="math inline">\(\theta\)</span>, updated by backpropagation as in <a href="../../../../materials/continual-learning/foundations/m6-optimizers-as-memory.html">M6</a>, and fast weights <span class="math inline">\(\mathbf{S}_t\)</span>, updated in the forward pass as in <a href="../../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a>, when a write stream runs for hundreds or thousands of steps without a reset.</p>
 <ul>
-<li><strong>Gate <span class="math inline">\(\alpha_t\)</span> (uniform vs.&nbsp;utility-selective):</strong> turning <span class="math inline">\(\alpha_t\)</span> down uniformly (L2 weight decay on <span class="math inline">\(\theta\)</span>, or scalar shrinkage <span class="math inline">\(\gamma\mathbf{S}_t\)</span> on fast weights) restores plasticity up to a knee, then collapses effective rank and erases active knowledge. Breaking that ceiling requires <strong>utility-selective</strong> retention and renewal — protecting high-utility weights/directions while clearing or reinitializing low-utility ones (<strong>CBP</strong>, <strong>UPGD</strong>, <strong>SWR</strong>, <strong>L2-ER</strong>).</li>
-<li><strong>Timescale &amp; consolidation:</strong> when a single bounded state reaches capacity or a single forward pass cannot resolve multi-hop conflicts, <strong>offline sleep / interleaved replay</strong> (<strong>CLS</strong>, <strong>LM-Sleep</strong>, <strong>Sleep-SelfMod</strong>) and <strong>process-level diagnostics</strong> (<strong>MemTrace</strong>) separate storage failure from readout-authority failure.</li>
+<li><strong>Gate <span class="math inline">\(\alpha_t\)</span>, from uniform to utility-selective.</strong> Turning <span class="math inline">\(\alpha_t\)</span> down uniformly, with L2 weight decay on <span class="math inline">\(\theta\)</span> or scalar shrinkage <span class="math inline">\(\gamma\mathbf{S}_t\)</span> on fast weights, caps the norm and restores plasticity up to a point, past which it also erases knowledge that is still in use (PC-1 and PC-3). The track’s remedies make retention and renewal <strong>utility-selective</strong>: they protect high-utility weights, units, or heads and clear or reinitialize low-utility ones (CBP, UPGD, and SWR in PC-2, and read-utility-selective decay in PC-3). L2-ER, also in PC-2, works on the same problem from the spectrum: it keeps the activations’ effective rank high.</li>
+<li><strong>Timescale and consolidation.</strong> When one bounded state reaches capacity, or one forward pass cannot resolve a multi-hop problem, <strong>offline sleep and interleaved replay</strong> move memories into a slower store (CLS, LM-Sleep, and Sleep-SelfMod in PC-4), and <strong>process-level diagnostics</strong> (MemTrace) separate a storage failure from a readout failure.</li>
 </ul>
-<p><strong>Prerequisites.</strong> Foundations only: <a href="../../../../materials/continual-learning/foundations/m1-associative-memory.html">M1</a>, <a href="../../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a>, <a href="../../../../materials/continual-learning/foundations/m6-optimizers-as-memory.html">M6</a>, and <a href="../../../../materials/continual-learning/foundations/m7-three-dials.html">M7</a> (plus the <a href="../../../../materials/continual-learning/primers/linear-algebra.html">linear algebra primer</a> for SVD and effective rank). No other track — tracks are siblings, never a sequence.</p>
-<p><strong>The papers.</strong> Tracing the arc from slow-weight plasticity theory to LLM scaling laws, fast-weight SNR collapse, and offline consolidation:</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled" title="Takeaway">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Uniform decay caps weight growth, but it cannot tell weights still in use from weights that are not, so the track argues for decay and renewal selected by utility, plus a slower store filled by replay. In the track’s toys, read-utility-selective decay lands above the uniform-decay curve on a task built with separable heads (PC-3), and only interleaved replay keeps the oldest episode intact (PC-4). The large effects, such as plasticity lost over thousands of tasks, are the papers’ results; the toys do not reproduce them.</p>
+</div>
+</div>
+<p><strong>Prerequisites.</strong> Foundations only: <a href="../../../../materials/continual-learning/foundations/m1-associative-memory.html">M1</a>, <a href="../../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a>, <a href="../../../../materials/continual-learning/foundations/m6-optimizers-as-memory.html">M6</a>, and <a href="../../../../materials/continual-learning/foundations/m7-three-dials.html">M7</a>, plus the <a href="../../../../materials/continual-learning/primers/linear-algebra.html">linear algebra primer</a> for SVD and effective rank. No other track is needed; tracks are siblings, never a sequence.</p>
+<p><strong>The papers</strong>, in rough order of publication, from slow-weight plasticity to language-model scaling, fast-weight memory, and offline consolidation:</p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Date</th>
@@ -394,69 +438,69 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <td>1995</td>
-<td><a href="https://doi.org/10.1037/0033-295X.102.3.419">CLS</a></td>
+<td>CLS <span class="citation" data-cites="mcclelland1995why"><a href="#ref-mcclelland1995why" role="doc-biblioref">[1]</a></span></td>
 <td>McClelland, McNaughton &amp; O’Reilly</td>
-<td>two-timescale theory: fast episodic store + slow interleaved consolidation</td>
+<td>two-timescale theory: a fast episodic store and a slow store consolidated by interleaved replay</td>
 </tr>
 <tr class="even">
 <td>ICLR 2024</td>
-<td><a href="https://arxiv.org/abs/2404.00781">UPGD</a></td>
+<td>UPGD <span class="citation" data-cites="elsayed2024addressing"><a href="#ref-elsayed2024addressing" role="doc-biblioref">[2]</a></span></td>
 <td>Elsayed &amp; Mahmood</td>
-<td>utility-gated protection + perturbation to fix forgetting and plasticity together</td>
+<td>utility-gated protection and perturbation against forgetting and plasticity loss together</td>
 </tr>
 <tr class="odd">
 <td>Nature 2024</td>
-<td><a href="https://arxiv.org/abs/2306.13812">Maintaining Plasticity (CBP)</a></td>
-<td>Dohare et al.</td>
-<td>separates plasticity loss from forgetting; diagnoses norm/rank/dormancy; introduces CBP</td>
+<td>Loss of plasticity in deep continual learning, CBP <span class="citation" data-cites="dohare2024loss"><a href="#ref-dohare2024loss" role="doc-biblioref">[3]</a></span></td>
+<td>Dohare, Hernandez-Garcia, Lan, Rahman, Mahmood &amp; Sutton</td>
+<td>shows loss of plasticity on ImageNet, CIFAR-100, and reinforcement learning; tracks weight growth, dormant units, and rank; introduces CBP</td>
 </tr>
 <tr class="even">
 <td>CoLLAs 2025</td>
-<td><a href="https://arxiv.org/abs/2508.00212">Weights vs.&nbsp;Units (SWR)</a></td>
+<td>Weights vs.&nbsp;units, SWR <span class="citation" data-cites="hernandezgarcia2025reinitializing"><a href="#ref-hernandezgarcia2025reinitializing" role="doc-biblioref">[4]</a></span></td>
 <td>Hernandez-Garcia, Dohare, Luo &amp; Sutton</td>
-<td>shows entry-wise SWR beats unit replacement under LayerNorm; fixes LN <span class="math inline">\(\gamma\)</span> shrinkage</td>
+<td>reinitializing weights beats replacing units in small networks and under LayerNorm; a reparameterized LayerNorm stops <span class="math inline">\(\gamma\)</span> from shrinking</td>
 </tr>
 <tr class="odd">
 <td>ICML 2026</td>
-<td><a href="https://arxiv.org/abs/2509.22335">Spectral Collapse (L2-ER)</a></td>
+<td>Spectral collapse, L2-ER <span class="citation" data-cites="prakash2025spectral"><a href="#ref-prakash2025spectral" role="doc-biblioref">[5]</a></span></td>
 <td>Prakash et al.</td>
-<td>unifies plasticity loss under Hessian spectral collapse; proposes amortized erank reg.</td>
+<td>explains plasticity loss as collapse of the Hessian spectrum; adds an amortized effective-rank bonus to L2 decay</td>
 </tr>
 <tr class="even">
 <td>Feb 2026</td>
-<td><a href="https://arxiv.org/abs/2602.11137">Weight Decay &amp; LLM Plasticity</a></td>
-<td>Bordt, Zhang &amp; Kakade</td>
-<td>proves pretraining-loss-optimal <span class="math inline">\(\lambda\)</span> under-serves downstream LLM plasticity</td>
+<td>Weight decay and LLM plasticity <span class="citation" data-cites="han2026weight"><a href="#ref-han2026weight" role="doc-biblioref">[6]</a></span></td>
+<td>Han, Bordt, Zhang &amp; Kakade</td>
+<td>finds that a pretraining weight decay above the default of 0.1, and at or above the loss-optimal value, gives LLMs that fine-tune better</td>
 </tr>
 <tr class="odd">
 <td>May 2026</td>
-<td><a href="https://arxiv.org/abs/2605.26099">LM-Sleep</a></td>
+<td>LM-Sleep <span class="citation" data-cites="lee2026sleep"><a href="#ref-lee2026sleep" role="doc-biblioref">[7]</a></span></td>
 <td>Lee, McLeish, Goldstein &amp; Fanti</td>
-<td>runs <span class="math inline">\(N\)</span> offline depth-recurrent passes before KV eviction to fix multi-hop reasoning</td>
+<td>runs <span class="math inline">\(N\)</span> offline recurrent passes before KV eviction; accuracy on multi-hop tasks rises with <span class="math inline">\(N\)</span></td>
 </tr>
 <tr class="even">
 <td>Jun 2026</td>
-<td><a href="https://arxiv.org/abs/2606.03979">Sleep-SelfMod</a></td>
-<td>Behrouz, Hashemi &amp; Mirrokni</td>
-<td>CMS consolidation via low-rank MoE expansion, Knowledge Seeding, and Dreaming</td>
+<td>Sleep-SelfMod <span class="citation" data-cites="behrouz2026sleep"><a href="#ref-behrouz2026sleep" role="doc-biblioref">[8]</a></span></td>
+<td>Behrouz, Hashemi, Javanmard &amp; Mirrokni</td>
+<td>consolidates a continuum memory through low-rank expert expansion, Knowledge Seeding, and Dreaming</td>
 </tr>
 <tr class="odd">
 <td>Jun 2026</td>
-<td><a href="https://arxiv.org/abs/2606.17328">MemTrace</a></td>
+<td>MemTrace <span class="citation" data-cites="long2026memtrace"><a href="#ref-long2026memtrace" role="doc-biblioref">[9]</a></span></td>
 <td>Long et al.</td>
-<td>separates Reach vs.&nbsp;Use and Boundary abstention vs.&nbsp;Conflict resolution</td>
+<td>separates Reach from Use, and Boundary abstention from Conflict resolution</td>
 </tr>
 <tr class="even">
 <td>Jun 2026</td>
-<td><a href="https://arxiv.org/abs/2606.24752">Can Scale Save Us?</a></td>
+<td>Can scale save us? <span class="citation" data-cites="hernandezgarcia2026scale"><a href="#ref-hernandezgarcia2026scale" role="doc-biblioref">[10]</a></span></td>
 <td>Hernandez-Garcia, Figliolia &amp; Millidge</td>
-<td>sublinear onset law <span class="math inline">\(T \propto P^{0.83}\)</span> in LLMs; plasticity loss even on stationary data</td>
+<td>sublinear onset law <span class="math inline">\(T \propto P^{0.83}\)</span> in LLMs; plasticity loss also under stationary training</td>
 </tr>
 <tr class="odd">
 <td>Jun 2026</td>
-<td><a href="https://arxiv.org/abs/2606.31495">Surprise &amp; Metacognition</a></td>
+<td>Surprise and metacognition <span class="citation" data-cites="mouchon2026surprise"><a href="#ref-mouchon2026surprise" role="doc-biblioref">[11]</a></span></td>
 <td>Mouchon</td>
-<td>shows recent-only replay is destructive and token logits are anti-calibrated on novelty</td>
+<td>replaying only recent tasks retains less than no replay; token-logit confidence spots novel concepts below chance</td>
 </tr>
 </tbody>
 </table>
@@ -480,12 +524,12 @@ window.Quarto = {
 <tr class="even">
 <td>PC-2</td>
 <td><a href="../../../../materials/continual-learning/tracks/plasticity-and-capacity/pc2-utility-and-spectral-remedies.html">Utility-guided renewal &amp; spectral remedies</a></td>
-<td>How do CBP, UPGD, SWR (+ reparameterized LayerNorm), and L2-ER keep plasticity alive without wiping useful knowledge?</td>
+<td>How do CBP, UPGD, SWR (with reparameterized LayerNorm), and L2-ER keep plasticity alive without wiping useful knowledge?</td>
 </tr>
 <tr class="odd">
 <td>PC-3</td>
 <td><a href="../../../../materials/continual-learning/tracks/plasticity-and-capacity/pc3-llms-and-fast-weight-plasticity.html">From LLMs to fast-weight plasticity</a></td>
-<td>Does scale save LLMs, and which slow-weight remedies transfer (or break) inside a forward-pass fast-weight matrix <span class="math inline">\(\mathbf{S}_t\)</span>?</td>
+<td>Does scale save LLMs, and which slow-weight remedies transfer, or break, inside a forward-pass fast-weight matrix <span class="math inline">\(\mathbf{S}_t\)</span>?</td>
 </tr>
 <tr class="even">
 <td>PC-4</td>
@@ -494,6 +538,44 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
+</section>
+<section id="references" class="level2">
+<h2 data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-mcclelland1995why" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">J. L. McClelland, B. L. McNaughton, and R. C. O’Reilly, <span>“Why there are complementary learning systems in the hippocampus and neocortex: Insights from the successes and failures of connectionist models of learning and memory,”</span> <em>Psychological Review</em>, vol. 102, no. 3, pp. 419–457, 1995, doi: <a href="https://doi.org/10.1037/0033-295X.102.3.419">10.1037/0033-295X.102.3.419</a>.</div>
+</div>
+<div id="ref-elsayed2024addressing" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">M. Elsayed and A. R. Mahmood, <span>“Addressing loss of plasticity and catastrophic forgetting in continual learning,”</span> in <em>International conference on learning representations (ICLR)</em>, 2024. Available: <a href="https://arxiv.org/abs/2404.00781">https://arxiv.org/abs/2404.00781</a></div>
+</div>
+<div id="ref-dohare2024loss" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">S. Dohare, J. F. Hernandez-Garcia, Q. Lan, P. Rahman, A. R. Mahmood, and R. S. Sutton, <span>“Loss of plasticity in deep continual learning,”</span> <em>Nature</em>, vol. 632, no. 8026, pp. 768–774, 2024, doi: <a href="https://doi.org/10.1038/s41586-024-07711-7">10.1038/s41586-024-07711-7</a>.</div>
+</div>
+<div id="ref-hernandezgarcia2025reinitializing" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">J. F. Hernandez-Garcia, S. Dohare, J. Luo, and R. S. Sutton, <span>“Reinitializing weights vs units for maintaining plasticity in neural networks,”</span> in <em>Conference on lifelong learning agents (CoLLAs)</em>, 2025. Available: <a href="https://arxiv.org/abs/2508.00212">https://arxiv.org/abs/2508.00212</a></div>
+</div>
+<div id="ref-prakash2025spectral" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">A. Prakash <em>et al.</em>, <span>“Spectral collapse drives loss of plasticity in deep continual learning,”</span> in <em>International conference on machine learning (ICML)</em>, 2026. Available: <a href="https://arxiv.org/abs/2509.22335">https://arxiv.org/abs/2509.22335</a></div>
+</div>
+<div id="ref-han2026weight" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">T. Han, S. Bordt, H. Zhang, and S. Kakade, <span>“Weight decay improves language model plasticity,”</span> in <em>International conference on machine learning (ICML)</em>, 2026. Available: <a href="https://arxiv.org/abs/2602.11137">https://arxiv.org/abs/2602.11137</a></div>
+</div>
+<div id="ref-lee2026sleep" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div><div class="csl-right-inline">S. Lee, S. McLeish, T. Goldstein, and G. Fanti, <span>“Do language models need sleep? Offline recurrence for improved online inference,”</span> in <em>Advances in neural information processing systems (NeurIPS)</em>, 2026. Available: <a href="https://arxiv.org/abs/2605.26099">https://arxiv.org/abs/2605.26099</a></div>
+</div>
+<div id="ref-behrouz2026sleep" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[8] </div><div class="csl-right-inline">A. Behrouz, F. Hashemi, A. Javanmard, and V. Mirrokni, <span>“Language models need sleep: Learning to self-modify and consolidate memories,”</span> <em>arXiv preprint arXiv:2606.03979</em>, 2026, Available: <a href="https://arxiv.org/abs/2606.03979">https://arxiv.org/abs/2606.03979</a></div>
+</div>
+<div id="ref-long2026memtrace" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[9] </div><div class="csl-right-inline">X. Long, Z. Chen, S. Zeng, S. Wang, K. Guo, and J. Tang, <span>“<span>MemTrace</span>: Probing what final accuracy misses in long-term memory,”</span> <em>arXiv preprint arXiv:2606.17328</em>, 2026, Available: <a href="https://arxiv.org/abs/2606.17328">https://arxiv.org/abs/2606.17328</a></div>
+</div>
+<div id="ref-hernandezgarcia2026scale" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[10] </div><div class="csl-right-inline">J. F. Hernandez-Garcia, T. Figliolia, and B. Millidge, <span>“Can scale save us from plasticity loss in large language models?”</span> <em>arXiv preprint arXiv:2606.24752</em>, 2026, Available: <a href="https://arxiv.org/abs/2606.24752">https://arxiv.org/abs/2606.24752</a></div>
+</div>
+<div id="ref-mouchon2026surprise" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[11] </div><div class="csl-right-inline">L. Mouchon, <span>“Surprise as a signal for plasticity and metacognition,”</span> <em>arXiv preprint arXiv:2606.31495</em>, 2026, Available: <a href="https://arxiv.org/abs/2606.31495">https://arxiv.org/abs/2606.31495</a></div>
+</div>
+</div>
 
 
 </section>
@@ -919,6 +1001,7 @@ window.Quarto = {
     </div>
   </div>
 </footer>
+<style>main.content div#refs .csl-entry a { overflow-wrap: anywhere; }</style>
 
 
 

@@ -55,7 +55,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -72,9 +92,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../../site_libs/bootstrap/bootstrap-dark-fbb88e3de3605961310366f10073c04b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -162,7 +182,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -370,17 +390,21 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Contents</h2>
    
   <ul>
-  <li><a href="#two-memories-on-one-recall-task" id="toc-two-memories-on-one-recall-task" class="nav-link active" data-scroll-target="#two-memories-on-one-recall-task">1. Two memories on one recall task</a></li>
-  <li><a href="#why-frontier-models-interleave-the-two" id="toc-why-frontier-models-interleave-the-two" class="nav-link" data-scroll-target="#why-frontier-models-interleave-the-two">2. Why frontier models interleave the two</a></li>
+  <li><a href="#a-fixed-size-state-loses-recall-past-its-capacity-attention-does-not" id="toc-a-fixed-size-state-loses-recall-past-its-capacity-attention-does-not" class="nav-link active" data-scroll-target="#a-fixed-size-state-loses-recall-past-its-capacity-attention-does-not">1. A fixed-size state loses recall past its capacity; attention does not</a></li>
+  <li><a href="#hybrids-add-a-few-attention-layers-to-a-stack-of-ssm-layers" id="toc-hybrids-add-a-few-attention-layers-to-a-stack-of-ssm-layers" class="nav-link" data-scroll-target="#hybrids-add-a-few-attention-layers-to-a-stack-of-ssm-layers">2. Hybrids add a few attention layers to a stack of SSM layers</a></li>
   <li><a href="#what-this-shows" id="toc-what-this-shows" class="nav-link" data-scroll-target="#what-this-shows">What this shows</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -411,70 +435,89 @@ window.Quarto = {
 <figcaption>Open In Colab</figcaption>
 </figure>
 </div>
-<p><em>A companion to <a href="../../../../materials/continual-learning/tracks/state-space-models/ssm4-gate-spectrum.html">SSM-4</a>: an SSM’s fixed-size state makes it cheap but a lossy recaller, while attention recalls exactly at the cost of a growing cache. This shows the gap, and why frontier models interleave the two. Optional.</em></p>
+<p><em>A companion to <a href="../../../../materials/continual-learning/tracks/state-space-models/ssm4-gate-spectrum.html">SSM-4</a>, built to answer one question: if a gated SSM layer is so cheap, why do recent language models still keep some attention layers? Optional: read it when SSM-4’s last paragraph points here. Runs in seconds on a laptop CPU.</em></p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled" title="Takeaway">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A fixed-size outer-product state recalls stored pairs almost perfectly up to about its key dimension <span class="math inline">\(N\)</span> and then degrades (0.984 at <span class="math inline">\(m=N=32\)</span> pairs, 0.453 at <span class="math inline">\(m=128\)</span>), while softmax attention, which keeps every pair, recalls all of them at a memory cost that grows with <span class="math inline">\(m\)</span>. Hybrid models stack mostly SSM or linear-attention layers and add a few attention layers to get that recall back.</p>
+</div>
+</div>
 <blockquote class="blockquote">
-<p>Grounding: <a href="https://arxiv.org/abs/2312.04927">Zoology</a> (Arora et al., 2023) measures the recall gap between attention and efficient models that carry a fixed-size state, on a multi-query associative-recall task. The hybrids that close it interleave the two block types: <a href="https://arxiv.org/abs/2403.19887">Jamba</a> (Lieber et al., 2024) alternates Transformer and Mamba blocks, and <a href="https://arxiv.org/abs/2406.07522">Samba</a> (Ren et al., 2024) alternates Mamba with sliding-window attention.</p>
+<p>Grounding: Zoology <span class="citation" data-cites="arora2023zoology"><a href="#ref-arora2023zoology" role="doc-biblioref">[1]</a></span> pretrains 17 attention and gated-convolution language models and finds that associative recall accounts for 82% of their perplexity gap to attention on the Pile. It introduces the multi-query associative recall task (MQAR), which this aside imitates at small scale. Jamba <span class="citation" data-cites="lieber2024jamba"><a href="#ref-lieber2024jamba" role="doc-biblioref">[2]</a></span> and Samba <span class="citation" data-cites="ren2025samba"><a href="#ref-ren2025samba" role="doc-biblioref">[3]</a></span> are two of the hybrids that pair the two kinds of memory.</p>
 </blockquote>
-<section id="two-memories-on-one-recall-task" class="level2">
-<h2 data-anchor-id="two-memories-on-one-recall-task">1. Two memories on one recall task</h2>
-<p>An SSM layer and a linear-attention layer carry the same kind of memory: a fixed-size state that every token folds into and reads from. As one recurrence, it is</p>
+<section id="a-fixed-size-state-loses-recall-past-its-capacity-attention-does-not" class="level2">
+<h2 data-anchor-id="a-fixed-size-state-loses-recall-past-its-capacity-attention-does-not">1. A fixed-size state loses recall past its capacity; attention does not</h2>
+<p>An SSM layer and a linear-attention layer carry the same kind of memory: a state of fixed size that every token is added into and read from. As one recurrence,</p>
 <p><span class="math display">\[\mathbf{S}_t=\alpha_t\,\mathbf{S}_{t-1}+\beta_t\,(\text{write}_t)\,\phi(\mathbf{k}_t)^\top,\]</span></p>
-<p>where <span class="math inline">\(\mathbf{S}_t\)</span> is a matrix whose size is set once and never grows with the sequence. That is the source of the efficiency. Running the layer costs <span class="math inline">\(O(1)\)</span> memory and <span class="math inline">\(O(T)\)</span> time over a length-<span class="math inline">\(T\)</span> sequence, so context can be long and cheap.</p>
-<p>The same bounded state is also the limit. The state stores associations by superposing outer products, which is M1’s Hebbian memory, and a fixed-size sum of outer products holds only about as many clean associations as its dimension. Past that point the reads interfere. This is M1’s crosstalk at the scale of a real sequence: once the number of distinct things the layer must remember exceeds the state’s capacity, recall of any particular one degrades.</p>
-<p>Attention pays the opposite price. It keeps every key and value in a cache that grows with the sequence, <span class="math inline">\(O(T)\)</span> memory, and reads by addressing the cache directly, so it recovers any earlier token exactly however many there are.</p>
-<p>The demo puts both memories on one synthetic associative-recall task, the setup Zoology uses to measure the gap. Store <span class="math inline">\(m\)</span> key–value pairs, then query each key and read its value back. One memory is the fixed-size outer-product state; the other is softmax attention holding all <span class="math inline">\(m\)</span> pairs. Sweep <span class="math inline">\(m\)</span> and score how often the right value returns.</p>
-<div id="hybaside02" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-07-23T15:31:37.070919Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-07-23T15:31:37.070809Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-07-23T15:31:38.380317Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-07-23T15:31:38.379899Z&quot;}}" data-execution_count="1">
+<p>where <span class="math inline">\(\mathbf{S}_t\)</span> is a matrix whose size is set once and does not grow with the sequence. This is where the efficiency comes from. Over a sequence of length <span class="math inline">\(T\)</span>, the layer needs <span class="math inline">\(O(1)\)</span> memory and <span class="math inline">\(O(T)\)</span> time, so long contexts are cheap.</p>
+<p>The same bounded state is also the limit. The state stores pairs by adding up their outer products, which is M1’s Hebbian memory, and a sum of outer products of fixed size holds about as many clean pairs as its key dimension. Past that point the reads interfere with each other. This is M1’s crosstalk at the scale of a sequence: once the layer must hold more distinct pairs than its state has room for, recall of any one of them degrades.</p>
+<p>Attention pays the opposite price. It keeps every key and value in a cache that grows with the sequence, <span class="math inline">\(O(T)\)</span> memory, and reads by comparing the query with every cached key, so it can retrieve any earlier token however many there are.</p>
+<p>The demo puts both memories on one synthetic recall task, a small version of the setup Zoology uses to measure the gap. Store <span class="math inline">\(m\)</span> key–value pairs, then query each key and read its value back. One memory is the fixed-size outer-product state; the other is softmax attention over all <span class="math inline">\(m\)</span> pairs. The cell sweeps <span class="math inline">\(m\)</span>, scores how often the right value comes back (top-1, averaged over 8 random stores), and prints how many numbers each memory holds.</p>
+<div id="hybaside02" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:10:43.023926Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:10:43.023850Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:10:43.667652Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:10:43.667291Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">0</span>)</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>N, P <span class="op">=</span> <span class="dv">32</span>, <span class="dv">32</span>          <span class="co"># key feature dim N (the state's capacity) and value dim P, both fixed</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>beta <span class="op">=</span> <span class="fl">12.0</span>            <span class="co"># softmax sharpness: a low enough temperature to address the matched key</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> recall_accuracy(m, seed):</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    g <span class="op">=</span> torch.Generator().manual_seed(seed)</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    K <span class="op">=</span> torch.randn(m, N, generator<span class="op">=</span>g)<span class="op">;</span> K <span class="op">=</span> K <span class="op">/</span> K.norm(dim<span class="op">=</span><span class="dv">1</span>, keepdim<span class="op">=</span><span class="va">True</span>)   <span class="co"># m unit keys</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    V <span class="op">=</span> torch.randn(m, P, generator<span class="op">=</span>g)<span class="op">;</span> V <span class="op">=</span> V <span class="op">/</span> V.norm(dim<span class="op">=</span><span class="dv">1</span>, keepdim<span class="op">=</span><span class="va">True</span>)   <span class="co"># m unit values</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Fixed-size outer-product state (M1's Hebbian write, M3's linear-attention / SSM memory):</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="co"># S = sum_j v_j k_j^T is a P x N matrix, and its size never grows with m.</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    S <span class="op">=</span> V.t() <span class="op">@</span> K</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    read_state <span class="op">=</span> K <span class="op">@</span> S.t()                              <span class="co"># query every key back: (m, P)</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Softmax attention: keep all m pairs (the growing cache) and read exactly.</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    A <span class="op">=</span> torch.softmax(beta <span class="op">*</span> (K <span class="op">@</span> K.t()), dim<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    read_attn <span class="op">=</span> A <span class="op">@</span> V</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Score top-1 recall: decode each read to its nearest stored value.</span></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> top1(read):</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>        pred <span class="op">=</span> (read <span class="op">@</span> V.t()).argmax(dim<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> (pred <span class="op">==</span> torch.arange(m)).<span class="bu">float</span>().mean().item()</span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> top1(read_state), top1(read_attn)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Course figure style: Okabe-Ito colors, transparent background (the page supplies the panel).</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>plt.rcParams.update({</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.prop_cycle"</span>: plt.cycler(color<span class="op">=</span>[<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>, <span class="st">"#009E73"</span>, <span class="st">"#7B3294"</span>, <span class="st">"#56B4E9"</span>, <span class="st">"#E69F00"</span>]),</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"figure.facecolor"</span>: <span class="st">"none"</span>, <span class="st">"axes.facecolor"</span>: <span class="st">"none"</span>, <span class="st">"savefig.transparent"</span>: <span class="va">True</span>,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.spines.top"</span>: <span class="va">False</span>, <span class="st">"axes.spines.right"</span>: <span class="va">False</span>,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">0</span>)</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>N, P <span class="op">=</span> <span class="dv">32</span>, <span class="dv">32</span>          <span class="co"># key feature dim N (the state's capacity) and value dim P, both fixed</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>beta <span class="op">=</span> <span class="fl">12.0</span>            <span class="co"># softmax sharpness: a low enough temperature to address the matched key</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> recall_accuracy(m, seed):</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    g <span class="op">=</span> torch.Generator().manual_seed(seed)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    K <span class="op">=</span> torch.randn(m, N, generator<span class="op">=</span>g)<span class="op">;</span> K <span class="op">=</span> K <span class="op">/</span> K.norm(dim<span class="op">=</span><span class="dv">1</span>, keepdim<span class="op">=</span><span class="va">True</span>)   <span class="co"># m unit keys</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    V <span class="op">=</span> torch.randn(m, P, generator<span class="op">=</span>g)<span class="op">;</span> V <span class="op">=</span> V <span class="op">/</span> V.norm(dim<span class="op">=</span><span class="dv">1</span>, keepdim<span class="op">=</span><span class="va">True</span>)   <span class="co"># m unit values</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Fixed-size outer-product state (M1's Hebbian write, M3's linear-attention / SSM memory):</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="co"># S = sum_j v_j k_j^T is a P x N matrix, and its size never grows with m.</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    S <span class="op">=</span> V.t() <span class="op">@</span> K</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    read_state <span class="op">=</span> K <span class="op">@</span> S.t()                              <span class="co"># query every key back: (m, P)</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Softmax attention: keep all m pairs (the growing cache) and read exactly.</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    A <span class="op">=</span> torch.softmax(beta <span class="op">*</span> (K <span class="op">@</span> K.t()), dim<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    read_attn <span class="op">=</span> A <span class="op">@</span> V</span>
 <span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>ms <span class="op">=</span> [<span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">16</span>, <span class="dv">24</span>, <span class="dv">32</span>, <span class="dv">48</span>, <span class="dv">64</span>, <span class="dv">96</span>, <span class="dv">128</span>]</span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>state_acc, attn_acc <span class="op">=</span> [], []</span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> m <span class="kw">in</span> ms:</span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    rows <span class="op">=</span> [recall_accuracy(m, s) <span class="cf">for</span> s <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">8</span>)]    <span class="co"># average over 8 random stores</span></span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    state_acc.append(<span class="bu">sum</span>(r[<span class="dv">0</span>] <span class="cf">for</span> r <span class="kw">in</span> rows) <span class="op">/</span> <span class="bu">len</span>(rows))</span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    attn_acc.append(<span class="bu">sum</span>(r[<span class="dv">1</span>] <span class="cf">for</span> r <span class="kw">in</span> rows) <span class="op">/</span> <span class="bu">len</span>(rows))</span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> m, a, b <span class="kw">in</span> <span class="bu">zip</span>(ms, state_acc, attn_acc):</span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"m=</span><span class="sc">{</span>m<span class="sc">:4d}</span><span class="ss"> pairs   fixed-state recall=</span><span class="sc">{</span>a<span class="sc">:.3f}</span><span class="ss">   attention recall=</span><span class="sc">{</span>b<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>state_numbers <span class="op">=</span> P <span class="op">*</span> N                    <span class="co"># constant, independent of m</span></span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>cache_numbers <span class="op">=</span> ms[<span class="op">-</span><span class="dv">1</span>] <span class="op">*</span> (N <span class="op">+</span> P)         <span class="co"># grows with m</span></span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">at m=</span><span class="sc">{</span>ms[<span class="op">-</span><span class="dv">1</span>]<span class="sc">}</span><span class="ss">: fixed state = </span><span class="sc">{</span>state_numbers<span class="sc">}</span><span class="ss"> numbers (constant);  "</span></span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"attention cache = </span><span class="sc">{</span>cache_numbers<span class="sc">}</span><span class="ss"> numbers (grows with m)"</span>)</span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">3.6</span>))</span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>plt.plot(ms, attn_acc, <span class="st">"s-"</span>, label<span class="op">=</span><span class="st">"softmax attention (keeps every pair)"</span>)</span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>plt.plot(ms, state_acc, <span class="st">"o-"</span>, label<span class="op">=</span><span class="st">"fixed-size state (one P x N matrix)"</span>)</span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>plt.axvline(N, ls<span class="op">=</span><span class="st">"--"</span>, c<span class="op">=</span><span class="st">"gray"</span>, lw<span class="op">=</span><span class="fl">0.9</span>)</span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>plt.text(N <span class="op">+</span> <span class="dv">2</span>, <span class="fl">0.5</span>, <span class="ss">f"state capacity ~ N = </span><span class="sc">{</span>N<span class="sc">}</span><span class="ss">"</span>, color<span class="op">=</span><span class="st">"gray"</span>, fontsize<span class="op">=</span><span class="dv">8</span>)</span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"number of stored key-&gt;value pairs  m"</span>)</span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"top-1 recall accuracy"</span>)</span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"the recall gap: a fixed state degrades past its capacity, attention stays exact"</span>)</span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>plt.ylim(<span class="dv">0</span>, <span class="fl">1.05</span>)<span class="op">;</span> plt.legend(fontsize<span class="op">=</span><span class="dv">8</span>)<span class="op">;</span> plt.grid(alpha<span class="op">=</span><span class="fl">0.3</span>)<span class="op">;</span> plt.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Score top-1 recall: decode each read to its nearest stored value.</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> top1(read):</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>        pred <span class="op">=</span> (read <span class="op">@</span> V.t()).argmax(dim<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> (pred <span class="op">==</span> torch.arange(m)).<span class="bu">float</span>().mean().item()</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> top1(read_state), top1(read_attn)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>ms <span class="op">=</span> [<span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">16</span>, <span class="dv">24</span>, <span class="dv">32</span>, <span class="dv">48</span>, <span class="dv">64</span>, <span class="dv">96</span>, <span class="dv">128</span>]</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>state_acc, attn_acc <span class="op">=</span> [], []</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> m <span class="kw">in</span> ms:</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>    rows <span class="op">=</span> [recall_accuracy(m, s) <span class="cf">for</span> s <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">8</span>)]    <span class="co"># average over 8 random stores</span></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>    state_acc.append(<span class="bu">sum</span>(r[<span class="dv">0</span>] <span class="cf">for</span> r <span class="kw">in</span> rows) <span class="op">/</span> <span class="bu">len</span>(rows))</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>    attn_acc.append(<span class="bu">sum</span>(r[<span class="dv">1</span>] <span class="cf">for</span> r <span class="kw">in</span> rows) <span class="op">/</span> <span class="bu">len</span>(rows))</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> m, a, b <span class="kw">in</span> <span class="bu">zip</span>(ms, state_acc, attn_acc):</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"m=</span><span class="sc">{</span>m<span class="sc">:4d}</span><span class="ss"> pairs   fixed-state recall=</span><span class="sc">{</span>a<span class="sc">:.3f}</span><span class="ss">   attention recall=</span><span class="sc">{</span>b<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>state_numbers <span class="op">=</span> P <span class="op">*</span> N                    <span class="co"># constant, independent of m</span></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>cache_numbers <span class="op">=</span> ms[<span class="op">-</span><span class="dv">1</span>] <span class="op">*</span> (N <span class="op">+</span> P)         <span class="co"># grows with m</span></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">at m=</span><span class="sc">{</span>ms[<span class="op">-</span><span class="dv">1</span>]<span class="sc">}</span><span class="ss">: fixed state = </span><span class="sc">{</span>state_numbers<span class="sc">}</span><span class="ss"> numbers (constant);  "</span></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>      <span class="ss">f"attention cache = </span><span class="sc">{</span>cache_numbers<span class="sc">}</span><span class="ss"> numbers (grows with m)"</span>)</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">7</span>, <span class="fl">3.6</span>))</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>plt.plot(ms, attn_acc, <span class="st">"s-"</span>, color<span class="op">=</span><span class="st">"#6C757D"</span>, label<span class="op">=</span><span class="st">"softmax attention (keeps every pair)"</span>)</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>plt.plot(ms, state_acc, <span class="st">"o-"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, label<span class="op">=</span><span class="st">"fixed-size state (one P x N matrix)"</span>)</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>plt.axvline(N, ls<span class="op">=</span><span class="st">"--"</span>, c<span class="op">=</span><span class="st">"gray"</span>, lw<span class="op">=</span><span class="fl">0.9</span>)</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>plt.text(N <span class="op">+</span> <span class="dv">2</span>, <span class="fl">0.5</span>, <span class="ss">f"state capacity ~ N = </span><span class="sc">{</span>N<span class="sc">}</span><span class="ss">"</span>, color<span class="op">=</span><span class="st">"gray"</span>, fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"number of stored key-&gt;value pairs  m"</span>)</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"top-1 recall accuracy"</span>)</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"the recall gap: a fixed state degrades past its capacity, attention stays exact"</span>)</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>plt.ylim(<span class="dv">0</span>, <span class="fl">1.05</span>)<span class="op">;</span> plt.legend(fontsize<span class="op">=</span><span class="dv">8</span>)<span class="op">;</span> plt.grid(alpha<span class="op">=</span><span class="fl">0.3</span>)<span class="op">;</span> plt.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>m=   4 pairs   fixed-state recall=1.000   attention recall=1.000
 m=   8 pairs   fixed-state recall=1.000   attention recall=1.000
@@ -496,22 +539,51 @@ at m=128: fixed state = 1024 numbers (constant);  attention cache = 8192 numbers
 </div>
 </div>
 </div>
-<p>The two curves start together and split at the state’s capacity. Up to about <span class="math inline">\(m=N\)</span> stored pairs the fixed-size state recalls almost everything, because <span class="math inline">\(N\)</span>-dimensional keys leave enough room to keep the associations close to orthogonal. Past <span class="math inline">\(N\)</span> the outer products overlap and the reads come back as contaminated blends, so accuracy falls, dropping under one half by <span class="math inline">\(m=128\)</span> with <span class="math inline">\(N=32\)</span>. Attention holds exact recall across the whole sweep, because it never compressed the pairs: each one still sits in the cache and can be addressed on its own. The printed sizes are the cost of that exactness. The state stays at <span class="math inline">\(N\times P\)</span> numbers however many pairs arrive, while the cache grows with each pair, and by <span class="math inline">\(m=128\)</span> it holds eight times as many. A layer with a bounded state buys cheap long context and gives up exact recall; a layer that keeps the cache buys exact recall and gives up the bound.</p>
+<div class="figure-caption">
+<p><strong>Figure 1. The fixed-size state recalls almost every pair up to about <span class="math inline">\(m=N\)</span> and then falls; attention recalls every pair across the sweep.</strong> Top-1 recall accuracy against the number of stored pairs <span class="math inline">\(m\)</span>, averaged over 8 random stores of unit-norm keys and values (<span class="math inline">\(N=P=32\)</span>, softmax sharpness <span class="math inline">\(\beta=12\)</span>, seeds 0 to 7). The dashed line marks <span class="math inline">\(m=N=32\)</span>. The state holds <span class="math inline">\(32\times32=1024\)</span> numbers at every <span class="math inline">\(m\)</span>, and the attention cache holds <span class="math inline">\(m(N+P)\)</span> numbers, 8192 at <span class="math inline">\(m=128\)</span>.</p>
+</div>
+<p>The two memories agree up to <span class="math inline">\(m=16\)</span>, where both recall every pair, and separate after that. The fixed-size state scores 0.990 at 24 pairs and 0.984 at <span class="math inline">\(m=N=32\)</span>, then 0.904 at 48, 0.820 at 64, 0.646 at 96, and 0.453 at 128. Below <span class="math inline">\(N\)</span>, the crosstalk from the other pairs is small enough that each read still decodes to its own value. Past <span class="math inline">\(N\)</span>, the outer products overlap more with each added pair, and a read returns a blend that decodes to the wrong value more often. Attention scores 1.000 at every <span class="math inline">\(m\)</span>, because it never compressed the pairs: each one is still in the cache and can be read on its own. The printed sizes are the price. The state stays at <span class="math inline">\(N\times P=1024\)</span> numbers however many pairs arrive, while the cache grows by <span class="math inline">\(N+P=64\)</span> numbers per pair and holds 8192 at <span class="math inline">\(m=128\)</span>, eight times the state. A layer with a bounded state gets cheap long context and gives up exact recall, and a layer that keeps the cache gets exact recall and gives up the bound.</p>
+<details>
+<summary>
+Why the state’s capacity is about N
+</summary>
+<p>Reading stored key <span class="math inline">\(\mathbf{k}_i\)</span> from <span class="math inline">\(\mathbf{S}=\sum_j\mathbf{v}_j\mathbf{k}_j^\top\)</span> returns <span class="math inline">\(\mathbf{v}_i+\sum_{j\neq i}\mathbf{v}_j(\mathbf{k}_j\cdot\mathbf{k}_i)\)</span>, the stored value plus M1’s crosstalk. For random unit keys in <span class="math inline">\(N\)</span> dimensions, each overlap <span class="math inline">\(\mathbf{k}_j\cdot\mathbf{k}_i\)</span> has size about <span class="math inline">\(1/\sqrt N\)</span>, so the <span class="math inline">\(m-1\)</span> crosstalk terms add up to a vector of norm about <span class="math inline">\(\sqrt{(m-1)/N}\)</span> against a signal of norm 1. The two are equal near <span class="math inline">\(m=N\)</span>. Top-1 decoding only needs the read to lie closer to <span class="math inline">\(\mathbf{v}_i\)</span> than to the other <span class="math inline">\(m-1\)</span> values, so it tolerates some crosstalk, which is why accuracy is still 0.984 at <span class="math inline">\(m=N\)</span> and falls only as <span class="math inline">\(m\)</span> grows past it. This is a rough scale argument, not a bound.</p>
+</details>
 </section>
-<section id="why-frontier-models-interleave-the-two" class="level2">
-<h2 data-anchor-id="why-frontier-models-interleave-the-two">2. Why frontier models interleave the two</h2>
-<p>The plot frames the design question. Most of a long context is material a bounded state summarizes well: the running topic, recent syntax, the gist of what came before. A little of it needs exact recall of a specific earlier token, a name or a number or a definition introduced once and wanted again, and that is what the fixed state loses as the context grows. Zoology measured this and attributed most of the quality difference between efficient models and attention to the recall gap.</p>
-<p>A hybrid stack takes both memories instead of choosing one. It fills most of its depth with SSM or linear-attention blocks, which carry the sequence cheaply, and inserts a smaller number of full-attention blocks whose growing cache supplies the exact recall the state cannot. The attention layers are rare enough that their cache stays a fraction of a pure Transformer’s, and the SSM layers do the bulk of the mixing, so the stack keeps close to linear cost while recovering the recall the plot shows the state losing.</p>
-<p>This is the arrangement behind current hybrid models. Jamba interleaves Transformer and Mamba blocks in a fixed ratio; Samba alternates Mamba with sliding-window attention; the same pattern runs through recent systems such as Jet-Nemotron and Nemotron-Nano-2. The ratio and the placement differ across them, but the reason is the one on the plot: pairing a cheap forgetful memory with an exact expensive one recovers the useful behavior of both.</p>
+<section id="hybrids-add-a-few-attention-layers-to-a-stack-of-ssm-layers" class="level2">
+<h2 data-anchor-id="hybrids-add-a-few-attention-layers-to-a-stack-of-ssm-layers">2. Hybrids add a few attention layers to a stack of SSM layers</h2>
+<p>Figure 1 sets up the design question. Much of a long context is material that a bounded state summarizes well, such as the current topic, recent syntax, and the gist of earlier text. Some of it needs exact recall of one earlier token, such as a name, a number, or a definition stated once and needed again, and the fixed state loses that as the context grows. Zoology measured the effect: across its 17 models, associative recall accounted for 82% of the perplexity gap between gated-convolution models and attention, and a 70M-parameter attention model beat a 1.4B-parameter gated-convolution model on recall.</p>
+<p>A hybrid stack uses both memories. Most of its layers are SSM or linear-attention layers, which process the sequence at low cost, and a few are attention layers, whose cache supplies the exact recall the state lacks. With few attention layers, the total cache is a fraction of a pure Transformer’s, and the stack keeps most of the SSM layers’ efficiency while recovering recall. Zoology tested this directly: hybrids with input-dependent sparse attention closed 97.4% of the gap to attention while keeping sub-quadratic cost.</p>
+<p>Recent models follow this pattern with different ratios. Jamba has one attention layer for every seven Mamba layers (Jamba §1). Samba alternates Mamba with sliding-window attention, whose cache holds only the last 2,048 tokens, so its exact recall reaches back only that far (Samba §2.1.2). Jet-Nemotron <span class="citation" data-cites="gu2025jetnemotron"><a href="#ref-gu2025jetnemotron" role="doc-biblioref">[4]</a></span> keeps two full-attention layers, plus two sliding-window layers, among linear-attention blocks in its 2B model. Nemotron Nano 2 <span class="citation" data-cites="nvidia2025nemotronnano2"><a href="#ref-nvidia2025nemotronnano2" role="doc-biblioref">[5]</a></span> has 6 self-attention layers among the 62 layers of its 12B base model, with the rest split between Mamba-2 and feed-forward layers.</p>
 </section>
 <section id="what-this-shows" class="level2">
 <h2 data-anchor-id="what-this-shows">What this shows</h2>
 <ul>
-<li><strong>A fixed-size state and a growing cache sit at opposite ends of one recall trade.</strong> The outer-product state costs <span class="math inline">\(O(1)\)</span> memory and recalls cleanly only up to about its own dimension in stored associations; past that its superposed reads blur, which is M1’s crosstalk at sequence scale. Attention costs <span class="math inline">\(O(T)\)</span> memory and recalls any stored pair exactly, because it keeps them all.</li>
-<li><strong>The gap is the reason hybrids exist.</strong> An SSM layer is a good default for most of a long context and a poor one for exact lookup of a specific earlier token. Interleaving a few attention layers into a stack of SSM layers buys that recall back while keeping most of the efficiency, which is what Zoology found and what Jamba and Samba build.</li>
-<li><strong>It is the same <span class="math inline">\(\alpha_t\)</span> this track has been turning.</strong> The gate ran its whole range, from none to channel-wise, and every setting still lived inside one bounded state. The hybrid answer is not another gate value; it is placing a second kind of memory next to the first.</li>
+<li><strong>A fixed-size state and a growing cache sit at opposite ends of one recall trade.</strong> The outer-product state costs <span class="math inline">\(O(1)\)</span> memory and recalls cleanly up to about as many pairs as its key dimension; past that, its superposed reads blur, which is M1’s crosstalk at the scale of a sequence. Attention costs <span class="math inline">\(O(T)\)</span> memory and recalled every stored pair in the sweep, because it keeps them all.</li>
+<li><strong>The gap is the reason hybrids exist.</strong> An SSM layer is a good default for most of a long context and a poor one for exact lookup of one earlier token. Adding a few attention layers to a stack of SSM layers buys that recall back and keeps most of the efficiency. Zoology measured the gap and how much of it hybrids close, and Jamba, Samba, Jet-Nemotron, and Nemotron Nano 2 are built this way.</li>
+<li><strong>Every gate setting shares the bound.</strong> SSM-4 ran the gate through its whole range, from none to per channel, and every setting still lives inside one bounded state. Hybrids add a second kind of memory beside the first.</li>
 </ul>
-<p><strong>Scope.</strong> This is a tiny synthetic associative-recall toy, in the spirit of Zoology’s multi-query task but far smaller. It stores random key–value pairs in one step and reads them once, with no sequence model, no training, and no language. The fixed-size memory is a plain outer-product state with the identity feature map, so its capacity is M1’s key dimension exactly; a real SSM adds a feature map, an input-dependent gate, and many channels, which move the capacity without removing the bound. The attention side uses a sharp softmax so it addresses the matched key, and a trained model learns that sharpness rather than being handed it. The point is the shape of the trade, an <span class="math inline">\(O(1)\)</span> state that loses recall past its capacity against an <span class="math inline">\(O(T)\)</span> cache that keeps it, and not a ranking: real hybrids interleave many layers, tune the attention-to-SSM ratio, and add sliding windows and other machinery this toy leaves out. Zoology’s measurements were on gated-convolution models; the fixed-state mechanism it isolates is the one shared with the SSMs this track built.</p>
+<p><strong>Honest scope.</strong> This is a small synthetic recall toy, in the spirit of Zoology’s MQAR task but far smaller. It stores random key–value pairs in one step and reads each once, with no sequence model, no training, and no language. The fixed-size memory is a plain outer-product state with the identity feature map, so its capacity is set by the key dimension <span class="math inline">\(N\)</span>; a real SSM adds a feature map, an input-dependent gate, and many channels, which move the capacity without removing the bound. The attention side uses a sharp softmax (<span class="math inline">\(\beta=12\)</span>) so that it picks out the matching key, and a trained model has to learn that sharpness. The toy shows the shape of the trade, an <span class="math inline">\(O(1)\)</span> state that loses recall past its capacity against an <span class="math inline">\(O(T)\)</span> cache that keeps it, and it ranks nothing: real hybrids stack many layers, tune the ratio of attention to SSM layers, and add sliding windows and other parts this toy leaves out. Zoology’s measurements were on gated-convolution models (H3, Hyena, and RWKV). That the bounded state this toy isolates is the mechanism they share with the SSMs of this track is our reading, not a claim Zoology makes.</p>
+</section>
+<section id="references" class="level2">
+<h2 data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-arora2023zoology" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">S. Arora <em>et al.</em>, <span>“Zoology: Measuring and improving recall in efficient language models,”</span> <em>arXiv preprint arXiv:2312.04927</em>, 2023, Available: <a href="https://arxiv.org/abs/2312.04927">https://arxiv.org/abs/2312.04927</a></div>
+</div>
+<div id="ref-lieber2024jamba" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">O. Lieber <em>et al.</em>, <span>“Jamba: A hybrid transformer-mamba language model,”</span> <em>arXiv preprint arXiv:2403.19887</em>, 2024, Available: <a href="https://arxiv.org/abs/2403.19887">https://arxiv.org/abs/2403.19887</a></div>
+</div>
+<div id="ref-ren2025samba" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">L. Ren, Y. Liu, Y. Lu, Y. Shen, C. Liang, and W. Chen, <span>“Samba: Simple hybrid state space models for efficient unlimited context language modeling,”</span> in <em>International conference on learning representations (ICLR)</em>, 2025. Available: <a href="https://arxiv.org/abs/2406.07522">https://arxiv.org/abs/2406.07522</a></div>
+</div>
+<div id="ref-gu2025jetnemotron" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">Y. Gu <em>et al.</em>, <span>“Jet-nemotron: Efficient language model with post neural architecture search,”</span> in <em>Advances in neural information processing systems (NeurIPS)</em>, 2025. Available: <a href="https://arxiv.org/abs/2508.15884">https://arxiv.org/abs/2508.15884</a></div>
+</div>
+<div id="ref-nvidia2025nemotronnano2" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">NVIDIA, A. Basant, A. Khairnar, A. Paithankar, A. Khattar, <em>et al.</em>, <span>“<span>NVIDIA</span> nemotron nano 2: An accurate and efficient hybrid mamba-transformer reasoning model,”</span> <em>arXiv preprint arXiv:2508.14444</em>, 2025, Available: <a href="https://arxiv.org/abs/2508.14444">https://arxiv.org/abs/2508.14444</a></div>
+</div>
+</div>
 
 
 </section>
@@ -937,6 +1009,7 @@ at m=128: fixed state = 1024 numbers (constant);  attention cache = 8192 numbers
     </div>
   </div>
 </footer>
+<style>main.content div#refs .csl-entry a { overflow-wrap: anywhere; }</style>
 
 
 

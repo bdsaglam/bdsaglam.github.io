@@ -55,7 +55,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -72,9 +92,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-fbb88e3de3605961310366f10073c04b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -162,7 +182,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -370,25 +390,29 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Contents</h2>
    
   <ul>
   <li><a href="#who-its-for" id="toc-who-its-for" class="nav-link active" data-scroll-target="#who-its-for">Who it’s for</a></li>
   <li><a href="#the-modules" id="toc-the-modules" class="nav-link" data-scroll-target="#the-modules">The modules</a>
   <ul class="collapse">
-  <li><a href="#primers-3-notebooks-optional-off-the-spine" id="toc-primers-3-notebooks-optional-off-the-spine" class="nav-link" data-scroll-target="#primers-3-notebooks-optional-off-the-spine">Primers — 3 notebooks, optional, off the spine</a></li>
-  <li><a href="#foundations-7-notebooks-in-order" id="toc-foundations-7-notebooks-in-order" class="nav-link" data-scroll-target="#foundations-7-notebooks-in-order">Foundations — 7 notebooks, in order</a></li>
-  <li><a href="#tracks-self-contained-spokes-off-m7" id="toc-tracks-self-contained-spokes-off-m7" class="nav-link" data-scroll-target="#tracks-self-contained-spokes-off-m7">Tracks — self-contained spokes off M7</a></li>
+  <li><a href="#primers-three-optional-notebooks-off-the-spine" id="toc-primers-three-optional-notebooks-off-the-spine" class="nav-link" data-scroll-target="#primers-three-optional-notebooks-off-the-spine">Primers: three optional notebooks off the spine</a></li>
+  <li><a href="#foundations-seven-notebooks-in-order" id="toc-foundations-seven-notebooks-in-order" class="nav-link" data-scroll-target="#foundations-seven-notebooks-in-order">Foundations: seven notebooks, in order</a></li>
+  <li><a href="#tracks-self-contained-lines-of-work-off-m7" id="toc-tracks-self-contained-lines-of-work-off-m7" class="nav-link" data-scroll-target="#tracks-self-contained-lines-of-work-off-m7">Tracks: self-contained lines of work off M7</a></li>
   </ul></li>
-  <li><a href="#the-spine-in-one-breath" id="toc-the-spine-in-one-breath" class="nav-link" data-scroll-target="#the-spine-in-one-breath">The spine in one breath</a></li>
+  <li><a href="#the-spine-in-one-paragraph" id="toc-the-spine-in-one-paragraph" class="nav-link" data-scroll-target="#the-spine-in-one-paragraph">The spine in one paragraph</a></li>
   <li><a href="#running-it" id="toc-running-it" class="nav-link" data-scroll-target="#running-it">Running it</a></li>
   <li><a href="#sources" id="toc-sources" class="nav-link" data-scroll-target="#sources">Sources</a></li>
   <li><a href="#licence" id="toc-licence" class="nav-link" data-scroll-target="#licence">Licence</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -397,7 +421,7 @@ window.Quarto = {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Continual Learning</h1>
-<p class="subtitle lead">Memory, fast weights, and learning at many timescales — the mechanisms, rebuilt by hand.</p>
+<p class="subtitle lead">Memory, fast weights, and learning at many timescales: the mechanisms, rebuilt by hand.</p>
 </div>
 
 
@@ -415,39 +439,40 @@ window.Quarto = {
 
 
 <div class="pagelead">
-<p>I made this course because I could not follow the <a href="https://arxiv.org/abs/2512.24695">Nested Learning</a> paper as fully as I wanted to. It’s a great and dense paper, which sets out a unifying theory of memory and a new architecture built from it, resting on decades of work it can only compress into notation. Reading it straight through means reconstructing that work as you go.</p>
+<p>This course rebuilds, in runnable notebooks, the mechanisms that let a model keep changing after training: associative memory, fast weights, test-time learning, and updates at many timescales. Seven foundation modules build one recurrence step by step, and four tracks follow lines of work that start from it.</p>
 </div>
-<p>So I rebuilt the pieces, one at a time, in notebooks you can run and change. They proved worth separating from the paper that sent me looking for them: the foundations stand on their own, and Nested Learning is one track on top. Each module introduces a single idea and cites the paper that first published it, and most open on something an earlier module left unresolved: M1 is where the chain starts, M7 is where it collapses. The order is conceptual, not chronological — the delta rule comes fourth but dates from 1960.</p>
+<p>I made it because I could not follow the Nested Learning paper <span class="citation" data-cites="behrouz2025nested"><a href="#ref-behrouz2025nested" role="doc-biblioref">[1]</a></span> as fully as I wanted to. The paper sets out a theory of memory and an architecture built from it, and it rests on decades of earlier work that it can only compress into notation. Reading it straight through means reconstructing that work as you go. So I rebuilt the pieces one at a time, in notebooks you can run and change. The pieces turned out to stand on their own: the foundations need no Nested Learning, and Nested Learning is one track on top of them.</p>
+<p>Each module introduces a single idea and cites the paper that first published it. Most modules open on something an earlier module left unresolved; M1 is where the chain starts and M7 is where it collapses into one recurrence. The order follows the argument rather than the calendar, so the delta rule comes fourth although it dates from 1960.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>What this course covers — and what it doesn’t
+<span class="screen-reader-only">Note</span>What this course covers and what it leaves out
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>It teaches the <strong>mechanism family</strong> behind continual learning: associative memory, fast weights, test-time learning, and updates at many timescales, each built from scratch, one at a time.</p>
-<p>It is <strong>not</strong> a survey of the continual-learning literature. There is no EWC, no replay, no class-incremental benchmark here. What you get instead is the small set of mechanisms that let a model keep changing after training.</p>
+<p>It teaches the <strong>mechanism family</strong> behind continual learning: associative memory, fast weights, test-time learning, and updates at many timescales, each built from scratch.</p>
+<p>It is not a survey of the continual-learning literature. It has no EWC, no replay, and no class-incremental benchmarks. It covers the small set of mechanisms that let a model keep changing after training.</p>
 </div>
 </div>
 <section id="who-its-for" class="level2">
 <h2 data-anchor-id="who-its-for">Who it’s for</h2>
-<p>Anyone who has read (or bounced off) a paper like DeltaNet, Titans, or Nested Learning and wants the machinery underneath rather than a summary of it. You should be able to read PyTorch and follow linear algebra and backprop; where a module needs more, it points you at a primer that builds the piece from scratch.</p>
+<p>The course is for readers who have read, or bounced off, a paper like DeltaNet, Titans, or Nested Learning and want the machinery underneath. You should be able to read PyTorch and follow linear algebra and backpropagation. Where a module needs more, it points you at a primer that builds the piece from scratch.</p>
 <p>By the end, you should be able to:</p>
 <ul>
-<li><strong>state a model as a dial setting</strong> — linear attention, DeltaNet, SRWM, Titans and HOPE are one recurrence with three dials set differently, and you can say which;</li>
-<li><strong>come to a new paper in this area with its parts already built</strong>, and see which dial it turns;</li>
+<li><strong>state a model as a dial setting</strong>: linear attention, DeltaNet, SRWM, Titans, and HOPE are one recurrence with three dials set differently, and you can say which;</li>
+<li><strong>read a new paper in this area with its parts already built</strong>, and see which dial it turns;</li>
 <li><strong>read the notation back to a mechanism</strong>, and to the failure that motivated it.</li>
 </ul>
 </section>
 <section id="the-modules" class="level2">
 <h2 data-anchor-id="the-modules">The modules</h2>
-<p>Start at <a href="../../materials/continual-learning/foundations/m1-associative-memory.html"><strong>M1 — Associative memory &amp; the Hebbian write</strong></a> and run it. Every notebook carries an <em>Open in Colab</em> badge, so there is nothing to install, and nothing in the course needs a GPU.</p>
-<section id="primers-3-notebooks-optional-off-the-spine" class="level3">
-<h3 data-anchor-id="primers-3-notebooks-optional-off-the-spine">Primers — 3 notebooks, optional, off the spine</h3>
-<p>Read one when a module points you at it, not before.</p>
+<p>Start at <a href="../../materials/continual-learning/foundations/m1-associative-memory.html">M1, Associative memory &amp; the Hebbian write</a>, and run it. Every notebook carries an <em>Open in Colab</em> badge, so there is nothing to install, and nothing in the course needs a GPU.</p>
+<section id="primers-three-optional-notebooks-off-the-spine" class="level3">
+<h3 data-anchor-id="primers-three-optional-notebooks-off-the-spine">Primers: three optional notebooks off the spine</h3>
+<p>Read a primer when a module points you at it.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -458,22 +483,22 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <td><a href="../../materials/continual-learning/primers/linear-algebra.html">Linear algebra</a></td>
-<td>Orthogonality, eigen/SVD/condition number, effective rank — the recurring math, each with a runnable demo.</td>
+<td>Orthogonality, eigendecomposition, SVD, condition number, and effective rank, each with a runnable demo.</td>
 </tr>
 <tr class="even">
 <td><a href="../../materials/continual-learning/primers/backpropagation.html">Backpropagation</a></td>
-<td>How a gradient is actually computed: the chain rule, a scalar autograd engine from scratch, <code>torch.autograd</code>, and higher-order/meta-gradients.</td>
+<td>How a gradient is computed: the chain rule, a scalar autograd engine from scratch, <code>torch.autograd</code>, and higher-order and meta-gradients.</td>
 </tr>
 <tr class="odd">
 <td><a href="../../materials/continual-learning/primers/ngram-memory.html">N-gram memory tables</a></td>
-<td>What an N-gram is, how multi-head hashing compresses trillions of token combinations into a sparse lookup table, and why <abbr title="Following Zipf's law: a steep power-law frequency distribution where the r-th most common item appears ~1/r as often as the #1 item — so a tiny handful of frequent tokens/bigrams account for a huge share of all occurrences, while most others are rare.">Zipfian</abbr> hot rows and exact-match addressing matter for Delta N-gram.</td>
+<td>What an N-gram is, how multi-head hashing compresses trillions of token combinations into a sparse lookup table, and why <abbr title="Following Zipf's law: the r-th most common item appears about 1/r as often as the most common one, so a few frequent tokens and bigrams account for a large share of all occurrences while most others are rare.">Zipfian</abbr> hot rows and exact-match addressing matter for Delta N-gram.</td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="foundations-7-notebooks-in-order" class="level3">
-<h3 data-anchor-id="foundations-7-notebooks-in-order">Foundations — 7 notebooks, in order</h3>
-<p>Each of M2–M6 answers something an earlier module left open, so the order <em>is</em> the argument; M7 collapses all six into one object.</p>
+<section id="foundations-seven-notebooks-in-order" class="level3">
+<h3 data-anchor-id="foundations-seven-notebooks-in-order">Foundations: seven notebooks, in order</h3>
+<p>Each of M2 to M6 answers something an earlier module left open, so the order carries the argument. M7 collapses all six into one object.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -506,7 +531,7 @@ window.Quarto = {
 <tr class="odd">
 <td>M5</td>
 <td><a href="../../materials/continual-learning/foundations/m5-meta-learning-self-reference.html">Meta-learning &amp; self-reference</a></td>
-<td>Can a network learn a good place to <em>start</em> its learning steps — or run them on itself?</td>
+<td>Can a network learn a good place to <em>start</em> its learning steps, or run them on itself?</td>
 </tr>
 <tr class="even">
 <td>M6</td>
@@ -516,14 +541,14 @@ window.Quarto = {
 <tr class="odd">
 <td>M7</td>
 <td><a href="../../materials/continual-learning/foundations/m7-three-dials.html">The three dials</a></td>
-<td>M1 through M6 built six mechanisms. How many ideas is that, really?</td>
+<td>M1 through M6 built six mechanisms. How many ideas is that?</td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="tracks-self-contained-spokes-off-m7" class="level3">
-<h3 data-anchor-id="tracks-self-contained-spokes-off-m7">Tracks — self-contained spokes off M7</h3>
-<p>Each track names the dial it turns and follows one line of work as far as it goes. Tracks are independent of each other — read one, all, or none.</p>
+<section id="tracks-self-contained-lines-of-work-off-m7" class="level3">
+<h3 data-anchor-id="tracks-self-contained-lines-of-work-off-m7">Tracks: self-contained lines of work off M7</h3>
+<p>Each track names the dial it turns and follows one line of work as far as it goes. The tracks do not depend on each other, so you can read one, all, or none.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -535,7 +560,7 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <td><a href="../../materials/continual-learning/tracks/nested-learning/index.html">Nested Learning</a><br>4 modules + 4 asides</td>
-<td>All three — the write rule until it stops being a formula and becomes a learner, then the objective inside it</td>
+<td>All three: the write rule, until it stops being a formula and becomes a learner, then the objective inside it</td>
 <td>What if every memory in the model is a learner, and the only thing that separates them is how often they update?</td>
 </tr>
 <tr class="even">
@@ -546,7 +571,7 @@ window.Quarto = {
 <tr class="odd">
 <td><a href="../../materials/continual-learning/tracks/delta-memory/index.html">Modern Delta Memory</a><br>4 modules</td>
 <td>Gate, write conditioning, two-sided slots, and state geometry (2024–2026)</td>
-<td>How far can you push the closed-form delta rule — from GDN, KDA, and Stable GDN-2 to MesaNet, GSA2, Triadic 3D states, and chunk-boundary SDG?</td>
+<td>How far can you push the closed-form delta rule, from GDN, KDA, and KDA+ to MesaNet, GSA2, Triadic 3D states, and chunk-boundary SDG?</td>
 </tr>
 <tr class="even">
 <td><a href="../../materials/continual-learning/tracks/plasticity-and-capacity/index.html">Plasticity, Capacity &amp; Consolidation</a><br>4 modules</td>
@@ -557,23 +582,27 @@ window.Quarto = {
 </table>
 </section>
 </section>
-<section id="the-spine-in-one-breath" class="level2">
-<h2 data-anchor-id="the-spine-in-one-breath">The spine in one breath</h2>
-<p>Start with one primitive: a memory you write with an outer product and read with a matrix–vector product (<strong>M1</strong>). Make the writes programmable and you get fast-weight programmers (<strong>M2</strong>), which <em>are</em> linear attention (<strong>M3</strong>). Swap the additive write for an error-correcting one and you get the delta rule / DeltaNet (<strong>M4</strong>). Let the memory supply its own keys, values and write rate (ask who writes the writer) and you get meta-learning and self-referential weights (<strong>M5</strong>). Then notice the <em>optimizer</em> was an associative memory over the gradient stream all along, and that M4’s fix applies to it too (<strong>M6</strong>). Collapse all six into one recurrence with three dials (<strong>M7</strong>) — and the tracks take it from there, where the argument and the calendar finally coincide: the Nested Learning track follows TTT → Titans → Miras → Atlas in the order they were published, one team’s twelve months, each paper repairing the gap the last left open.</p>
+<section id="the-spine-in-one-paragraph" class="level2">
+<h2 data-anchor-id="the-spine-in-one-paragraph">The spine in one paragraph</h2>
+<p>Start with one primitive: a memory you write with an outer product and read with a matrix–vector product (<strong>M1</strong>). Make the writes programmable and you get fast-weight programmers (<strong>M2</strong>), which <em>are</em> linear attention (<strong>M3</strong>). Replace the additive write with an error-correcting one and you get the delta rule and DeltaNet (<strong>M4</strong>). Let the network supply its own keys, values, and write rate, asking who writes the writer, and you get meta-learning and self-referential weights (<strong>M5</strong>). Then notice that the <em>optimizer</em> was an associative memory over the gradient stream all along, and that M4’s fix applies to it too (<strong>M6</strong>). Collapse all six into one recurrence with three dials (<strong>M7</strong>). The tracks start there, and in them the argument and the calendar coincide: the Nested Learning track follows TTT (Sun et al., July 2024) and then Titans, Miras, and Atlas, which Behrouz and coauthors published between December 2024 and May 2025, in the order they appeared, each paper repairing a gap the one before left open.</p>
 <p>Every formula in the course, one line each, is on the <a href="../../materials/continual-learning/cheatsheet.html">cheatsheet</a>.</p>
 </section>
 <section id="running-it" class="level2">
 <h2 data-anchor-id="running-it">Running it</h2>
-<p><strong>Zero install.</strong> Click any notebook’s <em>Open in Colab</em> badge and it runs; torch, numpy, and matplotlib are already there. Nothing in the course needs a GPU.</p>
-<p><strong>Or run it locally.</strong> Clone the <a href="https://github.com/bdsaglam/bdsaglam.github.io">repo</a> and <code>uv sync</code> in <code>materials/continual-learning/</code>. The dependencies are exactly torch, numpy, matplotlib, and jupyter.</p>
-<p><strong>Runtimes.</strong> Most notebooks finish in seconds. Three take minutes: <a href="../../materials/continual-learning/foundations/m5-meta-learning-self-reference.html">M5</a> and the Nested Learning track’s <a href="../../materials/continual-learning/tracks/nested-learning/nl1-aside-image-ttt.html">image-TTT</a> and <a href="../../materials/continual-learning/tracks/nested-learning/nl3-aside-training-hope.html">HOPE-training</a> asides. M5 and image-TTT each fetch a ~10 MB dataset once (Omniglot, MNIST) and cache it locally; everything else is self-contained.</p>
-<p><strong>If a notebook feels absurdly slow, cap the thread count.</strong> Several demos use tensors small enough that torch’s intra-op parallelism costs far more than it saves, and the penalty grows with core count. On a 14-core machine the HOPE-training aside took 9 minutes with default threads and 23 seconds under <code>OMP_NUM_THREADS=1</code> — same output, 24× apart. Do it for the whole course:</p>
+<p><strong>Zero install.</strong> Click any notebook’s <em>Open in Colab</em> badge and it runs; torch, numpy, and matplotlib are already installed there. Nothing in the course needs a GPU.</p>
+<p><strong>Or run it locally.</strong> Clone the <a href="https://github.com/bdsaglam/bdsaglam.github.io">repository</a> and run <code>uv sync</code> in <code>materials/continual-learning/</code>. The dependencies are exactly torch, numpy, matplotlib, and jupyter.</p>
+<p><strong>Runtimes.</strong> Most notebooks finish in seconds. Three take minutes: <a href="../../materials/continual-learning/foundations/m5-meta-learning-self-reference.html">M5</a> and the Nested Learning track’s <a href="../../materials/continual-learning/tracks/nested-learning/nl1-aside-image-ttt.html">image-TTT</a> and <a href="../../materials/continual-learning/tracks/nested-learning/nl3-aside-training-hope.html">HOPE-training</a> asides. M5 and image-TTT each download a dataset of about 10 MB once (Omniglot and MNIST) and cache it locally; everything else is self-contained.</p>
+<p><strong>If a notebook is very slow, cap the thread count.</strong> Several demos use tensors so small that torch’s intra-op parallelism costs more than it saves, and the penalty grows with the number of cores. On a 14-core machine the HOPE-training aside took 9 minutes with default threads and 23 seconds under <code>OMP_NUM_THREADS=1</code>, with the same output. Set it for the whole course:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="va">OMP_NUM_THREADS</span><span class="op">=</span>1 <span class="ex">uv</span> run jupyter lab</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="sources" class="level2">
 <h2 data-anchor-id="sources">Sources</h2>
-<p>The papers the modules are built around, by public URL.</p>
+<p>The papers the modules are built around:</p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>Paper</th>
@@ -582,80 +611,136 @@ window.Quarto = {
 </thead>
 <tbody>
 <tr class="odd">
-<td><a href="https://arxiv.org/abs/2512.24695">Nested Learning</a></td>
+<td>Nested Learning <span class="citation" data-cites="behrouz2025nested"><a href="#ref-behrouz2025nested" role="doc-biblioref">[1]</a></span></td>
 <td>M1, M2, M6, M7, and the whole Nested Learning track</td>
 </tr>
 <tr class="even">
-<td><a href="https://arxiv.org/abs/2102.11174">FWP</a></td>
+<td>Fast Weight Programmers (FWP) <span class="citation" data-cites="schlag2021linear"><a href="#ref-schlag2021linear" role="doc-biblioref">[2]</a></span></td>
 <td>M2; DeltaNet in M4</td>
 </tr>
 <tr class="odd">
-<td><a href="https://arxiv.org/abs/2605.22791">Gated DeltaNet-2</a></td>
+<td>Gated DeltaNet-2 <span class="citation" data-cites="hatamizadeh2026gdn2"><a href="#ref-hatamizadeh2026gdn2" role="doc-biblioref">[3]</a></span></td>
 <td>M4; the decoupled gated-delta row of M7’s zoo</td>
 </tr>
 <tr class="even">
-<td><a href="https://arxiv.org/abs/2006.16236">Linear Transformers</a></td>
+<td>Linear Transformers <span class="citation" data-cites="katharopoulos2020transformers"><a href="#ref-katharopoulos2020transformers" role="doc-biblioref">[4]</a></span></td>
 <td>M1, M3, M7</td>
 </tr>
 <tr class="odd">
-<td><a href="https://arxiv.org/abs/1703.03400">MAML</a></td>
+<td>MAML <span class="citation" data-cites="finn2017model"><a href="#ref-finn2017model" role="doc-biblioref">[5]</a></span></td>
 <td>M5; the backpropagation primer</td>
 </tr>
 <tr class="even">
-<td><a href="https://arxiv.org/abs/2202.05780">SRWM</a></td>
+<td>SRWM <span class="citation" data-cites="irie2022modern"><a href="#ref-irie2022modern" role="doc-biblioref">[6]</a></span></td>
 <td>M5</td>
 </tr>
 <tr class="odd">
-<td><a href="https://arxiv.org/abs/1611.02779">RL²</a></td>
+<td>RL² <span class="citation" data-cites="duan2016rl"><a href="#ref-duan2016rl" role="doc-biblioref">[7]</a></span></td>
 <td>M5</td>
 </tr>
 <tr class="even">
-<td><a href="https://arxiv.org/abs/1611.05763">L2RL</a></td>
+<td>Learning to reinforcement learn <span class="citation" data-cites="wang2016reinforcement"><a href="#ref-wang2016reinforcement" role="doc-biblioref">[8]</a></span></td>
 <td>M5</td>
 </tr>
 <tr class="odd">
-<td><a href="https://arxiv.org/abs/2407.04620">TTT</a></td>
+<td>TTT <span class="citation" data-cites="sun2024learning"><a href="#ref-sun2024learning" role="doc-biblioref">[9]</a></span></td>
 <td>NL-1</td>
 </tr>
 <tr class="even">
-<td><a href="https://arxiv.org/abs/2501.00663">Titans</a></td>
+<td>Titans <span class="citation" data-cites="behrouz2024titans"><a href="#ref-behrouz2024titans" role="doc-biblioref">[10]</a></span></td>
 <td>NL-1</td>
 </tr>
 <tr class="odd">
-<td><a href="https://arxiv.org/abs/2504.13173">Miras</a></td>
+<td>Miras <span class="citation" data-cites="behrouz2025miras"><a href="#ref-behrouz2025miras" role="doc-biblioref">[11]</a></span></td>
 <td>NL-1</td>
 </tr>
 <tr class="even">
-<td><a href="https://arxiv.org/abs/2505.23735">Atlas</a></td>
+<td>Atlas <span class="citation" data-cites="behrouz2025atlas"><a href="#ref-behrouz2025atlas" role="doc-biblioref">[12]</a></span></td>
 <td>NL-1</td>
 </tr>
 <tr class="odd">
-<td><a href="https://arxiv.org/abs/2512.23675">TTT-E2E</a></td>
+<td>TTT-E2E <span class="citation" data-cites="tandon2025end"><a href="#ref-tandon2025end" role="doc-biblioref">[13]</a></span></td>
 <td>NL-4; the <em>end-to-end</em> row of M7’s zoo</td>
 </tr>
 <tr class="even">
-<td><a href="https://arxiv.org/abs/2111.00396">S4</a></td>
+<td>S4 <span class="citation" data-cites="gu2022efficiently"><a href="#ref-gu2022efficiently" role="doc-biblioref">[14]</a></span></td>
 <td>SSM-1</td>
 </tr>
 <tr class="odd">
-<td><a href="https://arxiv.org/abs/2312.00752">Mamba</a></td>
+<td>Mamba <span class="citation" data-cites="gu2023mamba"><a href="#ref-gu2023mamba" role="doc-biblioref">[15]</a></span></td>
 <td>SSM-2</td>
 </tr>
 <tr class="even">
-<td><a href="https://arxiv.org/abs/2405.21060">Mamba-2</a></td>
+<td>Mamba-2 <span class="citation" data-cites="dao2024transformers"><a href="#ref-dao2024transformers" role="doc-biblioref">[16]</a></span></td>
 <td>SSM-3; the gated-Hebbian row of M7’s zoo</td>
 </tr>
 <tr class="odd">
-<td><a href="https://arxiv.org/abs/2008.07669">HiPPO</a></td>
+<td>HiPPO <span class="citation" data-cites="gu2020hippo"><a href="#ref-gu2020hippo" role="doc-biblioref">[17]</a></span></td>
 <td>SSM-1</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Where each mechanism came from.</strong> These are the papers the course <em>rebuilds</em>; they are not the papers that <em>invented</em> the pieces. Each module names and links the originating work where the mechanism is introduced — Hebb and the 1972 trio for the outer-product write (M1), Schmidhuber’s fast-weight programmers (M2), Widrow–Hoff 1960 for the delta rule and Yang et al.&nbsp;for its gated descendant (M4), Polyak 1964 through AdaGrad, Adam, Shampoo and Muon (M6), and the write-rule zoo in <a href="../../materials/continual-learning/foundations/m7-three-dials.html">M7</a>, where RetNet, GLA, Gated DeltaNet, KDA and OjaNet each link their own paper as dial settings the course does not otherwise cover. Where priority is genuinely contested (and in this lineage it often is), the module says so rather than picking a winner.</p>
+<p><strong>Where each mechanism came from.</strong> The table lists the papers the course <em>rebuilds</em>, which are not always the papers that <em>invented</em> the pieces. Each module names and cites the originating work where it introduces the mechanism: Hebb and the three 1972 papers for the outer-product write (M1), Schmidhuber’s fast-weight programmers (M2), Widrow and Hoff (1960) for the delta rule and Yang et al.&nbsp;for its gated descendant (M4), and Polyak (1964) through AdaGrad, Adam, Shampoo, and Muon (M6). The write-rule zoo in <a href="../../materials/continual-learning/foundations/m7-three-dials.html">M7</a> cites RetNet, GLA, Gated DeltaNet, KDA, and OjaNet as dial settings the course does not otherwise cover. Where priority is contested, and in this lineage it often is, the module says so instead of picking a winner.</p>
 </section>
 <section id="licence" class="level2">
 <h2 data-anchor-id="licence">Licence</h2>
-<p>Prose, figures, and course text: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code — every code cell in every notebook: <a href="https://opensource.org/licenses/MIT">MIT</a>. Full text in <a href="https://github.com/bdsaglam/bdsaglam.github.io/blob/main/materials/continual-learning/LICENSE">LICENSE</a>.</p>
+<p>Prose, figures, and course text: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code, meaning every code cell in every notebook: <a href="https://opensource.org/licenses/MIT">MIT</a>. Full text in <a href="https://github.com/bdsaglam/bdsaglam.github.io/blob/main/materials/continual-learning/LICENSE">LICENSE</a>.</p>
+</section>
+<section id="references" class="level2">
+<h2 data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-behrouz2025nested" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">A. Behrouz, M. Razaviyayn, P. Zhong, and V. Mirrokni, <span>“Nested learning: The illusion of deep learning architectures,”</span> <em>arXiv preprint arXiv:2512.24695</em>, 2025, Available: <a href="https://arxiv.org/abs/2512.24695">https://arxiv.org/abs/2512.24695</a></div>
+</div>
+<div id="ref-schlag2021linear" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">I. Schlag, K. Irie, and J. Schmidhuber, <span>“Linear transformers are secretly fast weight programmers,”</span> <em>arXiv preprint arXiv:2102.11174</em>, 2021, Available: <a href="https://arxiv.org/abs/2102.11174">https://arxiv.org/abs/2102.11174</a></div>
+</div>
+<div id="ref-hatamizadeh2026gdn2" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">A. Hatamizadeh, Y. Choi, and J. Kautz, <span>“Gated <span>DeltaNet-2</span>: Decoupling erase and write in linear attention,”</span> in <em>Advances in neural information processing systems (NeurIPS)</em>, 2026. Available: <a href="https://arxiv.org/abs/2605.22791">https://arxiv.org/abs/2605.22791</a></div>
+</div>
+<div id="ref-katharopoulos2020transformers" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">A. Katharopoulos, A. Vyas, N. Pappas, and F. Fleuret, <span>“Transformers are <span>RNNs</span>: Fast autoregressive transformers with linear attention,”</span> in <em>International conference on machine learning (ICML)</em>, 2020. Available: <a href="https://arxiv.org/abs/2006.16236">https://arxiv.org/abs/2006.16236</a></div>
+</div>
+<div id="ref-finn2017model" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">C. Finn, P. Abbeel, and S. Levine, <span>“Model-agnostic meta-learning for fast adaptation of deep networks,”</span> in <em>International conference on machine learning (ICML)</em>, 2017. Available: <a href="https://arxiv.org/abs/1703.03400">https://arxiv.org/abs/1703.03400</a></div>
+</div>
+<div id="ref-irie2022modern" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">K. Irie, I. Schlag, R. Csordás, and J. Schmidhuber, <span>“A modern self-referential weight matrix that learns to modify itself,”</span> in <em>International conference on machine learning (ICML)</em>, 2022. Available: <a href="https://arxiv.org/abs/2202.05780">https://arxiv.org/abs/2202.05780</a></div>
+</div>
+<div id="ref-duan2016rl" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div><div class="csl-right-inline">Y. Duan, J. Schulman, X. Chen, P. L. Bartlett, I. Sutskever, and P. Abbeel, <span>“<span>RL</span><span class="math inline">\(^2\)</span>: Fast reinforcement learning via slow reinforcement learning,”</span> <em>arXiv preprint arXiv:1611.02779</em>, 2016, Available: <a href="https://arxiv.org/abs/1611.02779">https://arxiv.org/abs/1611.02779</a></div>
+</div>
+<div id="ref-wang2016reinforcement" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[8] </div><div class="csl-right-inline">J. X. Wang <em>et al.</em>, <span>“Learning to reinforcement learn,”</span> <em>arXiv preprint arXiv:1611.05763</em>, 2016, Available: <a href="https://arxiv.org/abs/1611.05763">https://arxiv.org/abs/1611.05763</a></div>
+</div>
+<div id="ref-sun2024learning" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[9] </div><div class="csl-right-inline">Y. Sun <em>et al.</em>, <span>“Learning to (learn at test time): <span>RNNs</span> with expressive hidden states,”</span> <em>arXiv preprint arXiv:2407.04620</em>, 2024, Available: <a href="https://arxiv.org/abs/2407.04620">https://arxiv.org/abs/2407.04620</a></div>
+</div>
+<div id="ref-behrouz2024titans" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[10] </div><div class="csl-right-inline">A. Behrouz, P. Zhong, and V. Mirrokni, <span>“Titans: Learning to memorize at test time,”</span> <em>arXiv preprint arXiv:2501.00663</em>, 2024, Available: <a href="https://arxiv.org/abs/2501.00663">https://arxiv.org/abs/2501.00663</a></div>
+</div>
+<div id="ref-behrouz2025miras" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[11] </div><div class="csl-right-inline">A. Behrouz, M. Razaviyayn, P. Zhong, and V. Mirrokni, <span>“It’s all connected: A journey through test-time memorization, attentional bias, retention, and online optimization,”</span> <em>arXiv preprint arXiv:2504.13173</em>, 2025, Available: <a href="https://arxiv.org/abs/2504.13173">https://arxiv.org/abs/2504.13173</a></div>
+</div>
+<div id="ref-behrouz2025atlas" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[12] </div><div class="csl-right-inline">A. Behrouz <em>et al.</em>, <span>“<span>ATLAS</span>: Learning to optimally memorize the context at test time,”</span> <em>arXiv preprint arXiv:2505.23735</em>, 2025, Available: <a href="https://arxiv.org/abs/2505.23735">https://arxiv.org/abs/2505.23735</a></div>
+</div>
+<div id="ref-tandon2025end" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[13] </div><div class="csl-right-inline">A. Tandon <em>et al.</em>, <span>“End-to-end test-time training for long context,”</span> <em>arXiv preprint arXiv:2512.23675</em>, 2025, Available: <a href="https://arxiv.org/abs/2512.23675">https://arxiv.org/abs/2512.23675</a></div>
+</div>
+<div id="ref-gu2022efficiently" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[14] </div><div class="csl-right-inline">A. Gu, K. Goel, and C. Ré, <span>“Efficiently modeling long sequences with structured state spaces,”</span> in <em>International conference on learning representations (ICLR)</em>, 2022. Available: <a href="https://arxiv.org/abs/2111.00396">https://arxiv.org/abs/2111.00396</a></div>
+</div>
+<div id="ref-gu2023mamba" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[15] </div><div class="csl-right-inline">A. Gu and T. Dao, <span>“Mamba: Linear-time sequence modeling with selective state spaces,”</span> <em>arXiv preprint arXiv:2312.00752</em>, 2023, Available: <a href="https://arxiv.org/abs/2312.00752">https://arxiv.org/abs/2312.00752</a></div>
+</div>
+<div id="ref-dao2024transformers" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[16] </div><div class="csl-right-inline">T. Dao and A. Gu, <span>“Transformers are <span>SSMs</span>: Generalized models and efficient algorithms through structured state space duality,”</span> in <em>International conference on machine learning (ICML)</em>, 2024. Available: <a href="https://arxiv.org/abs/2405.21060">https://arxiv.org/abs/2405.21060</a></div>
+</div>
+<div id="ref-gu2020hippo" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[17] </div><div class="csl-right-inline">A. Gu, T. Dao, S. Ermon, A. Rudra, and C. Re, <span>“<span>HiPPO</span>: Recurrent memory with optimal polynomial projections,”</span> <em>arXiv preprint arXiv:2008.07669</em>, 2020, Available: <a href="https://arxiv.org/abs/2008.07669">https://arxiv.org/abs/2008.07669</a></div>
+</div>
+</div>
 
 
 </section>
@@ -1081,6 +1166,7 @@ window.Quarto = {
     </div>
   </div>
 </footer>
+<style>main.content div#refs .csl-entry a { overflow-wrap: anywhere; }</style>
 
 
 

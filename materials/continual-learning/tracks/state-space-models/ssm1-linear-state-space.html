@@ -55,7 +55,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -72,9 +92,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../../site_libs/bootstrap/bootstrap-dark-fbb88e3de3605961310366f10073c04b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -162,7 +182,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -370,9 +390,8 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Contents</h2>
    
   <ul>
@@ -381,13 +400,18 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#reading" id="toc-reading" class="nav-link" data-scroll-target="#reading">Reading</a></li>
   </ul></li>
-  <li><a href="#the-continuous-system" id="toc-the-continuous-system" class="nav-link" data-scroll-target="#the-continuous-system">1. The continuous system</a></li>
-  <li><a href="#discretize-zoh-to-a-recurrence" id="toc-discretize-zoh-to-a-recurrence" class="nav-link" data-scroll-target="#discretize-zoh-to-a-recurrence">2. Discretize (ZOH) to a recurrence</a></li>
-  <li><a href="#the-recurrence-is-a-convolution" id="toc-the-recurrence-is-a-convolution" class="nav-link" data-scroll-target="#the-recurrence-is-a-convolution">3. The recurrence is a convolution</a></li>
-  <li><a href="#why-a-structured-a-remembers" id="toc-why-a-structured-a-remembers" class="nav-link" data-scroll-target="#why-a-structured-a-remembers">4. Why a structured <span class="math inline">\(A\)</span> remembers</a></li>
+  <li><a href="#a-continuous-linear-system-keeps-a-fading-trace-of-its-input" id="toc-a-continuous-linear-system-keeps-a-fading-trace-of-its-input" class="nav-link" data-scroll-target="#a-continuous-linear-system-keeps-a-fading-trace-of-its-input">1. A continuous linear system keeps a fading trace of its input</a></li>
+  <li><a href="#zero-order-hold-turns-the-system-into-a-gated-recurrence" id="toc-zero-order-hold-turns-the-system-into-a-gated-recurrence" class="nav-link" data-scroll-target="#zero-order-hold-turns-the-system-into-a-gated-recurrence">2. Zero-order hold turns the system into a gated recurrence</a></li>
+  <li><a href="#the-same-recurrence-is-a-convolution-you-can-train-in-parallel" id="toc-the-same-recurrence-is-a-convolution-you-can-train-in-parallel" class="nav-link" data-scroll-target="#the-same-recurrence-is-a-convolution-you-can-train-in-parallel">3. The same recurrence is a convolution you can train in parallel</a></li>
+  <li><a href="#a-structured-a-keeps-far-back-history-that-a-random-a-loses" id="toc-a-structured-a-keeps-far-back-history-that-a-random-a-loses" class="nav-link" data-scroll-target="#a-structured-a-keeps-far-back-history-that-a-random-a-loses">4. A structured <span class="math inline">\(A\)</span> keeps far-back history that a random <span class="math inline">\(A\)</span> loses</a></li>
   <li><a href="#exit-check" id="toc-exit-check" class="nav-link" data-scroll-target="#exit-check">Exit check</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -419,76 +443,93 @@ window.Quarto = {
 </figure>
 </div>
 <p><strong>The question:</strong> how does a fixed linear recurrence become a long-range memory you can train in parallel?</p>
-<p>Prerequisites: <a href="../../../../materials/continual-learning/foundations/m1-associative-memory.html">M1</a>, <a href="../../../../materials/continual-learning/foundations/m3-linear-attention.html">M3</a>, <a href="../../../../materials/continual-learning/foundations/m7-three-dials.html">M7</a>.</p>
-<p>Linear attention collapsed the softmax sum into a running memory <span class="math inline">\(\mathbf{S}_t=\mathbf{S}_{t-1}+\mathbf{v}_t\,\phi(\mathbf{k}_t)^\top\)</span> that only ever adds. The master recurrence generalizes it with a gate <span class="math inline">\(\alpha_t\)</span> on the old state,</p>
+<p>State-space models track, module 1 of 4 · runs in seconds on a laptop CPU. Prerequisites: <a href="../../../../materials/continual-learning/foundations/m1-associative-memory.html">M1</a>, <a href="../../../../materials/continual-learning/foundations/m3-linear-attention.html">M3</a>, <a href="../../../../materials/continual-learning/foundations/m7-three-dials.html">M7</a>.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled" title="Takeaway">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A continuous linear system <span class="math inline">\(h'(t)=Ah(t)+Bx(t)\)</span>, discretized by zero-order hold, becomes the recurrence <span class="math inline">\(h_t=\bar A h_{t-1}+\bar B x_t\)</span>, and its decay <span class="math inline">\(\bar A=\exp(\Delta A)\)</span> is M7’s gate held fixed. Because <span class="math inline">\(\bar A\)</span>, <span class="math inline">\(\bar B\)</span>, and <span class="math inline">\(C\)</span> are the same at every step, the recurrence equals a convolution with kernel <span class="math inline">\(\bar K_\ell=C\bar A^\ell\bar B\)</span>, so it trains in parallel and runs step by step at inference. With the state size fixed at 16 modes, the shape of <span class="math inline">\(A\)</span> decides how far back the memory reaches: a structured diagonal <span class="math inline">\(A\)</span> recovers the input from 24 steps back with relative error 0.29, and a random stable <span class="math inline">\(A\)</span> with 0.65.</p>
+</div>
+</div>
+<p>Linear attention collapsed the softmax sum into a running memory <span class="math inline">\(\mathbf{S}_t=\mathbf{S}_{t-1}+\mathbf{v}_t\,\phi(\mathbf{k}_t)^\top\)</span> that only adds. M7’s master recurrence puts a gate <span class="math inline">\(\alpha_t\)</span> on the old state,</p>
 <p><span class="math display">\[\mathbf{S}_t=\alpha_t\mathbf{S}_{t-1}+\beta_t\,(\text{write}_t)\,\phi(\mathbf{k}_t)^\top,\]</span></p>
-<p>and linear attention is the setting with that gate held at <span class="math inline">\(\alpha_t=1\)</span>: the memory never forgets (M7 §1–2). That memory also has no notion of a continuous process running underneath the tokens, and no decay rate you could tune, because it was built by removing an operation from attention rather than derived from a system that evolves in time.</p>
-<p>This module derives a memory from the other direction. It starts from a continuous-time linear system <span class="math inline">\(h'(t)=Ah(t)+Bx(t)\)</span> driven by a matrix <span class="math inline">\(A\)</span>, discretizes it into a recurrence whose per-step decay <span class="math inline">\(\bar A\)</span> is exactly M7’s gate, and shows that recurrence is also a convolution you can run over the whole sequence at once. The one design choice that decides whether the memory reaches far back is the shape of <span class="math inline">\(A\)</span>.</p>
-<blockquote class="blockquote">
-<p>Grounding: <a href="https://arxiv.org/abs/2111.00396">S4</a> (Gu et al., 2021) §2 for the continuous system, the discretization, and the convolution kernel; <a href="https://arxiv.org/abs/2206.11893">S4D</a> (Gu et al., 2022) §3 for the diagonal parameterization the toy runs and §4 for its initialization; <a href="https://arxiv.org/abs/2008.07669">HiPPO</a> (Gu et al., 2020) for why a structured <span class="math inline">\(A\)</span> remembers. Equations are cited by section and number; anything I derive myself is marked as mine.</p>
-</blockquote>
+<p>and linear attention is the setting <span class="math inline">\(\alpha_t=1\)</span>, a memory that never forgets (M7 §1–2). Linear attention was built by removing an operation from attention, so it has no process running in time underneath the tokens and no decay rate you could tune.</p>
+<p>This module builds a memory from the other direction. It starts from a continuous-time linear system <span class="math inline">\(h'(t)=Ah(t)+Bx(t)\)</span> driven by a matrix <span class="math inline">\(A\)</span>, discretizes it into a recurrence whose per-step decay <span class="math inline">\(\bar A\)</span> is M7’s gate, and shows that the recurrence is also a convolution over the whole sequence. The shape of <span class="math inline">\(A\)</span> then decides whether the memory reaches far back.</p>
 <section id="objective" class="level2">
 <h2 data-anchor-id="objective">Objective</h2>
 <p>After this module you should be able to:</p>
 <ul>
-<li>Write a continuous-time linear state-space model <span class="math inline">\(h'(t)=Ah(t)+Bx(t)\)</span>, <span class="math inline">\(y(t)=Ch(t)\)</span> and read the state <span class="math inline">\(h(t)\)</span> as a running summary of the input’s past.</li>
+<li>Write a continuous-time linear state-space model <span class="math inline">\(h'(t)=Ah(t)+Bx(t)\)</span>, <span class="math inline">\(y(t)=Ch(t)\)</span>, and read the state <span class="math inline">\(h(t)\)</span> as a running summary of the input’s past.</li>
 <li>Discretize it with zero-order hold to the recurrence <span class="math inline">\(h_t=\bar A h_{t-1}+\bar B x_t\)</span>, <span class="math inline">\(y_t=Ch_t\)</span>, using <span class="math inline">\(\bar A=\exp(\Delta A)\)</span> and <span class="math inline">\(\bar B=(\Delta A)^{-1}(\exp(\Delta A)-I)\,\Delta B\)</span> (S4D §3.1).</li>
-<li>Unroll the recurrence into a convolution <span class="math inline">\(y=\bar K * x\)</span> with kernel <span class="math inline">\(\bar K_\ell=C\bar A^\ell\bar B\)</span> (S4 Eq. 5), and say which form trains and which infers.</li>
-<li>Explain why a structured diagonal <span class="math inline">\(A\)</span> keeps long-range history that a random one loses, with HiPPO’s one-line reason (optimal projection of the past onto Legendre polynomials).</li>
-<li>State the module’s dial setting: an additive write with the gate <span class="math inline">\(\alpha_t=\bar A\)</span> fixed and structured, against linear attention’s <span class="math inline">\(\alpha_t=1\)</span>.</li>
+<li>Unroll the recurrence into a convolution <span class="math inline">\(y=\bar K * x\)</span> with kernel <span class="math inline">\(\bar K_\ell=C\bar A^\ell\bar B\)</span> (S4 Eq. 5), and say which form trains and which runs inference.</li>
+<li>Explain why a structured diagonal <span class="math inline">\(A\)</span> keeps long-range history that a random one loses, and give HiPPO’s reason in one line: the state is the optimal projection of the past onto Legendre polynomials.</li>
+<li>State the module’s dial setting: an additive write with the gate <span class="math inline">\(\alpha_t=\bar A\)</span> fixed and structured, where linear attention has <span class="math inline">\(\alpha_t=1\)</span>.</li>
 </ul>
 </section>
 <section id="why-it-exists-the-limitation-it-opens-up" class="level2">
 <h2 data-anchor-id="why-it-exists-the-limitation-it-opens-up">Why it exists (the limitation it opens up)</h2>
-<p>Linear attention reached a fixed-size memory by deleting the softmax, and it left the gate at <span class="math inline">\(\alpha_t=1\)</span>: every token is added and nothing is removed (M7 §2, the gate dial). Two blind spots follow. The memory cannot forget, so old associations sit in the state at full strength until they saturate it. And it has no dial for <em>how fast</em> to forget, because it was never derived from a process that runs in time. Linear attention is a rule for accumulating tokens; it does not assume the tokens are samples of anything.</p>
-<p>State-space models start from the opposite assumption. They posit a continuous linear system underneath the sequence, a differential equation whose state <span class="math inline">\(h(t)\)</span> integrates the input, and read the tokens as samples of it. Forgetting is then not bolted on: it falls out of the system’s own dynamics, set by the matrix <span class="math inline">\(A\)</span>. Discretizing that system gives a recurrence that looks like linear attention’s with one change that is the whole module: the old state is multiplied by a decay <span class="math inline">\(\bar A\)</span> before the new input is written in. That <span class="math inline">\(\bar A\)</span> is the master recurrence’s gate <span class="math inline">\(\alpha_t\)</span>, no longer pinned at 1 but fixed once by <span class="math inline">\(A\)</span> and the step size <span class="math inline">\(\Delta\)</span>, and held constant across the sequence.</p>
-<p>So the dial setting is: keep linear attention’s additive write, and turn the gate from <span class="math inline">\(\alpha_t=1\)</span> to a fixed structured <span class="math inline">\(\bar A\)</span>. The state here is a vector driven by a scalar input rather than a matrix driven by key–value pairs, so there is no outer product in the toy, but the dial is the same one, what multiplies the old state before the new write. The reward is that the same recurrence has a convolution form you can train in parallel over the whole sequence. The bill the rest of the track pays is that a fixed <span class="math inline">\(\bar A\)</span> cannot decide what to remember from the content of a token; that is what selectivity fixes.</p>
+<p>Linear attention reached a fixed-size memory by deleting the softmax, and it left the gate at <span class="math inline">\(\alpha_t=1\)</span>: every token is added and nothing is removed (M7 §2, the gate dial). Two gaps follow. The memory cannot forget, so old associations stay in the state at full strength until they saturate it. And it has no parameter for how fast to forget, because it was never derived from a process that runs in time. Linear attention accumulates tokens and makes no assumption that they are samples of anything.</p>
+<p>State-space models start from the opposite assumption. They posit a continuous linear system under the sequence, a differential equation whose state <span class="math inline">\(h(t)\)</span> integrates the input, and they treat the tokens as samples of that input. Forgetting then comes from the system’s own dynamics, set by the matrix <span class="math inline">\(A\)</span>. Discretizing the system gives a recurrence that differs from linear attention’s in one place: the old state is multiplied by a decay <span class="math inline">\(\bar A\)</span> before the new input is written in. That <span class="math inline">\(\bar A\)</span> is the master recurrence’s gate <span class="math inline">\(\alpha_t\)</span>, no longer pinned at 1, fixed once by <span class="math inline">\(A\)</span> and the step size <span class="math inline">\(\Delta\)</span>, and constant across the sequence.</p>
+<p>The dial setting is therefore to keep linear attention’s additive write and turn the gate from <span class="math inline">\(\alpha_t=1\)</span> to a fixed, structured <span class="math inline">\(\bar A\)</span>. The state here is a vector driven by a scalar input, where linear attention’s is a matrix driven by key–value pairs, so the toy has no outer product. The dial is still the same one: the factor that multiplies the old state before the new write. In return, the recurrence has a convolution form that trains in parallel over the whole sequence. The cost, which the rest of the track works on, is that a fixed <span class="math inline">\(\bar A\)</span> cannot decide what to remember from a token’s content. SSM-2’s selectivity addresses that.</p>
 <section id="reading" class="level3">
 <h3 data-anchor-id="reading">Reading</h3>
 <ul>
-<li><a href="https://arxiv.org/abs/2111.00396">S4</a> (Gu et al., 2021): §2 — the continuous SSM (Eq. 1), the discretization (Eq. 3), the convolution view and kernel (Eqs. 4–5). The grounding source for the recurrence-to-convolution identity. S4’s own default discretization is the bilinear rule; the ZOH form below is S4D’s.</li>
-<li><a href="https://arxiv.org/abs/2206.11893">S4D</a> (Gu et al., 2022): §3.1 — the ZOH discretization <span class="math inline">\(\bar A=\exp(\Delta A)\)</span>, <span class="math inline">\(\bar B=(\Delta A)^{-1}(\exp(\Delta A)-I)\,\Delta B\)</span>; §3.2 (Eq. 7) — the diagonal kernel <span class="math inline">\(\bar K_\ell=\sum_n C_n\bar A_n^\ell\bar B_n\)</span>; §4 (Eq. 9) — the S4D-Lin initialization the toy uses.</li>
-<li><a href="https://arxiv.org/abs/2008.07669">HiPPO</a> (Gu et al., 2020): the structured <span class="math inline">\(A\)</span> as the optimal operator for online projection of the input’s history onto Legendre polynomials. Used in brief in §4; not derived here.</li>
+<li>S4 <span class="citation" data-cites="gu2022efficiently"><a href="#ref-gu2022efficiently" role="doc-biblioref">[1]</a></span> §2: the continuous SSM (Eq. 1), the discretization (Eq. 3), and the convolution view with its kernel (Eqs. 4–5). This is the grounding source for the identity between the recurrence and the convolution. S4 discretizes with the bilinear rule; the zero-order-hold form this module uses is S4D’s.</li>
+<li>S4D <span class="citation" data-cites="gu2022parameterization"><a href="#ref-gu2022parameterization" role="doc-biblioref">[2]</a></span> §3.1: the zero-order-hold discretization <span class="math inline">\(\bar A=\exp(\Delta A)\)</span>, <span class="math inline">\(\bar B=(\Delta A)^{-1}(\exp(\Delta A)-I)\,\Delta B\)</span>. §3.2 (Eq. 7): the diagonal kernel <span class="math inline">\(\bar K_\ell=\sum_n C_n\bar A_n^\ell\bar B_n\)</span>. §4 (Eq. 9): the S4D-Lin initialization the toy uses.</li>
+<li>HiPPO <span class="citation" data-cites="gu2020hippo"><a href="#ref-gu2020hippo" role="doc-biblioref">[3]</a></span>: the structured <span class="math inline">\(A\)</span> as the optimal operator for projecting the input’s history, online, onto Legendre polynomials (§2 for the framework, §3 for the scaled version HiPPO-LegS). §4 below uses the result and does not derive it.</li>
 </ul>
+<p>Equations are cited by section and number. Steps we derive ourselves are marked as ours.</p>
 </section>
 </section>
-<section id="the-continuous-system" class="level2">
-<h2 data-anchor-id="the-continuous-system">1. The continuous system</h2>
-<p>A state-space model is a linear ODE. A scalar input <span class="math inline">\(x(t)\)</span> drives an <span class="math inline">\(N\)</span>-dimensional state <span class="math inline">\(h(t)\)</span>, and a readout collapses the state to an output:</p>
+<section id="a-continuous-linear-system-keeps-a-fading-trace-of-its-input" class="level2">
+<h2 data-anchor-id="a-continuous-linear-system-keeps-a-fading-trace-of-its-input">1. A continuous linear system keeps a fading trace of its input</h2>
+<p>A state-space model is a linear ordinary differential equation. A scalar input <span class="math inline">\(x(t)\)</span> drives an <span class="math inline">\(N\)</span>-dimensional state <span class="math inline">\(h(t)\)</span>, and a readout maps the state to an output:</p>
 <p><span class="math display">\[h'(t)=A\,h(t)+B\,x(t),\qquad y(t)=C\,h(t).\]</span></p>
-<p><span class="math inline">\(A\in\mathbb{R}^{N\times N}\)</span> is the state matrix, <span class="math inline">\(B\in\mathbb{R}^{N\times1}\)</span> writes the input into the state, <span class="math inline">\(C\in\mathbb{R}^{1\times N}\)</span> reads it out (S4 Eq. 1, which also carries a skip term <span class="math inline">\(D\,x(t)\)</span> we set to zero). Solve the ODE for a single input impulse at <span class="math inline">\(t=0\)</span> and the output is <span class="math inline">\(y(t)=C\,e^{tA}B\)</span>, where <span class="math inline">\(e^{tA}\)</span> is the matrix exponential, the operator that advances the linear system by time <span class="math inline">\(t\)</span>. So the state is a fading trace of everything the input has done, and <span class="math inline">\(A\)</span> alone decides the shape of that fade.</p>
-<p>Diagonalize <span class="math inline">\(A\)</span> and the picture is simplest: each diagonal entry <span class="math inline">\(a=\mathrm{Re}(a)+i\,\mathrm{Im}(a)\)</span> is one independent mode with response <span class="math inline">\(e^{ta}\)</span>. Its real part sets how fast the mode decays, which is how long it remembers, and its imaginary part sets how fast it oscillates. Diagonalizing a real system produces complex conjugate modes, so from here <span class="math inline">\(A\)</span> (and with it <span class="math inline">\(\bar A,\bar B,C\)</span>) is a vector of complex numbers and the output keeps only the real part; this is the diagonal S4D form the code uses. The cell integrates a three-mode system under a single impulse and plots the output.</p>
-<div id="bf3c21f0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-07-23T12:24:27.479697Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-07-23T12:24:27.479538Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-07-23T12:24:28.417244Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-07-23T12:24:28.416874Z&quot;}}" data-execution_count="1">
+<p><span class="math inline">\(A\in\mathbb{R}^{N\times N}\)</span> is the state matrix, <span class="math inline">\(B\in\mathbb{R}^{N\times1}\)</span> writes the input into the state, and <span class="math inline">\(C\in\mathbb{R}^{1\times N}\)</span> reads it out. This is S4 Eq. 1, which also has a skip term <span class="math inline">\(D\,x(t)\)</span> that we set to zero, as S4 does. For a single impulse in the input at <span class="math inline">\(t=0\)</span>, the output is <span class="math inline">\(y(t)=C\,e^{tA}B\)</span>, where the matrix exponential <span class="math inline">\(e^{tA}\)</span> advances the linear system by time <span class="math inline">\(t\)</span>. The state therefore holds a fading trace of the input’s past, and <span class="math inline">\(A\)</span> alone sets the shape of that fade.</p>
+<p>The picture is simplest for a diagonal <span class="math inline">\(A\)</span>. Each diagonal entry <span class="math inline">\(a=\mathrm{Re}(a)+i\,\mathrm{Im}(a)\)</span> is one independent mode with response <span class="math inline">\(e^{ta}\)</span>. Its real part sets how fast the mode decays, which is how long it remembers, and its imaginary part sets how fast it oscillates. Diagonalizing a real system produces modes in complex conjugate pairs, so from here on <span class="math inline">\(A\)</span>, and with it <span class="math inline">\(\bar A\)</span>, <span class="math inline">\(\bar B\)</span>, and <span class="math inline">\(C\)</span>, is a vector of complex numbers, and the output keeps the real part. This is the diagonal S4D form the code uses. The cell integrates a three-mode system after a single impulse and plots the output.</p>
+<div id="bf3c21f0" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:09:25.898704Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:09:25.898632Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:09:26.563490Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:09:26.563089Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">0</span>)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># three modes of a continuous linear system: a = Re + i*Im per channel.</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Re&lt;0 sets the fade rate (how long the mode remembers); Im sets the frequency.</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>A_cont <span class="op">=</span> torch.tensor([<span class="op">-</span><span class="fl">0.5</span> <span class="op">+</span> <span class="ot">6.2832j</span>, <span class="op">-</span><span class="fl">0.8</span> <span class="op">+</span> <span class="ot">12.566j</span>, <span class="op">-</span><span class="fl">1.5</span> <span class="op">+</span> <span class="ot">3.1416j</span>], dtype<span class="op">=</span>torch.cfloat)</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>B_cont <span class="op">=</span> torch.ones(<span class="dv">3</span>, dtype<span class="op">=</span>torch.cfloat)</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>C_cont <span class="op">=</span> torch.tensor([<span class="fl">1.0</span>, <span class="fl">0.6</span>, <span class="fl">0.8</span>], dtype<span class="op">=</span>torch.cfloat)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Course figure style: Okabe-Ito colors, transparent background (the page supplies the panel).</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>plt.rcParams.update({</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.prop_cycle"</span>: plt.cycler(color<span class="op">=</span>[<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>, <span class="st">"#009E73"</span>, <span class="st">"#7B3294"</span>, <span class="st">"#56B4E9"</span>, <span class="st">"#E69F00"</span>]),</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"figure.facecolor"</span>: <span class="st">"none"</span>, <span class="st">"axes.facecolor"</span>: <span class="st">"none"</span>, <span class="st">"savefig.transparent"</span>: <span class="va">True</span>,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.spines.top"</span>: <span class="va">False</span>, <span class="st">"axes.spines.right"</span>: <span class="va">False</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">0</span>)</span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co"># integrate h'(t) = A h(t) + B x(t) with small Euler steps; a unit impulse enters at t=0.</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>T, steps <span class="op">=</span> <span class="fl">3.0</span>, <span class="dv">3000</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>tau <span class="op">=</span> T <span class="op">/</span> steps</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>h <span class="op">=</span> torch.zeros(<span class="dv">3</span>, dtype<span class="op">=</span>torch.cfloat)</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>ts, ys <span class="op">=</span> [], []</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(steps):</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> (<span class="fl">1.0</span> <span class="op">/</span> tau) <span class="cf">if</span> i <span class="op">==</span> <span class="dv">0</span> <span class="cf">else</span> <span class="fl">0.0</span>        <span class="co"># unit impulse spread over one step</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    h <span class="op">=</span> h <span class="op">+</span> tau <span class="op">*</span> (A_cont <span class="op">*</span> h <span class="op">+</span> B_cont <span class="op">*</span> x)   <span class="co"># one Euler step of the ODE</span></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    ts.append(i <span class="op">*</span> tau)</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    ys.append((C_cont <span class="op">*</span> h).<span class="bu">sum</span>().real.item())</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">3</span>))</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>plt.plot(ts, ys)</span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"time t"</span>)<span class="op">;</span> plt.ylabel(<span class="st">"y(t) = Re(C h(t))"</span>)</span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"impulse response of the continuous system  y(t) = C e^</span><span class="sc">{tA}</span><span class="st"> B"</span>)</span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"the state rings and decays: each mode of A adds a decaying oscillation to the output."</span>)</span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Re(a) sets how long a mode remembers; Im(a) sets its frequency."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co"># three modes of a continuous linear system: a = Re + i*Im per channel.</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Re&lt;0 sets the fade rate (how long the mode remembers); Im sets the frequency.</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>A_cont <span class="op">=</span> torch.tensor([<span class="op">-</span><span class="fl">0.5</span> <span class="op">+</span> <span class="ot">6.2832j</span>, <span class="op">-</span><span class="fl">0.8</span> <span class="op">+</span> <span class="ot">12.566j</span>, <span class="op">-</span><span class="fl">1.5</span> <span class="op">+</span> <span class="ot">3.1416j</span>], dtype<span class="op">=</span>torch.cfloat)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>B_cont <span class="op">=</span> torch.ones(<span class="dv">3</span>, dtype<span class="op">=</span>torch.cfloat)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>C_cont <span class="op">=</span> torch.tensor([<span class="fl">1.0</span>, <span class="fl">0.6</span>, <span class="fl">0.8</span>], dtype<span class="op">=</span>torch.cfloat)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co"># integrate h'(t) = A h(t) + B x(t) with small Euler steps; a unit impulse enters at t=0.</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>T, steps <span class="op">=</span> <span class="fl">3.0</span>, <span class="dv">3000</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>tau <span class="op">=</span> T <span class="op">/</span> steps</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>h <span class="op">=</span> torch.zeros(<span class="dv">3</span>, dtype<span class="op">=</span>torch.cfloat)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>ts, ys <span class="op">=</span> [], []</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(steps):</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    x <span class="op">=</span> (<span class="fl">1.0</span> <span class="op">/</span> tau) <span class="cf">if</span> i <span class="op">==</span> <span class="dv">0</span> <span class="cf">else</span> <span class="fl">0.0</span>        <span class="co"># unit impulse spread over one step</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    h <span class="op">=</span> h <span class="op">+</span> tau <span class="op">*</span> (A_cont <span class="op">*</span> h <span class="op">+</span> B_cont <span class="op">*</span> x)   <span class="co"># one Euler step of the ODE</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    ts.append(i <span class="op">*</span> tau)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    ys.append((C_cont <span class="op">*</span> h).<span class="bu">sum</span>().real.item())</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="dv">3</span>))</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>plt.plot(ts, ys)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"time t"</span>)<span class="op">;</span> plt.ylabel(<span class="st">"y(t) = Re(C h(t))"</span>)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"impulse response of the continuous system  y(t) = C e^</span><span class="sc">{tA}</span><span class="st"> B"</span>)</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"the state rings and decays: each mode of A adds a decaying oscillation to the output."</span>)</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Re(a) sets how long a mode remembers; Im(a) sets its frequency."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -501,17 +542,28 @@ window.Quarto = {
 Re(a) sets how long a mode remembers; Im(a) sets its frequency.</code></pre>
 </div>
 </div>
-<p>The impulse response is a sum of decaying oscillations, one per mode, exactly <span class="math inline">\(C\,e^{tA}B\)</span>. Nothing about the input’s past is stored except through the state, and the state is fully determined by <span class="math inline">\(A\)</span>: change <span class="math inline">\(A\)</span> and you change how long the memory lasts and what it emphasizes. This is the object we want to feed discrete tokens, so the next step is to turn the continuous system into a step-by-step recurrence.</p>
+<div class="figure-caption">
+<p><strong>Figure 1. The impulse response is a sum of decaying oscillations, one per mode of <span class="math inline">\(A\)</span>.</strong> Output <span class="math inline">\(y(t)=\mathrm{Re}(C\,h(t))\)</span> of a three-mode diagonal system after a unit impulse at <span class="math inline">\(t=0\)</span>, integrated with 3,000 Euler steps over <span class="math inline">\(0\le t\le 3\)</span>. The modes decay at rates 0.5, 0.8, and 1.5 and oscillate at 1, 2, and 0.5 cycles per unit time. The response starts at <span class="math inline">\(\sum_n C_nB_n=2.4\)</span>, and its peaks shrink as the modes decay.</p>
+</div>
+<p>As Figure 1 shows, the output is a sum of decaying oscillations, <span class="math inline">\(C\,e^{tA}B\)</span>. The state is the only place the input’s past is stored, and <span class="math inline">\(A\)</span> determines how the state evolves: change <span class="math inline">\(A\)</span> and you change how long the memory lasts and which frequencies it keeps. Tokens arrive at discrete steps, so the next section turns this continuous system into a step-by-step recurrence.</p>
 </section>
-<section id="discretize-zoh-to-a-recurrence" class="level2">
-<h2 data-anchor-id="discretize-zoh-to-a-recurrence">2. Discretize (ZOH) to a recurrence</h2>
-<p>Tokens arrive at discrete steps, so we need the state at times <span class="math inline">\(t=0,\Delta,2\Delta,\dots\)</span> rather than continuously. Zero-order hold makes the standard assumption that the input is constant across each step of width <span class="math inline">\(\Delta\)</span>, then integrates the ODE <em>exactly</em> over that step. The result is a linear recurrence (S4D §3.1):</p>
+<section id="zero-order-hold-turns-the-system-into-a-gated-recurrence" class="level2">
+<h2 data-anchor-id="zero-order-hold-turns-the-system-into-a-gated-recurrence">2. Zero-order hold turns the system into a gated recurrence</h2>
+<p>Tokens arrive at discrete steps, so we need the state only at times <span class="math inline">\(t=0,\Delta,2\Delta,\dots\)</span>. Zero-order hold assumes the input is constant across each step of width <span class="math inline">\(\Delta\)</span> and integrates the ODE exactly over that step. The result is a linear recurrence (S4D §3.1):</p>
 <p><span class="math display">\[h_t=\bar A\,h_{t-1}+\bar B\,x_t,\qquad y_t=C\,h_t,\qquad \bar A=\exp(\Delta A),\quad \bar B=(\Delta A)^{-1}\big(\exp(\Delta A)-I\big)\,\Delta B.\]</span></p>
-<p>Read <span class="math inline">\(\bar A=\exp(\Delta A)\)</span> as the exact one-step propagator of the continuous system, and <span class="math inline">\(\bar B\)</span> as the matching input weight that accounts for the input acting throughout the step. For a diagonal <span class="math inline">\(A\)</span> these become per-channel scalars: with mode <span class="math inline">\(a_n\)</span>, reducing the S4D §3.1 formula to one channel (mine) gives</p>
+<p><span class="math inline">\(\bar A=\exp(\Delta A)\)</span> is the exact one-step propagator of the continuous system, and <span class="math inline">\(\bar B\)</span> is the matching weight for an input that acts throughout the step. For a diagonal <span class="math inline">\(A\)</span> both become per-channel scalars. Reducing the S4D §3.1 formula to one channel with mode <span class="math inline">\(a_n\)</span> (our reduction) gives</p>
 <p><span class="math display">\[\bar A_n=\exp(\Delta a_n),\qquad \bar B_n=\frac{\exp(\Delta a_n)-1}{a_n}\,B_n.\]</span></p>
 <p>The recurrence is now elementwise: <span class="math inline">\(N\)</span> independent scalar modes, each a leaky, oscillating accumulator of the input.</p>
-<p>The gate is visible in <span class="math inline">\(\bar A\)</span>. Linear attention’s recurrence multiplied the old state by <span class="math inline">\(1\)</span>; this one multiplies it by <span class="math inline">\(\bar A=\exp(\Delta A)\)</span>, a fixed per-channel decay set by <span class="math inline">\(A\)</span> and <span class="math inline">\(\Delta\)</span>. That is the dial turned. The cell discretizes a diagonal system and runs the recurrence on a random input.</p>
-<div id="0c4f4d1e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-07-23T12:24:28.418624Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-07-23T12:24:28.418520Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-07-23T12:24:28.432916Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-07-23T12:24:28.432573Z&quot;}}" data-execution_count="2">
+<p>The gate is <span class="math inline">\(\bar A\)</span>. Linear attention’s recurrence multiplies the old state by 1; this one multiplies it by <span class="math inline">\(\bar A=\exp(\Delta A)\)</span>, a fixed per-channel decay set by <span class="math inline">\(A\)</span> and <span class="math inline">\(\Delta\)</span>. That is the gate dial turned. The cell discretizes a 16-mode diagonal system and runs the recurrence on a random input of length 64.</p>
+<details>
+<summary>
+Derive the zero-order-hold formulas from the ODE
+</summary>
+<p>Over one step from time <span class="math inline">\(t\)</span> to <span class="math inline">\(t+\Delta\)</span>, with the input held at <span class="math inline">\(x\)</span>, the ODE’s solution is (our derivation)</p>
+<p><span class="math display">\[h(t+\Delta)=e^{\Delta A}h(t)+\Big(\int_0^{\Delta}e^{sA}\,ds\Big)B\,x.\]</span></p>
+<p>For an invertible <span class="math inline">\(A\)</span> the integral is <span class="math inline">\(A^{-1}(e^{\Delta A}-I)\)</span>. So <span class="math inline">\(\bar A=e^{\Delta A}\)</span> and <span class="math inline">\(\bar B=A^{-1}(e^{\Delta A}-I)B\)</span>, which equals S4D’s <span class="math inline">\((\Delta A)^{-1}(\exp(\Delta A)-I)\,\Delta B\)</span> because the two factors of <span class="math inline">\(\Delta\)</span> cancel. For a diagonal <span class="math inline">\(A\)</span>, entry <span class="math inline">\(n\)</span> gives <span class="math inline">\(\bar B_n=(e^{\Delta a_n}-1)B_n/a_n\)</span>. The only approximation is the held input: for an input that is constant within each step, the recurrence is exact.</p>
+</details>
+<div id="0c4f4d1e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:09:26.564784Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:09:26.564666Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:09:26.572145Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:09:26.571870Z&quot;}}" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> discretize(A, B, dt):</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># ZOH (S4D 3.1), diagonal case: Abar = exp(dt*A), Bbar = (exp(dt*A) - 1)/A * B</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    Abar <span class="op">=</span> torch.exp(dt <span class="op">*</span> A)</span>
@@ -547,16 +599,16 @@ Re(a) sets how long a mode remembers; Im(a) sets its frequency.</code></pre>
 first outputs y_rec[:4] = ['-0.287', '-0.253', '0.031', '0.510']</code></pre>
 </div>
 </div>
-<p>Every mode has <span class="math inline">\(|\bar A_n|&lt;1\)</span>, so each one fades and the recurrence is stable; a mode with <span class="math inline">\(|\bar A_n|\ge 1\)</span> would blow up as the sequence runs. The step is cheap and sequential: one elementwise multiply-add per token, carrying a fixed-size state with no growing cache, which is the inference-time win linear attention also had. The next section shows the same recurrence has a second face that runs the whole sequence in parallel.</p>
+<p>All 16 modes have the same gate magnitude, <span class="math inline">\(|\bar A_n|=0.969\)</span>, because S4D-Lin gives every mode the real part <span class="math inline">\(-\tfrac12\)</span>, and <span class="math inline">\(e^{-0.5/16}=0.969\)</span>. With <span class="math inline">\(|\bar A_n|&lt;1\)</span> every mode fades and the recurrence is stable; a mode with <span class="math inline">\(|\bar A_n|\ge 1\)</span> would grow without bound as the sequence runs. Each step costs one elementwise multiply-add per mode on a fixed-size state, with no cache that grows with the sequence, the same inference cost linear attention has. The next section computes the same outputs a second way, over the whole sequence at once.</p>
 </section>
-<section id="the-recurrence-is-a-convolution" class="level2">
-<h2 data-anchor-id="the-recurrence-is-a-convolution">3. The recurrence is a convolution</h2>
+<section id="the-same-recurrence-is-a-convolution-you-can-train-in-parallel" class="level2">
+<h2 data-anchor-id="the-same-recurrence-is-a-convolution-you-can-train-in-parallel">3. The same recurrence is a convolution you can train in parallel</h2>
 <p>Unroll the recurrence from <span class="math inline">\(h_{-1}=0\)</span>. Each step multiplies the running state by <span class="math inline">\(\bar A\)</span> and adds <span class="math inline">\(\bar B x_t\)</span>, so after <span class="math inline">\(t\)</span> steps</p>
 <p><span class="math display">\[h_t=\sum_{\ell=0}^{t}\bar A^{\,\ell}\,\bar B\,x_{t-\ell},\qquad y_t=C\,h_t=\sum_{\ell=0}^{t}\big(C\,\bar A^{\,\ell}\,\bar B\big)\,x_{t-\ell}.\]</span></p>
-<p>The bracket depends only on the lag <span class="math inline">\(\ell\)</span>, not on <span class="math inline">\(t\)</span>, so the whole output is a convolution of the input with a single fixed kernel (S4 Eqs. 4–5):</p>
+<p>The bracket depends only on the lag <span class="math inline">\(\ell\)</span> and not on <span class="math inline">\(t\)</span>, so the whole output is the input convolved with one fixed kernel (S4 Eqs. 4–5):</p>
 <p><span class="math display">\[y=\bar K * x,\qquad \bar K=\big(C\bar B,\ C\bar A\bar B,\ C\bar A^{2}\bar B,\dots\big),\qquad \bar K_\ell=C\,\bar A^{\,\ell}\,\bar B.\]</span></p>
-<p>For a diagonal <span class="math inline">\(A\)</span> the kernel is a sum over modes, <span class="math inline">\(\bar K_\ell=\sum_n C_n\bar A_n^{\,\ell}\bar B_n\)</span> (S4D Eq. 7). This is the same parallel-versus-recurrent duality as linear attention, in a new guise. During training the whole sequence is known, so you build <span class="math inline">\(\bar K\)</span> once and convolve, which parallelizes across all positions and runs by FFT in <span class="math inline">\(O(L\log L)\)</span>. During inference you generate one token at a time, so you carry the state and step the recurrence at <span class="math inline">\(O(1)\)</span> per token. Two schedules, one function. The cell builds the kernel, convolves, and checks it against the step-by-step recurrence from §2. Equality is exact up to floating point, so it is an assertion, not a plot.</p>
-<div id="9cdd43d2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-07-23T12:24:28.434119Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-07-23T12:24:28.434050Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-07-23T12:24:28.442826Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-07-23T12:24:28.442552Z&quot;}}" data-execution_count="3">
+<p>For a diagonal <span class="math inline">\(A\)</span> the kernel is a sum over modes, <span class="math inline">\(\bar K_\ell=\sum_n C_n\bar A_n^{\,\ell}\bar B_n\)</span> (S4D Eq. 7). Linear attention has the same pair of forms, one parallel and one recurrent. During training the whole sequence is known, so you build <span class="math inline">\(\bar K\)</span> once and convolve; the convolution runs at all positions in parallel and costs <span class="math inline">\(O(L\log L)\)</span> with the FFT. During inference you generate one token at a time, so you carry the state and step the recurrence at <span class="math inline">\(O(1)\)</span> per token. The cell builds the kernel, convolves, and compares the result with the recurrence output from §2. The two must agree up to floating-point rounding, so the cell asserts it.</p>
+<div id="9cdd43d2" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:09:26.573366Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:09:26.573300Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:09:26.577240Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:09:26.576911Z&quot;}}" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ssm_kernel(Abar, Bbar, C, L):</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Kbar_ell = sum_n C_n Abar_n^ell Bbar_n  (S4D Eq. 7); real part for a real output.</span></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    ell <span class="op">=</span> torch.arange(L)</span>
@@ -587,9 +639,9 @@ first outputs y_rec[:4] = ['-0.287', '-0.253', '0.031', '0.510']</code></pre>
 train as a convolution over the whole sequence; infer as a step-by-step recurrence.</code></pre>
 </div>
 </div>
-<p>The two outputs match to floating-point tolerance because they are the same sum grouped two ways, exactly as linear attention’s parallel and recurrent forms were. The kernel form is what makes an SSM trainable at scale: unlike a nonlinear RNN, whose per-step dependence blocks parallelism, the linear recurrence unrolls into one convolution and trains across all positions at once. This identity is the cheap part. S4’s real work is computing <span class="math inline">\(\bar K\)</span> efficiently for a structured <span class="math inline">\(A\)</span>, which the diagonal case in the next section reduces to a one-line Vandermonde product.</p>
+<p>The largest difference between the two outputs is <span class="math inline">\(9.54\times10^{-7}\)</span>, which is floating-point rounding: the two forms group the same sum in two ways, as linear attention’s parallel and recurrent forms do. The convolution form is what makes an SSM trainable at scale. A nonlinear RNN’s step depends on the previous state through a nonlinearity, which forces a sequential pass, while the linear recurrence unrolls into one convolution that trains at all positions at once. The identity itself is the easy part. S4’s contribution is computing <span class="math inline">\(\bar K\)</span> efficiently for its structured <span class="math inline">\(A\)</span>; for a diagonal <span class="math inline">\(A\)</span>, S4D reduces the kernel to a Vandermonde matrix–vector product (S4D §3.2), which is the one-line <code>ssm_kernel</code> above.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -598,27 +650,28 @@ train as a convolution over the whole sequence; infer as a step-by-step recurren
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Because they cost differently, and training and inference have opposite shapes.</p>
+<p>They cost differently, and training and inference need different things.</p>
 <ul>
-<li><strong>Training</strong> sees the whole sequence at once. The convolution builds one kernel <span class="math inline">\(\bar K\)</span> and applies it to every position in parallel, by FFT in <span class="math inline">\(O(L\log L)\)</span>, saturating a GPU with no step-by-step dependency to wait on. This is the form you differentiate through.</li>
-<li><strong>Inference</strong> generates one token at a time. The recurrence carries the fixed-size state <span class="math inline">\(h_t\)</span> and does one elementwise update per token, <span class="math inline">\(O(1)\)</span> time and memory per step, with no cache that grows in the sequence length.</li>
+<li><strong>Training</strong> sees the whole sequence at once. The convolution builds one kernel <span class="math inline">\(\bar K\)</span> and applies it to every position in parallel, by FFT in <span class="math inline">\(O(L\log L)\)</span>, with no step waiting on the one before. This is the form you differentiate through.</li>
+<li><strong>Inference</strong> generates one token at a time. The recurrence carries the fixed-size state <span class="math inline">\(h_t\)</span> and does one elementwise update per token, <span class="math inline">\(O(1)\)</span> time and memory per step, with no cache that grows with the sequence length.</li>
 </ul>
-<p>So you train as a convolution and decode as a recurrence, the same weights computing the same function on two schedules. This is linear attention’s parallel-versus-recurrent duality again, and it is the property the whole linear-time family is built on.</p>
-<p>The catch, and the reason there is a track after this module: the convolution exists only because <span class="math inline">\(\bar A,\bar B,C\)</span> are the <em>same</em> at every step, which makes the kernel depend on the lag <span class="math inline">\(\ell\)</span> alone. The moment those parameters depend on the input, as they will under selectivity, the single global kernel is gone and the parallel form has to be recovered a different way, by a parallel scan (the <a href="../../../../materials/continual-learning/tracks/state-space-models/ssm2-aside-parallel-scan.html">parallel-scan aside</a>).</p>
+<p>So you train with the convolution and decode with the recurrence, and the same weights compute the same function on both schedules. Linear attention has the same pair of forms.</p>
+<p>The convolution exists only because <span class="math inline">\(\bar A\)</span>, <span class="math inline">\(\bar B\)</span>, and <span class="math inline">\(C\)</span> are the same at every step, which makes the kernel depend on the lag <span class="math inline">\(\ell\)</span> alone. Once those parameters depend on the input, as they do under selectivity in SSM-2, the single kernel is gone, and the parallel form has to come from a parallel scan instead (the <a href="../../../../materials/continual-learning/tracks/state-space-models/ssm2-aside-parallel-scan.html">parallel-scan aside</a>).</p>
 </div>
 </div>
 </div>
 </section>
-<section id="why-a-structured-a-remembers" class="level2">
-<h2 data-anchor-id="why-a-structured-a-remembers">4. Why a structured <span class="math inline">\(A\)</span> remembers</h2>
+<section id="a-structured-a-keeps-far-back-history-that-a-random-a-loses" class="level2">
+<h2 data-anchor-id="a-structured-a-keeps-far-back-history-that-a-random-a-loses">4. A structured <span class="math inline">\(A\)</span> keeps far-back history that a random <span class="math inline">\(A\)</span> loses</h2>
 <p>The kernel is a sum of modes,</p>
-<p><span class="math display">\[\bar K_\ell=\sum_n C_n\bar A_n^{\,\ell}\bar B_n,\qquad \bar A_n^{\,\ell}=e^{\Delta\ell\,\mathrm{Re}(a_n)}\,e^{i\Delta\ell\,\mathrm{Im}(a_n)}.\]</span></p>
-<p>So the state is only ever as good a memory as this bank of modes allows. Pick <span class="math inline">\(A\)</span> at random and the modes scatter: some decay rates are so large that those modes are dead within a few steps, so their share of the history is gone, and the survivors cover the frequency axis unevenly. A fixed-size state built from a scattered bank cannot faithfully represent a signal from far back.</p>
-<p>HiPPO is the reason a <em>particular</em> <span class="math inline">\(A\)</span> avoids this. It frames memory as online function approximation: at each moment, compress the entire history of the input into the <span class="math inline">\(N\)</span>-dimensional state so that the state is the best degree-<span class="math inline">\(N\)</span> reconstruction of the past. HiPPO derives the <span class="math inline">\(A\)</span> for which the state is the optimal projection of the history onto Legendre polynomials, and its scaled version, HiPPO-LegS, remembers all of history without a prior on the timescale, so it stays accurate whether the relevant signal was recent or long ago (HiPPO, abstract and §2). S4 puts that structured <span class="math inline">\(A\)</span> inside a trainable SSM; S4D then shows a diagonal <span class="math inline">\(A\)</span> recovers almost all of it, and gives a clean initialization, S4D-Lin (Eq. 9): <span class="math inline">\(a_n=-\tfrac12+i\pi n\)</span>, a uniform decay of <span class="math inline">\(-\tfrac12\)</span> with evenly spaced frequencies. The toy keeps <span class="math inline">\(A\)</span> diagonal and compares this structured choice against a random stable one.</p>
-<p>The test is a delay task. Fix <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, then solve in closed form for the readout <span class="math inline">\(C\)</span> whose kernel best matches a shifted impulse <span class="math inline">\(\bar K\approx e_D\)</span>, which is the SSM’s way of asking the state to reproduce the input from <span class="math inline">\(D\)</span> steps ago. A structured <span class="math inline">\(A\)</span> has the modes to represent that delay; a random one does not.</p>
-<div id="047e35c3" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-07-23T12:24:28.443995Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-07-23T12:24:28.443946Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-07-23T12:24:28.525365Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-07-23T12:24:28.524937Z&quot;}}" data-execution_count="4">
+<p><span class="math display">\[\bar K_\ell=\sum_n C_n\bar A_n^{\,\ell}\bar B_n,\qquad \bar A_n^{\,\ell}=e^{\Delta\ell\,\mathrm{Re}(a_n)}\,e^{i\Delta\ell\,\mathrm{Im}(a_n)},\]</span></p>
+<p>so the state can remember only what this set of modes can represent. Pick <span class="math inline">\(A\)</span> at random and the modes scatter. Modes with large decay rates die within a few steps and take their share of the history with them, and the surviving modes cover the frequency axis unevenly. A fixed-size state built from such modes cannot represent a signal from far back.</p>
+<p>HiPPO <span class="citation" data-cites="gu2020hippo"><a href="#ref-gu2020hippo" role="doc-biblioref">[3]</a></span> explains why a particular <span class="math inline">\(A\)</span> avoids this. It treats memory as online function approximation: at every moment, compress the input’s entire history into the <span class="math inline">\(N\)</span>-dimensional state so that the state gives the best degree-<span class="math inline">\(N\)</span> reconstruction of the past. HiPPO derives the <span class="math inline">\(A\)</span> for which the state is the optimal projection of the history onto Legendre polynomials (§2). Its scaled version, HiPPO-LegS, remembers all of history without a prior on the timescale, so it stays accurate whether the relevant signal was recent or long ago (abstract and §3). S4 puts the HiPPO matrix inside a trainable SSM. S4 §2.2 reports what the matrix is worth: an earlier SSM, the LSSL, went from 60% to 98% accuracy on sequential MNIST when its random <span class="math inline">\(A\)</span> was replaced by the HiPPO matrix.</p>
+<p>S4D then shows that a diagonal <span class="math inline">\(A\)</span> performs comparably to S4 in almost all the settings it tests, and it gives simple diagonal initializations (§4). The toy uses S4D-Lin (Eq. 9), <span class="math inline">\(a_n=-\tfrac12+i\pi n\)</span>: the same decay <span class="math inline">\(-\tfrac12\)</span> for every mode and evenly spaced frequencies, so the modes are damped Fourier modes. S4D derives S4D-Lin as an approximation of S4-FouT, a Fourier-basis variant of S4; its other initialization, S4D-Inv, is the one that approximates the Legendre matrix. The toy keeps <span class="math inline">\(A\)</span> diagonal and compares S4D-Lin with a random stable diagonal.</p>
+<p>The test is a delay task. Fix <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, then solve in closed form for the readout <span class="math inline">\(C\)</span> whose kernel best matches a shifted impulse, <span class="math inline">\(\bar K\approx e_D\)</span>. That kernel asks the state to reproduce the input from <span class="math inline">\(D\)</span> steps ago. A structured <span class="math inline">\(A\)</span> has the modes to represent the delay, and a random one does not.</p>
+<div id="047e35c3" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:09:26.578469Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:09:26.578413Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:09:26.668963Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:09:26.668638Z&quot;}}" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> s4d_lin(N):</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># S4D-Lin initialization (S4D Eq. 9): Re = -1/2, evenly spaced imaginary parts.</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> torch.arange(N)</span>
@@ -662,11 +715,11 @@ train as a convolution over the whole sequence; infer as a step-by-step recurren
 <span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="fl">9.5</span>, <span class="fl">3.2</span>))</span>
 <span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].plot(tgt, <span class="st">"k"</span>, lw<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="ss">f"target: x delayed by </span><span class="sc">{</span>D<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].plot(y_struct, label<span class="op">=</span><span class="ss">f"structured A  (err </span><span class="sc">{</span>err_s[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.2f}</span><span class="ss">)"</span>)</span>
-<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].plot(y_rand, <span class="st">"--"</span>, label<span class="op">=</span><span class="ss">f"random A  (err </span><span class="sc">{</span>err_r[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.2f}</span><span class="ss">)"</span>)</span>
+<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].plot(y_struct, color<span class="op">=</span><span class="st">"#009E73"</span>, label<span class="op">=</span><span class="ss">f"structured A  (err </span><span class="sc">{</span>err_s[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.2f}</span><span class="ss">)"</span>)</span>
+<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].plot(y_rand, <span class="st">"--"</span>, color<span class="op">=</span><span class="st">"#6C757D"</span>, label<span class="op">=</span><span class="ss">f"random A  (err </span><span class="sc">{</span>err_r[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.2f}</span><span class="ss">)"</span>)</span>
 <span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].set_title(<span class="ss">f"recover the signal from </span><span class="sc">{</span>D<span class="sc">}</span><span class="ss"> steps back"</span>)<span class="op">;</span> ax[<span class="dv">0</span>].set_xlabel(<span class="st">"t"</span>)<span class="op">;</span> ax[<span class="dv">0</span>].legend(fontsize<span class="op">=</span><span class="dv">8</span>)</span>
-<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].plot(delays, err_s, <span class="st">"o-"</span>, label<span class="op">=</span><span class="st">"structured A"</span>)</span>
-<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].plot(delays, err_r, <span class="st">"s--"</span>, label<span class="op">=</span><span class="st">"random A"</span>)</span>
+<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].plot(delays, err_s, <span class="st">"o-"</span>, color<span class="op">=</span><span class="st">"#009E73"</span>, label<span class="op">=</span><span class="st">"structured A"</span>)</span>
+<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].plot(delays, err_r, <span class="st">"s--"</span>, color<span class="op">=</span><span class="st">"#6C757D"</span>, label<span class="op">=</span><span class="st">"random A"</span>)</span>
 <span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].set_title(<span class="st">"recovery error vs delay"</span>)<span class="op">;</span> ax[<span class="dv">1</span>].set_xlabel(<span class="st">"delay D"</span>)<span class="op">;</span> ax[<span class="dv">1</span>].set_ylabel(<span class="st">"relative error"</span>)<span class="op">;</span> ax[<span class="dv">1</span>].legend(fontsize<span class="op">=</span><span class="dv">8</span>)</span>
 <span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span>
 <span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a></span>
@@ -690,10 +743,13 @@ structured A: error stays low and roughly flat -- history from far back survives
 random A: error climbs with the delay -- the older the signal, the more a scattered mode bank has dropped it.</code></pre>
 </div>
 </div>
-<p>The structured error is low and nearly flat as the delay grows, while the random one climbs: at a short lag the two are close, but by the longest delay the random state has lost most of the older signal and the structured state has not. That flatness is HiPPO’s timescale robustness showing up directly, the state staying a good summary whether the signal it must recover is recent or old. Both models have the same state size, the same <span class="math inline">\(B\)</span>, and the same fitted readout procedure; the only thing that differs is the shape of <span class="math inline">\(A\)</span>, which is the point.</p>
-<p><strong>Scope.</strong> This toy is a diagonal S4D model, not the full HiPPO operator: the structured <span class="math inline">\(A\)</span> is S4D-Lin’s evenly spaced diagonal (Eq. 9), which recovers most of S4 while skipping the HiPPO derivation that justifies it. The input is a single scalar channel and the sequences are short (length 64, state size 16), so the memory under test is small. And <span class="math inline">\(C\)</span> is fit in closed form to a fixed delay, which isolates whether the state <em>can</em> represent that delay rather than training the model end to end or standing in for a real task. Because <span class="math inline">\(C\)</span> enters the kernel linearly, the closed-form fit is the optimal readout for each <span class="math inline">\(A\)</span>, so the comparison judges both at their best. What it does settle is the one thing this section is about: with the state size held fixed, the shape of <span class="math inline">\(A\)</span> decides whether a signal from far back is still in the state or already gone.</p>
+<div class="figure-caption">
+<p><strong>Figure 2. With S4D-Lin’s <span class="math inline">\(A\)</span> the recovery error stays flat as the delay grows; with a random <span class="math inline">\(A\)</span> it climbs.</strong> Left: the input delayed by 24 steps (black) and the outputs of the two 16-mode models with their best-fitting readouts. The structured output follows the target with relative error 0.29, the random one with 0.65. Right: relative error against the delay <span class="math inline">\(D\)</span>, for one random input of length 64 (seed 101) and one random <span class="math inline">\(A\)</span> (seed 1). The two curves start together at <span class="math inline">\(D=4\)</span> (0.293 and 0.295) and separate from <span class="math inline">\(D=8\)</span> on.</p>
+</div>
+<p>The structured error stays between 0.285 and 0.298 at every delay, while the random error climbs from 0.295 at <span class="math inline">\(D=4\)</span> to 0.476, 0.549, and 0.652. At <span class="math inline">\(D=24\)</span> the random state has lost most of the older signal and the structured state has not. The structured error does not reach zero, because 16 complex modes give the readout 32 real parameters to fit a 64-step kernel. A flat error across delays is the behavior HiPPO designs for, timescale robustness, but the toy’s <span class="math inline">\(A\)</span> is S4D-Lin and not HiPPO-LegS, so read the curve as the same kind of behavior and not as a test of LegS (our reading). Both models have the same state size, the same <span class="math inline">\(B\)</span>, and the same readout fit; only the shape of <span class="math inline">\(A\)</span> differs.</p>
+<p><strong>Honest scope.</strong> This toy is a diagonal S4D model and not the full HiPPO operator. Its structured <span class="math inline">\(A\)</span> is S4D-Lin’s evenly spaced diagonal (Eq. 9), which skips the HiPPO derivation, and S4D’s own long-range results show where that matters: on the Long Range Arena (S4D Table 5), S4D-Lin is competitive on five of six tasks and fails Path-X, the 16k-step task, which the Legendre-based S4D-Inv and S4D-LegS solve. The input here is one scalar channel and the sequences are short (length 64, state size 16), so the memory under test is small. The readout <span class="math inline">\(C\)</span> is fit in closed form to a fixed delay, which tests whether the state can represent that delay; it does not train the model end to end or stand in for a real task. Because <span class="math inline">\(C\)</span> enters the kernel linearly, the closed-form fit is the best readout for each <span class="math inline">\(A\)</span>, so the comparison judges both at their best. What the toy does settle is this section’s claim: with the state size fixed, the shape of <span class="math inline">\(A\)</span> decides whether a signal from far back is still in the state.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -702,25 +758,43 @@ random A: error climbs with the delay -- the older the signal, the more a scatte
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>A real diagonal <span class="math inline">\(A\)</span> gives modes <span class="math inline">\(e^{-\lambda_n\ell}\)</span> that only decay, each largest at lag <span class="math inline">\(\ell=0\)</span> and shrinking from there. A sum of them can form a fading average of recent inputs, but it can never place a bump at a lag <span class="math inline">\(D&gt;0\)</span>, which is what a delay line needs. The delay in this section needs oscillation, and oscillation is the imaginary part of <span class="math inline">\(a_n\)</span>: the mode <span class="math inline">\(e^{i\Delta\ell\,\mathrm{Im}(a_n)}\)</span> contributes a wave at frequency <span class="math inline">\(\Delta\,\mathrm{Im}(a_n)\)</span>, and a sum of waves at evenly spaced frequencies can build a shifted impulse the way a Fourier series does.</p>
-<p>This is why S4 and S4D use complex diagonal <span class="math inline">\(A\)</span>, in conjugate pairs so the output stays real (S4D §3). The toy takes the real part of a complex readout, which is the same thing as one real linear functional of the state, and keeps the code to one line. The takeaway is that a structured <span class="math inline">\(A\)</span> remembers not because it decays slowly but because its modes tile the frequency axis, giving the fixed-size state a basis rich enough to reconstruct the past.</p>
+<p>A real diagonal <span class="math inline">\(A\)</span> gives modes <span class="math inline">\(e^{-\lambda_n\ell}\)</span> that only decay. A signed sum of them can place a broad bump away from lag 0 (<span class="math inline">\(e^{-\ell}-e^{-2\ell}\)</span> peaks at <span class="math inline">\(\ell=\ln 2\)</span>), but sums of smooth decays make a poor sharp peak at a chosen lag <span class="math inline">\(D\)</span>, which is what a delay line needs. Oscillation comes from the imaginary part of <span class="math inline">\(a_n\)</span>: the factor <span class="math inline">\(e^{i\Delta\ell\,\mathrm{Im}(a_n)}\)</span> is a wave at frequency <span class="math inline">\(\Delta\,\mathrm{Im}(a_n)\)</span>, and waves at evenly spaced frequencies can build a shifted impulse the way a Fourier series does. S4D-Lin’s modes all decay at the same rate, so in this toy its advantage comes from the evenly spaced frequencies (our reading).</p>
+<p><em>Test it:</em> in the §4 cell, replace <code>s4d_lin(N)</code> with S4D’s real initialization, <code>-(torch.arange(N) + 1.0).to(torch.cfloat)</code>, which sets <span class="math inline">\(a_n=-(n+1)\)</span>. The structured error then rises from 0.83 at <span class="math inline">\(D=4\)</span> to 0.96 at <span class="math inline">\(D=24\)</span>, worse than the random complex <span class="math inline">\(A\)</span> at every delay.</p>
+<p>S4D’s own argument for complex numbers is more general: almost every real matrix diagonalizes only over the complex numbers (S4D §4, Proposition 2), so a diagonal SSM that should match a general one needs complex entries. They come in conjugate pairs, which keeps the output real (S4D §3.3). The toy takes the real part of a complex readout, which is one real linear functional of the state, and keeps the code to one line. Mamba <span class="citation" data-cites="gu2023mamba"><a href="#ref-gu2023mamba" role="doc-biblioref">[4]</a></span> §3.6 takes the other side for language: it uses a real <span class="math inline">\(A\)</span> by default and hypothesizes that complex numbers help on continuous signals such as audio and video but not on discrete ones such as text and DNA.</p>
 </div>
 </div>
 </div>
 </section>
 <section id="exit-check" class="level2">
 <h2 data-anchor-id="exit-check">Exit check</h2>
-<p>Ready for SSM-2 when you can:</p>
+<p>You are ready for SSM-2 when you can:</p>
 <ol type="1">
-<li>Write the continuous SSM <span class="math inline">\(h'(t)=Ah(t)+Bx(t)\)</span>, <span class="math inline">\(y=Ch(t)\)</span>, and say why its impulse response <span class="math inline">\(Ce^{tA}B\)</span> makes the state a fading summary of the input’s past.</li>
-<li>Discretize with ZOH to <span class="math inline">\(h_t=\bar A h_{t-1}+\bar B x_t\)</span>, and write <span class="math inline">\(\bar A=\exp(\Delta A)\)</span> and <span class="math inline">\(\bar B=(\Delta A)^{-1}(\exp(\Delta A)-I)\Delta B\)</span>, plus the per-channel diagonal form.</li>
-<li>Unroll the recurrence into the convolution <span class="math inline">\(y=\bar K*x\)</span> with <span class="math inline">\(\bar K_\ell=C\bar A^\ell\bar B\)</span>, and say which form trains, which infers, and why they compute the same function.</li>
-<li>Explain why a structured diagonal <span class="math inline">\(A\)</span> (S4D-Lin) keeps long-range history where a random one loses it, and give HiPPO’s one-line reason.</li>
-<li>State the dial setting: an additive write with the gate <span class="math inline">\(\alpha_t=\bar A\)</span> fixed and structured, against linear attention’s <span class="math inline">\(\alpha_t=1\)</span>, and say what a fixed <span class="math inline">\(\bar A\)</span> still cannot do.</li>
+<li>Write the continuous SSM <span class="math inline">\(h'(t)=Ah(t)+Bx(t)\)</span>, <span class="math inline">\(y=Ch(t)\)</span>, and explain why its impulse response <span class="math inline">\(Ce^{tA}B\)</span> makes the state a fading summary of the input’s past.</li>
+<li>Discretize it with zero-order hold to <span class="math inline">\(h_t=\bar A h_{t-1}+\bar B x_t\)</span>, with <span class="math inline">\(\bar A=\exp(\Delta A)\)</span> and <span class="math inline">\(\bar B=(\Delta A)^{-1}(\exp(\Delta A)-I)\Delta B\)</span>, and give the per-channel form for a diagonal <span class="math inline">\(A\)</span>.</li>
+<li>Unroll the recurrence into the convolution <span class="math inline">\(y=\bar K*x\)</span> with <span class="math inline">\(\bar K_\ell=C\bar A^\ell\bar B\)</span>, say which form trains and which runs inference, and explain why they compute the same function.</li>
+<li>Explain why a structured diagonal <span class="math inline">\(A\)</span> (S4D-Lin) keeps long-range history that a random one loses, and state HiPPO’s reason in one line.</li>
+<li>State the dial setting, an additive write with the gate <span class="math inline">\(\alpha_t=\bar A\)</span> fixed and structured where linear attention has <span class="math inline">\(\alpha_t=1\)</span>, and say what a fixed <span class="math inline">\(\bar A\)</span> still cannot do.</li>
 </ol>
-<p><strong>Next →</strong> <a href="../../../../materials/continual-learning/tracks/state-space-models/ssm2-selectivity.html">SSM-2 — Selectivity</a>. A fixed <span class="math inline">\(\bar A\)</span> applies the same decay to every token, so the memory cannot spend more of itself on a token that matters and less on filler. Selectivity makes <span class="math inline">\(\Delta\)</span>, <span class="math inline">\(B\)</span>, and <span class="math inline">\(C\)</span> depend on the input, which turns the gate from fixed-structured to input-dependent, and pays for it by giving up the single global convolution this module relied on.</p>
+<p><strong>Next →</strong> <a href="../../../../materials/continual-learning/tracks/state-space-models/ssm2-selectivity.html">SSM-2, Selectivity</a>. A fixed <span class="math inline">\(\bar A\)</span> applies the same decay to every token, so the memory cannot keep more of a token that matters and less of the filler around it. Selectivity makes <span class="math inline">\(\Delta\)</span>, <span class="math inline">\(B\)</span>, and <span class="math inline">\(C\)</span> depend on the input, which turns the gate from fixed to input-dependent, and it gives up the single convolution this module relied on.</p>
+</section>
+<section id="references" class="level2">
+<h2 data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-gu2022efficiently" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">A. Gu, K. Goel, and C. Ré, <span>“Efficiently modeling long sequences with structured state spaces,”</span> in <em>International conference on learning representations (ICLR)</em>, 2022. Available: <a href="https://arxiv.org/abs/2111.00396">https://arxiv.org/abs/2111.00396</a></div>
+</div>
+<div id="ref-gu2022parameterization" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">A. Gu, A. Gupta, K. Goel, and C. Ré, <span>“On the parameterization and initialization of diagonal state space models,”</span> <em>arXiv preprint arXiv:2206.11893</em>, 2022, Available: <a href="https://arxiv.org/abs/2206.11893">https://arxiv.org/abs/2206.11893</a></div>
+</div>
+<div id="ref-gu2020hippo" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">A. Gu, T. Dao, S. Ermon, A. Rudra, and C. Re, <span>“<span>HiPPO</span>: Recurrent memory with optimal polynomial projections,”</span> <em>arXiv preprint arXiv:2008.07669</em>, 2020, Available: <a href="https://arxiv.org/abs/2008.07669">https://arxiv.org/abs/2008.07669</a></div>
+</div>
+<div id="ref-gu2023mamba" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">A. Gu and T. Dao, <span>“Mamba: Linear-time sequence modeling with selective state spaces,”</span> <em>arXiv preprint arXiv:2312.00752</em>, 2023, Available: <a href="https://arxiv.org/abs/2312.00752">https://arxiv.org/abs/2312.00752</a></div>
+</div>
+</div>
 
 
 </section>
@@ -1146,6 +1220,7 @@ random A: error climbs with the delay -- the older the signal, the more a scatte
     </div>
   </div>
 </footer>
+<style>main.content div#refs .csl-entry a { overflow-wrap: anywhere; }</style>
 
 
 

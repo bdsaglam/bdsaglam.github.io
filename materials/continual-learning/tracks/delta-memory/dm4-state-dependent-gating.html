@@ -55,7 +55,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -72,9 +92,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../../site_libs/bootstrap/bootstrap-dark-fbb88e3de3605961310366f10073c04b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -162,7 +182,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -370,9 +390,8 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Contents</h2>
    
   <ul>
@@ -381,11 +400,16 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#reading" id="toc-reading" class="nav-link" data-scroll-target="#reading">Reading</a></li>
   </ul></li>
-  <li><a href="#chunk-boundary-state-dependent-gating-sdg-in-action" id="toc-chunk-boundary-state-dependent-gating-sdg-in-action" class="nav-link" data-scroll-target="#chunk-boundary-state-dependent-gating-sdg-in-action">1. Chunk-boundary state-dependent gating (SDG) in action</a></li>
-  <li><a href="#memory-forensics-how-linear-attention-remembers" id="toc-memory-forensics-how-linear-attention-remembers" class="nav-link" data-scroll-target="#memory-forensics-how-linear-attention-remembers">2. Memory forensics: <em>How Linear Attention Remembers</em></a></li>
+  <li><a href="#a-boundary-gate-that-reads-the-state-damps-noise-and-keeps-a-fact" id="toc-a-boundary-gate-that-reads-the-state-damps-noise-and-keeps-a-fact" class="nav-link" data-scroll-target="#a-boundary-gate-that-reads-the-state-damps-noise-and-keeps-a-fact">1. A boundary gate that reads the state damps noise and keeps a fact</a></li>
+  <li><a href="#a-linear-state-splits-exactly-into-per-token-contributions" id="toc-a-linear-state-splits-exactly-into-per-token-contributions" class="nav-link" data-scroll-target="#a-linear-state-splits-exactly-into-per-token-contributions">2. A linear state splits exactly into per-token contributions</a></li>
   <li><a href="#exit-check" id="toc-exit-check" class="nav-link" data-scroll-target="#exit-check">Exit check</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -412,113 +436,144 @@ window.Quarto = {
 
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="https://colab.research.google.com/github/bdsaglam/bdsaglam.github.io/blob/main/materials/continual-learning/tracks/delta-memory/dm4-state-dependent-gating.ipynb"><img src="https://colab.research.google.com/github/bdsaglam/bdsaglam.github.io/blob/main/materials/continual-learning/tracks/delta-memory/dm4-state-dependent-gating.ipynb" class="img-fluid figure-img"></a></p>
+<p><a href="https://colab.research.google.com/github/bdsaglam/bdsaglam.github.io/blob/main/materials/continual-learning/tracks/delta-memory/dm4-state-dependent-gating.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" class="img-fluid figure-img"></a></p>
 <figcaption>Open In Colab</figcaption>
 </figure>
 </div>
-<p><strong>The question:</strong> how do you let the forget gate see the memory state without destroying chunkwise parallelism — and how do you inspect what actually survived inside <span class="math inline">\(\mathbf{S}_t\)</span>?</p>
-<p>Prerequisites: <a href="../../../../materials/continual-learning/foundations/m3-linear-attention.html">M3</a>, <a href="../../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a>, <a href="../../../../materials/continual-learning/foundations/m7-three-dials.html">M7</a> · Runtime: ~3 seconds on CPU.</p>
-<p>In <a href="../../../../materials/continual-learning/tracks/delta-memory/dm1-gated-deltanet-to-stable-gdn2.html">DM-1</a>, every single gate — GDN’s <span class="math inline">\(\alpha_t\)</span>, KDA’s <span class="math inline">\(\mathbf{D}_t\)</span>, GDN-2’s <span class="math inline">\(\mathbf{b}_t, \mathbf{w}_t\)</span>, even Stable GDN-2’s symmetric erase — was <strong>state-blind</strong>: computed purely from the incoming token <span class="math inline">\(\mathbf{x}_t\)</span> without ever looking at what is currently stored in <span class="math inline">\(\mathbf{S}_{t-1}\)</span>. The reason is hardware: if <span class="math inline">\(\alpha_t\)</span> depends on <span class="math inline">\(\mathbf{S}_{t-1}\)</span> at every token, you can no longer unroll a chunk of 64 tokens into parallel matrix multiplies.</p>
-<p>This closing module of the Delta Memory track covers two late-2026 breakthroughs that open the black box of <span class="math inline">\(\mathbf{S}_t\)</span>: 1. <strong>SDG — State-Dependent Gating at Chunk Boundaries</strong> (Deng et al., Oct/Nov 2026): keep intra-chunk updates 100% state-blind and parallel, then compute an element-wise gate <span class="math inline">\(\boldsymbol\Lambda_{[n]}\)</span> from the <strong>chunk memory change</strong> <span class="math inline">\(\Delta\mathbf{S}_{[n]}\)</span> and apply it <em>at the chunk boundary</em> — proving it acts as an element-wise ridge proximal step. 2. <strong>How Linear Attention Remembers</strong> (Lee et al., Sep 2026): decompose any linear-attention state into the exact sum of every past token’s surviving contribution <span class="math inline">\(\mathbf{S}_t = \sum_{i=1}^t \mathbf{C}_i^{(t)}\)</span>, turning <span class="math inline">\(\mathbf{S}_t\)</span> from an opaque matrix into an inspectable timeline.</p>
+<p><strong>The question:</strong> how can the forget gate see the memory state without breaking chunkwise parallel training, and how can you inspect what survived inside <span class="math inline">\(\mathbf{S}_t\)</span>?</p>
+<p>Modern Delta Memory track, module 4 of 4 · runs in seconds on a laptop CPU.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled" title="Takeaway">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A forget gate can read the memory without breaking chunkwise training if it acts only at chunk boundaries. SDG computes an element-wise gate from how much each entry of the state changed during the chunk, and with the gate held fixed that gate is an element-wise ridge proximal step; in the toy it damps noise bursts while keeping a stored fact (recall error 0.286 after 12 chunks, against 0.894 for a uniform decay). Separately, because a linear-attention recurrence is affine in the state, <span class="math inline">\(\mathbf{S}_t\)</span> splits exactly into one surviving contribution per past token, which lets you watch a delta write remove one token’s contribution to zero and leave an orthogonal one untouched.</p>
+</div>
+</div>
 <blockquote class="blockquote">
-<p>Grounding: <a href="https://arxiv.org/abs/2611.26637">SDG: State-Dependent Gating at Chunk Boundaries for Linear Attention</a> (Deng, Liu, He, Wang &amp; Yuan, Oct/Nov 2026) Eqs. 2–5; <a href="https://arxiv.org/abs/2609.33093">How Linear Attention Remembers</a> (Lee, Park, Kim &amp; Ko, Sep 2026) Eqs. 1–5; <a href="https://arxiv.org/abs/2506.02475">Comba</a> (Hu et al., Jun 2025) for closed-loop bilinear feedback.</p>
+<p><strong>Prerequisites.</strong> <a href="../../../../materials/continual-learning/foundations/m3-linear-attention.html">M3</a> (linear attention), <a href="../../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a> (the delta rule), and <a href="../../../../materials/continual-learning/foundations/m7-three-dials.html">M7</a> (the three dials).</p>
 </blockquote>
+<p>In <a href="../../../../materials/continual-learning/tracks/delta-memory/dm1-gated-deltanet-to-stable-gdn2.html">DM-1</a>, every gate, from Gated DeltaNet’s <span class="math inline">\(\alpha_t\)</span> <span class="citation" data-cites="yang2025gated"><a href="#ref-yang2025gated" role="doc-biblioref">[1]</a></span> and KDA’s <span class="math inline">\(\mathbf{D}_t\)</span> <span class="citation" data-cites="kimi2025linear"><a href="#ref-kimi2025linear" role="doc-biblioref">[2]</a></span> to Gated DeltaNet-2’s <span class="math inline">\(\mathbf{b}_t\)</span> and <span class="math inline">\(\mathbf{w}_t\)</span> <span class="citation" data-cites="hatamizadeh2026gdn2"><a href="#ref-hatamizadeh2026gdn2" role="doc-biblioref">[3]</a></span> and KDA+’s symmetric erase <span class="citation" data-cites="zhang2026kdaplus"><a href="#ref-zhang2026kdaplus" role="doc-biblioref">[4]</a></span>, was <strong>state-blind</strong>: computed from the incoming token <span class="math inline">\(\mathbf{x}_t\)</span> alone, never from what <span class="math inline">\(\mathbf{S}_{t-1}\)</span> holds. The reason is training speed. Chunkwise training computes all the gates of a chunk, say 64 tokens, from the inputs up front and turns the chunk into a few parallel matrix multiplications; if <span class="math inline">\(\alpha_t\)</span> depended on <span class="math inline">\(\mathbf{S}_{t-1}\)</span>, each gate would have to wait for the previous state.</p>
+<p>This last module of the track covers two late-2026 papers about the inside of <span class="math inline">\(\mathbf{S}_t\)</span>:</p>
+<ol type="1">
+<li><strong>SDG</strong>, <em>State-Dependent Gating at Chunk Boundaries</em> (Oct 2026), keeps the updates inside each chunk state-blind and parallel. At the chunk boundary it computes an element-wise gate <span class="math inline">\(\boldsymbol\Lambda_{[n]}\)</span> from the chunk’s change in memory, <span class="math inline">\(\Delta\mathbf{S}_{[n]}\)</span>, and applies it there.</li>
+<li><strong><em>How Linear Attention Remembers</em></strong> (Sep 2026) writes the state as an exact sum of every past token’s surviving contribution, <span class="math inline">\(\mathbf{S}_t = \sum_{i=1}^t \mathbf{C}_i^{(t)}\)</span>, so the state can be read as a record of who wrote what and how much of it is left.</li>
+</ol>
 <section id="objective" class="level2">
 <h2 data-anchor-id="objective">Objective</h2>
 <p>After this module you should be able to:</p>
 <ul>
-<li>Explain why token-level state-dependent gates break chunkwise parallel training, and why <strong>chunk-boundary gating</strong> preserves it completely.</li>
-<li>Write <strong>SDG</strong>’s chunk-boundary update <span class="math inline">\(\mathbf{S}_{[n+1]}^+ = \boldsymbol\Lambda_{[n]} \odot \mathbf{S}_{[n+1]}^-\)</span> where <span class="math inline">\(\boldsymbol\Lambda_{[n]}\)</span> is computed from <span class="math inline">\(\Delta\mathbf{S}_{[n]} = \mathbf{S}_{[n+1]}^- - \mathbf{S}_{[n]}^+\)</span>, and explain its ridge-proximal interpretation.</li>
-<li>Implement the exact per-token contribution decomposition <span class="math inline">\(\mathbf{S}_t = \sum_{i=1}^t \mathbf{C}_i^{(t)}\)</span> from <em>How Linear Attention Remembers</em> and verify it to machine precision.</li>
-<li>Identify the one blind spot SDG still leaves open: reacting to <strong>write changes</strong> <span class="math inline">\(\Delta\mathbf{S}_{[n]}\)</span> is not the same as knowing which stored memories are <strong>read by queries</strong>.</li>
+<li>Explain why token-level state-dependent gates break chunkwise parallel training, and why <strong>chunk-boundary gating</strong> keeps the computation inside each chunk parallel.</li>
+<li>Write <strong>SDG</strong>’s boundary update <span class="math inline">\(\mathbf{S}_{[n+1]}^+ = \boldsymbol\Lambda_{[n]} \odot \mathbf{S}_{[n+1]}^-\)</span>, where <span class="math inline">\(\boldsymbol\Lambda_{[n]}\)</span> is computed from <span class="math inline">\(\Delta\mathbf{S}_{[n]} = \mathbf{S}_{[n+1]}^- - \mathbf{S}_{[n]}^+\)</span>, and explain why a fixed gate is a ridge proximal step.</li>
+<li>Implement the exact per-token decomposition <span class="math inline">\(\mathbf{S}_t = \sum_{i=1}^t \mathbf{C}_i^{(t)}\)</span> from <em>How Linear Attention Remembers</em> and check it to floating-point precision.</li>
+<li>Name what SDG’s gate still cannot see: it reacts to <strong>write changes</strong> <span class="math inline">\(\Delta\mathbf{S}_{[n]}\)</span>, which is different from knowing which stored memories queries <strong>read</strong>.</li>
 </ul>
 </section>
 <section id="why-it-exists-the-limitation-it-fixes" class="level2">
 <h2 data-anchor-id="why-it-exists-the-limitation-it-fixes">Why it exists (the limitation it fixes)</h2>
-<p>With an input-only forget gate, the exact same token <span class="math inline">\(\mathbf{x}_t\)</span> produces the exact same decay <span class="math inline">\(\alpha(\mathbf{x}_t)\)</span> whether the memory is empty, half-full of critical facts, or overflowing with noise. <strong>Gated DeltaNet</strong> explicitly noted that it dropped <span class="math inline">\(\mathbf{S}_{t-1}\)</span> dependence from <span class="math inline">\(\alpha_t\)</span> solely to keep chunkwise parallel training fast.</p>
-<p><strong>SDG</strong> (Deng et al., Oct/Nov 2026) spots a clean middle ground. Chunkwise linear attention <em>already</em> splits a sequence into chunks of size <span class="math inline">\(C\)</span> (typically 64 tokens) and passes the state sequentially across chunk boundaries:</p>
+<p>With an input-only forget gate, the same token <span class="math inline">\(\mathbf{x}_t\)</span> produces the same decay <span class="math inline">\(\alpha(\mathbf{x}_t)\)</span> whether the memory is empty, holds important facts, or is full of noise. Gated DeltaNet’s related-work section <span class="citation" data-cites="yang2025gated"><a href="#ref-yang2025gated" role="doc-biblioref">[1]</a></span> §5 states the trade-off: modern forget gates drop the LSTM’s dependence on the previous hidden state and use only the input, which enables parallelism across the sequence.</p>
+<p>SDG <span class="citation" data-cites="deng2026sdg"><a href="#ref-deng2026sdg" role="doc-biblioref">[5]</a></span> uses a structure that chunkwise training already has. Chunkwise linear attention splits the sequence into chunks of <span class="math inline">\(C\)</span> tokens (<span class="math inline">\(C = 64\)</span> in the paper) and carries the state from one chunk boundary to the next:</p>
 <ol type="1">
-<li><strong>Inside chunk <span class="math inline">\(n\)</span> (parallel):</strong> run your favorite layer (GDN, KDA, GDN-2, or Mamba-3) unchanged to get the pre-gate state <span class="math inline">\(\mathbf{S}_{[n+1]}^-\)</span>.</li>
-<li><strong>At the chunk boundary (state-aware):</strong> measure how much the chunk changed the state, <span class="math inline">\(\Delta\mathbf{S}_{[n]} = \mathbf{S}_{[n+1]}^- - \mathbf{S}_{[n]}^+\)</span>, pass it through a tiny gating map to produce an element-wise gate <span class="math inline">\(\boldsymbol\Lambda_{[n]} \in (0, 1)^{d_v \times d_k}\)</span>, and shrink:</li>
+<li><strong>Inside chunk <span class="math inline">\(n\)</span>, in parallel.</strong> The backbone layer, Gated DeltaNet, KDA, Gated DeltaNet-2, or Mamba-3, runs unchanged and produces the pre-gate state <span class="math inline">\(\mathbf{S}_{[n+1]}^-\)</span>.</li>
+<li><strong>At the chunk boundary, with access to the state.</strong> SDG measures how much the chunk changed the state, <span class="math inline">\(\Delta\mathbf{S}_{[n]} = \mathbf{S}_{[n+1]}^- - \mathbf{S}_{[n]}^+\)</span>, maps it to an element-wise gate <span class="math inline">\(\boldsymbol\Lambda_{[n]} \in (0, 1]^{d_v \times d_k}\)</span>, and shrinks the state (Eq. 3):</li>
 </ol>
 <p><span class="math display">\[\mathbf{S}_{[n+1]}^+ = \boldsymbol\Lambda_{[n]} \odot \mathbf{S}_{[n+1]}^-.\]</span></p>
-<p>When <span class="math inline">\(\boldsymbol\Lambda_{[n]}\)</span> is held fixed, this element-wise shrinkage is the exact closed-form solution to an <strong>element-wise ridge proximal step</strong>:</p>
-<p><span class="math display">\[\mathbf{S}_{[n+1]}^+ = \arg\min_{\mathbf{M}} \left\{ \frac{1}{2}\|\mathbf{M} - \mathbf{S}_{[n+1]}^-\|_F^2 + \frac{1}{2}\sum_{i,j} \lambda_{ij} M_{ij}^2 \right\}, \qquad \Lambda_{ij} = \frac{1}{1 + \lambda_{ij}}.\]</span></p>
-<p>Reading the optimization problem piece by piece: - <span class="math inline">\(\mathbf{S}_{[n+1]}^-\)</span> vs.&nbsp;<span class="math inline">\(\mathbf{S}_{[n+1]}^+\)</span>: the state right <em>before</em> vs.&nbsp;right <em>after</em> the chunk-boundary gate. - <span class="math inline">\(\frac{1}{2}\|\mathbf{M} - \mathbf{S}_{[n+1]}^-\|_F^2\)</span>: <strong>fidelity term</strong> — stay close to what the parallel intra-chunk scan just computed. - <span class="math inline">\(\frac{1}{2}\sum_{i,j} \lambda_{ij} M_{ij}^2\)</span>: <strong>per-entry ridge penalty</strong> — pull entry <span class="math inline">\((i, j)\)</span> toward zero with strength <span class="math inline">\(\lambda_{ij} \ge 0\)</span> (larger <span class="math inline">\(\lambda_{ij}\)</span> on noisy/spiked entries). - Setting the derivative <span class="math inline">\((M_{ij} - S^-_{ij}) + \lambda_{ij} M_{ij} = 0\)</span> gives <span class="math inline">\(M_{ij} = \frac{1}{1+\lambda_{ij}} S^-_{ij}\)</span>, which is exactly <span class="math inline">\(\Lambda_{ij} \cdot S^-_{ij}\)</span>.</p>
-<p>Because this runs once every <span class="math inline">\(C\)</span> tokens instead of every token, intra-chunk parallelism is completely untouched.</p>
+<p>The gate map (Eqs. 4–6) multiplies <span class="math inline">\(\Delta\mathbf{S}_{[n]}\)</span> by a learned <span class="math inline">\(d_k \times d_k\)</span> projection across key channels, scales the result by a learned element-wise gain, and turns it into a decay with a Squareplus function and <span class="math inline">\(\exp(-\cdot)\)</span>.</p>
+<p>With <span class="math inline">\(\boldsymbol\Lambda_{[n]}\)</span> held fixed, this element-wise shrinkage solves an <strong>element-wise ridge proximal step</strong> (§5.1, Remark 1):</p>
+<p><span class="math display">\[\mathbf{S}_{[n+1]}^+ = \arg\min_{\mathbf{M}} \left\{ \frac{1}{2}\|\mathbf{M} - \mathbf{S}_{[n+1]}^-\|_F^2 + \frac{1}{2}\sum_{i,j} \kappa_{ij} M_{ij}^2 \right\}, \qquad \Lambda_{ij} = \frac{1}{1 + \kappa_{ij}}.\]</span></p>
+<p>The first term keeps the state close to what the parallel scan inside the chunk computed. The second is a ridge penalty on each entry that pulls entry <span class="math inline">\((i, j)\)</span> toward zero with strength <span class="math inline">\(\kappa_{ij} \ge 0\)</span>; a larger <span class="math inline">\(\kappa_{ij}\)</span> means stronger shrinkage of that entry.</p>
+<details>
+<summary>
+Derive the shrinkage from the ridge objective
+</summary>
+<p>The objective separates into one term per entry, <span class="math inline">\(\tfrac12(M_{ij} - S^-_{ij})^2 + \tfrac12\kappa_{ij}M_{ij}^2\)</span>. Setting its derivative to zero gives <span class="math inline">\((M_{ij} - S^-_{ij}) + \kappa_{ij} M_{ij} = 0\)</span>, so <span class="math inline">\(M_{ij} = S^-_{ij}/(1+\kappa_{ij}) = \Lambda_{ij} S^-_{ij}\)</span>. The paper parameterizes <span class="math inline">\(\Lambda_{ij} = \exp(-\rho_{ij})\)</span>, which corresponds to <span class="math inline">\(\kappa_{ij} = \exp(\rho_{ij}) - 1\)</span>.</p>
+</details>
+<p>The boundary step runs once every <span class="math inline">\(C\)</span> tokens, and the computation inside each chunk stays as parallel as before.</p>
 <section id="reading" class="level3">
 <h3 data-anchor-id="reading">Reading</h3>
 <ul>
-<li><a href="https://arxiv.org/abs/2611.26637">SDG</a> (Deng et al., Oct/Nov 2026): Eqs. 3–5, fused kernels for GDN/KDA/GDN-2/Mamba-3, and 1.3B / 100B-token improvements on LM, NIAH, RULER, and LongBench.</li>
-<li><a href="https://arxiv.org/abs/2609.33093">How Linear Attention Remembers</a> (Lee et al., Sep 2026): Eqs. 1–5, exact linear-operator decomposition of GLA and GDN states.</li>
+<li>SDG <span class="citation" data-cites="deng2026sdg"><a href="#ref-deng2026sdg" role="doc-biblioref">[5]</a></span> §4 (Eqs. 3–6, the boundary gate and its parameterization) and §5.1 (Remark 1, Eq. 7, the ridge interpretation). It has fused kernels for Gated DeltaNet, KDA, Gated DeltaNet-2, and Mamba-3, and reports gains for 1.3B models trained on 100B tokens on language modeling, RULER needle-in-a-haystack retrieval, real-world retrieval, and LongBench.</li>
+<li><em>How Linear Attention Remembers</em> <span class="citation" data-cites="lee2026linear"><a href="#ref-lee2026linear" role="doc-biblioref">[6]</a></span> §2 (Eqs. 1–5): the exact decomposition of a linear-attention state into per-token contributions, applied to pretrained GLA and Gated DeltaNet models.</li>
+<li>Related: Comba <span class="citation" data-cites="hu2025comba"><a href="#ref-hu2025comba" role="doc-biblioref">[7]</a></span>, which adds state feedback and output feedback corrections to the recurrence, framed through closed-loop control.</li>
 </ul>
 </section>
 </section>
-<section id="chunk-boundary-state-dependent-gating-sdg-in-action" class="level2">
-<h2 data-anchor-id="chunk-boundary-state-dependent-gating-sdg-in-action">1. Chunk-boundary state-dependent gating (SDG) in action</h2>
-<p>Let’s compare a state-blind scalar gate against a simple chunk-boundary SDG gate on a stream with <strong>bursty noise chunks</strong>: some chunks carry clean, low-drift signal; other chunks flood specific entries of <span class="math inline">\(\mathbf{S}\)</span> with large noisy spikes (<span class="math inline">\(|\Delta S_{ij}|\)</span> large). A state-blind gate has to shrink every entry equally; an element-wise boundary gate <span class="math inline">\(\Lambda_{ij} = 1 / (1 + \kappa |\Delta S_{ij}|)\)</span> selectively damps the spiked entries while leaving quiet entries untouched!</p>
-<div id="04bedc0e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T21:36:52.115658Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T21:36:52.115594Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T21:36:52.708986Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T21:36:52.708604Z&quot;}}" data-execution_count="1">
+<section id="a-boundary-gate-that-reads-the-state-damps-noise-and-keeps-a-fact" class="level2">
+<h2 data-anchor-id="a-boundary-gate-that-reads-the-state-damps-noise-and-keeps-a-fact">1. A boundary gate that reads the state damps noise and keeps a fact</h2>
+<p>The cell below compares a state-blind scalar decay with a simple chunk-boundary gate in the spirit of SDG, on a stream with <strong>bursts of noise</strong>. A fact is stored at the start in rows 0–7 of a <span class="math inline">\(16 \times 16\)</span> state. Then 12 chunks of 8 tokens write to rows 8–15 with keys orthogonal to the fact’s key; every third chunk (chunks 1, 4, 7, 10) carries large noisy values (amplitude 2.5), the others small ones (0.2). Inside each chunk both memories run the same gated delta updates. At the boundary, the state-blind memory multiplies every entry by 0.85. The SDG-style memory computes <span class="math inline">\(\Lambda_{ij} = 1 / (1 + 1.5\,|\Delta S_{ij}|)\)</span> from the chunk’s change, so entries that changed a lot shrink and entries that barely moved keep their value.</p>
+<div id="04bedc0e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:11:47.079393Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:11:47.079338Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:11:47.707995Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:11:47.707636Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn.functional <span class="im">as</span> F</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">0</span>)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> <span class="dv">16</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>chunk_size <span class="op">=</span> <span class="dv">8</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>n_chunks <span class="op">=</span> <span class="dv">12</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Clean fact stored in chunk 0 (lives mostly in rows 0..7)</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>k_fact <span class="op">=</span> F.normalize(torch.randn(d), dim<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>v_fact <span class="op">=</span> torch.zeros(d)<span class="op">;</span> v_fact[:<span class="dv">8</span>] <span class="op">=</span> F.normalize(torch.randn(<span class="dv">8</span>), dim<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>S_blind <span class="op">=</span> torch.zeros(d, d)</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>S_sdg   <span class="op">=</span> torch.zeros(d, d)</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Write clean fact at t=0 in both</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>S_blind <span class="op">=</span> S_blind <span class="op">+</span> <span class="fl">0.9</span> <span class="op">*</span> torch.outer(v_fact, k_fact)</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>S_sdg   <span class="op">=</span> S_sdg   <span class="op">+</span> <span class="fl">0.9</span> <span class="op">*</span> torch.outer(v_fact, k_fact)</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>err_blind, err_sdg, norm_blind, norm_sdg <span class="op">=</span> [], [], [], []</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Course figure style: Okabe-Ito colors, transparent background (the page supplies the panel).</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>plt.rcParams.update({</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.prop_cycle"</span>: plt.cycler(color<span class="op">=</span>[<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>, <span class="st">"#009E73"</span>, <span class="st">"#7B3294"</span>, <span class="st">"#56B4E9"</span>, <span class="st">"#E69F00"</span>]),</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"figure.facecolor"</span>: <span class="st">"none"</span>, <span class="st">"axes.facecolor"</span>: <span class="st">"none"</span>, <span class="st">"savefig.transparent"</span>: <span class="va">True</span>,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.spines.top"</span>: <span class="va">False</span>, <span class="st">"axes.spines.right"</span>: <span class="va">False</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">0</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> <span class="dv">16</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>chunk_size <span class="op">=</span> <span class="dv">8</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>n_chunks <span class="op">=</span> <span class="dv">12</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Clean fact stored in chunk 0 (lives mostly in rows 0..7)</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>k_fact <span class="op">=</span> F.normalize(torch.randn(d), dim<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>v_fact <span class="op">=</span> torch.zeros(d)<span class="op">;</span> v_fact[:<span class="dv">8</span>] <span class="op">=</span> F.normalize(torch.randn(<span class="dv">8</span>), dim<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>S_blind <span class="op">=</span> torch.zeros(d, d)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>S_sdg   <span class="op">=</span> torch.zeros(d, d)</span>
 <span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> c <span class="kw">in</span> <span class="bu">range</span>(n_chunks):</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    S_b_prev <span class="op">=</span> S_blind.clone()</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    S_s_prev <span class="op">=</span> S_sdg.clone()</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Write clean fact at t=0 in both</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>S_blind <span class="op">=</span> S_blind <span class="op">+</span> <span class="fl">0.9</span> <span class="op">*</span> torch.outer(v_fact, k_fact)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>S_sdg   <span class="op">=</span> S_sdg   <span class="op">+</span> <span class="fl">0.9</span> <span class="op">*</span> torch.outer(v_fact, k_fact)</span>
 <span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Inside chunk c: standard parallelizable GDN steps (noise burst on orthogonal keys in rows 8..15)</span></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(chunk_size):</span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>        k <span class="op">=</span> torch.randn(d)</span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>        k <span class="op">=</span> F.normalize(k <span class="op">-</span> (k <span class="op">@</span> k_fact) <span class="op">*</span> k_fact, dim<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>        v <span class="op">=</span> torch.zeros(d)</span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>        amp <span class="op">=</span> <span class="fl">2.5</span> <span class="cf">if</span> (c <span class="op">%</span> <span class="dv">3</span> <span class="op">==</span> <span class="dv">1</span>) <span class="cf">else</span> <span class="fl">0.2</span></span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>        v[<span class="dv">8</span>:] <span class="op">=</span> torch.randn(<span class="dv">8</span>) <span class="op">*</span> amp</span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>        S_blind <span class="op">=</span> <span class="fl">0.998</span> <span class="op">*</span> (S_blind <span class="op">+</span> <span class="fl">0.5</span> <span class="op">*</span> torch.outer(v <span class="op">-</span> S_blind <span class="op">@</span> k, k))</span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>        S_sdg   <span class="op">=</span> <span class="fl">0.998</span> <span class="op">*</span> (S_sdg   <span class="op">+</span> <span class="fl">0.5</span> <span class="op">*</span> torch.outer(v <span class="op">-</span> S_sdg   <span class="op">@</span> k, k))</span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Chunk-boundary step:</span></span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>    <span class="co"># State-blind uniform scalar decay vs. SDG element-wise ridge proximal gate from |Delta S|</span></span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>    S_blind <span class="op">=</span> <span class="fl">0.85</span> <span class="op">*</span> S_blind</span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>    delta_S <span class="op">=</span> S_sdg <span class="op">-</span> S_s_prev</span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>    Lambda <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> (<span class="fl">1.0</span> <span class="op">+</span> <span class="fl">1.5</span> <span class="op">*</span> delta_S.<span class="bu">abs</span>())   <span class="co"># element-wise ridge proximal gate in (0, 1]</span></span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>    S_sdg <span class="op">=</span> Lambda <span class="op">*</span> S_sdg</span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>    err_blind.append((S_blind[:<span class="dv">8</span>] <span class="op">@</span> k_fact <span class="op">-</span> v_fact[:<span class="dv">8</span>]).norm().item())</span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>    err_sdg.append((S_sdg[:<span class="dv">8</span>] <span class="op">@</span> k_fact <span class="op">-</span> v_fact[:<span class="dv">8</span>]).norm().item())</span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>    norm_blind.append(S_blind[<span class="dv">8</span>:].norm().item())</span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>    norm_sdg.append(S_sdg[<span class="dv">8</span>:].norm().item())</span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"After </span><span class="sc">{</span>n_chunks<span class="sc">}</span><span class="ss"> chunks (</span><span class="sc">{</span>n_chunks<span class="op">*</span>chunk_size<span class="sc">}</span><span class="ss"> tokens):"</span>)</span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  State-blind scalar gate | fact error = </span><span class="sc">{</span>err_blind[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss"> | noisy-rows norm = </span><span class="sc">{</span>norm_blind[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Chunk-boundary SDG      | fact error = </span><span class="sc">{</span>err_sdg[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss"> | noisy-rows norm = </span><span class="sc">{</span>norm_sdg[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>fig, (ax1, ax2) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="fl">8.5</span>, <span class="fl">3.0</span>))</span>
-<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>ax1.plot(err_blind, <span class="st">"o-"</span>, label<span class="op">=</span><span class="st">"State-blind scalar decay"</span>, color<span class="op">=</span><span class="st">"#c85a53"</span>)</span>
-<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>ax1.plot(err_sdg,   <span class="st">"s-"</span>, label<span class="op">=</span><span class="st">"Chunk-boundary SDG"</span>, color<span class="op">=</span><span class="st">"#1f6f66"</span>, lw<span class="op">=</span><span class="fl">2.2</span>)</span>
-<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>ax1.set_title(<span class="st">"Clean fact recall error"</span>)<span class="op">;</span> ax1.set_xlabel(<span class="st">"chunk n"</span>)<span class="op">;</span> ax1.legend(fontsize<span class="op">=</span><span class="dv">8</span>)</span>
-<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>ax2.plot(norm_blind, <span class="st">"o-"</span>, label<span class="op">=</span><span class="st">"State-blind scalar decay"</span>, color<span class="op">=</span><span class="st">"#c85a53"</span>)</span>
-<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>ax2.plot(norm_sdg,   <span class="st">"s-"</span>, label<span class="op">=</span><span class="st">"Chunk-boundary SDG"</span>, color<span class="op">=</span><span class="st">"#1f6f66"</span>, lw<span class="op">=</span><span class="fl">2.2</span>)</span>
-<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>ax2.set_title(<span class="st">"Noisy-rows norm"</span>)<span class="op">;</span> ax2.set_xlabel(<span class="st">"chunk n"</span>)<span class="op">;</span> ax2.legend(fontsize<span class="op">=</span><span class="dv">8</span>)</span>
-<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>err_blind, err_sdg, norm_blind, norm_sdg <span class="op">=</span> [], [], [], []</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> c <span class="kw">in</span> <span class="bu">range</span>(n_chunks):</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    S_b_prev <span class="op">=</span> S_blind.clone()</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    S_s_prev <span class="op">=</span> S_sdg.clone()</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Inside chunk c: standard parallelizable GDN steps (noise burst on orthogonal keys in rows 8..15)</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(chunk_size):</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>        k <span class="op">=</span> torch.randn(d)</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>        k <span class="op">=</span> F.normalize(k <span class="op">-</span> (k <span class="op">@</span> k_fact) <span class="op">*</span> k_fact, dim<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>        v <span class="op">=</span> torch.zeros(d)</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>        amp <span class="op">=</span> <span class="fl">2.5</span> <span class="cf">if</span> (c <span class="op">%</span> <span class="dv">3</span> <span class="op">==</span> <span class="dv">1</span>) <span class="cf">else</span> <span class="fl">0.2</span></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>        v[<span class="dv">8</span>:] <span class="op">=</span> torch.randn(<span class="dv">8</span>) <span class="op">*</span> amp</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>        S_blind <span class="op">=</span> <span class="fl">0.998</span> <span class="op">*</span> (S_blind <span class="op">+</span> <span class="fl">0.5</span> <span class="op">*</span> torch.outer(v <span class="op">-</span> S_blind <span class="op">@</span> k, k))</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>        S_sdg   <span class="op">=</span> <span class="fl">0.998</span> <span class="op">*</span> (S_sdg   <span class="op">+</span> <span class="fl">0.5</span> <span class="op">*</span> torch.outer(v <span class="op">-</span> S_sdg   <span class="op">@</span> k, k))</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Chunk-boundary step:</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>    <span class="co"># State-blind uniform scalar decay vs. SDG element-wise ridge proximal gate from |Delta S|</span></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>    S_blind <span class="op">=</span> <span class="fl">0.85</span> <span class="op">*</span> S_blind</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>    delta_S <span class="op">=</span> S_sdg <span class="op">-</span> S_s_prev</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>    Lambda <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> (<span class="fl">1.0</span> <span class="op">+</span> <span class="fl">1.5</span> <span class="op">*</span> delta_S.<span class="bu">abs</span>())   <span class="co"># element-wise ridge proximal gate in (0, 1]</span></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>    S_sdg <span class="op">=</span> Lambda <span class="op">*</span> S_sdg</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>    err_blind.append((S_blind[:<span class="dv">8</span>] <span class="op">@</span> k_fact <span class="op">-</span> v_fact[:<span class="dv">8</span>]).norm().item())</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>    err_sdg.append((S_sdg[:<span class="dv">8</span>] <span class="op">@</span> k_fact <span class="op">-</span> v_fact[:<span class="dv">8</span>]).norm().item())</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>    norm_blind.append(S_blind[<span class="dv">8</span>:].norm().item())</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>    norm_sdg.append(S_sdg[<span class="dv">8</span>:].norm().item())</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"After </span><span class="sc">{</span>n_chunks<span class="sc">}</span><span class="ss"> chunks (</span><span class="sc">{</span>n_chunks<span class="op">*</span>chunk_size<span class="sc">}</span><span class="ss"> tokens):"</span>)</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  State-blind scalar gate | fact error = </span><span class="sc">{</span>err_blind[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss"> | noisy-rows norm = </span><span class="sc">{</span>norm_blind[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Chunk-boundary SDG      | fact error = </span><span class="sc">{</span>err_sdg[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss"> | noisy-rows norm = </span><span class="sc">{</span>norm_sdg[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>fig, (ax1, ax2) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="fl">8.5</span>, <span class="fl">3.0</span>))</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>ax1.plot(err_blind, <span class="st">"o-"</span>, label<span class="op">=</span><span class="st">"State-blind scalar decay"</span>, color<span class="op">=</span><span class="st">"#009E73"</span>)</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>ax1.plot(err_sdg,   <span class="st">"s-"</span>, label<span class="op">=</span><span class="st">"Chunk-boundary SDG"</span>, color<span class="op">=</span><span class="st">"#7B3294"</span>, lw<span class="op">=</span><span class="fl">2.2</span>)</span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>ax1.set_title(<span class="st">"Clean fact recall error"</span>)<span class="op">;</span> ax1.set_xlabel(<span class="st">"chunk n"</span>)<span class="op">;</span> ax1.legend(fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>ax2.plot(norm_blind, <span class="st">"o-"</span>, label<span class="op">=</span><span class="st">"State-blind scalar decay"</span>, color<span class="op">=</span><span class="st">"#009E73"</span>)</span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>ax2.plot(norm_sdg,   <span class="st">"s-"</span>, label<span class="op">=</span><span class="st">"Chunk-boundary SDG"</span>, color<span class="op">=</span><span class="st">"#7B3294"</span>, lw<span class="op">=</span><span class="fl">2.2</span>)</span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>ax2.set_title(<span class="st">"Noisy-rows norm"</span>)<span class="op">;</span> ax2.set_xlabel(<span class="st">"chunk n"</span>)<span class="op">;</span> ax2.legend(fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>After 12 chunks (96 tokens):
   State-blind scalar gate | fact error = 0.894 | noisy-rows norm = 5.27
@@ -532,19 +587,21 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>Look at both panels: the state-blind scalar gate shrinks the quiet fact rows every chunk right alongside the noisy rows, eroding the stored fact (<code>error → 0.90+</code>). SDG sees that <code>ΔS</code> is near zero on the quiet rows (<code>Λ ≈ 1.0</code>) and huge on the noisy rows (<code>Λ ≪ 1.0</code>), so it damps the burst without touching the stored fact — all at the chunk boundary, with zero loss of intra-chunk parallelism.</p>
+<div class="figure-caption">
+<p><strong>Figure 1. The state-reading boundary gate keeps the stored fact and halves the noise that the uniform decay leaves.</strong> Left: recall error of the fact stored at the start. Right: Frobenius norm of the noisy rows 8–15, which peaks in the burst chunks 1, 4, 7, and 10. The state-blind decay (0.85 per chunk) erodes the fact from error 0.25 after chunk 0 to 0.894 after chunk 11, and its noisy-row norm peaks near 8.6. The SDG-style gate (<span class="math inline">\(\Lambda_{ij}=1/(1+1.5|\Delta S_{ij}|)\)</span>) ends at fact error 0.286 and noisy-row norm 2.69, with peaks below 4. <span class="math inline">\(d=16\)</span>, 12 chunks of 8 tokens, seed 0.</p>
+</div>
+<p>After 12 chunks the state-blind gate’s fact error is 0.894 and its noisy-row norm 5.27; the SDG-style gate ends at 0.286 and 2.69. As Figure 1 shows, the uniform decay shrinks the quiet fact rows every chunk along with the noisy rows. The boundary gate sees that <span class="math inline">\(\Delta S_{ij}\)</span> is near zero on the fact rows, so <span class="math inline">\(\Lambda_{ij}\)</span> stays near 1 there, and large on the noisy rows in a burst, where <span class="math inline">\(\Lambda_{ij}\)</span> drops well below 1. The fact error still rises slowly, from 0.12 to 0.29, because every token also applies a decay of 0.998, and that decay shows up as a small <span class="math inline">\(\Delta S_{ij}\)</span> on the fact rows. The comparison depends on the hand-picked 0.85 and 1.5; a milder uniform decay would keep more of the fact and clear less of the noise.</p>
 </section>
-<section id="memory-forensics-how-linear-attention-remembers" class="level2">
-<h2 data-anchor-id="memory-forensics-how-linear-attention-remembers">2. Memory forensics: <em>How Linear Attention Remembers</em></h2>
-<p>When a recurrent memory fails, how do you know <em>which</em> past token was erased, and <em>which</em> later token erased it?</p>
-<p><a href="https://arxiv.org/abs/2609.33093">How Linear Attention Remembers</a> (Lee et al., Sep 2026) makes a deceptively simple observation. Any linear-attention recurrence has the affine form</p>
-<p><span class="math display">\[\mathbf{S}_t = \mathcal{T}_t(\mathbf{S}_{t-1}) + \mathbf{W}_t,\]</span></p>
-<p>where <span class="math inline">\(\mathcal{T}_t\)</span> is a <strong>linear</strong> transition operator (for Gated DeltaNet, <span class="math inline">\(\mathcal{T}_t(\mathbf{S}) = \alpha_t \mathbf{S}(\mathbf{I} - \beta_t \mathbf{k}_t \mathbf{k}_t^\top)\)</span>) and <span class="math inline">\(\mathbf{W}_t = \beta_t \mathbf{v}_t \mathbf{k}_t^\top\)</span> is the fresh write at step <span class="math inline">\(t\)</span>. Because <span class="math inline">\(\mathcal{T}_t\)</span> is linear, superposition holds <strong>exactly</strong>:</p>
+<section id="a-linear-state-splits-exactly-into-per-token-contributions" class="level2">
+<h2 data-anchor-id="a-linear-state-splits-exactly-into-per-token-contributions">2. A linear state splits exactly into per-token contributions</h2>
+<p>When a recurrent memory fails to recall something, which past write was lost, and which later write removed it?</p>
+<p><em>How Linear Attention Remembers</em> <span class="citation" data-cites="lee2026linear"><a href="#ref-lee2026linear" role="doc-biblioref">[6]</a></span> starts from the form every linear-attention recurrence shares (Eq. 1):</p>
+<p><span class="math display">\[\mathbf{S}_t = \mathcal{T}_t(\mathbf{S}_{t-1}) + \mathbf{W}_t.\]</span></p>
+<p>Here <span class="math inline">\(\mathcal{T}_t\)</span> is the transition at step <span class="math inline">\(t\)</span>, which is <strong>linear</strong> in the previous state once the token’s own keys and gates are fixed, and <span class="math inline">\(\mathbf{W}_t\)</span> is the new write. For Gated DeltaNet in this notebook’s row convention, <span class="math inline">\(\mathcal{T}_t(\mathbf{S}) = \alpha_t \mathbf{S}(\mathbf{I} - \beta_t \mathbf{k}_t \mathbf{k}_t^\top)\)</span> and <span class="math inline">\(\mathbf{W}_t = \beta_t \mathbf{v}_t \mathbf{k}_t^\top\)</span>. Because each <span class="math inline">\(\mathcal{T}_t\)</span> is linear, the contributions superpose exactly (Eqs. 3–4):</p>
 <p><span class="math display">\[\mathbf{S}_t = \sum_{i=1}^t \mathbf{C}_i^{(t)}, \qquad \mathbf{C}_i^{(t)} = (\mathcal{T}_t \circ \mathcal{T}_{t-1} \circ \cdots \circ \mathcal{T}_{i+1})(\mathbf{W}_i).\]</span></p>
-<p>Reading the chain of operators: - <span class="math inline">\(\mathbf{W}_i\)</span>: the raw rank-1 write injected by token <span class="math inline">\(i\)</span> when it first arrived. - <span class="math inline">\(\mathcal{T}_t \circ \cdots \circ \mathcal{T}_{i+1}\)</span>: every linear decay and delta-erase operator that ran <em>after</em> step <span class="math inline">\(i\)</span>, composed in order. - <span class="math inline">\(\mathbf{C}_i^{(t)}\)</span>: the exact surviving echo of token <span class="math inline">\(i\)</span> still sitting inside <span class="math inline">\(\mathbf{S}_t\)</span> at step <span class="math inline">\(t\)</span>. Summing <span class="math inline">\(\mathbf{C}_i^{(t)}\)</span> over <span class="math inline">\(i = 1\dots t\)</span> reconstructs <span class="math inline">\(\mathbf{S}_t\)</span> with zero approximation error.</p>
-<p>Every single past token <span class="math inline">\(i\)</span>’s write <span class="math inline">\(\mathbf{W}_i\)</span> has an exact, trackable footprint <span class="math inline">\(\mathbf{C}_i^{(t)}\)</span> inside the current state <span class="math inline">\(\mathbf{S}_t\)</span>, and its readout contribution to query <span class="math inline">\(\mathbf{q}_t\)</span> is simply <span class="math inline">\(\mathbf{C}_i^{(t)}\mathbf{q}_t\)</span>!</p>
-<p>Let’s implement this exact decomposition, assert that <span class="math inline">\(\sum_i \mathbf{C}_i^{(t)} = \mathbf{S}_t\)</span> to machine precision, and plot the survival curves of individual writes under Gated DeltaNet — watching a revisited key get <em>surgically erased</em> while an orthogonal key survives.</p>
-<div id="468ef317" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T21:36:52.710052Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T21:36:52.709950Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T21:36:52.758054Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T21:36:52.757697Z&quot;}}" data-execution_count="2">
+<p><span class="math inline">\(\mathbf{W}_i\)</span> is the rank-one write that token <span class="math inline">\(i\)</span> made when it arrived. The composition <span class="math inline">\(\mathcal{T}_t \circ \cdots \circ \mathcal{T}_{i+1}\)</span> applies every decay and delta erase that ran after step <span class="math inline">\(i\)</span>, in order. The result <span class="math inline">\(\mathbf{C}_i^{(t)}\)</span> is what remains of token <span class="math inline">\(i\)</span>’s write inside <span class="math inline">\(\mathbf{S}_t\)</span>, and its contribution to the read-out for a query <span class="math inline">\(\mathbf{q}_t\)</span> is <span class="math inline">\(\mathbf{C}_i^{(t)}\mathbf{q}_t\)</span> (Eq. 5). The decomposition is exact along one forward pass, where the transitions are the ones that actually ran; changing an earlier token would change later keys and gates, which is why the paper adds causal interventions.</p>
+<p>The cell below implements the decomposition for a Gated DeltaNet run of 25 steps in <span class="math inline">\(d = 12\)</span> with <span class="math inline">\(\alpha = 0.96\)</span>, checks that <span class="math inline">\(\sum_i \mathbf{C}_i^{(t)} = \mathbf{S}_t\)</span>, and tracks two writes. Token 2 writes value <code>vA1</code> at key <code>kA</code> with <span class="math inline">\(\beta = 1\)</span>, and token 14 writes a new value at the same key. Token 4 writes at an orthogonal key <code>kB</code> that nothing writes again. All other tokens are distractors with keys orthogonal to both.</p>
+<div id="468ef317" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:11:47.709294Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:11:47.709188Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:11:47.759141Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:11:47.758871Z&quot;}}" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">1</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> <span class="dv">12</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>T <span class="op">=</span> <span class="dv">25</span></span>
@@ -592,9 +649,9 @@ window.Quarto = {
 <span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"At t=14 (after overwrite) : ||C_A1|| = </span><span class="sc">{</span>surv_A1[<span class="dv">14</span>]<span class="sc">:.3f}</span><span class="ss">, ||C_B|| = </span><span class="sc">{</span>surv_B[<span class="dv">14</span>]<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
 <span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="fl">6.8</span>, <span class="fl">3.0</span>))</span>
-<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>plt.plot(surv_A1, <span class="st">"o-"</span>, label<span class="op">=</span><span class="st">"C_2 (kA=vA1, overwritten at t=14)"</span>, color<span class="op">=</span><span class="st">"#c85a53"</span>, lw<span class="op">=</span><span class="dv">2</span>)</span>
-<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>plt.plot(surv_B,  <span class="st">"s-"</span>, label<span class="op">=</span><span class="st">"C_4 (kB=vB, untouched)"</span>, color<span class="op">=</span><span class="st">"#1f6f66"</span>, lw<span class="op">=</span><span class="dv">2</span>)</span>
-<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>plt.axvline(<span class="dv">14</span>, ls<span class="op">=</span><span class="st">"--"</span>, color<span class="op">=</span><span class="st">"gray"</span>, alpha<span class="op">=</span><span class="fl">0.7</span>, label<span class="op">=</span><span class="st">"overwrite kA at t=14"</span>)</span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>plt.plot(surv_A1, <span class="st">"o-"</span>, label<span class="op">=</span><span class="st">"C_2 (kA=vA1, overwritten at t=14)"</span>, color<span class="op">=</span><span class="st">"#D55E00"</span>, lw<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>plt.plot(surv_B,  <span class="st">"s-"</span>, label<span class="op">=</span><span class="st">"C_4 (kB=vB, untouched)"</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>, lw<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>plt.axvline(<span class="dv">14</span>, ls<span class="op">=</span><span class="st">"--"</span>, color<span class="op">=</span><span class="st">"#6C757D"</span>, alpha<span class="op">=</span><span class="fl">0.7</span>, label<span class="op">=</span><span class="st">"overwrite kA at t=14"</span>)</span>
 <span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"step t"</span>)<span class="op">;</span> plt.ylabel(<span class="st">"||C_i^(t)||_F (surviving write norm)"</span>)</span>
 <span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"How Linear Attention Remembers: exact per-token write survival"</span>)</span>
 <span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>plt.legend(fontsize<span class="op">=</span><span class="dv">8</span>)<span class="op">;</span> plt.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -611,20 +668,56 @@ At t=14 (after overwrite) : ||C_A1|| = 0.000, ||C_B|| = 0.665</code></pre>
 </div>
 </div>
 </div>
-<p>The identity check passes to <code>1e-6</code>, and the plot makes the memory’s internal life transparent: <code>C_2</code> and <code>C_4</code> decay gently at <code>alpha=0.96</code> until step 14, when the delta write at <code>kA</code> drops <code>||C_2||</code> straight to <strong>0.000</strong> while leaving <code>||C_4||</code> completely untouched.</p>
-<p><strong>The open door this track ends on.</strong> Notice what SDG and <em>How Linear Attention Remembers</em> still do <em>not</em> solve: - SDG’s gate sees <strong>write activity</strong> (<span class="math inline">\(\Delta\mathbf{S}_{[n]}\)</span>), not <strong>read utility</strong> (which stored directions queries actually use). - Every paper in this track (GDN, KDA, GDN-2, Stable GDN-2, KLA, OSDN, MesaNet, EDA, GSA2, Triadic, HOLA, SDG) evaluates single-sequence retrieval and <strong>zero</strong> of them measure <strong>proactive loss of plasticity</strong> — whether the memory still absorbs <em>new</em> writes cleanly after hundreds of episodes.</p>
-<p>That is the exact question the sibling track <a href="../../../../materials/continual-learning/tracks/plasticity-and-capacity/index.html">Plasticity &amp; Capacity</a> takes up from scratch.</p>
-<p><strong>Honest scope.</strong> Our SDG demo uses a hand-written magnitude formula <span class="math inline">\(\Lambda = 1/(1+1.5|\Delta S|)\)</span> rather than Deng et al.’s learned low-rank projection over <span class="math inline">\(\Delta\mathbf{S}_{[n]}\)</span>, and our forensic demo tracks orthogonal keys so the surgical drop is crisp. What this notebook settles is the exact mechanics of both ideas: chunk-boundary gating restores state awareness without losing intra-chunk parallelism, and affine superposition lets you trace every token’s exact survival inside <span class="math inline">\(\mathbf{S}_t\)</span>.</p>
+<div class="figure-caption">
+<p><strong>Figure 2. The second write at <code>kA</code> removes token 2’s contribution completely, while token 4’s contribution keeps decaying at the gate’s rate.</strong> Frobenius norm of the surviving contributions <span class="math inline">\(\mathbf{C}_2^{(t)}\)</span> and <span class="math inline">\(\mathbf{C}_4^{(t)}\)</span> in a 25-step Gated DeltaNet run, <span class="math inline">\(d=12\)</span>, <span class="math inline">\(\alpha=0.96\)</span>, seed 1. Both start at 1 when written and shrink by a factor of 0.96 per step. At <span class="math inline">\(t=14\)</span> (dashed line) a write with <span class="math inline">\(\beta=1\)</span> at <code>kA</code> sends <span class="math inline">\(\|\mathbf{C}_2\|\)</span> from 0.638 to 0.000; <span class="math inline">\(\|\mathbf{C}_4\|\)</span> goes from 0.693 to 0.665, the usual one-step decay.</p>
+</div>
+<p>The reconstruction error <span class="math inline">\(\|\sum_i\mathbf{C}_i - \mathbf{S}_T\|_F\)</span> is <span class="math inline">\(2.77 \times 10^{-7}\)</span>, floating-point rounding in float32, and the assert’s tolerance of <span class="math inline">\(10^{-5}\)</span> passes. Figure 2 shows both contributions decaying by 0.96 per step until step 14. The write at <code>kA</code> with <span class="math inline">\(\beta = 1\)</span> and a unit-norm key removes everything stored along <code>kA</code>, and token 2’s contribution lies entirely along <code>kA</code>, so <span class="math inline">\(\|\mathbf{C}_2\|\)</span> drops from 0.638 to 0.000. Token 4’s contribution goes from 0.693 to 0.665, which is <span class="math inline">\(0.693 \times 0.96\)</span>: the write at <code>kA</code> does not touch it.</p>
+<p><strong>Questions this track leaves open.</strong> SDG and <em>How Linear Attention Remembers</em> leave two gaps:</p>
+<ul>
+<li>SDG’s gate sees <strong>write activity</strong> (<span class="math inline">\(\Delta\mathbf{S}_{[n]}\)</span>). It does not see <strong>read use</strong>, which stored directions queries actually read.</li>
+<li>The papers behind the write rules of this track (Gated DeltaNet, KDA, Gated DeltaNet-2, KDA+, KLA, OSDN, MesaNet, EDA, GSA2, Triadic, HOLA, SDG) evaluate retrieval within single sequences. A search of their text finds no mention of plasticity, and none of them measures whether the memory still absorbs new writes cleanly after hundreds of episodes. Delta N-gram’s 35,000-write chain (DM-3) comes closest.</li>
+</ul>
+<p>The sibling track <a href="../../../../materials/continual-learning/tracks/plasticity-and-capacity/index.html">Plasticity, Capacity &amp; Consolidation</a> starts from that question.</p>
+<p><strong>Honest scope.</strong> Our SDG demo uses a hand-written magnitude formula, <span class="math inline">\(\Lambda = 1/(1+1.5|\Delta S|)\)</span>, in place of Deng et al.’s learned projection and gain over <span class="math inline">\(\Delta\mathbf{S}_{[n]}\)</span>, and its uniform-decay baseline uses a hand-picked 0.85. Our forensic demo uses orthogonal keys so that the drop to zero is clean; with correlated keys a later write removes only part of an earlier contribution. What the notebook shows is the mechanism of both ideas: a chunk-boundary gate can read the state while the computation inside each chunk stays parallel, and the superposition of a linear recurrence lets you trace how much of each token’s write survives in <span class="math inline">\(\mathbf{S}_t\)</span>.</p>
 </section>
 <section id="exit-check" class="level2">
 <h2 data-anchor-id="exit-check">Exit check</h2>
 <ol type="1">
-<li>Why does a token-level gate <span class="math inline">\(\alpha(\mathbf{S}_{t-1})\)</span> break chunkwise parallel training, while SDG’s chunk-boundary gate <span class="math inline">\(\boldsymbol\Lambda(\Delta\mathbf{S}_{[n]})\)</span> keeps it?</li>
-<li>What optimization problem is element-wise multiplication <span class="math inline">\(\boldsymbol\Lambda \odot \mathbf{S}^-\)</span> solving when <span class="math inline">\(\boldsymbol\Lambda\)</span> is fixed?</li>
-<li>Why does the exact decomposition <span class="math inline">\(\mathbf{S}_t = \sum_i \mathbf{C}_i^{(t)}\)</span> hold for GDN and GLA — and would it still hold for a nonlinear MLP memory like Titans?</li>
-<li>What information does SDG’s <span class="math inline">\(\Delta\mathbf{S}_{[n]}\)</span> <em>not</em> observe that a lifelong memory needs in order to protect old, frequently used facts?</li>
+<li>Why does a token-level gate <span class="math inline">\(\alpha(\mathbf{S}_{t-1})\)</span> break chunkwise parallel training, while SDG’s chunk-boundary gate <span class="math inline">\(\boldsymbol\Lambda(\Delta\mathbf{S}_{[n]})\)</span> does not?</li>
+<li>Which optimization problem does the element-wise product <span class="math inline">\(\boldsymbol\Lambda \odot \mathbf{S}^-\)</span> solve when <span class="math inline">\(\boldsymbol\Lambda\)</span> is held fixed?</li>
+<li>Why does the exact decomposition <span class="math inline">\(\mathbf{S}_t = \sum_i \mathbf{C}_i^{(t)}\)</span> hold for Gated DeltaNet and GLA, and would it still hold for a nonlinear MLP memory such as Titans <span class="citation" data-cites="behrouz2024titans"><a href="#ref-behrouz2024titans" role="doc-biblioref">[8]</a></span>?</li>
+<li>What does SDG’s <span class="math inline">\(\Delta\mathbf{S}_{[n]}\)</span> <em>not</em> observe that a lifelong memory needs in order to protect old facts that queries use often?</li>
 </ol>
-<p><strong>Track complete.</strong> Return to the <a href="../../../../materials/continual-learning/tracks/delta-memory/index.html">track index</a> or the <a href="../../../../materials/continual-learning/index.html">course front page</a>.</p>
+<p><strong>Next →</strong> This is the last module of the track. Return to the <a href="../../../../materials/continual-learning/tracks/delta-memory/index.html">track index</a> or the <a href="../../../../materials/continual-learning/index.html">course front page</a>.</p>
+</section>
+<section id="references" class="level2">
+<h2 data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-yang2025gated" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">S. Yang, J. Kautz, and A. Hatamizadeh, <span>“Gated delta networks: Improving Mamba2 with delta rule,”</span> in <em>International conference on learning representations (ICLR)</em>, 2025. Available: <a href="https://arxiv.org/abs/2412.06464">https://arxiv.org/abs/2412.06464</a></div>
+</div>
+<div id="ref-kimi2025linear" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">Kimi Team <em>et al.</em>, <span>“Kimi linear: An expressive, efficient attention architecture,”</span> <em>arXiv preprint arXiv:2510.26692</em>, 2025, Available: <a href="https://arxiv.org/abs/2510.26692">https://arxiv.org/abs/2510.26692</a></div>
+</div>
+<div id="ref-hatamizadeh2026gdn2" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">A. Hatamizadeh, Y. Choi, and J. Kautz, <span>“Gated <span>DeltaNet-2</span>: Decoupling erase and write in linear attention,”</span> in <em>Advances in neural information processing systems (NeurIPS)</em>, 2026. Available: <a href="https://arxiv.org/abs/2605.22791">https://arxiv.org/abs/2605.22791</a></div>
+</div>
+<div id="ref-zhang2026kdaplus" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">X. Zhang <em>et al.</em>, <span>“<span>KDA</span>+: Understanding and mitigating recurrent state instability,”</span> <em>arXiv preprint arXiv:2611.34051</em>, 2026, Available: <a href="https://arxiv.org/abs/2611.34051">https://arxiv.org/abs/2611.34051</a></div>
+</div>
+<div id="ref-deng2026sdg" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">R. Deng, Y. Liu, Y. He, X. Wang, and K. Yuan, <span>“<span>SDG</span>: State-dependent gating at chunk boundaries for linear attention,”</span> <em>arXiv preprint arXiv:2611.26637</em>, 2026, Available: <a href="https://arxiv.org/abs/2611.26637">https://arxiv.org/abs/2611.26637</a></div>
+</div>
+<div id="ref-lee2026linear" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">K. Lee, J. Park, S. Kim, and J. Ko, <span>“How linear attention remembers,”</span> <em>arXiv preprint arXiv:2609.33093</em>, 2026, Available: <a href="https://arxiv.org/abs/2609.33093">https://arxiv.org/abs/2609.33093</a></div>
+</div>
+<div id="ref-hu2025comba" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div><div class="csl-right-inline">J. Hu <em>et al.</em>, <span>“Comba: Improving bilinear <span>RNNs</span> with closed-loop control,”</span> <em>arXiv preprint arXiv:2506.02475</em>, 2025, Available: <a href="https://arxiv.org/abs/2506.02475">https://arxiv.org/abs/2506.02475</a></div>
+</div>
+<div id="ref-behrouz2024titans" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[8] </div><div class="csl-right-inline">A. Behrouz, P. Zhong, and V. Mirrokni, <span>“Titans: Learning to memorize at test time,”</span> <em>arXiv preprint arXiv:2501.00663</em>, 2024, Available: <a href="https://arxiv.org/abs/2501.00663">https://arxiv.org/abs/2501.00663</a></div>
+</div>
+</div>
 
 
 </section>
@@ -1050,6 +1143,7 @@ At t=14 (after overwrite) : ||C_A1|| = 0.000, ||C_B|| = 0.665</code></pre>
     </div>
   </div>
 </footer>
+<style>main.content div#refs .csl-entry a { overflow-wrap: anywhere; }</style>
 
 
 

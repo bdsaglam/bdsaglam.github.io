@@ -55,7 +55,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -72,9 +92,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../site_libs/bootstrap/bootstrap-dark-fbb88e3de3605961310366f10073c04b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -162,7 +182,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="floating nav-fixed slimcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -370,9 +390,8 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Contents</h2>
    
   <ul>
@@ -381,23 +400,28 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#reading" id="toc-reading" class="nav-link" data-scroll-target="#reading">Reading</a></li>
   </ul></li>
-  <li><a href="#the-master-recurrence" id="toc-the-master-recurrence" class="nav-link" data-scroll-target="#the-master-recurrence">1. The master recurrence</a></li>
-  <li><a href="#the-three-dials" id="toc-the-three-dials" class="nav-link" data-scroll-target="#the-three-dials">2. The three dials</a>
+  <li><a href="#two-free-choices-turn-linear-attention-into-the-master-recurrence" id="toc-two-free-choices-turn-linear-attention-into-the-master-recurrence" class="nav-link" data-scroll-target="#two-free-choices-turn-linear-attention-into-the-master-recurrence">1. Two free choices turn linear attention into the master recurrence</a></li>
+  <li><a href="#the-recurrence-has-three-dials-write-rule-gate-optimizer" id="toc-the-recurrence-has-three-dials-write-rule-gate-optimizer" class="nav-link" data-scroll-target="#the-recurrence-has-three-dials-write-rule-gate-optimizer">2. The recurrence has three dials: write rule, gate, optimizer</a>
   <ul class="collapse">
-  <li><a href="#dial-1-the-write-rule-what-goes-in" id="toc-dial-1-the-write-rule-what-goes-in" class="nav-link" data-scroll-target="#dial-1-the-write-rule-what-goes-in">Dial 1 — the write rule: <em>what goes in</em></a></li>
-  <li><a href="#dial-2-the-gate-alpha_t-what-stays" id="toc-dial-2-the-gate-alpha_t-what-stays" class="nav-link" data-scroll-target="#dial-2-the-gate-alpha_t-what-stays">Dial 2 — the gate <span class="math inline">\(\alpha_t\)</span>: <em>what stays</em></a></li>
-  <li><a href="#dial-3-the-optimizer-how-the-write-is-applied" id="toc-dial-3-the-optimizer-how-the-write-is-applied" class="nav-link" data-scroll-target="#dial-3-the-optimizer-how-the-write-is-applied">Dial 3 — the optimizer: <em>how the write is applied</em></a></li>
+  <li><a href="#dial-1-the-write-rule-sets-what-goes-in" id="toc-dial-1-the-write-rule-sets-what-goes-in" class="nav-link" data-scroll-target="#dial-1-the-write-rule-sets-what-goes-in">Dial 1: the write rule sets what goes in</a></li>
+  <li><a href="#dial-2-the-gate-alpha_t-sets-what-stays" id="toc-dial-2-the-gate-alpha_t-sets-what-stays" class="nav-link" data-scroll-target="#dial-2-the-gate-alpha_t-sets-what-stays">Dial 2: the gate <span class="math inline">\(\alpha_t\)</span> sets what stays</a></li>
+  <li><a href="#dial-3-the-optimizer-sets-how-the-write-is-applied" id="toc-dial-3-the-optimizer-sets-how-the-write-is-applied" class="nav-link" data-scroll-target="#dial-3-the-optimizer-sets-how-the-write-is-applied">Dial 3: the optimizer sets how the write is applied</a></li>
   </ul></li>
-  <li><a href="#every-foundations-module-as-a-dial-setting" id="toc-every-foundations-module-as-a-dial-setting" class="nav-link" data-scroll-target="#every-foundations-module-as-a-dial-setting">3. Every foundations module as a dial setting</a></li>
-  <li><a href="#the-dial-board" id="toc-the-dial-board" class="nav-link" data-scroll-target="#the-dial-board">4. The dial board</a></li>
-  <li><a href="#the-write-rule-zoo" id="toc-the-write-rule-zoo" class="nav-link" data-scroll-target="#the-write-rule-zoo">5. The write-rule zoo</a></li>
-  <li><a href="#how-tracks-attach" id="toc-how-tracks-attach" class="nav-link" data-scroll-target="#how-tracks-attach">6. How tracks attach</a></li>
+  <li><a href="#every-foundations-module-is-a-setting-of-the-three-dials" id="toc-every-foundations-module-is-a-setting-of-the-three-dials" class="nav-link" data-scroll-target="#every-foundations-module-is-a-setting-of-the-three-dials">3. Every foundations module is a setting of the three dials</a></li>
+  <li><a href="#one-function-reproduces-m1-m3-and-m4-by-changing-arguments" id="toc-one-function-reproduces-m1-m3-and-m4-by-changing-arguments" class="nav-link" data-scroll-target="#one-function-reproduces-m1-m3-and-m4-by-changing-arguments">4. One function reproduces M1, M3, and M4 by changing arguments</a></li>
+  <li><a href="#the-write-rule-zoo-places-the-wider-literature-on-the-dials" id="toc-the-write-rule-zoo-places-the-wider-literature-on-the-dials" class="nav-link" data-scroll-target="#the-write-rule-zoo-places-the-wider-literature-on-the-dials">5. The write-rule zoo places the wider literature on the dials</a></li>
+  <li><a href="#a-track-states-the-dial-it-turns" id="toc-a-track-states-the-dial-it-turns" class="nav-link" data-scroll-target="#a-track-states-the-dial-it-turns">6. A track states the dial it turns</a></li>
   <li><a href="#exit-check" id="toc-exit-check" class="nav-link" data-scroll-target="#exit-check">Exit check</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -426,78 +450,92 @@ window.Quarto = {
 </figure>
 </div>
 <p><strong>The question:</strong> M1 through M6 built six mechanisms. How many ideas is that, really?</p>
-<p>Answer: one, with three dials. This module collapses the spine into a single recurrence, then shows every module you have read as a setting of it. It is also the hub the rest of the course attaches to — each track states its dial setting and departs from here.</p>
+<p>Foundations, module 7 of 7 · runs in seconds on a laptop CPU.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled" title="Takeaway">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The six mechanisms of M1 to M6 are settings of one recurrence, <span class="math inline">\(\mathbf{S}_t=\alpha_t\mathbf{S}_{t-1}+\beta_t(\text{write}_t)\phi(\mathbf{k}_t)^\top\)</span>, with three dials: the write rule (what goes in), the gate <span class="math inline">\(\alpha_t\)</span> (what stays), and the optimizer (how the write is applied). Five of the six modules leave the gate at 1, so the foundations never forget on purpose. One short function with the dials as arguments reproduces M1, M3, and M4: the Hebbian and delta settings give the identical matrix on orthogonal keys and diverge on a revisited key, where only the delta setting recovers the newer value.</p>
+</div>
+</div>
+<p>The answer is one idea with three dials. This module writes the spine as a single recurrence and shows each module you have read as a setting of it. It is also the hub the rest of the course attaches to: each track states its dial setting and starts from here.</p>
 <section id="objective" class="level2">
 <h2 data-anchor-id="objective">Objective</h2>
 <p>After this module you should be able to:</p>
 <ul>
 <li>Write the <strong>master recurrence</strong> <span class="math inline">\(\mathbf{S}_t=\alpha_t\mathbf{S}_{t-1}+\beta_t(\text{write}_t)\phi(\mathbf{k}_t)^\top\)</span> and derive it as the generalization of M3’s linear-attention state update.</li>
-<li>Name the <strong>three dials</strong> — <em>write rule</em> (what goes in), <em>gate</em> <span class="math inline">\(\alpha_t\)</span> (what stays), <em>optimizer</em> (how the write is applied) — and say which module of the spine turns each.</li>
-<li>State <strong>any</strong> of M1–M6 as a setting of those dials, and read the table backwards: given a dial setting, say which mechanism you are looking at.</li>
-<li>Reproduce M1/M3 and M4 from <strong>one implementation</strong> by flipping a single argument, and predict when the two settings coincide and when they diverge.</li>
+<li>Name the <strong>three dials</strong>, the <em>write rule</em> (what goes in), the <em>gate</em> <span class="math inline">\(\alpha_t\)</span> (what stays), and the <em>optimizer</em> (how the write is applied), and say which module of the spine turns each.</li>
+<li>State <strong>any</strong> of M1 to M6 as a setting of those dials, and read the table backwards: given a dial setting, say which mechanism it describes.</li>
+<li>Reproduce M1, M3, and M4 from <strong>one implementation</strong> by changing its arguments, and predict when the Hebbian and delta settings coincide and when they diverge.</li>
 <li>State a new method’s <strong>dial setting</strong>: which of the three dials it turns, and from what to what.</li>
 </ul>
 </section>
 <section id="why-it-exists-the-role-it-plays" class="level2">
 <h2 data-anchor-id="why-it-exists-the-role-it-plays">Why it exists (the role it plays)</h2>
-<p>Every module before it repaired an earlier one; this one does something different: it collapses the six into one recurrence. The repairs ran one into the next: the fast-weight programmer gave the memory its keys, linear attention named what that built, the delta rule replaced its blind write, meta-learning asked who writes the writer, and the optimizer turned out to be the same memory hiding one level down. Six mechanisms, each motivated by an earlier one’s failure.</p>
-<p>Read that way the spine is a chain, and a chain is the wrong shape for what comes next. Every paper worth adding to this course would have to be bolted onto the end of it, inheriting five prerequisites it does not need.</p>
-<p>So the spine ends by collapsing. One recurrence, three dials, and the six mechanisms fall out as settings — not as a sequence of repairs but as points in a coordinate space you can now name. The rest of the course attaches here: a <strong>track</strong> is a paper (or a family) that picks a dial setting, states it against the table in §3, and departs from there. Tracks never depend on each other.</p>
+<p>Every module before this one repaired an earlier one. M7 repairs nothing; it rewrites the six as one recurrence. The repairs ran in a chain. The fast-weight programmer gave the memory its keys, linear attention named what that built, the delta rule replaced its blind write, meta-learning asked who writes the writer, and the optimizer turned out to be the same kind of memory one level down. Each mechanism was motivated by an earlier one’s failure.</p>
+<p>Read that way the spine is a chain, and a chain is the wrong shape for what comes next. Every paper added to the course would have to attach at the end of it and inherit five prerequisites it does not need.</p>
+<p>So the spine ends by collapsing into one recurrence with three dials, and the six mechanisms become points in a space whose coordinates you can now name. The rest of the course attaches here. A <strong>track</strong> is a paper or a family of papers that picks a dial setting, states it against the table in §3, and continues from there. Tracks never depend on each other.</p>
 <section id="reading" class="level3">
 <h3 data-anchor-id="reading">Reading</h3>
 <ul>
-<li><a href="https://arxiv.org/abs/2512.24695">Nested Learning</a> §5 (<em>Existing Architectures as Neural Learning Modules</em>) — the grounding source. Eq. 64 is the master recurrence with the Hebbian write; the paragraph under it is the dial claim in the paper’s own words. Eq. 65 (delta rule), Eq. 66 (Oja’s rule), Eq. 68 (Omega rule) are three more settings. §3.1 (Def. 1) defines the associative memory the whole framing rests on.</li>
-<li>Everything else you need is behind you: <a href="../../../materials/continual-learning/foundations/m3-linear-attention.html">M3</a> §3 (the recurrence this generalizes), <a href="../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a> §3–§4 (the write dial), <a href="../../../materials/continual-learning/foundations/m6-optimizers-as-memory.html">M6</a> §5 (the optimizer dial).</li>
+<li>Nested Learning <span class="citation" data-cites="behrouz2025nested"><a href="#ref-behrouz2025nested" role="doc-biblioref">[1]</a></span> §5 (<em>Existing Architectures as Neural Learning Modules</em>) is the grounding source. Eq. 64 is the master recurrence with the Hebbian write, and the sentence after it states the dial claim in the paper’s words. Eq. 65 (the delta rule), Eq. 66 (Oja’s rule), and Eq. 68 (the Omega rule) are three more settings. §3.1 (Definition 1) defines the associative memory the framing rests on.</li>
+<li>Everything else you need is behind you: <a href="../../../materials/continual-learning/foundations/m3-linear-attention.html">M3</a> §3 (the recurrence this generalizes), <a href="../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a> §3–§4 (the write dial), and <a href="../../../materials/continual-learning/foundations/m6-optimizers-as-memory.html">M6</a> §5 (the optimizer dial).</li>
 </ul>
 </section>
 </section>
-<section id="the-master-recurrence" class="level2">
-<h2 data-anchor-id="the-master-recurrence">1. The master recurrence</h2>
-<p>Start where linear attention left the memory. Deleting the softmax collapsed “attend to every past token” into a fixed-size matrix updated once per token (<a href="../../../materials/continual-learning/foundations/m3-linear-attention.html">M3</a> §3):</p>
+<section id="two-free-choices-turn-linear-attention-into-the-master-recurrence" class="level2">
+<h2 data-anchor-id="two-free-choices-turn-linear-attention-into-the-master-recurrence">1. Two free choices turn linear attention into the master recurrence</h2>
+<p>Start from the memory linear attention left us. Deleting the softmax collapsed “attend to every past token” into a fixed-size matrix that is updated once per token (<a href="../../../materials/continual-learning/foundations/m3-linear-attention.html">M3</a> §3):</p>
 <p><span class="math display">\[\mathbf{S}_t = \mathbf{S}_{t-1} + \mathbf{v}_t\,\phi(\mathbf{k}_t)^\top,\qquad \mathbf{o}_t\propto\mathbf{S}_t\,\phi(\mathbf{q}_t).\]</span></p>
-<p>Now read it as an <em>assertion</em> rather than a definition, and two free choices show up.</p>
-<p><strong>Nothing forces the added term to be <span class="math inline">\(\mathbf{v}_t\)</span>.</strong> The recurrence needs <em>some</em> vector to pair with <span class="math inline">\(\phi(\mathbf{k}_t)\)</span> in the outer product. M3 uses the raw value because its objective is dot-product similarity; M4 writes the residual <span class="math inline">\(\mathbf{v}_t-\mathbf{S}_{t-1}\phi(\mathbf{k}_t)\)</span> because its objective is <span class="math inline">\(L_2\)</span> regression (M4 §3). Both are legal. Call whatever goes in <span class="math inline">\(\text{write}_t\in\mathbb{R}^{d_v}\)</span>, and give it a scalar strength <span class="math inline">\(\beta_t\)</span>: M4’s learned per-token write rate.</p>
-<p><strong>Nor must the old state survive intact.</strong> M3 keeps <span class="math inline">\(\mathbf{S}_{t-1}\)</span> whole, which is a choice: the choice to never forget. Scale it by <span class="math inline">\(\alpha_t\)</span> and the memory can fade.</p>
-<p>Both choices at once:</p>
+<p>Read this update as one choice among several rather than as a definition, and two free choices appear.</p>
+<p><strong>Nothing forces the added term to be <span class="math inline">\(\mathbf{v}_t\)</span>.</strong> The recurrence needs <em>some</em> vector to pair with <span class="math inline">\(\phi(\mathbf{k}_t)\)</span> in the outer product. M3 uses the raw value because its objective is dot-product similarity. M4 writes the residual <span class="math inline">\(\mathbf{v}_t-\mathbf{S}_{t-1}\phi(\mathbf{k}_t)\)</span> because its objective is <span class="math inline">\(L_2\)</span> regression (M4 §3). Both are valid. Call whatever goes in <span class="math inline">\(\text{write}_t\in\mathbb{R}^{d_v}\)</span>, and give it a scalar strength <span class="math inline">\(\beta_t\)</span>, M4’s learned per-token write rate.</p>
+<p><strong>Nothing forces the old state to survive intact either.</strong> M3 keeps <span class="math inline">\(\mathbf{S}_{t-1}\)</span> whole, which is a choice never to forget. Scale it by <span class="math inline">\(\alpha_t\)</span> and the memory can fade.</p>
+<p>With both choices made explicit:</p>
 <p><span class="math display">\[\boxed{\;\mathbf{S}_t=\alpha_t\,\mathbf{S}_{t-1}+\beta_t\,(\text{write}_t)\,\phi(\mathbf{k}_t)^\top,\qquad \mathbf{o}_t\propto\mathbf{S}_t\,\phi(\mathbf{q}_t)\;}\]</span></p>
-<p>The symbols: <span class="math inline">\(\mathbf{S}_t\in\mathbb{R}^{d_v\times d_k}\)</span> is the memory (M1’s matrix, M2’s fast weights, M3’s state — three names, one object); <span class="math inline">\(\phi\)</span> is the feature map on the key; <span class="math inline">\(\alpha_t\)</span> is the <strong>gate</strong>, <span class="math inline">\(\beta_t\)</span> the write strength, <span class="math inline">\(\text{write}_t\)</span> the <strong>write rule</strong>. M3’s recurrence is the special case <span class="math inline">\(\alpha_t=1\)</span>, <span class="math inline">\(\beta_t=1\)</span>, <span class="math inline">\(\text{write}_t=\mathbf{v}_t\)</span>: never forget, unit strength, store the value raw.</p>
-<p>The re-derivation earns its keep: <a href="https://arxiv.org/abs/2512.24695">Nested Learning</a> §5 prints the same equation (Eq. 64, for the Hebbian write) and makes the claim this module exists to cash out:</p>
+<p>Here <span class="math inline">\(\mathbf{S}_t\in\mathbb{R}^{d_v\times d_k}\)</span> is the memory: M1’s matrix, M2’s fast weights, and M3’s state are three names for this one object. <span class="math inline">\(\phi\)</span> is the feature map on the key, <span class="math inline">\(\alpha_t\)</span> is the <strong>gate</strong>, <span class="math inline">\(\beta_t\)</span> is the write strength, and <span class="math inline">\(\text{write}_t\)</span> is the <strong>write rule</strong>. M3’s recurrence is the special case <span class="math inline">\(\alpha_t=1\)</span>, <span class="math inline">\(\beta_t=1\)</span>, <span class="math inline">\(\text{write}_t=\mathbf{v}_t\)</span>: never forget, write at unit strength, and store the value as it arrives.</p>
+<p>Nested Learning §5 prints the same equation (Eq. 64, for the Hebbian write) <span class="citation" data-cites="behrouz2025nested"><a href="#ref-behrouz2025nested" role="doc-biblioref">[1]</a></span> and makes the claim this module tests:</p>
 <blockquote class="blockquote">
 <p><em>“Given different settings for <span class="math inline">\(\alpha_t\)</span> (i.e., either is 1, learnable, channel-wise, and/or input-dependent) and also <span class="math inline">\(\phi(\cdot)\)</span> (i.e., identity, polynomial kernels, etc.), the above recurrence recovers different variants of linear attention with Hebbian rule.”</em></p>
 </blockquote>
 </section>
-<section id="the-three-dials" class="level2">
-<h2 data-anchor-id="the-three-dials">2. The three dials</h2>
-<p>The master recurrence has exactly three places a designer can make a decision. Every model in this course (and, the claim goes, most of the modern literature) is a choice at each.</p>
-<section id="dial-1-the-write-rule-what-goes-in" class="level3">
-<h3 data-anchor-id="dial-1-the-write-rule-what-goes-in">Dial 1 — the write rule: <em>what goes in</em></h3>
-<p><span class="math inline">\(\text{write}_t\)</span> is whatever vector gets paired with <span class="math inline">\(\phi(\mathbf{k}_t)\)</span>. It is set by the memory’s <strong>inner objective</strong>, what the write is trying to achieve, because the write <em>is</em> one gradient step on that objective:</p>
+<section id="the-recurrence-has-three-dials-write-rule-gate-optimizer" class="level2">
+<h2 data-anchor-id="the-recurrence-has-three-dials-write-rule-gate-optimizer">2. The recurrence has three dials: write rule, gate, optimizer</h2>
+<p>The master recurrence leaves a designer three decisions. Every model in this course is a choice at each, and the course’s claim, which §5 tests against the literature, is that most recent sequence models are too.</p>
+<section id="dial-1-the-write-rule-sets-what-goes-in" class="level3">
+<h3 data-anchor-id="dial-1-the-write-rule-sets-what-goes-in">Dial 1: the write rule sets what goes in</h3>
+<p><span class="math inline">\(\text{write}_t\)</span> is the vector paired with <span class="math inline">\(\phi(\mathbf{k}_t)\)</span>. The memory’s <strong>inner objective</strong>, what the write tries to achieve, sets it, because the write is one gradient step on that objective:</p>
 <ul>
-<li><strong>Hebbian</strong> (<a href="../../../materials/continual-learning/foundations/m1-associative-memory.html">M1</a>): <span class="math inline">\(\text{write}_t=\mathbf{v}_t\)</span>, one ascent step on the dot-product objective <span class="math inline">\(\langle\mathcal{M}\mathbf{k},\mathbf{v}\rangle\)</span> (M1 §5’s callout). Store the value as handed in; never consult the memory. Cheap, and state-blind.</li>
-<li><strong>Delta</strong> (<a href="../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a>): <span class="math inline">\(\text{write}_t=\mathbf{v}_t-\mathbf{S}_{t-1}\phi(\mathbf{k}_t)\)</span>, one descent step on <span class="math inline">\(\tfrac12\lVert\mathcal{M}\phi(\mathbf{k})-\mathbf{v}\rVert^2\)</span> (M4 §3). Read the memory at this key first and write only what it is getting wrong, so a revisited key is <em>edited</em>, not piled onto.</li>
-<li><strong>Optimizer-shaped</strong> (<a href="../../../materials/continual-learning/foundations/m6-optimizers-as-memory.html">M6</a>): once the write is a gradient step, the write rule is whatever an optimizer does: many steps, a deeper inner objective, a preconditioned step.</li>
+<li><strong>Hebbian</strong> (<a href="../../../materials/continual-learning/foundations/m1-associative-memory.html">M1</a>): <span class="math inline">\(\text{write}_t=\mathbf{v}_t\)</span>, one ascent step on the dot-product objective <span class="math inline">\(\langle\mathcal{M}\mathbf{k},\mathbf{v}\rangle\)</span> (the callout after M1 §5). The memory stores the value as it arrives and never reads itself. The write is cheap and blind to the current state.</li>
+<li><strong>Delta</strong> (<a href="../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a>): <span class="math inline">\(\text{write}_t=\mathbf{v}_t-\mathbf{S}_{t-1}\phi(\mathbf{k}_t)\)</span>, one descent step on <span class="math inline">\(\tfrac12\lVert\mathcal{M}\phi(\mathbf{k})-\mathbf{v}\rVert^2\)</span> (M4 §3). The memory reads its answer for this key first and writes only the error, so writing to a key it already holds <em>edits</em> that entry instead of adding to it.</li>
+<li><strong>Optimizer-shaped</strong> (<a href="../../../materials/continual-learning/foundations/m6-optimizers-as-memory.html">M6</a>): once the write is a gradient step, the write rule can be anything an optimizer does: many steps, a deeper inner objective, or a preconditioned step.</li>
 </ul>
-<p>The other module in this dial’s history is <a href="../../../materials/continual-learning/foundations/m2-fast-weight-programmers.html">M2</a>, which changed not <em>what</em> rule writes but <em>who supplies the arguments</em>: <span class="math inline">\(\mathbf{k}_t,\mathbf{v}_t,\mathbf{q}_t=W_k\mathbf{x}_t,W_v\mathbf{x}_t,W_q\mathbf{x}_t\)</span>. <a href="../../../materials/continual-learning/foundations/m5-meta-learning-self-reference.html">M5</a> closed that loop: the memory supplies its own.</p>
+<p><a href="../../../materials/continual-learning/foundations/m2-fast-weight-programmers.html">M2</a> also belongs to this dial’s history. It changed who supplies the write’s arguments, <span class="math inline">\(\mathbf{k}_t,\mathbf{v}_t,\mathbf{q}_t=W_k\mathbf{x}_t,W_v\mathbf{x}_t,W_q\mathbf{x}_t\)</span>, and left the rule itself alone. <a href="../../../materials/continual-learning/foundations/m5-meta-learning-self-reference.html">M5</a> closed that loop by letting the memory supply its own.</p>
 </section>
-<section id="dial-2-the-gate-alpha_t-what-stays" class="level3">
-<h3 data-anchor-id="dial-2-the-gate-alpha_t-what-stays">Dial 2 — the gate <span class="math inline">\(\alpha_t\)</span>: <em>what stays</em></h3>
-<p><span class="math inline">\(\alpha_t\)</span> multiplies the whole state, so it is the only dial that touches what is <em>already stored</em>:</p>
+<section id="dial-2-the-gate-alpha_t-sets-what-stays" class="level3">
+<h3 data-anchor-id="dial-2-the-gate-alpha_t-sets-what-stays">Dial 2: the gate <span class="math inline">\(\alpha_t\)</span> sets what stays</h3>
+<p><span class="math inline">\(\alpha_t\)</span> multiplies the whole state, so it is the only dial that acts on what is <em>already stored</em>:</p>
 <ul>
-<li><span class="math inline">\(\alpha_t=1\)</span>: <strong>never forget</strong>. M1, M2, M3, M4 and M5 all sit here; the memory is append-or-edit only, and its failure mode is saturation (M2’s capacity law).</li>
-<li><strong>Constant</strong> <span class="math inline">\(\alpha&lt;1\)</span>: a fixed exponential fade of everything, oldest first.</li>
-<li><strong>Learnable / channel-wise / input-dependent</strong>: the memory decides per token what to drop, which is what the paper’s own list (§5, quoted above) enumerates.</li>
+<li><span class="math inline">\(\alpha_t=1\)</span>: <strong>never forget</strong>. M1, M2, M3, M4, and M5 all sit here. The memory can only add or edit, and it fails by saturating (M2’s capacity law).</li>
+<li><strong>Constant</strong> <span class="math inline">\(\alpha&lt;1\)</span>: everything fades at a fixed exponential rate, so the oldest entries are weakest.</li>
+<li><strong>Learnable, channel-wise, or input-dependent</strong>: the memory decides at each token what to drop. These are the settings the paper’s sentence in §1 lists.</li>
 </ul>
-<p>The distinction worth holding, from M4 §4: the gate is a <strong>global</strong> fade; it decays every stored association at once, including the ones you were not writing to. The delta rule’s erase factor <span class="math inline">\((\mathbf{I}-\beta\mathbf{k}\mathbf{k}^\top)\)</span> looks like forgetting but is not this dial: it erases <em>only along <span class="math inline">\(\mathbf{k}\)</span></em>. Targeted edit (write dial) and global forget (gate dial) are independent, and you can turn both. And “how much to erase” need not equal “how much to write”: <a href="../../../materials/continual-learning/foundations/m4-delta-rule.html">Gated DeltaNet-2</a> (M4 §6) splits the delta rule’s single <span class="math inline">\(\beta_t\)</span> into channel-wise <strong>erase</strong> (key-side) and <strong>write</strong> (value-side) gates — a decoupling on the write dial, not this one.</p>
+<p>M4 §4 drew the distinction to keep in mind. The gate is a <strong>global</strong> fade: it decays every stored association at once, including the ones the current token does not touch. The delta rule’s erase factor <span class="math inline">\((\mathbf{I}-\beta\mathbf{k}\mathbf{k}^\top)\)</span> also removes stored content, but it belongs to the write dial, because it erases <em>only along <span class="math inline">\(\mathbf{k}\)</span></em>. A targeted edit (write dial) and a global fade (gate dial) are independent, and a model can use both. The amount to erase also need not equal the amount to write. Gated DeltaNet-2 <span class="citation" data-cites="hatamizadeh2026gdn2"><a href="#ref-hatamizadeh2026gdn2" role="doc-biblioref">[2]</a></span> (M4 §6) splits the delta rule’s single <span class="math inline">\(\beta_t\)</span> into a channel-wise <strong>erase</strong> gate on the key side and a channel-wise <strong>write</strong> gate on the value side, which changes the write dial and leaves this one alone.</p>
 </section>
-<section id="dial-3-the-optimizer-how-the-write-is-applied" class="level3">
-<h3 data-anchor-id="dial-3-the-optimizer-how-the-write-is-applied">Dial 3 — the optimizer: <em>how the write is applied</em></h3>
-<p>The write rule fixes the <em>direction</em>; this dial fixes what is actually done with it. M1–M5 all take a single, unpreconditioned step; the only variation is the rate <span class="math inline">\(\beta_t\)</span> (fixed at 1 in M1–M3; learned per token in M4, <span class="math inline">\(\beta_t=\sigma(W_\beta\mathbf{x}_t)\)</span>; self-generated in M5). Turn it further and you get: <strong>many steps</strong> instead of one; <strong>momentum</strong>, which carries a memory of past writes; <strong>preconditioning</strong> (Adam), which reshapes the step’s coordinates; <strong>orthogonalization</strong> (Muon).</p>
-<p><a href="../../../materials/continual-learning/foundations/m6-optimizers-as-memory.html">M6</a> is the module that turns this dial, and its result is the reason the hub is shaped like this: those optimizers are <em>themselves</em> memories over a second stream (gradients instead of tokens) with their own write rule and their own gate (M6 §5). Turn the optimizer dial far enough and you are setting the three dials again, one level down. That nesting is where the tracks begin.</p>
+<section id="dial-3-the-optimizer-sets-how-the-write-is-applied" class="level3">
+<h3 data-anchor-id="dial-3-the-optimizer-sets-how-the-write-is-applied">Dial 3: the optimizer sets how the write is applied</h3>
+<p>The write rule fixes the <em>direction</em> of the change, and this dial fixes what is done with it. M1 to M5 all take a single step without preconditioning. They differ only in the rate <span class="math inline">\(\beta_t\)</span>: fixed at 1 in M1 to M3, learned per token in M4 as <span class="math inline">\(\beta_t=\sigma(W_\beta\mathbf{x}_t)\)</span>, and generated by the memory itself in M5. Turning the dial further gives <strong>many steps</strong> in place of one, <strong>momentum</strong>, which keeps a memory of past writes, <strong>preconditioning</strong> (Adam), which rescales the step’s coordinates, and <strong>orthogonalization</strong> (Muon).</p>
+<p><a href="../../../materials/continual-learning/foundations/m6-optimizers-as-memory.html">M6</a> turns this dial, and its result explains the hub’s shape. Those optimizers are <em>themselves</em> memories over a second stream, gradients instead of tokens, with their own write rule and their own gate (M6 §5). Turn the optimizer dial far enough and you are setting all three dials again, one level down. The Nested Learning track starts from that nesting.</p>
 </section>
 </section>
-<section id="every-foundations-module-as-a-dial-setting" class="level2">
-<h2 data-anchor-id="every-foundations-module-as-a-dial-setting">3. Every foundations module as a dial setting</h2>
-<p>Read across a row and you get the module. Read down a column and you get its history.</p>
+<section id="every-foundations-module-is-a-setting-of-the-three-dials" class="level2">
+<h2 data-anchor-id="every-foundations-module-is-a-setting-of-the-three-dials">3. Every foundations module is a setting of the three dials</h2>
+<p>Each row is one module, and each column traces how one dial changed across the spine.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -542,19 +580,19 @@ window.Quarto = {
 <td><a href="../../../materials/continual-learning/foundations/m6-optimizers-as-memory.html">M6</a> Optimizers as memory</td>
 <td><span class="math inline">\(-\boldsymbol\delta_t\)</span> (SGD) <span class="math inline">\(\to\)</span> delta-corrected (DGD)</td>
 <td><span class="math inline">\(1\)</span> on the weights; <span class="math inline">\(\alpha\)</span> on the momentum buffer</td>
-<td><strong>this dial is the subject</strong> — momentum, Adam, Muon</td>
+<td><strong>this dial is the subject</strong>: momentum, Adam, Muon</td>
 </tr>
 </tbody>
 </table>
-<p>Four things to notice, because they are the module’s whole argument:</p>
+<p>The table carries the module’s argument in four observations:</p>
 <ol type="1">
-<li><strong>The gate column is a constant.</strong> Five of six rows are <span class="math inline">\(1\)</span>. Nothing in the foundations ever forgets on purpose — a whole dial the spine never turned, and the reason §5’s zoo has rows this table does not.</li>
-<li><strong>M1, M2 and M3 are one row.</strong> Their write rules differ only in <em>who computes <span class="math inline">\(\mathbf{v}_t\)</span></em> and <em>what <span class="math inline">\(\phi\)</span> does to the key</em>. The recurrence is identical. Three modules, one setting: exactly the claim in the title.</li>
-<li><strong>M4 turns exactly one dial</strong>, and §4 below is that dial flip, run.</li>
-<li><strong>M6’s row is a different stream.</strong> Its keys are layer inputs and its values are output surprises (M6 §1); the memory being written is <span class="math inline">\(W\)</span>, not a token store. Same three dials, one level down, which is why its optimizer cell reads <em>“this dial is the subject.”</em></li>
+<li><strong>The gate column is constant.</strong> Five of the six rows read <span class="math inline">\(1\)</span>, and M6’s one decay acts on the momentum buffer, which stores gradients. Nothing in the foundations forgets on purpose. The spine never turned this dial, which is why §5’s zoo has rows this table lacks.</li>
+<li><strong>M1, M2, and M3 share one row.</strong> Their write rules differ only in <em>who computes <span class="math inline">\(\mathbf{v}_t\)</span></em> and <em>what <span class="math inline">\(\phi\)</span> does to the key</em>, and the recurrence is the same. The title’s claim, many mechanisms and one idea, holds here for three modules at once.</li>
+<li><strong>M4 turns exactly one dial</strong>, the write rule, and §4 runs that change.</li>
+<li><strong>M6’s row describes a different stream.</strong> Its keys are layer inputs and its values are output surprises (M6 §1), and the memory being written is <span class="math inline">\(W\)</span>, not a token memory. The same three dials apply one level down, which is why its optimizer cell reads <em>“this dial is the subject.”</em></li>
 </ol>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -563,20 +601,20 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>It is a real choice — NL §5 lists it alongside <span class="math inline">\(\alpha_t\)</span> in the sentence quoted in §1 (“<em>identity, polynomial kernels, etc.</em>”), and M3 §6 spends a section on what it buys. So why three dials and not four?</p>
-<p>Because <span class="math inline">\(\phi\)</span> is not an independent axis: <strong>it is part of the write rule’s objective.</strong> The write rule is one gradient step on a similarity, and <span class="math inline">\(\phi\)</span> <em>is</em> that similarity’s kernel — <span class="math inline">\(\mathrm{sim}(\mathbf{q},\mathbf{k})=\phi(\mathbf{q})^\top\phi(\mathbf{k})\)</span> (M3 §3). Choosing <span class="math inline">\(\phi\)</span> is choosing what “this key matches that key” means; you cannot set it without having set the objective.</p>
-<p>The sharper reason is that <span class="math inline">\(\phi\)</span> <strong>does not change what the recurrence does</strong> — only how well it does it. Swap <span class="math inline">\(\phi=\text{identity}\)</span> for <span class="math inline">\(\phi=\mathrm{elu}+1\)</span> and M1 becomes M3: same write rule, same gate, same optimizer, same failure mode, more capacity (M2’s capacity law; M3 §6). Contrast the write dial, where the same swap turns a memory that <em>cannot</em> update an association into one that can (§4). One changes the quantity; the others change the kind.</p>
-<p>So: <span class="math inline">\(\phi\)</span> is a knob on the write dial rather than a dial of its own. Keep it in the recurrence — it is load-bearing, and §4’s demo passes it as an argument like the rest — just don’t expect it to buy you a new mechanism. (This is the same three-dial count M1 §4’s callout gives, and it is the count the tracks bind to.)</p>
+<p><span class="math inline">\(\phi\)</span> is a real choice. Nested Learning §5 lists it beside <span class="math inline">\(\alpha_t\)</span> in the sentence quoted in §1 (“<em>identity, polynomial kernels, etc.</em>”), and M3 §6 spends a section on what it buys. So why three dials and not four?</p>
+<p>The first reason is that <span class="math inline">\(\phi\)</span> is <strong>part of the write rule’s objective</strong>. The write rule is one gradient step on a similarity, and <span class="math inline">\(\phi\)</span> is that similarity’s kernel, <span class="math inline">\(\mathrm{sim}(\mathbf{q},\mathbf{k})=\phi(\mathbf{q})^\top\phi(\mathbf{k})\)</span> (M3 §3). Choosing <span class="math inline">\(\phi\)</span> chooses what “this key matches that key” means, and you cannot set it without setting the objective.</p>
+<p>The second reason is that <span class="math inline">\(\phi\)</span> changes how well the recurrence works and leaves what it does unchanged. Swap <span class="math inline">\(\phi=\text{identity}\)</span> for <span class="math inline">\(\phi=\mathrm{elu}+1\)</span> and M1 becomes M3, with the same write rule, gate, optimizer, and failure mode; M3 §6 lists what <span class="math inline">\(\phi\)</span> adds, a positive normalizer from <span class="math inline">\(\mathrm{elu}+1\)</span> and, with a wider map such as DPFP, more capacity (M2’s capacity law). Compare the write dial, where one swap turns a memory that <em>cannot</em> update an association into one that can (§4). <span class="math inline">\(\phi\)</span> changes a quantity, and the dials change the kind of mechanism.</p>
+<p>So <span class="math inline">\(\phi\)</span> is a setting inside the write dial rather than a dial of its own. It stays in the recurrence, and §4’s demo passes it as an argument like the others, but changing it does not produce a new mechanism. M1 §4’s callout gives the same three-dial count, and the tracks use that count.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="the-dial-board" class="level2">
-<h2 data-anchor-id="the-dial-board">4. The dial board</h2>
-<p>The argument so far is a table, and a table is a promise. Here is the promise kept: <strong>one</strong> implementation of the master recurrence, dials as keyword arguments, reproducing three earlier modules by flipping them.</p>
-<p>The two asserts are the test. Under <strong>orthogonal keys</strong> the Hebbian and delta settings must produce the <em>identical</em> matrix, identical to floating-point tolerance, because with orthogonal keys the memory has nothing stored at <span class="math inline">\(\mathbf{k}_t\)</span> to correct, so the residual <span class="math inline">\(\mathbf{v}_t-\mathbf{S}_{t-1}\phi(\mathbf{k}_t)\)</span> <em>is</em> <span class="math inline">\(\mathbf{v}_t\)</span>. Revisit a key and they must come apart, with delta recovering the second value exactly.</p>
+<section id="one-function-reproduces-m1-m3-and-m4-by-changing-arguments" class="level2">
+<h2 data-anchor-id="one-function-reproduces-m1-m3-and-m4-by-changing-arguments">4. One function reproduces M1, M3, and M4 by changing arguments</h2>
+<p>The cell below checks the table in code. It is <strong>one</strong> implementation of the master recurrence, <code>dial_board</code>, with the dials as keyword arguments, and it reproduces earlier modules by changing them.</p>
+<p>The two asserts in the first cell are the test. With <strong>orthogonal keys</strong>, the Hebbian and delta settings must produce the <em>identical</em> matrix, to floating-point tolerance, because the memory holds nothing at <span class="math inline">\(\mathbf{k}_t\)</span> to correct, so the residual <span class="math inline">\(\mathbf{v}_t-\mathbf{S}_{t-1}\phi(\mathbf{k}_t)\)</span> equals <span class="math inline">\(\mathbf{v}_t\)</span>. When a key is written twice, the two settings must differ, and the delta setting must recover the second value exactly.</p>
 <div id="413e4047" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-07-16T18:09:23.715409Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-07-16T18:09:23.715228Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-07-16T18:09:24.648493Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-07-16T18:09:24.646523Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -613,10 +651,10 @@ delta recall of k0: tensor([ 0.5684, -1.0845, -1.3986])
 the two values written to k0: tensor([ 1.5410, -0.2934, -2.1788]) tensor([ 0.5684, -1.0845, -1.3986])</code></pre>
 </div>
 </div>
-<p>On orthogonal keys the difference is exactly zero, because the delta rule’s correction term is <em>zero by construction</em>: writing to <span class="math inline">\(\mathbf{e}_i\)</span> touches only column <span class="math inline">\(i\)</span>, so when the write to <span class="math inline">\(\mathbf{e}_j\)</span> arrives, <span class="math inline">\(\mathbf{S}_{t-1}\mathbf{e}_j\)</span> is still the zero vector and the residual collapses to <span class="math inline">\(\mathbf{v}_t\)</span>. A memory that never revisits a key has nothing to correct, and the fancier rule does nothing at all.</p>
-<p>Revisit one key and the same two settings tell opposite stories: <code>hebb</code> returns <span class="math inline">\(\mathbf{v}_0+\mathbf{v}_1\)</span> (it can only accumulate), <code>delta</code> returns <span class="math inline">\(\mathbf{v}_1\)</span> (it read <span class="math inline">\(\mathbf{v}_0\)</span>, wrote the difference, and the sum telescoped). That is <a href="../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a>’s entire argument — the failure in its §1, the fix in its §2, the payoff in its §5 — reproduced here by changing one string in one function call.</p>
+<p>On orthogonal keys the difference is exactly 0.0, because the delta rule’s correction term is zero by construction. Writing to <span class="math inline">\(\mathbf{e}_i\)</span> touches only column <span class="math inline">\(i\)</span>, so when the write to <span class="math inline">\(\mathbf{e}_j\)</span> arrives, <span class="math inline">\(\mathbf{S}_{t-1}\mathbf{e}_j\)</span> is still the zero vector and the residual equals <span class="math inline">\(\mathbf{v}_t\)</span>. A memory that never writes the same key twice has nothing to correct, and the delta rule then does exactly what the Hebbian rule does.</p>
+<p>Write one key twice and the two settings disagree. <code>hebb</code> returns <span class="math inline">\(\mathbf{v}_0+\mathbf{v}_1\)</span>, here <span class="math inline">\((2.1094, -1.3780, -3.5774)\)</span>, because it can only accumulate. <code>delta</code> returns <span class="math inline">\(\mathbf{v}_1=(0.5684, -1.0845, -1.3986)\)</span> exactly: it read <span class="math inline">\(\mathbf{v}_0\)</span>, wrote the difference, and the sum cancelled the old value. That is <a href="../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a>’s argument, the failure in its §1, the fix in its §2, and the payoff in its §5, reproduced by changing one string in one function call.</p>
 <p>M4 is not a new model. It is <code>write="delta"</code>.</p>
-<p>The same board reaches M1 and M3 the same way — this time on the <span class="math inline">\(\phi\)</span> knob and the gate.</p>
+<p>The same function reaches M1 and M3 by changing <span class="math inline">\(\phi\)</span>, and it shows the gate by changing <span class="math inline">\(\alpha\)</span>. The cell below asserts that the Hebbian setting with <span class="math inline">\(\phi=\text{identity}\)</span> equals M1’s sum of outer products, that <span class="math inline">\(\phi=\mathrm{elu}+1\)</span> equals M3’s parallel form, and that on orthogonal keys each gate value fades the oldest entry by <span class="math inline">\(\alpha^4\)</span> and leaves the newest untouched.</p>
 <div id="8b91a6bd" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-07-16T18:09:24.653495Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-07-16T18:09:24.652784Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-07-16T18:09:24.664054Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-07-16T18:09:24.661997Z&quot;}}" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn.functional <span class="im">as</span> F</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -649,12 +687,13 @@ alpha=0.5:  oldest key recalls 0.0625 x v_0   |   newest key recalls 1.0000 x v_
 the gate fades every association at once, by AGE -- a global forget, not a targeted edit</code></pre>
 </div>
 </div>
-<p>The gate lines spell out the table’s flattest column. The fade is exactly <span class="math inline">\(\alpha^{\text{age}}\)</span>: at <span class="math inline">\(\alpha=1\)</span> being old costs an association nothing, and at <span class="math inline">\(\alpha=0.5\)</span> the first thing written comes back at <span class="math inline">\(1/16\)</span> of its size while the last comes back untouched — nothing about <em>which key</em> it was, only <em>how long ago</em>. That is the difference from M4’s erase factor in one line: the gate is indexed by age, the delta rule by key.</p>
-<p>Nothing in M1–M6 needed this dial, so the spine never turned it. But it is in the recurrence, and §5 is where the rest of the literature turns it.</p>
+<p>All four asserts pass. The M1 and M3 checks differ only in the <code>phi</code> argument, with the write rule and the gate unchanged.</p>
+<p>The gate lines show the dial the spine left at 1. The fade is exactly <span class="math inline">\(\alpha^{\text{age}}\)</span>. At <span class="math inline">\(\alpha=1\)</span> age costs an association nothing. At <span class="math inline">\(\alpha=0.5\)</span> the first value written comes back at <span class="math inline">\(0.0625=1/16\)</span> of its size after four later writes, and the last comes back at full size. The fade depends only on <em>how long ago</em> an entry was written, not on <em>which key</em> it belongs to. That is the difference from M4’s erase factor: the gate acts by age, and the delta rule acts by key.</p>
+<p>Nothing in M1 to M6 needed this dial, so the spine never turned it. It is still part of the recurrence, and §5 shows where the wider literature turns it.</p>
 </section>
-<section id="the-write-rule-zoo" class="level2">
-<h2 data-anchor-id="the-write-rule-zoo">5. The write-rule zoo</h2>
-<p>Most rows are the master recurrence with a different <span class="math inline">\(\text{write}_t\)</span>; the last four bend its shape, each in a way worth knowing: a frame is only useful if you know where it strains. The last column is where the course covers it: a dash means it is named here and nowhere else, which makes this table the course’s roadmap as well as its map.</p>
+<section id="the-write-rule-zoo-places-the-wider-literature-on-the-dials" class="level2 page-columns page-full">
+<h2 data-anchor-id="the-write-rule-zoo-places-the-wider-literature-on-the-dials">5. The write-rule zoo places the wider literature on the dials</h2>
+<p>Most rows below are the master recurrence with a different <span class="math inline">\(\text{write}_t\)</span>. The last four bend its shape. Each departure is worth knowing, because a frame is only useful if you know where it strains. The last column records where the course covers each row. A dash would mean the rule is named here and covered nowhere else, so the table is the course’s roadmap as well as its map.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -672,7 +711,7 @@ the gate fades every association at once, by AGE -- a global forget, not a targe
 <td><span class="math inline">\(\mathbf{v}_t\)</span></td>
 <td><span class="math inline">\(1\)</span></td>
 <td>append only</td>
-<td><a href="https://arxiv.org/abs/2006.16236">linear attention</a> (Katharopoulos et al., 2020), fast-weight programmers (Schmidhuber, 1992)</td>
+<td>linear attention <span class="citation" data-cites="katharopoulos2020transformers"><a href="#ref-katharopoulos2020transformers" role="doc-biblioref">[3]</a></span>, fast-weight programmers <span class="citation" data-cites="schmidhuber1992learning"><a href="#ref-schmidhuber1992learning" role="doc-biblioref">[4]</a></span></td>
 <td>M1, M2, M3</td>
 </tr>
 <tr class="even">
@@ -680,7 +719,7 @@ the gate fades every association at once, by AGE -- a global forget, not a targe
 <td><span class="math inline">\(\mathbf{v}_t\)</span></td>
 <td>constant, or input-dependent</td>
 <td>append + global forget</td>
-<td><a href="https://arxiv.org/abs/2307.08621">RetNet</a> (Sun et al., 2023; <span class="math inline">\(\gamma\)</span> fixed per head), <a href="https://arxiv.org/abs/2405.21060">Mamba-2</a> (Dao &amp; Gu, 2024; <span class="math inline">\(a_t\)</span> input-dependent)</td>
+<td>RetNet <span class="citation" data-cites="sun2023retentive"><a href="#ref-sun2023retentive" role="doc-biblioref">[5]</a></span> (<span class="math inline">\(\gamma\)</span> fixed per head), Mamba-2 <span class="citation" data-cites="dao2024transformers"><a href="#ref-dao2024transformers" role="doc-biblioref">[6]</a></span> (<span class="math inline">\(a_t\)</span> input-dependent)</td>
 <td>SSM-3</td>
 </tr>
 <tr class="odd">
@@ -688,7 +727,7 @@ the gate fades every association at once, by AGE -- a global forget, not a targe
 <td><span class="math inline">\(\mathbf{v}_t\)</span></td>
 <td>diagonal; fixed or input-dependent</td>
 <td>append + per-channel forget</td>
-<td><a href="https://arxiv.org/abs/2111.00396">S4</a> (Gu et al., 2021), <a href="https://arxiv.org/abs/2312.00752">Mamba</a> (Gu &amp; Dao, 2023), <a href="https://arxiv.org/abs/2312.06635">GLA</a> (Yang et al., 2023)</td>
+<td>S4 <span class="citation" data-cites="gu2022efficiently"><a href="#ref-gu2022efficiently" role="doc-biblioref">[7]</a></span>, Mamba <span class="citation" data-cites="gu2023mamba"><a href="#ref-gu2023mamba" role="doc-biblioref">[8]</a></span>, GLA <span class="citation" data-cites="yang2023gla"><a href="#ref-yang2023gla" role="doc-biblioref">[9]</a></span></td>
 <td>SSM-1, SSM-2</td>
 </tr>
 <tr class="even">
@@ -696,7 +735,7 @@ the gate fades every association at once, by AGE -- a global forget, not a targe
 <td><span class="math inline">\(\mathbf{v}_t-\mathbf{S}_{t-1}\phi(\mathbf{k}_t)\)</span></td>
 <td><span class="math inline">\(1\)</span></td>
 <td>targeted edit</td>
-<td>DeltaNet (<a href="https://arxiv.org/abs/2102.11174">FWP</a> §4.2; Schlag, Irie &amp; Schmidhuber, 2021)</td>
+<td>DeltaNet (FWP <span class="citation" data-cites="schlag2021linear"><a href="#ref-schlag2021linear" role="doc-biblioref">[10]</a></span> §4.2)</td>
 <td>M4</td>
 </tr>
 <tr class="odd">
@@ -704,7 +743,7 @@ the gate fades every association at once, by AGE -- a global forget, not a targe
 <td><span class="math inline">\(\mathbf{v}_t-\mathbf{S}_{t-1}\phi(\mathbf{k}_t)\)</span></td>
 <td>input-dependent</td>
 <td>edit + global forget</td>
-<td><a href="https://arxiv.org/abs/2412.06464">Gated DeltaNet</a> (Yang, Kautz &amp; Hatamizadeh, 2024)</td>
+<td>Gated DeltaNet <span class="citation" data-cites="yang2025gated"><a href="#ref-yang2025gated" role="doc-biblioref">[11]</a></span></td>
 <td><a href="../../../materials/continual-learning/tracks/delta-memory/dm1-gated-deltanet-to-stable-gdn2.html">DM-1</a></td>
 </tr>
 <tr class="even">
@@ -712,7 +751,7 @@ the gate fades every association at once, by AGE -- a global forget, not a targe
 <td><span class="math inline">\(\mathbf{v}_t-\mathbf{S}_{t-1}\phi(\mathbf{k}_t)\)</span></td>
 <td><span class="math inline">\(\mathrm{diag}(\alpha_t)\)</span></td>
 <td>edit + channel-wise forget</td>
-<td>KDA (<a href="https://arxiv.org/abs/2510.26692">Kimi Linear</a>; Kimi Team, 2025)</td>
+<td>KDA (Kimi Linear <span class="citation" data-cites="kimi2025linear"><a href="#ref-kimi2025linear" role="doc-biblioref">[12]</a></span>)</td>
 <td><a href="../../../materials/continual-learning/tracks/delta-memory/dm1-gated-deltanet-to-stable-gdn2.html">DM-1</a></td>
 </tr>
 <tr class="odd">
@@ -720,7 +759,7 @@ the gate fades every association at once, by AGE -- a global forget, not a targe
 <td><span class="math inline">\(\mathbf{w}_t\odot\mathbf{v}_t-\mathbf{S}_{t-1}(\mathbf{b}_t\odot\mathbf{k}_t)\)</span></td>
 <td><span class="math inline">\(\mathrm{diag}(\alpha_t)\)</span></td>
 <td>edit; erase (key) &amp; write (value) decoupled</td>
-<td><a href="https://arxiv.org/abs/2605.22791">Gated DeltaNet-2</a> (2026), <a href="https://arxiv.org/abs/2611.34051">Stable GDN-2</a> (2026)</td>
+<td>Gated DeltaNet-2 <span class="citation" data-cites="hatamizadeh2026gdn2"><a href="#ref-hatamizadeh2026gdn2" role="doc-biblioref">[2]</a></span>, KDA+ <span class="citation" data-cites="zhang2026kdaplus"><a href="#ref-zhang2026kdaplus" role="doc-biblioref">[13]</a></span><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></td>
 <td>M4, <a href="../../../materials/continual-learning/tracks/delta-memory/dm1-gated-deltanet-to-stable-gdn2.html">DM-1</a></td>
 </tr>
 <tr class="even">
@@ -728,7 +767,7 @@ the gate fades every association at once, by AGE -- a global forget, not a targe
 <td>delta, with <span class="math inline">\(\mathbf{k},\mathbf{q},\beta\)</span> and the values read out of <span class="math inline">\(\mathbf{S}_{t-1}\)</span></td>
 <td><span class="math inline">\(1\)</span></td>
 <td>edit, self-programmed</td>
-<td><a href="https://arxiv.org/abs/2202.05780">SRWM</a> (Irie et al., 2022)</td>
+<td>SRWM <span class="citation" data-cites="irie2022modern"><a href="#ref-irie2022modern" role="doc-biblioref">[14]</a></span></td>
 <td>M5</td>
 </tr>
 <tr class="odd">
@@ -736,7 +775,7 @@ the gate fades every association at once, by AGE -- a global forget, not a targe
 <td>correction on the <strong>key</strong> side: <span class="math inline">\(\mathbf{v}_t\big(\phi(\mathbf{k}_t)^\top-\mathbf{S}_{t-1}^\top\mathbf{v}_t\big)\)</span></td>
 <td><span class="math inline">\(\alpha_t\)</span></td>
 <td>Hebbian, kept norm-stable</td>
-<td>OjaNet (<a href="https://arxiv.org/abs/2512.24695">NL</a> §5), <a href="https://arxiv.org/abs/2610.02816">GSA2</a> (Li et al., 2026); <a href="https://doi.org/10.1007/BF00275687">Oja, 1982</a></td>
+<td>OjaNet (Nested Learning <span class="citation" data-cites="behrouz2025nested"><a href="#ref-behrouz2025nested" role="doc-biblioref">[1]</a></span> §5), GSA2 <span class="citation" data-cites="li2026gsa2"><a href="#ref-li2026gsa2" role="doc-biblioref">[15]</a></span>; Oja’s rule <span class="citation" data-cites="oja1982simplified"><a href="#ref-oja1982simplified" role="doc-biblioref">[16]</a></span></td>
 <td><a href="../../../materials/continual-learning/tracks/delta-memory/dm2-preconditioned-and-two-sided.html">DM-2</a></td>
 </tr>
 <tr class="even">
@@ -744,7 +783,7 @@ the gate fades every association at once, by AGE -- a global forget, not a targe
 <td>delta over a <strong>window</strong> of the last <span class="math inline">\(c\)</span> tokens, not just this one</td>
 <td><span class="math inline">\(\mathrm{diag}(\alpha_t)\)</span></td>
 <td>memorize a local context, not a token</td>
-<td><a href="https://arxiv.org/abs/2505.23735">Atlas</a> (Behrouz et al., 2025; OmegaNet)</td>
+<td>Atlas <span class="citation" data-cites="behrouz2025atlas"><a href="#ref-behrouz2025atlas" role="doc-biblioref">[17]</a></span> (OmegaNet)</td>
 <td><a href="../../../materials/continual-learning/tracks/nested-learning/index.html">Nested Learning track</a></td>
 </tr>
 <tr class="odd">
@@ -752,44 +791,119 @@ the gate fades every association at once, by AGE -- a global forget, not a targe
 <td>whatever an optimizer produces: many steps, a deeper inner objective, a non-<span class="math inline">\(L_2\)</span> one</td>
 <td>varies</td>
 <td>learn at test time</td>
-<td><a href="https://arxiv.org/abs/2407.04620">TTT</a> (Sun et al., 2024), <a href="https://arxiv.org/abs/2501.00663">Titans</a> (Behrouz et al., 2024), <a href="https://arxiv.org/abs/2504.13173">Miras</a> (Behrouz et al., 2025)</td>
+<td>TTT <span class="citation" data-cites="sun2024learning"><a href="#ref-sun2024learning" role="doc-biblioref">[18]</a></span>, Titans <span class="citation" data-cites="behrouz2024titans"><a href="#ref-behrouz2024titans" role="doc-biblioref">[19]</a></span>, Miras <span class="citation" data-cites="behrouz2025miras"><a href="#ref-behrouz2025miras" role="doc-biblioref">[20]</a></span></td>
 <td><a href="../../../materials/continual-learning/tracks/nested-learning/index.html">Nested Learning track</a></td>
 </tr>
 <tr class="even">
 <td><strong>end-to-end</strong></td>
-<td>one step on the network’s <strong>own</strong> next-token loss <span class="math inline">\(\ell_t=\texttt{CE}(f(x_{t-1});x_t)\)</span> — no key, no value, no per-layer target</td>
+<td>one step on the network’s <strong>own</strong> next-token loss <span class="math inline">\(\ell_t=\texttt{CE}(f(x_{t-1});x_t)\)</span>; no key, no value, no per-layer target</td>
 <td><span class="math inline">\(1\)</span></td>
 <td>compress the context into the weights</td>
-<td><a href="https://arxiv.org/abs/2512.23675">TTT-E2E</a> (Tandon et al., 2025); <a href="https://arxiv.org/abs/2212.02475">Clark et al., 2022</a></td>
+<td>TTT-E2E <span class="citation" data-cites="tandon2025end"><a href="#ref-tandon2025end" role="doc-biblioref">[21]</a></span>; Fast Weight Layers <span class="citation" data-cites="clark2022meta"><a href="#ref-clark2022meta" role="doc-biblioref">[22]</a></span></td>
 <td><a href="../../../materials/continual-learning/tracks/nested-learning/index.html">Nested Learning track</a></td>
 </tr>
 </tbody>
 </table>
-<p>The first eight rows are the master recurrence exactly. Here is how each of the last four departs from it, because each departure says something:</p>
+<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;Versions 1 and 2 of arXiv 2611.34051 (25–26 Nov 2026) are titled <em>Stable Gated DeltaNet-2</em>; version 3 (30 Nov 2026) renamed the method KDA+.</p></div></div><p>The first eight rows are the master recurrence exactly. Each of the last four departs from it in a way that says something about the frame:</p>
 <ul>
-<li><strong>Oja’s rule</strong> (<a href="https://arxiv.org/abs/2512.24695">NL</a> §5, Eq. 66) subtracts its correction from <span class="math inline">\(\phi(\mathbf{k}_t)\)</span>, not from <span class="math inline">\(\mathbf{v}_t\)</span>. The outer product is still there, but the corrected factor is the <em>key</em>, so it is not a setting of <span class="math inline">\(\text{write}_t\)</span> at all. NL derives it as one gradient step on a Hebbian objective plus a <span class="math inline">\(\lVert\mathcal{M}^\top\mathbf{v}_t\rVert^2\)</span> term (Eq. 67), which is where the norm control comes from; the same source reports it underperforming delta-rule models in practice.</li>
-<li><strong>The Omega rule</strong> (<a href="https://arxiv.org/abs/2505.23735">Atlas</a> §3; <a href="https://arxiv.org/abs/2512.24695">NL</a> §5, Eq. 68) writes a <em>sum</em> of outer products per step, one per token in a window, so one token is no longer one rank-one write. At <span class="math inline">\(c=1\)</span> it collapses back to the delta row.</li>
-<li><strong>Optimizer-shaped</strong> writes are the row that stops being a formula. Once <span class="math inline">\(\text{write}_t\)</span> is “run an optimizer on an inner objective,” the memory can be a whole network and the write can take many steps; the frame survives, but its content moves into the optimizer dial, the departure point for the Nested Learning track.</li>
-<li><strong>The end-to-end write</strong> (<a href="https://arxiv.org/abs/2512.23675">TTT-E2E</a> §2.4) leaves the recurrence altogether, and by deletion rather than addition. There is no <span class="math inline">\(\phi(\mathbf{k}_t)\)</span> because there is no key: the inner objective is the network’s <em>own</em> next-token loss, so the write is the gradient of one scalar at the end of the stack w.r.t. an MLP already sitting in the block, and reading the memory is just the forward pass. Every other row here, optimizer-shaped included, keeps self-attention’s key–value interface even after the memory has become a model. This row is what remains once that interface goes. The same paper argues the interface was generating most of this table: its Eq. 7 construction recovers the <strong>delta</strong> row with a linear <span class="math inline">\(g\)</span>, the <strong>Hebbian</strong> row when the gradient is taken at <span class="math inline">\(W_0\)</span>, and softmax attention with a non-parametric estimator (§2.4.1 fn. 1, crediting <a href="https://arxiv.org/abs/2407.04620">TTT</a>) — a three-dial reading of the literature arrived at from outside this course.</li>
+<li><strong>Oja’s rule</strong> (Nested Learning §5, Eq. 66) subtracts its correction from <span class="math inline">\(\phi(\mathbf{k}_t)\)</span> instead of from <span class="math inline">\(\mathbf{v}_t\)</span>. The outer product remains, but the corrected factor is the <em>key</em>, so the rule is not a setting of <span class="math inline">\(\text{write}_t\)</span> at all. Nested Learning derives it as one gradient step on the Hebbian objective plus a <span class="math inline">\(\lVert\mathcal{M}^\top\mathbf{v}_t\rVert^2\)</span> term (Eq. 67), and that term is where the norm control comes from. The same section reports that it underperforms delta-rule models in practice.</li>
+<li><strong>The Omega rule</strong> (Atlas §3; Nested Learning §5, Eq. 68) writes a <em>sum</em> of outer products per step, one for each token in a window, so one token no longer means one rank-one write. With a window of one token and the <span class="math inline">\(L_2\)</span> objective, it reduces to a single delta-rule write.</li>
+<li><strong>Optimizer-shaped</strong> writes are the row where the write stops being a formula. Once <span class="math inline">\(\text{write}_t\)</span> means “run an optimizer on an inner objective,” the memory can be a whole network and the write can take many steps. The frame still applies, but the design content moves into the optimizer dial, which is where the Nested Learning track starts.</li>
+<li><strong>The end-to-end write</strong> (TTT-E2E §2.4) leaves the recurrence by removing parts rather than adding them. It has no <span class="math inline">\(\phi(\mathbf{k}_t)\)</span> because it has no key: the inner objective is the network’s <em>own</em> next-token loss (TTT-E2E Eq. 1), so the write is the gradient of one scalar at the end of the stack with respect to an MLP already in the block, and reading the memory is the forward pass. Every other row, optimizer-shaped included, keeps self-attention’s key–value interface even after the memory has become a model; this row is what remains once that interface goes. A footnote in TTT-E2E §2.4.1, crediting TTT <span class="citation" data-cites="sun2024learning"><a href="#ref-sun2024learning" role="doc-biblioref">[18]</a></span>, states what the key–value construction of its Eq. 7 recovers: DeltaNet when the inner model <span class="math inline">\(g\)</span> is linear, linear attention when the gradient is taken at the initial weights <span class="math inline">\(W_0\)</span>, and self-attention when the loss uses a non-parametric kernel estimator. That is three rows of this table recovered by work outside this course.</li>
 </ul>
-<p>All four tracks now fill the table — from the SSM gate spectrum and Nested Learning through Modern Delta Memory (DM-1..DM-4) and Plasticity, Capacity &amp; Consolidation (PC-1..PC-4).</p>
-<p>The names and dates carry a second reading of the same table. Nothing in it arrives from nowhere: the delta row is Widrow and Hoff’s 1960 rule carried into a fast-weight memory sixty years later; the gated-delta row is that row plus the gate the RetNet/Mamba-2 line had already built, by authors who could name both parents; Oja’s 1982 rule waited forty years for a sequence model to want it. Every row is earlier rows composed: the three-dial claim told through people instead of dials.</p>
+<p>Three of the four tracks appear in the Covered-in column: State-Space Models (SSM-1 to SSM-3), Modern Delta Memory (DM-1 and DM-2), and Nested Learning. The fourth track, Plasticity, Capacity &amp; Consolidation (PC-1 to PC-4), turns the gate on slow and fast weights over long write streams and adds no write rule of its own, so it has no row here.</p>
+<p>The names and dates give a second reading of the same table: each row builds on earlier ones. The delta row is Widrow and Hoff’s 1960 rule <span class="citation" data-cites="widrow1960adaptive"><a href="#ref-widrow1960adaptive" role="doc-biblioref">[23]</a></span> carried into a fast-weight memory about sixty years later. The gated-delta row adds to that row the gate that the RetNet and Mamba-2 line had already built, and its authors name both parents in the title, <em>Improving Mamba2 with Delta Rule</em>. Oja’s 1982 rule entered a sequence model, as OjaNet, about forty years later. Read through its authors and dates, the table makes the three-dial claim again: every row composes earlier rows.</p>
 </section>
-<section id="how-tracks-attach" class="level2">
-<h2 data-anchor-id="how-tracks-attach">6. How tracks attach</h2>
-<p>A <strong>track</strong> is a self-contained spoke — one paper or one family — hanging off this module. It states which of the three dials it turns, and from what to what, relative to §3’s table. A track may lean on foundations modules as prerequisites (its landing page says which), but never on another track: tracks are siblings, not a sequence, so you can read one, all, or none.</p>
-<p>Two things follow. A paper that turns <em>no</em> dial in this table is out of scope — the table is what the course covers. And a paper that turns one is already half-explained by the time its landing page names it, because you have turned that dial’s neighbours by hand.</p>
+<section id="a-track-states-the-dial-it-turns" class="level2">
+<h2 data-anchor-id="a-track-states-the-dial-it-turns">6. A track states the dial it turns</h2>
+<p>A <strong>track</strong> is a self-contained spoke off this module, covering one paper or one family. It states which of the three dials it turns, and from what to what, relative to §3’s table. A track may use foundations modules as prerequisites, and its landing page says which, but it never depends on another track. Tracks are siblings, not a sequence, so you can read one, all, or none.</p>
+<p>Two consequences follow. A paper that turns <em>no</em> dial in this table is out of scope, because the table defines what the course covers. And a paper that turns one is half-explained by the time its landing page names it, because you have already turned the neighboring dials by hand.</p>
 </section>
 <section id="exit-check" class="level2">
 <h2 data-anchor-id="exit-check">Exit check</h2>
-<p>Self-test:</p>
-<p><strong>1. State any model in this course as a setting of the three dials.</strong> Pick the recurrence <span class="math inline">\(\mathbf{S}_t=\alpha_t\mathbf{S}_{t-1}+\beta_t(\text{write}_t)\phi(\mathbf{k}_t)^\top\)</span> and fill three slots. <em>DeltaNet:</em> <span class="math inline">\(\text{write}_t=\mathbf{v}_t-\mathbf{S}_{t-1}\phi(\mathbf{k}_t)\)</span>, <span class="math inline">\(\alpha_t=1\)</span>, one plain step at learned rate <span class="math inline">\(\beta_t\)</span>. <em>Linear attention:</em> <span class="math inline">\(\text{write}_t=\mathbf{v}_t\)</span>, <span class="math inline">\(\alpha_t=1\)</span>, one plain step at rate <span class="math inline">\(1\)</span>. M1 is the same setting with <span class="math inline">\(\phi=\text{identity}\)</span>, M2 the same setting with <span class="math inline">\(\mathbf{v}_t=W_v\mathbf{x}_t\)</span>. <em>SRWM:</em> the DeltaNet setting, with <span class="math inline">\(\mathbf{k},\mathbf{q},\beta\)</span> and both values read out of the memory itself. If you can say the three slots, you can say the model.</p>
-<p><strong>2. Which dial does M4 turn?</strong> The <strong>write rule</strong>, and only it: <span class="math inline">\(\mathbf{v}_t\to\mathbf{v}_t-\mathbf{S}_{t-1}\phi(\mathbf{k}_t)\)</span>. The gate stays at <span class="math inline">\(1\)</span> and the optimizer stays a single plain step. §4 ran the flip: identical to Hebbian on orthogonal keys, and the <em>only</em> thing that can recover the second value on a revisited one.</p>
-<p><strong>3. Which dial does M6 turn?</strong> The <strong>optimizer</strong>: one plain step <span class="math inline">\(\to\)</span> momentum, DGD, Adam, Muon. But M6’s content is what turning it means: an optimizer is <em>itself</em> a memory over a second stream (gradients, keyed by layer inputs, valued by output surprises), with its own write rule and its own gate. Turning the optimizer dial is setting the three dials again, one level down.</p>
-<p><strong>Next → the tracks.</strong> The foundations are done; the spine has no seventh mechanism waiting. From here the course goes wide: each track picks up the recurrence at this table, names its dial setting, and follows one line of work as far as it goes. The first is the <a href="../../../materials/continual-learning/tracks/nested-learning/index.html">Nested Learning track</a> — which turns all three dials, and the write dial so far that the memory stops being a matrix and becomes a whole model, trained at inference time. The <a href="../../../materials/continual-learning/tracks/state-space-models/index.html">State-Space Models track</a> turns the gate dial instead, reaching the same linear-time memory from a continuous state space.</p>
+<p>Test yourself:</p>
+<p><strong>1. State any model in this course as a setting of the three dials.</strong> Take the recurrence <span class="math inline">\(\mathbf{S}_t=\alpha_t\mathbf{S}_{t-1}+\beta_t(\text{write}_t)\phi(\mathbf{k}_t)^\top\)</span> and fill its three slots. <em>DeltaNet:</em> <span class="math inline">\(\text{write}_t=\mathbf{v}_t-\mathbf{S}_{t-1}\phi(\mathbf{k}_t)\)</span>, <span class="math inline">\(\alpha_t=1\)</span>, one plain step at the learned rate <span class="math inline">\(\beta_t\)</span>. <em>Linear attention:</em> <span class="math inline">\(\text{write}_t=\mathbf{v}_t\)</span>, <span class="math inline">\(\alpha_t=1\)</span>, one plain step at rate <span class="math inline">\(1\)</span>. M1 is the same setting with <span class="math inline">\(\phi=\text{identity}\)</span>, and M2 is the same setting with <span class="math inline">\(\mathbf{v}_t=W_v\mathbf{x}_t\)</span>. <em>SRWM:</em> the DeltaNet setting, with <span class="math inline">\(\mathbf{k},\mathbf{q},\beta\)</span> and both values read out of the memory itself. If you can fill the three slots, you can state the model.</p>
+<p><strong>2. Which dial does M4 turn?</strong> The <strong>write rule</strong>, and only that dial: <span class="math inline">\(\mathbf{v}_t\to\mathbf{v}_t-\mathbf{S}_{t-1}\phi(\mathbf{k}_t)\)</span>. The gate stays at <span class="math inline">\(1\)</span>, and the optimizer stays a single plain step. §4 ran the change: the delta setting matches the Hebbian one exactly on orthogonal keys, and it is the only one of the two that recovers the second value written to a repeated key.</p>
+<p><strong>3. Which dial does M6 turn?</strong> The <strong>optimizer</strong>: from one plain step to momentum, DGD, Adam, and Muon. M6’s content is what turning that dial means. An optimizer is <em>itself</em> a memory over a second stream, gradients keyed by layer inputs and valued by output surprises, with its own write rule and its own gate. Turning the optimizer dial sets the three dials again, one level down.</p>
+<p><strong>Next → the tracks.</strong> The foundations end here; the spine has no seventh mechanism. Each track picks up the recurrence at this table, names its dial setting, and follows one line of work as far as it goes. The first is the <a href="../../../materials/continual-learning/tracks/nested-learning/index.html">Nested Learning track</a>, which turns all three dials, and turns the write dial so far that the memory stops being a matrix and becomes a whole model trained at inference time. The <a href="../../../materials/continual-learning/tracks/state-space-models/index.html">State-Space Models track</a> turns the gate dial instead and reaches the same linear-time memory from a continuous state space.</p>
+</section>
+<section id="references" class="level2">
+<h2 data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-behrouz2025nested" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">A. Behrouz, M. Razaviyayn, P. Zhong, and V. Mirrokni, <span>“Nested learning: The illusion of deep learning architectures,”</span> <em>arXiv preprint arXiv:2512.24695</em>, 2025, Available: <a href="https://arxiv.org/abs/2512.24695">https://arxiv.org/abs/2512.24695</a></div>
+</div>
+<div id="ref-hatamizadeh2026gdn2" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">A. Hatamizadeh, Y. Choi, and J. Kautz, <span>“Gated <span>DeltaNet-2</span>: Decoupling erase and write in linear attention,”</span> in <em>Advances in neural information processing systems (NeurIPS)</em>, 2026. Available: <a href="https://arxiv.org/abs/2605.22791">https://arxiv.org/abs/2605.22791</a></div>
+</div>
+<div id="ref-katharopoulos2020transformers" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">A. Katharopoulos, A. Vyas, N. Pappas, and F. Fleuret, <span>“Transformers are <span>RNNs</span>: Fast autoregressive transformers with linear attention,”</span> in <em>International conference on machine learning (ICML)</em>, 2020. Available: <a href="https://arxiv.org/abs/2006.16236">https://arxiv.org/abs/2006.16236</a></div>
+</div>
+<div id="ref-schmidhuber1992learning" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">J. Schmidhuber, <span>“Learning to control fast-weight memories: An alternative to dynamic recurrent networks,”</span> <em>Neural Computation</em>, vol. 4, no. 1, pp. 131–139, 1992, doi: <a href="https://doi.org/10.1162/neco.1992.4.1.131">10.1162/neco.1992.4.1.131</a>.</div>
+</div>
+<div id="ref-sun2023retentive" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">Y. Sun <em>et al.</em>, <span>“Retentive network: A successor to transformer for large language models,”</span> <em>arXiv preprint arXiv:2307.08621</em>, 2023, Available: <a href="https://arxiv.org/abs/2307.08621">https://arxiv.org/abs/2307.08621</a></div>
+</div>
+<div id="ref-dao2024transformers" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">T. Dao and A. Gu, <span>“Transformers are <span>SSMs</span>: Generalized models and efficient algorithms through structured state space duality,”</span> in <em>International conference on machine learning (ICML)</em>, 2024. Available: <a href="https://arxiv.org/abs/2405.21060">https://arxiv.org/abs/2405.21060</a></div>
+</div>
+<div id="ref-gu2022efficiently" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div><div class="csl-right-inline">A. Gu, K. Goel, and C. Ré, <span>“Efficiently modeling long sequences with structured state spaces,”</span> in <em>International conference on learning representations (ICLR)</em>, 2022. Available: <a href="https://arxiv.org/abs/2111.00396">https://arxiv.org/abs/2111.00396</a></div>
+</div>
+<div id="ref-gu2023mamba" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[8] </div><div class="csl-right-inline">A. Gu and T. Dao, <span>“Mamba: Linear-time sequence modeling with selective state spaces,”</span> <em>arXiv preprint arXiv:2312.00752</em>, 2023, Available: <a href="https://arxiv.org/abs/2312.00752">https://arxiv.org/abs/2312.00752</a></div>
+</div>
+<div id="ref-yang2023gla" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[9] </div><div class="csl-right-inline">S. Yang, B. Wang, Y. Shen, R. Panda, and Y. Kim, <span>“Gated linear attention transformers with hardware-efficient training,”</span> <em>arXiv preprint arXiv:2312.06635</em>, 2023, Available: <a href="https://arxiv.org/abs/2312.06635">https://arxiv.org/abs/2312.06635</a></div>
+</div>
+<div id="ref-schlag2021linear" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[10] </div><div class="csl-right-inline">I. Schlag, K. Irie, and J. Schmidhuber, <span>“Linear transformers are secretly fast weight programmers,”</span> <em>arXiv preprint arXiv:2102.11174</em>, 2021, Available: <a href="https://arxiv.org/abs/2102.11174">https://arxiv.org/abs/2102.11174</a></div>
+</div>
+<div id="ref-yang2025gated" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[11] </div><div class="csl-right-inline">S. Yang, J. Kautz, and A. Hatamizadeh, <span>“Gated delta networks: Improving Mamba2 with delta rule,”</span> in <em>International conference on learning representations (ICLR)</em>, 2025. Available: <a href="https://arxiv.org/abs/2412.06464">https://arxiv.org/abs/2412.06464</a></div>
+</div>
+<div id="ref-kimi2025linear" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[12] </div><div class="csl-right-inline">Kimi Team <em>et al.</em>, <span>“Kimi linear: An expressive, efficient attention architecture,”</span> <em>arXiv preprint arXiv:2510.26692</em>, 2025, Available: <a href="https://arxiv.org/abs/2510.26692">https://arxiv.org/abs/2510.26692</a></div>
+</div>
+<div id="ref-zhang2026kdaplus" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[13] </div><div class="csl-right-inline">X. Zhang <em>et al.</em>, <span>“<span>KDA</span>+: Understanding and mitigating recurrent state instability,”</span> <em>arXiv preprint arXiv:2611.34051</em>, 2026, Available: <a href="https://arxiv.org/abs/2611.34051">https://arxiv.org/abs/2611.34051</a></div>
+</div>
+<div id="ref-irie2022modern" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[14] </div><div class="csl-right-inline">K. Irie, I. Schlag, R. Csordás, and J. Schmidhuber, <span>“A modern self-referential weight matrix that learns to modify itself,”</span> in <em>International conference on machine learning (ICML)</em>, 2022. Available: <a href="https://arxiv.org/abs/2202.05780">https://arxiv.org/abs/2202.05780</a></div>
+</div>
+<div id="ref-li2026gsa2" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[15] </div><div class="csl-right-inline">R. Li <em>et al.</em>, <span>“Gated slot attention-2: Two-sided associative memory correction in linear attention,”</span> <em>arXiv preprint arXiv:2610.02816</em>, 2026, Available: <a href="https://arxiv.org/abs/2610.02816">https://arxiv.org/abs/2610.02816</a></div>
+</div>
+<div id="ref-oja1982simplified" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[16] </div><div class="csl-right-inline">E. Oja, <span>“Simplified neuron model as a principal component analyzer,”</span> <em>Journal of Mathematical Biology</em>, vol. 15, no. 3, pp. 267–273, 1982, doi: <a href="https://doi.org/10.1007/BF00275687">10.1007/BF00275687</a>.</div>
+</div>
+<div id="ref-behrouz2025atlas" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[17] </div><div class="csl-right-inline">A. Behrouz <em>et al.</em>, <span>“<span>ATLAS</span>: Learning to optimally memorize the context at test time,”</span> <em>arXiv preprint arXiv:2505.23735</em>, 2025, Available: <a href="https://arxiv.org/abs/2505.23735">https://arxiv.org/abs/2505.23735</a></div>
+</div>
+<div id="ref-sun2024learning" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[18] </div><div class="csl-right-inline">Y. Sun <em>et al.</em>, <span>“Learning to (learn at test time): <span>RNNs</span> with expressive hidden states,”</span> <em>arXiv preprint arXiv:2407.04620</em>, 2024, Available: <a href="https://arxiv.org/abs/2407.04620">https://arxiv.org/abs/2407.04620</a></div>
+</div>
+<div id="ref-behrouz2024titans" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[19] </div><div class="csl-right-inline">A. Behrouz, P. Zhong, and V. Mirrokni, <span>“Titans: Learning to memorize at test time,”</span> <em>arXiv preprint arXiv:2501.00663</em>, 2024, Available: <a href="https://arxiv.org/abs/2501.00663">https://arxiv.org/abs/2501.00663</a></div>
+</div>
+<div id="ref-behrouz2025miras" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[20] </div><div class="csl-right-inline">A. Behrouz, M. Razaviyayn, P. Zhong, and V. Mirrokni, <span>“It’s all connected: A journey through test-time memorization, attentional bias, retention, and online optimization,”</span> <em>arXiv preprint arXiv:2504.13173</em>, 2025, Available: <a href="https://arxiv.org/abs/2504.13173">https://arxiv.org/abs/2504.13173</a></div>
+</div>
+<div id="ref-tandon2025end" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[21] </div><div class="csl-right-inline">A. Tandon <em>et al.</em>, <span>“End-to-end test-time training for long context,”</span> <em>arXiv preprint arXiv:2512.23675</em>, 2025, Available: <a href="https://arxiv.org/abs/2512.23675">https://arxiv.org/abs/2512.23675</a></div>
+</div>
+<div id="ref-clark2022meta" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[22] </div><div class="csl-right-inline">K. Clark, K. Guu, M.-W. Chang, P. Pasupat, G. Hinton, and M. Norouzi, <span>“Meta-learning fast weight language models,”</span> in <em>Conference on empirical methods in natural language processing (EMNLP)</em>, 2022. Available: <a href="https://arxiv.org/abs/2212.02475">https://arxiv.org/abs/2212.02475</a></div>
+</div>
+<div id="ref-widrow1960adaptive" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[23] </div><div class="csl-right-inline">B. Widrow and M. E. Hoff, <span>“Adaptive switching circuits,”</span> in <em>IRE WESCON convention record</em>, 1960. Available: <a href="https://isl.stanford.edu/~widrow/papers/c1960adaptiveswitching.pdf">https://isl.stanford.edu/~widrow/papers/c1960adaptiveswitching.pdf</a></div>
+</div>
+</div>
 
 
 </section>
+
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -1212,6 +1326,7 @@ the gate fades every association at once, by AGE -- a global forget, not a targe
     </div>
   </div>
 </footer>
+<style>main.content div#refs .csl-entry a { overflow-wrap: anywhere; }</style>
 
 
 

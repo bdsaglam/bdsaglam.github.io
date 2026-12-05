@@ -55,7 +55,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -72,9 +92,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../../site_libs/bootstrap/bootstrap-dark-fbb88e3de3605961310366f10073c04b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -162,7 +182,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="floating nav-fixed slimcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -370,20 +390,24 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Contents</h2>
    
   <ul>
-  <li><a href="#the-recurrence-as-a-chain-of-affine-maps" id="toc-the-recurrence-as-a-chain-of-affine-maps" class="nav-link active" data-scroll-target="#the-recurrence-as-a-chain-of-affine-maps">1. The recurrence as a chain of affine maps</a></li>
-  <li><a href="#sequential-scan-versus-log-depth-parallel-scan" id="toc-sequential-scan-versus-log-depth-parallel-scan" class="nav-link" data-scroll-target="#sequential-scan-versus-log-depth-parallel-scan">2. Sequential scan versus log-depth parallel scan</a></li>
+  <li><a href="#each-step-is-an-affine-map-and-affine-maps-compose-associatively" id="toc-each-step-is-an-affine-map-and-affine-maps-compose-associatively" class="nav-link active" data-scroll-target="#each-step-is-an-affine-map-and-affine-maps-compose-associatively">1. Each step is an affine map, and affine maps compose associatively</a></li>
+  <li><a href="#associativity-lets-the-scan-run-in-olog-t-depth" id="toc-associativity-lets-the-scan-run-in-olog-t-depth" class="nav-link" data-scroll-target="#associativity-lets-the-scan-run-in-olog-t-depth">2. Associativity lets the scan run in <span class="math inline">\(O(\log T)\)</span> depth</a></li>
   <li><a href="#what-this-shows" id="toc-what-this-shows" class="nav-link" data-scroll-target="#what-this-shows">What this shows</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -411,24 +435,47 @@ window.Quarto = {
 <figcaption>Open In Colab</figcaption>
 </figure>
 </div>
-<p><em>A companion to <a href="../../../../materials/continual-learning/tracks/state-space-models/ssm2-selectivity.html">SSM-2</a>: selectivity makes the recurrence time-varying, so it is no longer a convolution. This shows how you still run it in parallel instead of a left-to-right loop, in <span class="math inline">\(O(\log T)\)</span> depth. Optional: read it when SSM-2 §3 points here.</em></p>
+<p><em>A companion to <a href="../../../../materials/continual-learning/tracks/state-space-models/ssm2-selectivity.html">SSM-2</a>, built to answer one question: once selectivity makes the recurrence time-varying and removes the convolution, how do you still run it in parallel, in <span class="math inline">\(O(\log T)\)</span> depth, instead of in a left-to-right loop? Optional: read it when SSM-2 §3 points here.</em></p>
+<p>State-space models track, aside to SSM-2 · runs in seconds on a laptop CPU.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled" title="Takeaway">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Each step of a time-varying linear recurrence is an affine map <span class="math inline">\(h\mapsto a_t h+b_t\)</span>, and composing affine maps is associative, so a prefix scan over the pairs <span class="math inline">\((a_t,b_t)\)</span> returns every state <span class="math inline">\(h_t\)</span>. Associativity lets the scan run as a tree in <span class="math inline">\(\lceil\log_2 T\rceil\)</span> parallel passes: 10 at <span class="math inline">\(T=1024\)</span>, where the loop takes 1,023 sequential steps.</p>
+</div>
+</div>
 <blockquote class="blockquote">
-<p>Grounding: <a href="https://arxiv.org/abs/2208.04933">S5</a> (Smith et al., 2022) computes the linear SSM recurrence with an associative parallel scan in place of S4’s convolution; <a href="https://arxiv.org/abs/2312.00752">Mamba</a> (Gu &amp; Dao, 2023) §3.3 runs the same scan inside a hardware-aware kernel. The canonical reference for the work-efficient associative scan is Blelloch’s “Prefix sums and their applications” (<a href="https://www.cs.cmu.edu/~guyb/papers/Ble93.pdf">Blelloch, 1990</a>).</p>
+<p>Grounding: S5 <span class="citation" data-cites="smith2022simplified"><a href="#ref-smith2022simplified" role="doc-biblioref">[1]</a></span> §2.2 (and its Appendix H) computes the linear SSM recurrence with a parallel scan in place of S4’s convolution, and Mamba <span class="citation" data-cites="gu2023mamba"><a href="#ref-gu2023mamba" role="doc-biblioref">[2]</a></span> §3.3 runs a parallel scan inside a hardware-aware kernel. Blelloch’s 1991 chapter “Prefix Sums and Their Applications” <span class="citation" data-cites="blelloch1991prefix"><a href="#ref-blelloch1991prefix" role="doc-biblioref">[3]</a></span> gives the work-efficient scan algorithm (§1.2) and reduces first-order linear recurrences to a scan with the pair operator this aside uses (§1.4.1, Eq. 1.7).</p>
 </blockquote>
-<section id="the-recurrence-as-a-chain-of-affine-maps" class="level2">
-<h2 data-anchor-id="the-recurrence-as-a-chain-of-affine-maps">1. The recurrence as a chain of affine maps</h2>
-<p>Selectivity made the step size and the input and output maps depend on the token, so <span class="math inline">\(\bar A_t\)</span> and <span class="math inline">\(\bar B_t\)</span> change at every position and the single convolution kernel is gone. What is left is the bare recurrence</p>
+<section id="each-step-is-an-affine-map-and-affine-maps-compose-associatively" class="level2">
+<h2 data-anchor-id="each-step-is-an-affine-map-and-affine-maps-compose-associatively">1. Each step is an affine map, and affine maps compose associatively</h2>
+<p>Selectivity made the step size and the input and output maps depend on the token, so <span class="math inline">\(\bar A_t\)</span> and <span class="math inline">\(\bar B_t\)</span> change at every position and the single convolution kernel is gone. What remains is the recurrence</p>
 <p><span class="math display">\[h_t=\bar A_t h_{t-1}+\bar B_t x_t,\]</span></p>
-<p>and the obvious way to run it is a left-to-right loop that carries the state one token at a time. That loop is <span class="math inline">\(T\)</span> steps deep: each state waits on the one before it, so a sequence of length <span class="math inline">\(T\)</span> takes <span class="math inline">\(T\)</span> sequential stages no matter how many processors you have.</p>
-<p>The way out starts with a small observation. Each step is an affine map of the state: step <span class="math inline">\(t\)</span> sends <span class="math inline">\(h\)</span> to <span class="math inline">\(\bar A_t h+\bar B_t x_t\)</span>, and once <span class="math inline">\(x_t\)</span> is known that map is fixed, with no further dependence on <span class="math inline">\(h\)</span>. Write it as a pair <span class="math inline">\((a_t,b_t)\)</span> standing for the affine map</p>
+<p>and the direct way to run it is a left-to-right loop that carries the state one token at a time. The loop is <span class="math inline">\(T\)</span> steps deep: each state waits on the one before it, so a sequence of length <span class="math inline">\(T\)</span> takes <span class="math inline">\(T\)</span> sequential stages however many processors you have.</p>
+<p>The way out starts from the form of each step. Step <span class="math inline">\(t\)</span> sends <span class="math inline">\(h\)</span> to <span class="math inline">\(\bar A_t h+\bar B_t x_t\)</span>, an affine map of the state, and once <span class="math inline">\(x_t\)</span> is known the map is fixed. Write it as the pair <span class="math inline">\((a_t,b_t)\)</span> standing for the affine map</p>
 <p><span class="math display">\[h\mapsto a_t h+b_t,\qquad a_t=\bar A_t,\quad b_t=\bar B_t x_t.\]</span></p>
 <p>Running the recurrence from <span class="math inline">\(h_0\)</span> to <span class="math inline">\(h_t\)</span> is then applying these maps in order, <span class="math inline">\(f_t\circ f_{t-1}\circ\cdots\circ f_1\)</span>.</p>
-<p>Composing two consecutive maps gives another affine map. Apply <span class="math inline">\(f_{t-1}\)</span> then <span class="math inline">\(f_t\)</span>:</p>
+<p>Two consecutive maps compose into another affine map. Apply <span class="math inline">\(f_{t-1}\)</span>, then <span class="math inline">\(f_t\)</span>:</p>
 <p><span class="math display">\[h\;\mapsto\;a_t\big(a_{t-1}h+b_{t-1}\big)+b_t\;=\;\big(a_t a_{t-1}\big)h+\big(a_t b_{t-1}+b_t\big).\]</span></p>
-<p>The result is again of the form <span class="math inline">\(h\mapsto a\,h+b\)</span>, so it has its own pair. Define the combine operator that produces that pair from an earlier map <span class="math inline">\((a_1,b_1)\)</span> and a later map <span class="math inline">\((a_2,b_2)\)</span>:</p>
+<p>The result has the form <span class="math inline">\(h\mapsto a\,h+b\)</span> again, so it has its own pair. The combine operator produces that pair from an earlier map <span class="math inline">\((a_1,b_1)\)</span> and a later map <span class="math inline">\((a_2,b_2)\)</span>:</p>
 <p><span class="math display">\[(a_1,b_1)\bullet(a_2,b_2)=\big(a_1 a_2,\ a_2 b_1+b_2\big).\]</span></p>
-<p>Reading left to right, <span class="math inline">\(u\bullet v\)</span> means “apply <span class="math inline">\(u\)</span>, then <span class="math inline">\(v\)</span>”. Because <span class="math inline">\(\bullet\)</span> is composition of affine maps, it inherits associativity: <span class="math inline">\((u\bullet v)\bullet w\)</span> and <span class="math inline">\(u\bullet(v\bullet w)\)</span> are the same composed map. Function composition is always associative, but the payoff here is that we can check it on the pairs by pure algebra, and that associativity is the single property a parallel scan needs. The cell builds the pairs from a small selective recurrence and verifies it as an exact identity.</p>
-<div id="psaside02" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-07-23T13:38:32.266283Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-07-23T13:38:32.266052Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-07-23T13:38:32.975993Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-07-23T13:38:32.975591Z&quot;}}" data-execution_count="1">
+<p>Read <span class="math inline">\(u\bullet v\)</span> as “apply <span class="math inline">\(u\)</span>, then <span class="math inline">\(v\)</span>”. Because <span class="math inline">\(\bullet\)</span> is composition of affine maps, it is associative: <span class="math inline">\((u\bullet v)\bullet w\)</span> and <span class="math inline">\(u\bullet(v\bullet w)\)</span> are the same composed map. Associativity is the one property a parallel scan needs, and Blelloch’s chapter uses this operator for the same purpose (§1.4.1, Eq. 1.7). The cell builds the pairs for an 8-step selective recurrence and checks associativity and the composition as exact identities.</p>
+<details>
+<summary>
+Check associativity on the pairs by algebra
+</summary>
+<p>Both groupings give the same pair:</p>
+<p><span class="math display">\[(u\bullet v)\bullet w=(a_1a_2,\ a_2b_1+b_2)\bullet(a_3,b_3)=\big(a_1a_2a_3,\ a_2a_3b_1+a_3b_2+b_3\big),\]</span></p>
+<p><span class="math display">\[u\bullet(v\bullet w)=(a_1,b_1)\bullet(a_2a_3,\ a_3b_2+b_3)=\big(a_1a_2a_3,\ a_2a_3b_1+a_3b_2+b_3\big).\]</span></p>
+<p>The operator is not commutative: <span class="math inline">\(u\bullet v=(a_1a_2,\ a_2b_1+b_2)\)</span> and <span class="math inline">\(v\bullet u=(a_1a_2,\ a_1b_2+b_1)\)</span> differ, so a scan must keep the steps in order.</p>
+</details>
+<div id="psaside02" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:09:37.394968Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:09:37.394899Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:09:37.835502Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:09:37.834860Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">0</span>)</span>
@@ -478,82 +525,88 @@ composed pair on h=0.37: -0.006272   apply u then v: -0.006272
 assert passes: (a,b) composes the two affine maps</code></pre>
 </div>
 </div>
-<p>Both groupings return the identical pair, so <span class="math inline">\(\bullet\)</span> is associative to floating-point tolerance, and the composed pair applied to a state matches running the two maps one after the other. That second check confirms the pair is not a bookkeeping trick but the actual composition. Associativity is what lets a scan regroup the long chain <span class="math inline">\(f_T\circ\cdots\circ f_1\)</span> into a balanced tree of combines and evaluate it in <span class="math inline">\(O(\log T)\)</span> depth, which is the next section.</p>
+<p>Both groupings return the pair (0.026852, −0.764215), and the composed pair applied to <span class="math inline">\(h=0.37\)</span> gives −0.006272, the same value as running the two maps one after the other. The second check confirms that applying the pair is the same as composing the maps. Associativity lets a scan regroup the chain <span class="math inline">\(f_T\circ\cdots\circ f_1\)</span> into a balanced tree of combines and evaluate it in <span class="math inline">\(O(\log T)\)</span> depth, which the next section does.</p>
 </section>
-<section id="sequential-scan-versus-log-depth-parallel-scan" class="level2">
-<h2 data-anchor-id="sequential-scan-versus-log-depth-parallel-scan">2. Sequential scan versus log-depth parallel scan</h2>
+<section id="associativity-lets-the-scan-run-in-olog-t-depth" class="level2 page-columns page-full">
+<h2 data-anchor-id="associativity-lets-the-scan-run-in-olog-t-depth">2. Associativity lets the scan run in <span class="math inline">\(O(\log T)\)</span> depth</h2>
 <p>A prefix scan over <span class="math inline">\(\bullet\)</span> produces, at each position <span class="math inline">\(t\)</span>, the running composition</p>
 <p><span class="math display">\[P_t=(\bar A_1,\bar B_1 x_1)\bullet\cdots\bullet(\bar A_t,\bar B_t x_t),\]</span></p>
-<p>which is the affine map from <span class="math inline">\(h_0\)</span> to <span class="math inline">\(h_t\)</span>. With <span class="math inline">\(h_0=0\)</span> the <span class="math inline">\(a\)</span>-component multiplies zero and drops out, so the <span class="math inline">\(b\)</span>-component of <span class="math inline">\(P_t\)</span> is exactly <span class="math inline">\(h_t\)</span>. One scan over the pairs therefore returns the whole state trajectory.</p>
-<p>The direct way to compute the scan is left to right: fold <span class="math inline">\(\bullet\)</span> across the sequence, one combine per token. This is the loop again, <span class="math inline">\(T-1\)</span> combines stacked in a chain of depth <span class="math inline">\(T-1\)</span>, each waiting on the previous result. Associativity buys a different schedule. Since regrouping is free, the same prefixes can be assembled by a balanced tree of combines. The Hillis–Steele scan is the plainest version: at pass <span class="math inline">\(d\)</span>, every position <span class="math inline">\(i\)</span> combines itself with the position <span class="math inline">\(2^d\)</span> back,</p>
+<p>which is the affine map from <span class="math inline">\(h_0\)</span> to <span class="math inline">\(h_t\)</span>. With <span class="math inline">\(h_0=0\)</span> the <span class="math inline">\(a\)</span>-component multiplies zero and drops out, so the <span class="math inline">\(b\)</span>-component of <span class="math inline">\(P_t\)</span> is <span class="math inline">\(h_t\)</span>. One scan over the pairs therefore returns the whole state trajectory.</p>
+<p>The direct way to compute the scan is left to right: fold <span class="math inline">\(\bullet\)</span> across the sequence, one combine per token. This is the loop again, <span class="math inline">\(T-1\)</span> combines in a chain of depth <span class="math inline">\(T-1\)</span>, each waiting on the previous result. Associativity allows a different schedule. Regrouping does not change the result, so a balanced tree of combines can assemble the same prefixes. The Hillis–Steele scan is the simplest version: at pass <span class="math inline">\(d\)</span>, every position <span class="math inline">\(i\)</span> combines with the position <span class="math inline">\(2^d\)</span> back,</p>
 <p><span class="math display">\[x_i\leftarrow x_{i-2^d}\bullet x_i,\]</span></p>
-<p>and after <span class="math inline">\(\lceil\log_2 T\rceil\)</span> passes each position holds its full prefix. The passes run in sequence, but the combines inside a pass are independent, so the dependency depth is <span class="math inline">\(O(\log T)\)</span> rather than <span class="math inline">\(O(T)\)</span>.</p>
-<p>The two scans compute the same prefixes with the operator only reassociated, so their outputs must agree exactly, and the <span class="math inline">\(b\)</span>-components must match the state from the plain recurrence. The cell asserts both, prints the depth each scan reaches, and sweeps <span class="math inline">\(T\)</span> to show the depths growing as <span class="math inline">\(T\)</span> against <span class="math inline">\(\log T\)</span>. One caveat rides along: Hillis–Steele reaches log depth by doing more total combines than the loop, <span class="math inline">\(O(T\log T)\)</span> against <span class="math inline">\(O(T)\)</span>. It trades work for depth. Blelloch’s work-efficient scan recovers <span class="math inline">\(O(\log T)\)</span> depth at <span class="math inline">\(O(T)\)</span> work, and that is the version real SSM kernels build on.</p>
-<div id="psaside05" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-07-23T13:38:32.977159Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-07-23T13:38:32.977065Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-07-23T13:38:33.348866Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-07-23T13:38:33.348497Z&quot;}}" data-execution_count="2">
+<p>and after <span class="math inline">\(\lceil\log_2 T\rceil\)</span> passes each position holds its full prefix. The passes run in sequence, but the combines inside a pass are independent, so the dependency depth is <span class="math inline">\(O(\log T)\)</span> where the loop’s is <span class="math inline">\(O(T)\)</span>.</p>
+<p>The two scans compute the same prefixes with the operator only regrouped, so their outputs must agree, and their <span class="math inline">\(b\)</span>-components must match the states of the plain recurrence. The cell asserts both, prints the depth each scan reaches, and plots both depths against <span class="math inline">\(T\)</span>. Hillis–Steele reaches log depth by doing more combines in total than the loop, <span class="math inline">\(O(T\log T)\)</span> against <span class="math inline">\(O(T)\)</span>, so it trades work for depth. The work-efficient scan in Blelloch’s chapter (§1.2) keeps the depth logarithmic with <span class="math inline">\(O(T)\)</span> work,<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> and S5 (§2.2) and Mamba (§3.3) both use a work-efficient parallel scan.</p>
+<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;The chapter’s own notes call this algorithm a slight variation of algorithms by Kogge and Stone (1973) and by Stone (1975).</p></div></div><div id="psaside05" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:09:37.837088Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:09:37.836956Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:09:38.135588Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:09:38.135176Z&quot;}}" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> recurrence(Abar, Bbar_x):</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="co"># the plain left-to-right loop: h_t = a_t h_{t-1} + b_t, with h_0 = 0</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    h, hs <span class="op">=</span> <span class="fl">0.0</span>, []</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> a, bt <span class="kw">in</span> <span class="bu">zip</span>(Abar.tolist(), Bbar_x.tolist()):</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        h <span class="op">=</span> a <span class="op">*</span> h <span class="op">+</span> bt</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>        hs.append(h)</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> torch.tensor(hs)</span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sequential_scan(pairs, combine):</span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="co"># fold . left to right: one combine per step, dependency depth = T - 1</span></span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    out, ops <span class="op">=</span> [pairs[<span class="dv">0</span>]], <span class="dv">0</span></span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="bu">len</span>(pairs)):</span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>        out.append(combine(out[<span class="op">-</span><span class="dv">1</span>], pairs[i]))</span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>        ops <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> out, <span class="bu">len</span>(pairs) <span class="op">-</span> <span class="dv">1</span>, ops</span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> parallel_scan(pairs, combine):</span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Hillis-Steele inclusive scan. Pass d combines each position with the one 2^d back;</span></span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    <span class="co"># combines within a pass are independent, so depth = ceil(log2 T).</span></span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    cur <span class="op">=</span> <span class="bu">list</span>(pairs)</span>
-<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    depth, ops, offset <span class="op">=</span> <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span></span>
-<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> offset <span class="op">&lt;</span> <span class="bu">len</span>(pairs):</span>
-<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>        nxt <span class="op">=</span> <span class="bu">list</span>(cur)</span>
-<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(offset, <span class="bu">len</span>(pairs)):</span>
-<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>            nxt[i] <span class="op">=</span> combine(cur[i <span class="op">-</span> offset], cur[i])</span>
-<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>            ops <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>        cur, offset, depth <span class="op">=</span> nxt, offset <span class="op">*</span> <span class="dv">2</span>, depth <span class="op">+</span> <span class="dv">1</span></span>
-<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> cur, depth, ops</span>
-<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>seq_pref, seq_depth, seq_ops <span class="op">=</span> sequential_scan(pairs, combine)</span>
-<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>par_pref, par_depth, par_ops <span class="op">=</span> parallel_scan(pairs, combine)</span>
-<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a><span class="co"># 1) the two scans return identical prefixes: same operator, only regrouped</span></span>
-<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>seq_b <span class="op">=</span> torch.tensor([p[<span class="dv">1</span>] <span class="cf">for</span> p <span class="kw">in</span> seq_pref])</span>
-<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>par_b <span class="op">=</span> torch.tensor([p[<span class="dv">1</span>] <span class="cf">for</span> p <span class="kw">in</span> par_pref])</span>
-<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"max |sequential - parallel| over prefixes ="</span>, <span class="ss">f"</span><span class="sc">{</span>(seq_b <span class="op">-</span> par_b)<span class="sc">.</span><span class="bu">abs</span>()<span class="sc">.</span><span class="bu">max</span>()<span class="sc">.</span>item()<span class="sc">:.2e}</span><span class="ss">"</span>)</span>
-<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> torch.allclose(seq_b, par_b, atol<span class="op">=</span><span class="fl">1e-6</span>)</span>
-<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"assert passes: sequential and parallel scans agree exactly"</span>)</span>
-<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a><span class="co"># 2) the b-component of the scan is the state h_t (h_0 = 0)</span></span>
-<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>h_loop <span class="op">=</span> recurrence(Abar, b)</span>
-<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"max |scan b-component - recurrence h_t| ="</span>, <span class="ss">f"</span><span class="sc">{</span>(par_b <span class="op">-</span> h_loop)<span class="sc">.</span><span class="bu">abs</span>()<span class="sc">.</span><span class="bu">max</span>()<span class="sc">.</span>item()<span class="sc">:.2e}</span><span class="ss">"</span>)</span>
-<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> torch.allclose(par_b, h_loop, atol<span class="op">=</span><span class="fl">1e-6</span>)</span>
-<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"assert passes: the scan reproduces the recurrence's state trajectory"</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Course figure style: Okabe-Ito colors, transparent background (the page supplies the panel).</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>plt.rcParams.update({</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.prop_cycle"</span>: plt.cycler(color<span class="op">=</span>[<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>, <span class="st">"#009E73"</span>, <span class="st">"#7B3294"</span>, <span class="st">"#56B4E9"</span>, <span class="st">"#E69F00"</span>]),</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"figure.facecolor"</span>: <span class="st">"none"</span>, <span class="st">"axes.facecolor"</span>: <span class="st">"none"</span>, <span class="st">"savefig.transparent"</span>: <span class="va">True</span>,</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.spines.top"</span>: <span class="va">False</span>, <span class="st">"axes.spines.right"</span>: <span class="va">False</span>,</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> recurrence(Abar, Bbar_x):</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="co"># the plain left-to-right loop: h_t = a_t h_{t-1} + b_t, with h_0 = 0</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    h, hs <span class="op">=</span> <span class="fl">0.0</span>, []</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> a, bt <span class="kw">in</span> <span class="bu">zip</span>(Abar.tolist(), Bbar_x.tolist()):</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>        h <span class="op">=</span> a <span class="op">*</span> h <span class="op">+</span> bt</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>        hs.append(h)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> torch.tensor(hs)</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sequential_scan(pairs, combine):</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>    <span class="co"># fold . left to right: one combine per step, dependency depth = T - 1</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    out, ops <span class="op">=</span> [pairs[<span class="dv">0</span>]], <span class="dv">0</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="bu">len</span>(pairs)):</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>        out.append(combine(out[<span class="op">-</span><span class="dv">1</span>], pairs[i]))</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>        ops <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> out, <span class="bu">len</span>(pairs) <span class="op">-</span> <span class="dv">1</span>, ops</span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> parallel_scan(pairs, combine):</span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Hillis-Steele inclusive scan. Pass d combines each position with the one 2^d back;</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>    <span class="co"># combines within a pass are independent, so depth = ceil(log2 T).</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>    cur <span class="op">=</span> <span class="bu">list</span>(pairs)</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>    depth, ops, offset <span class="op">=</span> <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">1</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> offset <span class="op">&lt;</span> <span class="bu">len</span>(pairs):</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>        nxt <span class="op">=</span> <span class="bu">list</span>(cur)</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(offset, <span class="bu">len</span>(pairs)):</span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>            nxt[i] <span class="op">=</span> combine(cur[i <span class="op">-</span> offset], cur[i])</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>            ops <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>        cur, offset, depth <span class="op">=</span> nxt, offset <span class="op">*</span> <span class="dv">2</span>, depth <span class="op">+</span> <span class="dv">1</span></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> cur, depth, ops</span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>seq_pref, seq_depth, seq_ops <span class="op">=</span> sequential_scan(pairs, combine)</span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>par_pref, par_depth, par_ops <span class="op">=</span> parallel_scan(pairs, combine)</span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a><span class="co"># 1) the two scans return identical prefixes: same operator, only regrouped</span></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>seq_b <span class="op">=</span> torch.tensor([p[<span class="dv">1</span>] <span class="cf">for</span> p <span class="kw">in</span> seq_pref])</span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>par_b <span class="op">=</span> torch.tensor([p[<span class="dv">1</span>] <span class="cf">for</span> p <span class="kw">in</span> par_pref])</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"max |sequential - parallel| over prefixes ="</span>, <span class="ss">f"</span><span class="sc">{</span>(seq_b <span class="op">-</span> par_b)<span class="sc">.</span><span class="bu">abs</span>()<span class="sc">.</span><span class="bu">max</span>()<span class="sc">.</span>item()<span class="sc">:.2e}</span><span class="ss">"</span>)</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> torch.allclose(seq_b, par_b, atol<span class="op">=</span><span class="fl">1e-6</span>)</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"assert passes: sequential and parallel scans agree exactly"</span>)</span>
 <span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">T = </span><span class="sc">{</span>T<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  sequential loop : depth </span><span class="sc">{</span>seq_depth<span class="sc">:2d}</span><span class="ss">   (</span><span class="sc">{</span>seq_ops<span class="sc">}</span><span class="ss"> combines)   O(T) depth"</span>)</span>
-<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  parallel scan   : depth </span><span class="sc">{</span>par_depth<span class="sc">:2d}</span><span class="ss">   (</span><span class="sc">{</span>par_ops<span class="sc">}</span><span class="ss"> combines)   O(log T) depth, more total work"</span>)</span>
-<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a><span class="co"># depth versus sequence length: O(T) against O(log T)</span></span>
-<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>Ts <span class="op">=</span> [<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">16</span>, <span class="dv">32</span>, <span class="dv">64</span>, <span class="dv">128</span>, <span class="dv">256</span>, <span class="dv">512</span>, <span class="dv">1024</span>]</span>
-<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a>seq_d <span class="op">=</span> [t <span class="op">-</span> <span class="dv">1</span> <span class="cf">for</span> t <span class="kw">in</span> Ts]</span>
-<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a>par_d <span class="op">=</span> [math.ceil(math.log2(t)) <span class="cf">for</span> t <span class="kw">in</span> Ts]</span>
-<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.2</span>))</span>
-<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a>plt.plot(Ts, seq_d, <span class="st">"o-"</span>, label<span class="op">=</span><span class="st">"sequential loop  (depth $T-1$)"</span>)</span>
-<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a>plt.plot(Ts, par_d, <span class="st">"s-"</span>, label<span class="op">=</span><span class="vs">r"parallel scan  </span><span class="kw">(</span><span class="vs">depth </span><span class="dv">$</span><span class="er">\</span><span class="vs">lceil</span><span class="er">\</span><span class="vs">log_2 T</span><span class="ch">\r</span><span class="vs">ceil</span><span class="dv">$</span><span class="kw">)</span><span class="vs">"</span>)</span>
-<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>plt.xscale(<span class="st">"log"</span>, base<span class="op">=</span><span class="dv">2</span>)<span class="op">;</span> plt.yscale(<span class="st">"log"</span>, base<span class="op">=</span><span class="dv">2</span>)</span>
-<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"sequence length T"</span>)<span class="op">;</span> plt.ylabel(<span class="st">"sequential depth"</span>)</span>
-<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"the scan flattens O(T) sequential depth to O(log T)"</span>)</span>
-<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>plt.legend(fontsize<span class="op">=</span><span class="dv">8</span>)<span class="op">;</span> plt.tight_layout()<span class="op">;</span> plt.show()</span>
-<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"at T=1024 the loop is 1023 stages deep; the scan is 10."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a><span class="co"># 2) the b-component of the scan is the state h_t (h_0 = 0)</span></span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>h_loop <span class="op">=</span> recurrence(Abar, b)</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"max |scan b-component - recurrence h_t| ="</span>, <span class="ss">f"</span><span class="sc">{</span>(par_b <span class="op">-</span> h_loop)<span class="sc">.</span><span class="bu">abs</span>()<span class="sc">.</span><span class="bu">max</span>()<span class="sc">.</span>item()<span class="sc">:.2e}</span><span class="ss">"</span>)</span>
+<span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> torch.allclose(par_b, h_loop, atol<span class="op">=</span><span class="fl">1e-6</span>)</span>
+<span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"assert passes: the scan reproduces the recurrence's state trajectory"</span>)</span>
+<span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-55"><a href="#cb3-55" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">T = </span><span class="sc">{</span>T<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb3-56"><a href="#cb3-56" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  sequential loop : depth </span><span class="sc">{</span>seq_depth<span class="sc">:2d}</span><span class="ss">   (</span><span class="sc">{</span>seq_ops<span class="sc">}</span><span class="ss"> combines)   O(T) depth"</span>)</span>
+<span id="cb3-57"><a href="#cb3-57" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  parallel scan   : depth </span><span class="sc">{</span>par_depth<span class="sc">:2d}</span><span class="ss">   (</span><span class="sc">{</span>par_ops<span class="sc">}</span><span class="ss"> combines)   O(log T) depth, more total work"</span>)</span>
+<span id="cb3-58"><a href="#cb3-58" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-59"><a href="#cb3-59" aria-hidden="true" tabindex="-1"></a><span class="co"># depth versus sequence length: O(T) against O(log T)</span></span>
+<span id="cb3-60"><a href="#cb3-60" aria-hidden="true" tabindex="-1"></a>Ts <span class="op">=</span> [<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">16</span>, <span class="dv">32</span>, <span class="dv">64</span>, <span class="dv">128</span>, <span class="dv">256</span>, <span class="dv">512</span>, <span class="dv">1024</span>]</span>
+<span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>seq_d <span class="op">=</span> [t <span class="op">-</span> <span class="dv">1</span> <span class="cf">for</span> t <span class="kw">in</span> Ts]</span>
+<span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>par_d <span class="op">=</span> [math.ceil(math.log2(t)) <span class="cf">for</span> t <span class="kw">in</span> Ts]</span>
+<span id="cb3-63"><a href="#cb3-63" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>, <span class="fl">3.2</span>))</span>
+<span id="cb3-64"><a href="#cb3-64" aria-hidden="true" tabindex="-1"></a>plt.plot(Ts, seq_d, <span class="st">"o-"</span>, label<span class="op">=</span><span class="st">"sequential loop  (depth $T-1$)"</span>)</span>
+<span id="cb3-65"><a href="#cb3-65" aria-hidden="true" tabindex="-1"></a>plt.plot(Ts, par_d, <span class="st">"s-"</span>, label<span class="op">=</span><span class="vs">r"parallel scan  </span><span class="kw">(</span><span class="vs">depth </span><span class="dv">$</span><span class="er">\</span><span class="vs">lceil</span><span class="er">\</span><span class="vs">log_2 T</span><span class="ch">\r</span><span class="vs">ceil</span><span class="dv">$</span><span class="kw">)</span><span class="vs">"</span>)</span>
+<span id="cb3-66"><a href="#cb3-66" aria-hidden="true" tabindex="-1"></a>plt.xscale(<span class="st">"log"</span>, base<span class="op">=</span><span class="dv">2</span>)<span class="op">;</span> plt.yscale(<span class="st">"log"</span>, base<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb3-67"><a href="#cb3-67" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"sequence length T"</span>)<span class="op">;</span> plt.ylabel(<span class="st">"sequential depth"</span>)</span>
+<span id="cb3-68"><a href="#cb3-68" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"the scan flattens O(T) sequential depth to O(log T)"</span>)</span>
+<span id="cb3-69"><a href="#cb3-69" aria-hidden="true" tabindex="-1"></a>plt.legend(fontsize<span class="op">=</span><span class="dv">8</span>)<span class="op">;</span> plt.tight_layout()<span class="op">;</span> plt.show()</span>
+<span id="cb3-70"><a href="#cb3-70" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"at T=1024 the loop is 1023 stages deep; the scan is 10."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>max |sequential - parallel| over prefixes = 0.00e+00
 assert passes: sequential and parallel scans agree exactly
@@ -575,19 +628,37 @@ T = 8
 <pre><code>at T=1024 the loop is 1023 stages deep; the scan is 10.</code></pre>
 </div>
 </div>
-<p>The sequential and parallel scans return the same prefixes, and the scan’s <span class="math inline">\(b\)</span>-components match the recurrence’s <span class="math inline">\(h_t\)</span> to floating point, so the parallel schedule computes exactly the state the selective loop computes. Only the depth differs: the loop stacks <span class="math inline">\(T-1\)</span> combines that each wait on the last, while the Hillis–Steele scan finishes in <span class="math inline">\(\lceil\log_2 T\rceil\)</span> passes, and the plot shows that gap widening from a few levels to hundreds as <span class="math inline">\(T\)</span> grows. The scan pays in total combines, <span class="math inline">\(O(T\log T)\)</span> here against the loop’s <span class="math inline">\(O(T)\)</span>, which a work-efficient scan removes. On real hardware the independent combines inside each pass run at once, so log-depth is what turns a length-<span class="math inline">\(T\)</span> recurrence into a parallel computation.</p>
+<div class="figure-caption">
+<p><strong>Figure 1. The loop’s depth grows with <span class="math inline">\(T\)</span>; the parallel scan’s grows with <span class="math inline">\(\log_2 T\)</span>.</strong> Sequential depth of the left-to-right loop (<span class="math inline">\(T-1\)</span>) and of the Hillis–Steele scan (<span class="math inline">\(\lceil\log_2 T\rceil\)</span>) for <span class="math inline">\(T\)</span> from 2 to 1,024, with both axes on a log scale. At <span class="math inline">\(T=1024\)</span> the loop is 1,023 steps deep and the scan 10 passes. The depths come from the formulas; the plot does not time either scan.</p>
+</div>
+<p>The two scans return identical prefixes, with a largest difference of 0, and the scan’s <span class="math inline">\(b\)</span>-components match the recurrence’s <span class="math inline">\(h_t\)</span> exactly, so the parallel schedule computes the same states as the selective loop. Only the depth differs. At <span class="math inline">\(T=8\)</span> the loop is 7 combines deep and the Hillis–Steele scan 3 passes deep, but the scan uses 17 combines against the loop’s 7. Figure 1 extends the depth comparison to <span class="math inline">\(T=1024\)</span>: 1,023 against 10. On hardware that runs the independent combines of a pass at the same time, the depth sets the running time, and log depth is what turns a length-<span class="math inline">\(T\)</span> recurrence into a parallel computation.</p>
 </section>
 <section id="what-this-shows" class="level2">
 <h2 data-anchor-id="what-this-shows">What this shows</h2>
 <ul>
-<li><strong>A time-varying linear recurrence is a chain of affine maps, and composing affine maps is associative.</strong> Writing each step as a pair <span class="math inline">\((\bar A_t,\ \bar B_t x_t)\)</span> and composing with <span class="math inline">\((a_1,b_1)\bullet(a_2,b_2)=(a_1a_2,\ a_2b_1+b_2)\)</span> turns “run the recurrence” into “prefix-scan the pairs”. Associativity is the property that makes it valid, and it holds exactly.</li>
-<li><strong>Associativity lets the scan choose its schedule.</strong> The prefixes computed left to right in <span class="math inline">\(O(T)\)</span> sequential depth are also computed by a balanced tree in <span class="math inline">\(O(\log T)\)</span> depth. The sequential and parallel scans return identical outputs, and the scan’s <span class="math inline">\(b\)</span>-component is the state <span class="math inline">\(h_t\)</span> that the selective loop produces.</li>
-<li><strong>This is why selectivity did not cost the parallel form.</strong> The linear SSM trained by convolution; selectivity broke that convolution, but the selective recurrence is still associative, so a prefix scan recovers parallel evaluation. S5 computes linear SSMs this way, and Mamba’s selective scan is the same idea wrapped in a hardware-aware kernel.</li>
+<li><strong>A time-varying linear recurrence is a chain of affine maps, and composing affine maps is associative.</strong> Writing each step as the pair <span class="math inline">\((\bar A_t,\ \bar B_t x_t)\)</span> and composing with <span class="math inline">\((a_1,b_1)\bullet(a_2,b_2)=(a_1a_2,\ a_2b_1+b_2)\)</span> turns running the recurrence into a prefix scan over the pairs. Associativity makes this valid, and it holds exactly.</li>
+<li><strong>Associativity lets the scan choose its schedule.</strong> The prefixes that a left-to-right fold computes in <span class="math inline">\(O(T)\)</span> sequential depth, a balanced tree computes in <span class="math inline">\(O(\log T)\)</span> depth. The two scans return identical outputs, and the scan’s <span class="math inline">\(b\)</span>-component is the state <span class="math inline">\(h_t\)</span> that the selective loop produces.</li>
+<li><strong>Selectivity therefore keeps a parallel form.</strong> The linear SSM trained by convolution, and selectivity removed that convolution, but the selective recurrence is still a chain of affine maps, so a prefix scan evaluates it in parallel. S5 computes linear SSMs this way, and Mamba’s selective scan applies the same idea inside a hardware-aware kernel.</li>
 </ul>
-<p><strong>Scope.</strong> This is a plain Python and tensor scan, written to make associativity and depth visible; it makes no throughput claim. Hillis–Steele here runs <span class="math inline">\(O(T\log T)\)</span> combines against the loop’s <span class="math inline">\(O(T)\)</span>, so on one CPU thread the loop is faster at these sizes. The win is parallel <em>depth</em> on hardware that evaluates the independent combines together, and a work-efficient scan (Blelloch) closes the extra-work gap. The toy carries a scalar mode (<span class="math inline">\(N=1\)</span>), so a pair is two numbers; a real selective SSM keeps <span class="math inline">\(\bar A_t\)</span> as a diagonal and the combine is the same formula with elementwise products. And the speed of the real thing comes from keeping that state in SRAM across the scan (Mamba §3.3), which a Python loop does not model. What the toy settles is the claim selectivity forwards here: the selective recurrence is associative, so it runs as a prefix scan in <span class="math inline">\(O(\log T)\)</span> depth instead of a <span class="math inline">\(T\)</span>-step loop.</p>
+<p><strong>Honest scope.</strong> This is a plain Python scan, written to make associativity and depth visible, and it makes no claim about speed. Hillis–Steele here runs <span class="math inline">\(O(T\log T)\)</span> combines against the loop’s <span class="math inline">\(O(T)\)</span>, so on one CPU thread the loop is faster at these sizes. The gain is in parallel depth, on hardware that evaluates the independent combines together, and a work-efficient scan removes the extra work. The toy has one scalar mode (<span class="math inline">\(N=1\)</span>), so a pair is two numbers; a real selective SSM keeps <span class="math inline">\(\bar A_t\)</span> as a diagonal, and the combine is the same formula with elementwise products. The speed of Mamba’s kernel also comes from keeping the state in SRAM during the scan (Mamba §3.3), which a Python loop does not model. What the toy settles is the claim SSM-2 sends here: the steps of the selective recurrence compose associatively, so it runs as a prefix scan in <span class="math inline">\(O(\log T)\)</span> depth instead of a <span class="math inline">\(T\)</span>-step loop.</p>
+</section>
+<section id="references" class="level2">
+<h2 data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-smith2022simplified" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">J. T. H. Smith, A. Warrington, and S. W. Linderman, <span>“Simplified state space layers for sequence modeling,”</span> <em>arXiv preprint arXiv:2208.04933</em>, 2022, Available: <a href="https://arxiv.org/abs/2208.04933">https://arxiv.org/abs/2208.04933</a></div>
+</div>
+<div id="ref-gu2023mamba" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">A. Gu and T. Dao, <span>“Mamba: Linear-time sequence modeling with selective state spaces,”</span> <em>arXiv preprint arXiv:2312.00752</em>, 2023, Available: <a href="https://arxiv.org/abs/2312.00752">https://arxiv.org/abs/2312.00752</a></div>
+</div>
+<div id="ref-blelloch1991prefix" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">G. E. Blelloch, <span>“Prefix sums and their applications,”</span> in <em>Synthesis of parallel algorithms</em>, J. H. Reif, Ed., Morgan Kaufmann, 1991. Available: <a href="https://www.cs.cmu.edu/~guyb/papers/Ble93.pdf">https://www.cs.cmu.edu/~guyb/papers/Ble93.pdf</a></div>
+</div>
+</div>
 
 
 </section>
+
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -1010,6 +1081,7 @@ T = 8
     </div>
   </div>
 </footer>
+<style>main.content div#refs .csl-entry a { overflow-wrap: anywhere; }</style>
 
 
 

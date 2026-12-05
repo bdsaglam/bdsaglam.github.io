@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>DM-1 — Gated DeltaNet to Stable GDN-2 – Barış Deniz Sağlam</title>
+<title>DM-1 — Gated DeltaNet to KDA+ – Barış Deniz Sağlam</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -55,7 +55,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -72,9 +92,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../../site_libs/bootstrap/bootstrap-dark-fbb88e3de3605961310366f10073c04b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -162,7 +182,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="floating nav-fixed slimcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -370,9 +390,8 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Contents</h2>
    
   <ul>
@@ -381,19 +400,28 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#reading" id="toc-reading" class="nav-link" data-scroll-target="#reading">Reading</a></li>
   </ul></li>
-  <li><a href="#scalar-decay-vs.-channel-wise-decay-gdn-vs.-kda" id="toc-scalar-decay-vs.-channel-wise-decay-gdn-vs.-kda" class="nav-link" data-scroll-target="#scalar-decay-vs.-channel-wise-decay-gdn-vs.-kda">1. Scalar decay vs.&nbsp;channel-wise decay (GDN vs.&nbsp;KDA)</a></li>
-  <li><a href="#gdn-2-decoupling-erase-from-write-and-the-hidden-non-normal-bug" id="toc-gdn-2-decoupling-erase-from-write-and-the-hidden-non-normal-bug" class="nav-link" data-scroll-target="#gdn-2-decoupling-erase-from-write-and-the-hidden-non-normal-bug">2. GDN-2: decoupling erase from write — and the hidden non-normal bug</a></li>
+  <li><a href="#a-per-channel-gate-keeps-old-facts-while-clearing-clutter" id="toc-a-per-channel-gate-keeps-old-facts-while-clearing-clutter" class="nav-link" data-scroll-target="#a-per-channel-gate-keeps-old-facts-while-clearing-clutter">1. A per-channel gate keeps old facts while clearing clutter</a></li>
+  <li><a href="#separate-erase-gates-can-blow-up-the-state-kda-restores-stability" id="toc-separate-erase-gates-can-blow-up-the-state-kda-restores-stability" class="nav-link" data-scroll-target="#separate-erase-gates-can-blow-up-the-state-kda-restores-stability">2. Separate erase gates can blow up the state; KDA+ restores stability</a>
+  <ul class="collapse">
+  <li><a href="#the-erase-matrix-is-non-normal" id="toc-the-erase-matrix-is-non-normal" class="nav-link" data-scroll-target="#the-erase-matrix-is-non-normal">The erase matrix is non-normal</a></li>
+  <li><a href="#the-symmetric-erase-of-kda" id="toc-the-symmetric-erase-of-kda" class="nav-link" data-scroll-target="#the-symmetric-erase-of-kda">The symmetric erase of KDA+</a></li>
+  </ul></li>
   <li><a href="#exit-check" id="toc-exit-check" class="nav-link" data-scroll-target="#exit-check">Exit check</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content">
 
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">DM-1 — Gated DeltaNet to Stable GDN-2</h1>
+<h1 class="title">DM-1 — Gated DeltaNet to KDA+</h1>
 </div>
 
 
@@ -412,110 +440,134 @@ window.Quarto = {
 
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="https://colab.research.google.com/github/bdsaglam/bdsaglam.github.io/blob/main/materials/continual-learning/tracks/delta-memory/dm1-gated-deltanet-to-stable-gdn2.ipynb"><img src="https://colab.research.google.com/github/bdsaglam/bdsaglam.github.io/blob/main/materials/continual-learning/tracks/delta-memory/dm1-gated-deltanet-to-stable-gdn2.ipynb" class="img-fluid figure-img"></a></p>
+<p><a href="https://colab.research.google.com/github/bdsaglam/bdsaglam.github.io/blob/main/materials/continual-learning/tracks/delta-memory/dm1-gated-deltanet-to-stable-gdn2.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" class="img-fluid figure-img"></a></p>
 <figcaption>Open In Colab</figcaption>
 </figure>
 </div>
-<p><strong>The question:</strong> how do you add forgetting and decoupled erase/write to DeltaNet — and why did decoupling make the state explode?</p>
-<p>Prerequisites: <a href="../../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a>, <a href="../../../../materials/continual-learning/foundations/m7-three-dials.html">M7</a> · Runtime: ~3 seconds on CPU.</p>
-<p><a href="../../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a> fixed linear attention’s biggest flaw: instead of piling new values onto old ones, the delta rule reads what is already stored at <span class="math inline">\(\mathbf{k}_t\)</span> and writes only the correction. Yet M4 left the forget gate pinned at <span class="math inline">\(\alpha_t = 1\)</span>. That works when you revisit the exact same key, but fails when the topic shifts and you need to clear stale memory you will never revisit.</p>
-<p>This module walks the exact 2024–2026 chain that repaired that gap — <strong>Gated DeltaNet</strong> (add a scalar forget gate), <strong>Kimi Delta Attention / KDA</strong> (make the gate channel-wise), and <strong>Gated DeltaNet-2</strong> (decouple the erase gate from the write gate) — and then shows the subtle linear-algebra bug that decoupling introduced: a <strong>non-normal erase matrix</strong> whose eigenvalues all sit safely inside <span class="math inline">\([-1, 1]\)</span> yet whose repeated product blows the memory norm up exponentially. <strong>Stable GDN-2</strong> (Nov 2026) fixes it in one line.</p>
+<p><strong>The question:</strong> how do you add forgetting and separate erase and write gates to DeltaNet, and why did separating them make the state explode?</p>
+<p>Modern Delta Memory track, module 1 of 4 · runs in seconds on a laptop CPU.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled" title="Takeaway">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A forget gate lets the delta rule clear memories it will never revisit. Gated DeltaNet uses one scalar decay; KDA gives each key channel its own, and in the toy that keeps a long-lived fact (recall error 0.345 after 40 steps) while clearing clutter that a single scalar gate can clear only by erasing the fact (error 0.999). Gated DeltaNet-2 then gives erase and write separate channel-wise gates, which makes the erase matrix non-symmetric: each step’s eigenvalues stay in <span class="math inline">\([0,1]\)</span>, yet a product of such steps can grow the state norm exponentially with no new writes. KDA+ applies the square root of the erase gate to both copies of the key, so every erase step is symmetric and cannot grow the state.</p>
+</div>
+</div>
 <blockquote class="blockquote">
-<p>Grounding: <a href="https://arxiv.org/abs/2412.06464">Gated DeltaNet</a> (Yang, Kautz &amp; Hatamizadeh, Dec 2024); <a href="https://arxiv.org/abs/2510.26692">Kimi Linear / KDA</a> (Kimi Team, Oct 2025); <a href="https://arxiv.org/abs/2605.22791">Gated DeltaNet-2</a> (Hatamizadeh, Choi &amp; Kautz, May 2026); <a href="https://arxiv.org/abs/2611.34051">Stable Gated DeltaNet-2</a> (Zhang et al., Nov 2026).</p>
+<p><strong>Prerequisites.</strong> <a href="../../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a> (the delta rule) and <a href="../../../../materials/continual-learning/foundations/m7-three-dials.html">M7</a> (the three dials).</p>
 </blockquote>
+<p><a href="../../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a> fixed the additive write of linear attention: the delta rule reads what is already stored at <span class="math inline">\(\mathbf{k}_t\)</span> and writes only the correction. M4 kept the forget gate at <span class="math inline">\(\alpha_t = 1\)</span>. That works when a key comes back, but it cannot clear old associations whose keys never return, for example after the topic of a conversation changes.</p>
+<p>This module follows the chain of papers that added forgetting and then refined it. Gated DeltaNet adds a scalar forget gate, Kimi Delta Attention (KDA) makes the gate channel-wise, and Gated DeltaNet-2 gives erasing and writing separate gates. The last step introduced a fault in the linear algebra: a <strong>non-normal</strong> erase matrix, whose eigenvalues all lie in <span class="math inline">\([0, 1]\)</span> but whose repeated product can grow the memory norm exponentially. KDA+ (Nov 2026) removes the fault with a symmetric erase.</p>
 <section id="objective" class="level2">
 <h2 data-anchor-id="objective">Objective</h2>
 <p>After this module you should be able to:</p>
 <ul>
-<li>Explain why bare DeltaNet (<span class="math inline">\(\alpha_t=1\)</span>) cannot clear stale memories when the topic changes, and write <strong>Gated DeltaNet</strong>’s scalar-decay update.</li>
-<li>Contrast <strong>scalar decay</strong> (GDN) with <strong>channel-wise decay</strong> (KDA, <span class="math inline">\(\mathbf{D}_t = \operatorname{diag}(\boldsymbol\alpha_t)\)</span>) — and show a toy where one channel must hold a long-term fact while another clears fast.</li>
-<li>Write <strong>GDN-2</strong>’s decoupled erase/write update with key-side erase <span class="math inline">\(\mathbf{b}_t\)</span> and value-side write <span class="math inline">\(\mathbf{w}_t\)</span>.</li>
-<li>Explain intuitively why an asymmetric rank-1 erase operator <span class="math inline">\(\mathbf{I} - \mathbf{k}_t(\mathbf{b}_t \odot \mathbf{k}_t)^\top\)</span> is <strong>non-normal</strong> and can amplify state norm even when its eigenvalues lie in <span class="math inline">\([0,1]\)</span>.</li>
-<li>Apply <strong>Stable GDN-2</strong>’s symmetric erasure and verify that it restores bounded state growth.</li>
+<li>Explain why bare DeltaNet (<span class="math inline">\(\alpha_t=1\)</span>) cannot clear stale memories after the topic changes, and write <strong>Gated DeltaNet</strong>’s scalar-decay update.</li>
+<li>Contrast <strong>scalar decay</strong> (Gated DeltaNet) with <strong>channel-wise decay</strong> (KDA, <span class="math inline">\(\mathbf{D}_t = \operatorname{diag}(\boldsymbol\alpha_t)\)</span>), using a toy where one group of channels must hold a long-term fact while another clears fast.</li>
+<li>Write <strong>Gated DeltaNet-2</strong>’s update with a key-side erase gate <span class="math inline">\(\mathbf{b}_t\)</span> and a value-side write gate <span class="math inline">\(\mathbf{w}_t\)</span>.</li>
+<li>Explain why the asymmetric rank-one erase operator <span class="math inline">\(\mathbf{I} - \mathbf{k}_t(\mathbf{b}_t \odot \mathbf{k}_t)^\top\)</span> is <strong>non-normal</strong> and can amplify the state norm even when its eigenvalues lie in <span class="math inline">\([0,1]\)</span>.</li>
+<li>Apply <strong>KDA+</strong>’s symmetric erase and check that it stops the state from growing when nothing new is written.</li>
 </ul>
 </section>
-<section id="why-it-exists-the-limitation-it-fixes" class="level2">
+<section id="why-it-exists-the-limitation-it-fixes" class="level2 page-columns page-full">
 <h2 data-anchor-id="why-it-exists-the-limitation-it-fixes">Why it exists (the limitation it fixes)</h2>
-<p>Think of M4’s DeltaNet as a whiteboard where you can only erase the exact spot you are about to write on:</p>
+<p>M4’s DeltaNet edits only the slot it is about to write. In the row convention of the Gated DeltaNet paper, with <span class="math inline">\(\mathbf{S}_t \in \mathbb{R}^{d_v \times d_k}\)</span>,</p>
 <p><span class="math display">\[\mathbf{S}_t = \mathbf{S}_{t-1}(\mathbf{I} - \beta_t \mathbf{k}_t \mathbf{k}_t^\top) + \beta_t \mathbf{v}_t \mathbf{k}_t^\top.\]</span></p>
-<p>If you stop writing to old keys — say the conversation moves from a Python bug to a travel plan — the old associations sit inside <span class="math inline">\(\mathbf{S}_t\)</span> forever at full strength. When the memory is near capacity (<span class="math inline">\(\text{number of writes} \approx d\)</span>), those unvisited old directions crowd out new ones.</p>
-<p>The natural fix is to combine M4’s targeted edit with a global forget gate <span class="math inline">\(\alpha_t \in (0, 1]\)</span>, giving <strong>Gated DeltaNet</strong> (Yang et al., 2024):</p>
+<p>If the model stops writing to old keys, say because the conversation moves from a Python bug to a travel plan, the old associations stay in <span class="math inline">\(\mathbf{S}_t\)</span> at full strength. Once the memory is near capacity, with about <span class="math inline">\(d_k\)</span> stored keys, those old directions interfere with the new ones.</p>
+<p>Gated DeltaNet <span class="citation" data-cites="yang2025gated"><a href="#ref-yang2025gated" role="doc-biblioref">[1]</a></span> combines M4’s targeted edit with a global forget gate <span class="math inline">\(\alpha_t \in (0, 1)\)</span> (§3.1, Eq. 10):</p>
 <p><span class="math display">\[\mathbf{S}_t = \mathbf{S}_{t-1}\big(\alpha_t (\mathbf{I} - \beta_t \mathbf{k}_t \mathbf{k}_t^\top)\big) + \beta_t \mathbf{v}_t \mathbf{k}_t^\top.\]</span></p>
-<p>Reading each piece from left to right: - <span class="math inline">\(\mathbf{S}_{t-1}\)</span>: the memory matrix before token <span class="math inline">\(t\)</span> arrives. - <span class="math inline">\(\alpha_t \in (0, 1]\)</span>: the <strong>global forget gate</strong> — shrinks every stored association uniformly to make room when topics shift. - <span class="math inline">\((\mathbf{I} - \beta_t \mathbf{k}_t \mathbf{k}_t^\top)\)</span>: the <strong>targeted rank-1 erase</strong> — strips out whatever was previously stored specifically along key <span class="math inline">\(\mathbf{k}_t\)</span>, leaving orthogonal keys untouched. - <span class="math inline">\(+ \beta_t \mathbf{v}_t \mathbf{k}_t^\top\)</span>: the <strong>fresh write</strong> — deposits the new value <span class="math inline">\(\mathbf{v}_t\)</span> at key <span class="math inline">\(\mathbf{k}_t\)</span> with the <em>same</em> scalar strength <span class="math inline">\(\beta_t\)</span>.</p>
-<p>From there, each follow-up paper turned one more dial on the exact same equation:</p>
+<p>Read from left to right: <span class="math inline">\(\mathbf{S}_{t-1}\)</span> is the memory before token <span class="math inline">\(t\)</span>. The <strong>forget gate</strong> <span class="math inline">\(\alpha_t\)</span> shrinks every stored association by the same factor. The <strong>rank-one erase</strong> <span class="math inline">\((\mathbf{I} - \beta_t \mathbf{k}_t \mathbf{k}_t^\top)\)</span> removes what was stored along <span class="math inline">\(\mathbf{k}_t\)</span> and leaves orthogonal keys alone. The <strong>write</strong> <span class="math inline">\(\beta_t \mathbf{v}_t \mathbf{k}_t^\top\)</span> stores the new value at <span class="math inline">\(\mathbf{k}_t\)</span> with the same scalar <span class="math inline">\(\beta_t\)</span> that set the erase strength.</p>
+<p>Each later paper changed one part of this equation:</p>
 <ol type="1">
-<li><strong>GDN → KDA (Oct 2025):</strong> A single scalar <span class="math inline">\(\alpha_t\)</span> forces every feature dimension to forget at the same speed. Replacing <span class="math inline">\(\alpha_t\)</span> with a diagonal matrix <span class="math inline">\(\mathbf{D}_t = \operatorname{diag}(\boldsymbol\alpha_t)\)</span> lets some key channels act as slow memory and others as fast scratchpad.</li>
-<li><strong>KDA → GDN-2 (May 2026):</strong> In GDN and KDA, the same scalar <span class="math inline">\(\beta_t\)</span> controls <em>both</em> how strongly you erase the old value and how strongly you write the new one. You cannot erase a stale key without writing something new, or add a small nudge without wiping the slot. GDN-2 decouples them into a key-side channel erase <span class="math inline">\(\mathbf{b}_t\)</span> and a value-side channel write <span class="math inline">\(\mathbf{w}_t\)</span>.</li>
-<li><strong>GDN-2 → Stable GDN-2 (Nov 2026):</strong> Decoupling broke symmetry. When <span class="math inline">\(\mathbf{e}_t = \mathbf{b}_t \odot \mathbf{k}_t\)</span> points in a slightly different direction from <span class="math inline">\(\mathbf{k}_t\)</span>, the erase matrix <span class="math inline">\(\mathbf{I} - \mathbf{k}_t \mathbf{e}_t^\top\)</span> is no longer symmetric — and non-symmetric matrices can stretch vectors even when every eigenvalue is <span class="math inline">\(\le 1\)</span>.</li>
+<li><strong>Gated DeltaNet to KDA (Oct 2025).</strong> One scalar <span class="math inline">\(\alpha_t\)</span> makes every key channel forget at the same rate. KDA replaces it with a diagonal matrix <span class="math inline">\(\mathbf{D}_t = \operatorname{diag}(\boldsymbol\alpha_t)\)</span>, so some key channels can keep information for a long time while others clear quickly.</li>
+<li><strong>KDA to Gated DeltaNet-2 (May 2026).</strong> In Gated DeltaNet and KDA, one scalar <span class="math inline">\(\beta_t\)</span> sets both how much old content to erase and how much new content to write. The model cannot erase a stale key without writing at the same strength, or write a small update without erasing at that strength. Gated DeltaNet-2 replaces <span class="math inline">\(\beta_t\)</span> with a channel-wise erase gate <span class="math inline">\(\mathbf{b}_t\)</span> on the key side and a channel-wise write gate <span class="math inline">\(\mathbf{w}_t\)</span> on the value side.</li>
+<li><strong>Gated DeltaNet-2 to KDA+ (Nov 2026).</strong> The separate erase gate breaks the symmetry of the erase matrix. When <span class="math inline">\(\mathbf{e}_t = \mathbf{b}_t \odot \mathbf{k}_t\)</span> points in a different direction from <span class="math inline">\(\mathbf{k}_t\)</span>, the matrix <span class="math inline">\(\mathbf{I} - \mathbf{k}_t \mathbf{e}_t^\top\)</span> is not symmetric, and a non-symmetric matrix can stretch a vector even when every eigenvalue is at most 1.</li>
 </ol>
-<section id="reading" class="level3">
+<section id="reading" class="level3 page-columns page-full">
 <h3 data-anchor-id="reading">Reading</h3>
 <ul>
-<li><a href="https://arxiv.org/abs/2412.06464">Gated DeltaNet</a> (Yang et al., 2024) §2–3: scalar decay + delta rule and why <span class="math inline">\(\alpha_t\)</span> is kept input-only for chunkwise parallelism.</li>
-<li><a href="https://arxiv.org/abs/2510.26692">Kimi Linear</a> (Kimi Team, 2025): Kimi Delta Attention (KDA) with channel-wise diagonal decay <span class="math inline">\(\mathbf{D}_t\)</span>.</li>
-<li><a href="https://arxiv.org/abs/2605.22791">Gated DeltaNet-2</a> (Hatamizadeh et al., 2026): decoupled channel-wise erase <span class="math inline">\(\mathbf{b}_t\)</span> and write <span class="math inline">\(\mathbf{w}_t\)</span>.</li>
-<li><a href="https://arxiv.org/abs/2611.34051">Stable Gated DeltaNet-2</a> (Zhang et al., 2026): 2×2 non-normal shear analysis of <span class="math inline">\(\mathbf{I} - \mathbf{k}_t\mathbf{e}_t^\top\)</span>, symmetric erasure, and the <span class="math inline">\(O(\sqrt{T})\)</span> state norm bound.</li>
+<li>Gated DeltaNet <span class="citation" data-cites="yang2025gated"><a href="#ref-yang2025gated" role="doc-biblioref">[1]</a></span> §3.1 (Eq. 10, the gated delta rule). Its related-work section (§5) notes that modern forget gates drop the LSTM’s dependence on the previous hidden state and use only the input, which is what allows parallel training over the sequence.</li>
+<li>Kimi Linear <span class="citation" data-cites="kimi2025linear"><a href="#ref-kimi2025linear" role="doc-biblioref">[2]</a></span> §3: Kimi Delta Attention, with the channel-wise decay <span class="math inline">\(\operatorname{diag}(\boldsymbol\alpha_t)\)</span>.</li>
+<li>Gated DeltaNet-2 <span class="citation" data-cites="hatamizadeh2026gdn2"><a href="#ref-hatamizadeh2026gdn2" role="doc-biblioref">[3]</a></span> §3.1 (Eqs. 8–11): the separate erase gate <span class="math inline">\(\mathbf{b}_t\)</span> and write gate <span class="math inline">\(\mathbf{w}_t\)</span>.</li>
+<li>KDA+ <span class="citation" data-cites="zhang2026kdaplus"><a href="#ref-zhang2026kdaplus" role="doc-biblioref">[4]</a></span><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> §3.1 (Eqs. 5–7, the two-dimensional shear analysis of <span class="math inline">\(\mathbf{I} - \mathbf{k}_t(\mathbf{b}_t\odot\mathbf{k}_t)^\top\)</span> and its exact spectral norm), §4.1 (Eq. 11, the symmetric erase), and §4.2 (Proposition 4.2, the <span class="math inline">\(O(\sqrt{T})\)</span> bound on the state norm).</li>
 </ul>
+<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;Versions 1 and 2 of this arXiv record were titled <em>Stable Gated DeltaNet-2</em>. Version 3 (30 Nov 2026) renamed the paper and its method KDA+, after KDA, whose symmetric delta update it extends.</p></div></div></section>
 </section>
-</section>
-<section id="scalar-decay-vs.-channel-wise-decay-gdn-vs.-kda" class="level2">
-<h2 data-anchor-id="scalar-decay-vs.-channel-wise-decay-gdn-vs.-kda">1. Scalar decay vs.&nbsp;channel-wise decay (GDN vs.&nbsp;KDA)</h2>
-<p>First, let’s see why a scalar gate <span class="math inline">\(\alpha_t\)</span> has a painful trade-off that a channel-wise diagonal gate <span class="math inline">\(\mathbf{D}_t = \operatorname{diag}(\boldsymbol\alpha_t)\)</span> resolves.</p>
-<p>Suppose half the key dimensions carry <strong>long-lived facts</strong> (written once at <span class="math inline">\(t=0\)</span>, queried much later) and the other half carry <strong>noisy short-lived chatter</strong> (fresh distractors every step). With a scalar <span class="math inline">\(\alpha\)</span>, you have to pick one speed for both: - <span class="math inline">\(\alpha = 1.0\)</span> (plain DeltaNet): keeps the long-lived fact, but the noisy half piles up and pollutes the state. - <span class="math inline">\(\alpha = 0.85\)</span> (aggressive scalar GDN): cleans the noise, but wipes out the long-lived fact after ~25 steps (<span class="math inline">\(0.85^{25} \approx 0.017\)</span>). - <strong>Channel-wise <span class="math inline">\(\mathbf{D}_t\)</span> (KDA):</strong> sets <span class="math inline">\(\alpha = 0.995\)</span> on the slow channels and <span class="math inline">\(\alpha = 0.80\)</span> on the fast channels — holding the fact <em>and</em> sweeping the noise.</p>
-<div id="65d4ea85" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T21:36:47.441418Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T21:36:47.441364Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T21:36:48.227845Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T21:36:48.227562Z&quot;}}" data-execution_count="1">
+<section id="a-per-channel-gate-keeps-old-facts-while-clearing-clutter" class="level2">
+<h2 data-anchor-id="a-per-channel-gate-keeps-old-facts-while-clearing-clutter">1. A per-channel gate keeps old facts while clearing clutter</h2>
+<p>A scalar gate <span class="math inline">\(\alpha_t\)</span> forces one trade-off that a channel-wise gate <span class="math inline">\(\mathbf{D}_t = \operatorname{diag}(\boldsymbol\alpha_t)\)</span> avoids. Suppose half of the key channels carry a <strong>long-lived fact</strong>, written once at <span class="math inline">\(t=0\)</span> and queried much later, and the other half carry <strong>short-lived clutter</strong>, a fresh distractor at every step. A scalar <span class="math inline">\(\alpha\)</span> sets one forgetting rate for both halves:</p>
+<ul>
+<li><span class="math inline">\(\alpha = 1\)</span> (plain DeltaNet) keeps the fact, but the clutter accumulates in the state.</li>
+<li><span class="math inline">\(\alpha = 0.85\)</span> (an aggressive scalar Gated DeltaNet) clears the clutter, but it also erases the fact: after 25 steps the fact keeps <span class="math inline">\(0.85^{25} \approx 0.017\)</span> of its strength.</li>
+<li>A channel-wise <span class="math inline">\(\mathbf{D}_t\)</span> (KDA) can set <span class="math inline">\(\alpha = 0.995\)</span> on the fact channels and <span class="math inline">\(\alpha = 0.80\)</span> on the clutter channels.</li>
+</ul>
+<p>The cell below runs all three for 40 steps with <span class="math inline">\(d = 16\)</span> and <span class="math inline">\(\beta = 0.8\)</span>. The memory has shape <span class="math inline">\(d_v \times d_k\)</span> and is read as <span class="math inline">\(\mathbf{S}\mathbf{q}\)</span>; the decay multiplies the key columns.</p>
+<div id="65d4ea85" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:11:38.694661Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:11:38.694584Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:11:39.490625Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:11:39.490242Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn.functional <span class="im">as</span> F</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">0</span>)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> <span class="dv">16</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>half <span class="op">=</span> d <span class="op">//</span> <span class="dv">2</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>T <span class="op">=</span> <span class="dv">40</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Long-lived fact lives in channels 0..7; short-lived noise lives in channels 8..15</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>k_fact <span class="op">=</span> torch.zeros(d)<span class="op">;</span> k_fact[:half] <span class="op">=</span> F.normalize(torch.randn(half), dim<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>v_fact <span class="op">=</span> F.normalize(torch.randn(d), dim<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> run_stream(alpha_vec, beta<span class="op">=</span><span class="fl">0.8</span>):</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    S <span class="op">=</span> torch.zeros(d, d) <span class="co"># shape (d_v, d_k), read = S @ q</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Step 0: write the long-lived fact</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    S <span class="op">=</span> S <span class="op">+</span> beta <span class="op">*</span> torch.outer(v_fact <span class="op">-</span> S <span class="op">@</span> k_fact, k_fact)</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    fact_err, noise_norm <span class="op">=</span> [], []</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(T):</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Distractor writes mostly in fast channels 8..15, with small leak into 0..7</span></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>        k_n <span class="op">=</span> torch.zeros(d)</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>        k_n[half:] <span class="op">=</span> F.normalize(torch.randn(half), dim<span class="op">=</span><span class="dv">0</span>)</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>        v_n <span class="op">=</span> torch.randn(d) <span class="op">*</span> <span class="fl">0.6</span></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Channel-wise decay on key dimension: S &lt;- S @ diag(alpha_vec)</span></span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>        S <span class="op">=</span> S <span class="op">*</span> alpha_vec.unsqueeze(<span class="dv">0</span>)</span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>        S <span class="op">=</span> S <span class="op">+</span> beta <span class="op">*</span> torch.outer(v_n <span class="op">-</span> S <span class="op">@</span> k_n, k_n)</span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>        fact_err.append((S <span class="op">@</span> k_fact <span class="op">-</span> v_fact).norm().item())</span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>        noise_norm.append(S[:, half:].norm().item())</span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> fact_err, noise_norm</span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>err_plain, noise_plain <span class="op">=</span> run_stream(torch.ones(d))</span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>err_gdn,   noise_gdn   <span class="op">=</span> run_stream(torch.full((d,), <span class="fl">0.85</span>))</span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>alpha_kda <span class="op">=</span> torch.cat([torch.full((half,), <span class="fl">0.995</span>), torch.full((half,), <span class="fl">0.80</span>)])</span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>err_kda,   noise_kda   <span class="op">=</span> run_stream(alpha_kda)</span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"After </span><span class="sc">{</span>T<span class="sc">}</span><span class="ss"> steps | fact recall error | fast-channel clutter norm"</span>)</span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  DeltaNet (alpha=1.00)     :  </span><span class="sc">{</span>err_plain[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">            |  </span><span class="sc">{</span>noise_plain[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Scalar GDN (alpha=0.85)   :  </span><span class="sc">{</span>err_gdn[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">            |  </span><span class="sc">{</span>noise_gdn[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Channel-wise KDA (split)  :  </span><span class="sc">{</span>err_kda[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">            |  </span><span class="sc">{</span>noise_kda[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>fig, (ax1, ax2) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="fl">8.5</span>, <span class="fl">3.0</span>))</span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>ax1.plot(err_plain, label<span class="op">=</span><span class="st">"DeltaNet (a=1.0)"</span>)</span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>ax1.plot(err_gdn,   label<span class="op">=</span><span class="st">"Scalar GDN (a=0.85)"</span>)</span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>ax1.plot(err_kda,   label<span class="op">=</span><span class="st">"Channel-wise KDA"</span>, lw<span class="op">=</span><span class="fl">2.2</span>)</span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>ax1.set_title(<span class="st">"Long-lived fact recall error (lower is better)"</span>)</span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>ax1.set_xlabel(<span class="st">"step t"</span>)<span class="op">;</span> ax1.legend(fontsize<span class="op">=</span><span class="dv">8</span>)</span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>ax2.plot(noise_plain, label<span class="op">=</span><span class="st">"DeltaNet"</span>)</span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>ax2.plot(noise_gdn,   label<span class="op">=</span><span class="st">"Scalar GDN"</span>)</span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>ax2.plot(noise_kda,   label<span class="op">=</span><span class="st">"Channel-wise KDA"</span>, lw<span class="op">=</span><span class="fl">2.2</span>)</span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>ax2.set_title(<span class="st">"Fast-channel clutter norm (lower is cleaner)"</span>)</span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>ax2.set_xlabel(<span class="st">"step t"</span>)<span class="op">;</span> ax2.legend(fontsize<span class="op">=</span><span class="dv">8</span>)</span>
-<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Course figure style: Okabe-Ito colors, transparent background (the page supplies the panel).</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>plt.rcParams.update({</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.prop_cycle"</span>: plt.cycler(color<span class="op">=</span>[<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>, <span class="st">"#009E73"</span>, <span class="st">"#7B3294"</span>, <span class="st">"#56B4E9"</span>, <span class="st">"#E69F00"</span>]),</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"figure.facecolor"</span>: <span class="st">"none"</span>, <span class="st">"axes.facecolor"</span>: <span class="st">"none"</span>, <span class="st">"savefig.transparent"</span>: <span class="va">True</span>,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.spines.top"</span>: <span class="va">False</span>, <span class="st">"axes.spines.right"</span>: <span class="va">False</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">0</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> <span class="dv">16</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>half <span class="op">=</span> d <span class="op">//</span> <span class="dv">2</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>T <span class="op">=</span> <span class="dv">40</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Long-lived fact lives in channels 0..7; short-lived noise lives in channels 8..15</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>k_fact <span class="op">=</span> torch.zeros(d)<span class="op">;</span> k_fact[:half] <span class="op">=</span> F.normalize(torch.randn(half), dim<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>v_fact <span class="op">=</span> F.normalize(torch.randn(d), dim<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> run_stream(alpha_vec, beta<span class="op">=</span><span class="fl">0.8</span>):</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    S <span class="op">=</span> torch.zeros(d, d) <span class="co"># shape (d_v, d_k), read = S @ q</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Step 0: write the long-lived fact</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    S <span class="op">=</span> S <span class="op">+</span> beta <span class="op">*</span> torch.outer(v_fact <span class="op">-</span> S <span class="op">@</span> k_fact, k_fact)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    fact_err, noise_norm <span class="op">=</span> [], []</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(T):</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Distractor writes mostly in fast channels 8..15, with small leak into 0..7</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>        k_n <span class="op">=</span> torch.zeros(d)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>        k_n[half:] <span class="op">=</span> F.normalize(torch.randn(half), dim<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>        v_n <span class="op">=</span> torch.randn(d) <span class="op">*</span> <span class="fl">0.6</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Channel-wise decay on key dimension: S &lt;- S @ diag(alpha_vec)</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>        S <span class="op">=</span> S <span class="op">*</span> alpha_vec.unsqueeze(<span class="dv">0</span>)</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>        S <span class="op">=</span> S <span class="op">+</span> beta <span class="op">*</span> torch.outer(v_n <span class="op">-</span> S <span class="op">@</span> k_n, k_n)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>        fact_err.append((S <span class="op">@</span> k_fact <span class="op">-</span> v_fact).norm().item())</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>        noise_norm.append(S[:, half:].norm().item())</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> fact_err, noise_norm</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>err_plain, noise_plain <span class="op">=</span> run_stream(torch.ones(d))</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>err_gdn,   noise_gdn   <span class="op">=</span> run_stream(torch.full((d,), <span class="fl">0.85</span>))</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>alpha_kda <span class="op">=</span> torch.cat([torch.full((half,), <span class="fl">0.995</span>), torch.full((half,), <span class="fl">0.80</span>)])</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>err_kda,   noise_kda   <span class="op">=</span> run_stream(alpha_kda)</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"After </span><span class="sc">{</span>T<span class="sc">}</span><span class="ss"> steps | fact recall error | fast-channel clutter norm"</span>)</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  DeltaNet (alpha=1.00)     :  </span><span class="sc">{</span>err_plain[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">            |  </span><span class="sc">{</span>noise_plain[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Scalar GDN (alpha=0.85)   :  </span><span class="sc">{</span>err_gdn[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">            |  </span><span class="sc">{</span>noise_gdn[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Channel-wise KDA (split)  :  </span><span class="sc">{</span>err_kda[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">            |  </span><span class="sc">{</span>noise_kda[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">"</span>)</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>fig, (ax1, ax2) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="fl">8.5</span>, <span class="fl">3.0</span>))</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>ax1.plot(err_plain, label<span class="op">=</span><span class="st">"DeltaNet (a=1.0)"</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>ax1.plot(err_gdn,   label<span class="op">=</span><span class="st">"Scalar GDN (a=0.85)"</span>, color<span class="op">=</span><span class="st">"#009E73"</span>)</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>ax1.plot(err_kda,   label<span class="op">=</span><span class="st">"Channel-wise KDA"</span>, lw<span class="op">=</span><span class="fl">2.2</span>, color<span class="op">=</span><span class="st">"#7B3294"</span>)</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>ax1.set_title(<span class="st">"Long-lived fact recall error (lower is better)"</span>)</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>ax1.set_xlabel(<span class="st">"step t"</span>)<span class="op">;</span> ax1.legend(fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>ax2.plot(noise_plain, label<span class="op">=</span><span class="st">"DeltaNet"</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>)</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>ax2.plot(noise_gdn,   label<span class="op">=</span><span class="st">"Scalar GDN"</span>, color<span class="op">=</span><span class="st">"#009E73"</span>)</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>ax2.plot(noise_kda,   label<span class="op">=</span><span class="st">"Channel-wise KDA"</span>, lw<span class="op">=</span><span class="fl">2.2</span>, color<span class="op">=</span><span class="st">"#7B3294"</span>)</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>ax2.set_title(<span class="st">"Fast-channel clutter norm (lower is cleaner)"</span>)</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>ax2.set_xlabel(<span class="st">"step t"</span>)<span class="op">;</span> ax2.legend(fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>After 40 steps | fact recall error | fast-channel clutter norm
   DeltaNet (alpha=1.00)     :  0.200            |  5.828
@@ -530,37 +582,46 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>Read the two panels side by side. Plain DeltaNet holds the fact cleanly (<code>error ≈ 0.20</code> because <code>beta=0.8</code> wrote 80% of <code>v_fact</code>), but its fast-channel clutter grows unchecked. Scalar GDN sweeps the clutter, but erases the long-lived fact down to near zero (<code>error → 1.0</code>). Channel-wise KDA gets both: low clutter <em>and</em> intact recall.</p>
+<div class="figure-caption">
+<p><strong>Figure 1. Per-channel decay keeps the long-lived fact and clears the clutter; one scalar decay does only one of the two.</strong> Left: recall error of the fact written at step 0. Right: Frobenius norm of the state’s eight clutter channels. DeltaNet (<span class="math inline">\(\alpha=1\)</span>) holds the fact at error 0.200 while its clutter norm grows to 5.83. Scalar Gated DeltaNet (<span class="math inline">\(\alpha=0.85\)</span>) cuts the clutter to 2.79 and loses the fact (error 0.999). KDA (<span class="math inline">\(\alpha=0.995\)</span> on the fact channels, 0.80 on the clutter channels) ends at error 0.345 and clutter 2.93. <span class="math inline">\(d=16\)</span>, <span class="math inline">\(\beta=0.8\)</span>, 40 steps, seed 0.</p>
+</div>
+<p>DeltaNet’s error stays at 0.200 because <span class="math inline">\(\beta = 0.8\)</span> wrote 80% of <code>v_fact</code> and no distractor key touches the fact channels; its clutter norm, 5.83 after 40 steps, is twice that of the gated models. Scalar Gated DeltaNet brings the clutter down to 2.79 but decays the fact to error 0.999, as good as no memory. KDA keeps the clutter at 2.93, close to the scalar gate, and ends with fact error 0.345. Its error still rises slowly, as Figure 1 shows, because the fact channels also decay: <span class="math inline">\(0.8 \times 0.995^{40} \approx 0.655\)</span> of <code>v_fact</code> remains.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Q: Does channel-wise decay work if facts and noise aren’t neatly split into separate coordinates?
+<span class="screen-reader-only">Note</span>Q: Does channel-wise decay still help if facts and clutter are not split into separate coordinates?
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>In a real layer, the learned key projection <span class="math inline">\(W_k\)</span> rotates inputs into the channels that match their natural timescales — exactly like how S4/Mamba learn different decay rates per channel. The toy hard-codes the split so you can see the mechanism without training <span class="math inline">\(W_k\)</span>.</p>
+<p>In a trained layer the key projection <span class="math inline">\(W_k\)</span> is learned, so it can route features that need different lifetimes into channels with different decay rates. S4 <span class="citation" data-cites="gu2022efficiently"><a href="#ref-gu2022efficiently" role="doc-biblioref">[5]</a></span> and Mamba <span class="citation" data-cites="gu2023mamba"><a href="#ref-gu2023mamba" role="doc-biblioref">[6]</a></span> learn per-channel decay rates for the same reason. The toy hard-codes the split so the mechanism is visible without training <span class="math inline">\(W_k\)</span>; it does not show how cleanly a trained KDA layer separates timescales.</p>
 </div>
 </div>
 </div>
 </section>
-<section id="gdn-2-decoupling-erase-from-write-and-the-hidden-non-normal-bug" class="level2">
-<h2 data-anchor-id="gdn-2-decoupling-erase-from-write-and-the-hidden-non-normal-bug">2. GDN-2: decoupling erase from write — and the hidden non-normal bug</h2>
-<p>In GDN and KDA, the update is <span class="math inline">\(\mathbf{S}_t = \mathbf{S}_{t-1}\mathbf{D}_t(\mathbf{I} - \beta_t \mathbf{k}_t \mathbf{k}_t^\top) + \beta_t \mathbf{v}_t \mathbf{k}_t^\top\)</span>. Notice that <span class="math inline">\(\beta_t\)</span> is a single number shared by the erase term and the write term.</p>
-<p><strong>Gated DeltaNet-2</strong> (Hatamizadeh et al., May 2026) separates them into two channel-wise vectors: a key-side <strong>erase gate</strong> <span class="math inline">\(\mathbf{b}_t \in (0, 2)^{d_k}\)</span> and a value-side <strong>write gate</strong> <span class="math inline">\(\mathbf{w}_t \in (0, 1)^{d_v}\)</span> (written in column-key convention <span class="math inline">\(\mathbf{S}_t \in \mathbb{R}^{d_k \times d_v}\)</span> as in Stable GDN-2 Eq. 4):</p>
+<section id="separate-erase-gates-can-blow-up-the-state-kda-restores-stability" class="level2">
+<h2 data-anchor-id="separate-erase-gates-can-blow-up-the-state-kda-restores-stability">2. Separate erase gates can blow up the state; KDA+ restores stability</h2>
+<p>From here on we use the column-key convention of the Gated DeltaNet-2 and KDA+ papers: <span class="math inline">\(\mathbf{S}_t \in \mathbb{R}^{d_k \times d_v}\)</span>, read as <span class="math inline">\(\mathbf{S}_t^\top\mathbf{q}_t\)</span>, so the erase matrix multiplies from the left. In KDA the update is <span class="math inline">\(\mathbf{S}_t = (\mathbf{I} - \beta_t \mathbf{k}_t \mathbf{k}_t^\top)\mathbf{D}_t\mathbf{S}_{t-1} + \beta_t \mathbf{k}_t \mathbf{v}_t^\top\)</span>, and the single number <span class="math inline">\(\beta_t\)</span> appears in both the erase term and the write term.</p>
+<p>Gated DeltaNet-2 <span class="citation" data-cites="hatamizadeh2026gdn2"><a href="#ref-hatamizadeh2026gdn2" role="doc-biblioref">[3]</a></span> replaces <span class="math inline">\(\beta_t\)</span> with two channel-wise gates (Eq. 10; the same equation is Eq. 4 in KDA+):</p>
 <p><span class="math display">\[\mathbf{S}_t = \big[\mathbf{I} - \mathbf{k}_t (\mathbf{b}_t \odot \mathbf{k}_t)^\top\big]\mathbf{D}_t \mathbf{S}_{t-1} + \mathbf{k}_t (\mathbf{w}_t \odot \mathbf{v}_t)^\top.\]</span></p>
-<p>Unpacking the new symbols: - <span class="math inline">\(\odot\)</span>: element-wise (Hadamard) product — scales each coordinate independently. - <span class="math inline">\(\mathbf{D}_t = \operatorname{diag}(\boldsymbol\alpha_t)\)</span>: <strong>channel-wise decay</strong> (inherited from KDA) — each key coordinate forgets at its own rate. - <span class="math inline">\(\mathbf{b}_t \in (0, 2)^{d_k}\)</span>: <strong>key-side erase gate</strong> — controls how hard each key coordinate erases old content, independent of writing. - <span class="math inline">\(\mathbf{w}_t \in (0, 1)^{d_v}\)</span>: <strong>value-side write gate</strong> — controls how strongly each value coordinate writes new content, independent of erasing.</p>
-<p>Why does this look innocent — and why does it explode over long contexts?</p>
-<p>Look closely at the erase matrix <span class="math inline">\(\mathbf{E}_t = \mathbf{I} - \mathbf{k}_t \mathbf{e}_t^\top\)</span>, where <span class="math inline">\(\mathbf{e}_t = \mathbf{b}_t \odot \mathbf{k}_t\)</span>. - In plain DeltaNet, <span class="math inline">\(\mathbf{e}_t = \beta_t \mathbf{k}_t\)</span> is <strong>parallel</strong> to <span class="math inline">\(\mathbf{k}_t\)</span>, so <span class="math inline">\(\mathbf{E}_t = \mathbf{I} - \beta_t \mathbf{k}_t \mathbf{k}_t^\top\)</span> is <strong>symmetric</strong>. For a symmetric matrix, the largest stretching factor (spectral norm <span class="math inline">\(\|\mathbf{E}_t\|_2\)</span>) equals its largest eigenvalue magnitude (<span class="math inline">\(\le 1\)</span> whenever <span class="math inline">\(0 \le \beta_t \|\mathbf{k}_t\|^2 \le 2\)</span>). It can never amplify the state. - In GDN-2, multiplying <span class="math inline">\(\mathbf{k}_t\)</span> element-wise by a non-uniform vector <span class="math inline">\(\mathbf{b}_t\)</span> <strong>tilts</strong> <span class="math inline">\(\mathbf{e}_t\)</span> away from <span class="math inline">\(\mathbf{k}_t\)</span>! Decompose <span class="math inline">\(\mathbf{e}_t = \mu \mathbf{k}_t + \gamma \mathbf{e}_\perp\)</span> into its component parallel to <span class="math inline">\(\mathbf{k}_t\)</span> and its component perpendicular to <span class="math inline">\(\mathbf{k}_t\)</span> (with <span class="math inline">\(\gamma &gt; 0\)</span>). In the 2D plane spanned by <span class="math inline">\((\mathbf{k}_t, \mathbf{e}_\perp)\)</span>, the erase matrix is upper-triangular (<strong>Stable GDN-2</strong> Eq. 6):</p>
+<p>Here <span class="math inline">\(\odot\)</span> is the element-wise product, and <span class="math inline">\(\mathbf{D}_t = \operatorname{diag}(\boldsymbol\alpha_t)\)</span> is KDA’s channel-wise decay. The <strong>erase gate</strong> <span class="math inline">\(\mathbf{b}_t \in [0, 1]^{d_k}\)</span> sets how strongly each key channel is used to read out the old content that gets erased. The <strong>write gate</strong> <span class="math inline">\(\mathbf{w}_t \in [0, 1]^{d_v}\)</span> sets how strongly each value channel of the new content is written. Both gates are sigmoid projections of the token (Eq. 11); the paper also supports scaling <span class="math inline">\(\mathbf{b}_t\)</span> to <span class="math inline">\([0, 2]^{d_k}\)</span> to allow negative eigenvalues.</p>
+<section id="the-erase-matrix-is-non-normal" class="level3">
+<h3 data-anchor-id="the-erase-matrix-is-non-normal">The erase matrix is non-normal</h3>
+<p>Write the erase matrix as <span class="math inline">\(\mathbf{E}_t = \mathbf{I} - \mathbf{k}_t \mathbf{e}_t^\top\)</span> with <span class="math inline">\(\mathbf{e}_t = \mathbf{b}_t \odot \mathbf{k}_t\)</span>, and take <span class="math inline">\(\|\mathbf{k}_t\|_2 = 1\)</span>.</p>
+<p>In DeltaNet, Gated DeltaNet, and KDA, <span class="math inline">\(\mathbf{e}_t = \beta_t \mathbf{k}_t\)</span> is parallel to <span class="math inline">\(\mathbf{k}_t\)</span>, so <span class="math inline">\(\mathbf{E}_t = \mathbf{I} - \beta_t \mathbf{k}_t \mathbf{k}_t^\top\)</span> is symmetric. For a symmetric matrix the largest stretching factor, the spectral norm <span class="math inline">\(\|\mathbf{E}_t\|_2\)</span>, equals the largest eigenvalue magnitude, which is at most 1 whenever <span class="math inline">\(0 \le \beta_t \le 2\)</span>. The erase can never amplify the state.</p>
+<p>In Gated DeltaNet-2, multiplying <span class="math inline">\(\mathbf{k}_t\)</span> element-wise by a non-uniform <span class="math inline">\(\mathbf{b}_t\)</span> tilts <span class="math inline">\(\mathbf{e}_t\)</span> away from <span class="math inline">\(\mathbf{k}_t\)</span>. Split <span class="math inline">\(\mathbf{e}_t\)</span> into a part along <span class="math inline">\(\mathbf{k}_t\)</span> and a part along a unit vector <span class="math inline">\(\mathbf{e}_\perp\)</span> orthogonal to it, <span class="math inline">\(\mathbf{e}_t = \mu \mathbf{k}_t + \gamma \mathbf{e}_\perp\)</span>, with <span class="math inline">\(\mu = \mathbf{k}_t^\top \mathbf{e}_t\)</span> and <span class="math inline">\(\gamma = \|\mathbf{e}_t - \mu \mathbf{k}_t\|_2\)</span>. In the plane spanned by <span class="math inline">\(\mathbf{k}_t\)</span> and <span class="math inline">\(\mathbf{e}_\perp\)</span>, the erase matrix is upper-triangular (KDA+ Eq. 6):</p>
 <p><span class="math display">\[\mathbf{T} = \begin{pmatrix} 1 - \mu &amp; -\gamma \\ 0 &amp; 1 \end{pmatrix}.\]</span></p>
-<p>Reading the 2×2 entries in the <span class="math inline">\((\mathbf{k}_t, \mathbf{e}_\perp)\)</span> plane: - <span class="math inline">\(\mu = \mathbf{k}_t^\top \mathbf{e}_t\)</span>: the component of the erase vector <span class="math inline">\(\mathbf{e}_t = \mathbf{b}_t \odot \mathbf{k}_t\)</span> aligned with <span class="math inline">\(\mathbf{k}_t\)</span>; <span class="math inline">\((1 - \mu)\)</span> is the intended contraction along <span class="math inline">\(\mathbf{k}_t\)</span>. - <span class="math inline">\(\gamma = \|\mathbf{e}_t - \mu \mathbf{k}_t\|_2\)</span>: the <strong>tilt</strong> (perpendicular component) caused by non-uniform <span class="math inline">\(\mathbf{b}_t\)</span>. The off-diagonal <span class="math inline">\(-\gamma\)</span> leaks energy from <span class="math inline">\(\mathbf{e}_\perp\)</span> into <span class="math inline">\(\mathbf{k}_t\)</span> — a shear whose max stretching factor <span class="math inline">\(\|\mathbf{T}\|_2\)</span> exceeds <span class="math inline">\(1\)</span> even when both diagonal eigenvalues <span class="math inline">\((1 - \mu, 1)\)</span> look safe.</p>
-<p>Look at the diagonal: the eigenvalues are <span class="math inline">\(1 - \mu\)</span> and <span class="math inline">\(1\)</span> — both look completely harmless! Yet <span class="math inline">\(\mathbf{T}\)</span> is a <strong>shear</strong> (non-normal): it takes energy from <span class="math inline">\(\mathbf{e}_\perp\)</span> and adds <span class="math inline">\(-\gamma\)</span> of it onto <span class="math inline">\(\mathbf{k}_t\)</span>, so its largest singular value <span class="math inline">\(\|\mathbf{T}\|_2 &gt; 1\)</span>! Multiply hundreds of slightly tilted shears together and <span class="math inline">\(\|\mathbf{S}_t\|_F\)</span> grows exponentially — <em>even with zero new writes</em>!</p>
-<p>Let’s watch that happen in 20 lines of PyTorch, and then see <strong>Stable GDN-2</strong>’s one-line fix: <strong>symmetrize the erase</strong> by putting <span class="math inline">\(\sqrt{\mathbf{b}_t}\)</span> on <em>both</em> copies of <span class="math inline">\(\mathbf{k}_t\)</span>, i.e.&nbsp;<span class="math inline">\(\tilde{\mathbf{k}}_t = \sqrt{\mathbf{b}_t} \odot \mathbf{k}_t\)</span>, so <span class="math inline">\(\mathbf{E}_t^{\text{sym}} = \mathbf{I} - \tilde{\mathbf{k}}_t \tilde{\mathbf{k}}_t^\top\)</span> is symmetric again (normalized so <span class="math inline">\(\|\tilde{\mathbf{k}}_t\|_2^2 \le 2\)</span>).</p>
-<div id="7bf13fc9" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T21:36:48.229055Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T21:36:48.228947Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T21:36:48.377525Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T21:36:48.377236Z&quot;}}" data-execution_count="2">
+<p>The diagonal entry <span class="math inline">\(1-\mu\)</span> is the intended contraction along <span class="math inline">\(\mathbf{k}_t\)</span>. The off-diagonal entry <span class="math inline">\(-\gamma\)</span> is a <strong>shear</strong>: it keeps the <span class="math inline">\(\mathbf{e}_\perp\)</span> component of the state and adds <span class="math inline">\(-\gamma\)</span> times it to the <span class="math inline">\(\mathbf{k}_t\)</span> component. The eigenvalues are <span class="math inline">\(1 - \mu\)</span> and <span class="math inline">\(1\)</span>, and both lie in <span class="math inline">\([0,1]\)</span> for admissible gates. But a matrix with a nonzero shear is <strong>non-normal</strong> (it does not commute with its transpose), and its largest singular value exceeds 1. KDA+ Theorem 3.1 gives the exact value, <span class="math inline">\(\|\mathbf{T}\|_2 = \tfrac12\big(\sqrt{\mu^2+\gamma^2}+\sqrt{(2-\mu)^2+\gamma^2}\big)\)</span>, which equals 1 only when <span class="math inline">\(\gamma = 0\)</span>. A product of many tilted erase steps can therefore grow <span class="math inline">\(\|\mathbf{S}_t\|_F\)</span> exponentially, even when nothing new is written.</p>
+</section>
+<section id="the-symmetric-erase-of-kda" class="level3">
+<h3 data-anchor-id="the-symmetric-erase-of-kda">The symmetric erase of KDA+</h3>
+<p>KDA+ <span class="citation" data-cites="zhang2026kdaplus"><a href="#ref-zhang2026kdaplus" role="doc-biblioref">[4]</a></span> §4.1 applies <span class="math inline">\(\sqrt{\mathbf{b}_t}\)</span> to both copies of the key. With <span class="math inline">\(\mathbf{u}_t = \sqrt{\mathbf{b}_t} \odot \mathbf{k}_t\)</span>, the erase matrix becomes <span class="math inline">\(\mathbf{E}_t^{\text{sym}} = \mathbf{I} - \mathbf{u}_t \mathbf{u}_t^\top\)</span> (Eq. 11), which is symmetric again and keeps the same diagonal entries <span class="math inline">\(1 - b_{t,i}k_{t,i}^2\)</span> as the Gated DeltaNet-2 erase. Because <span class="math inline">\(\mathbf{b}_t \in (0,1)^{d_k}\)</span> and <span class="math inline">\(\|\mathbf{k}_t\|_2 = 1\)</span>, <span class="math inline">\(\|\mathbf{u}_t\|_2^2 \le 1\)</span>, so every eigenvalue of <span class="math inline">\(\mathbf{E}_t^{\text{sym}}\)</span> lies in <span class="math inline">\([0, 1]\)</span> and no erase step can grow the state (Proposition 4.1).</p>
+<p>The cell below starts from a unit-norm state, writes nothing (<span class="math inline">\(\mathbf{v}_t = 0\)</span>, <span class="math inline">\(\mathbf{D}_t = \mathbf{I}\)</span>), and applies 60 erase steps that alternate between two keys in one plane with erase gates <span class="math inline">\((0.05, 3.0)\)</span> and <span class="math inline">\((3.0, 0.05)\)</span> on the first two channels. It runs the asymmetric Gated DeltaNet-2 erase and the symmetric KDA+ erase side by side. The gate value 3.0 lies outside the paper’s range; the scope note after the figure explains why the toy uses it, and why the code caps <span class="math inline">\(\|\mathbf{u}_t\|_2^2\)</span> (named <code>k_tilde</code>) at 1.8.</p>
+<div id="7bf13fc9" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:11:39.491826Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:11:39.491713Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:11:39.646219Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:11:39.645704Z&quot;}}" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">42</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> <span class="dv">16</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>T <span class="op">=</span> <span class="dv">60</span></span>
@@ -570,7 +631,7 @@ window.Quarto = {
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>S0 <span class="op">=</span> F.normalize(torch.randn(d, d), dim<span class="op">=</span>(<span class="dv">0</span>, <span class="dv">1</span>))</span>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Construct a tilted key-erase pair with small angle each step (non-normal shear)</span></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co"># and compare asymmetric GDN-2 vs. symmetric Stable GDN-2.</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="co"># and compare asymmetric GDN-2 vs. symmetric KDA+.</span></span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>S_asym <span class="op">=</span> S0.clone()</span>
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>S_sym  <span class="op">=</span> S0.clone()</span>
 <span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a></span>
@@ -595,7 +656,7 @@ window.Quarto = {
 <span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>    E_asym <span class="op">=</span> torch.eye(d) <span class="op">-</span> torch.outer(k, e)</span>
 <span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>    S_asym <span class="op">=</span> E_asym <span class="op">@</span> S_asym</span>
 <span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 2) Symmetric Stable GDN-2 erase: (I - k_tilde k_tilde^T) S, with ||k_tilde||^2 &lt;= 1.8</span></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 2) Symmetric KDA+ erase: (I - k_tilde k_tilde^T) S, with ||k_tilde||^2 &lt;= 1.8</span></span>
 <span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>    k_tilde <span class="op">=</span> torch.sqrt(b_step) <span class="op">*</span> k</span>
 <span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> k_tilde.norm().item() <span class="op">**</span> <span class="dv">2</span> <span class="op">&gt;</span> <span class="fl">1.8</span>:</span>
 <span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>        k_tilde <span class="op">=</span> k_tilde <span class="op">*</span> (<span class="fl">1.8</span> <span class="op">**</span> <span class="fl">0.5</span> <span class="op">/</span> k_tilde.norm())</span>
@@ -607,11 +668,11 @@ window.Quarto = {
 <span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"After </span><span class="sc">{</span>T<span class="sc">}</span><span class="ss"> zero-write erase steps (eigenvalues all in [-0.8, 1.0]):"</span>)</span>
 <span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Asymmetric GDN-2 ||S_T||_F : </span><span class="sc">{</span>norms_asym[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.2f}</span><span class="ss">  (max singular value of one step &gt; 1!)"</span>)</span>
-<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Symmetric Stable GDN-2     : </span><span class="sc">{</span>norms_sym[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.4f}</span><span class="ss">  (strictly non-expansive, &lt;= 1.0)"</span>)</span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Symmetric KDA+             : </span><span class="sc">{</span>norms_sym[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.4f}</span><span class="ss">  (strictly non-expansive, &lt;= 1.0)"</span>)</span>
 <span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="fl">6.5</span>, <span class="fl">3.0</span>))</span>
-<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>plt.plot(norms_asym, label<span class="op">=</span><span class="st">"Asymmetric GDN-2 (non-normal shear)"</span>, color<span class="op">=</span><span class="st">"#c85a53"</span>, lw<span class="op">=</span><span class="dv">2</span>)</span>
-<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>plt.plot(norms_sym,  label<span class="op">=</span><span class="st">"Symmetric Stable GDN-2"</span>, color<span class="op">=</span><span class="st">"#1f6f66"</span>, lw<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb3-50"><a href="#cb3-50" aria-hidden="true" tabindex="-1"></a>plt.plot(norms_asym, label<span class="op">=</span><span class="st">"Asymmetric GDN-2 (non-normal shear)"</span>, color<span class="op">=</span><span class="st">"#C92A2A"</span>, lw<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb3-51"><a href="#cb3-51" aria-hidden="true" tabindex="-1"></a>plt.plot(norms_sym,  label<span class="op">=</span><span class="st">"Symmetric KDA+"</span>, color<span class="op">=</span><span class="st">"#0072B2"</span>, lw<span class="op">=</span><span class="dv">2</span>)</span>
 <span id="cb3-52"><a href="#cb3-52" aria-hidden="true" tabindex="-1"></a>plt.yscale(<span class="st">"log"</span>)</span>
 <span id="cb3-53"><a href="#cb3-53" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"step t (zero new writes!)"</span>)<span class="op">;</span> plt.ylabel(<span class="st">"||S_t||_F (log scale)"</span>)</span>
 <span id="cb3-54"><a href="#cb3-54" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Even with safe eigenvalues, asymmetric erase blows up ||S_t||_F"</span>)</span>
@@ -619,7 +680,7 @@ window.Quarto = {
 <div class="cell-output cell-output-stdout">
 <pre><code>After 60 zero-write erase steps (eigenvalues all in [-0.8, 1.0]):
   Asymmetric GDN-2 ||S_T||_F : 2722651648.00  (max singular value of one step &gt; 1!)
-  Symmetric Stable GDN-2     : 0.9213  (strictly non-expansive, &lt;= 1.0)</code></pre>
+  Symmetric KDA+             : 0.9213  (strictly non-expansive, &lt;= 1.0)</code></pre>
 </div>
 <div class="cell-output cell-output-display">
 <div>
@@ -629,21 +690,49 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>Look at that log-scale plot. Every single step had eigenvalues strictly inside <span class="math inline">\([-0.8, 1.0]\)</span>, and we wrote <strong>zero</strong> new values (<span class="math inline">\(\mathbf{v}_t = 0\)</span>) — yet asymmetric GDN-2 amplified the initial state norm by orders of magnitude purely from the off-diagonal shear <span class="math inline">\(-\gamma\)</span> compounding across steps. Symmetrizing the erase factor (<span class="math inline">\(\tilde{\mathbf{k}}_t \tilde{\mathbf{k}}_t^\top\)</span>) makes every step a contraction (<span class="math inline">\(\|\mathbf{E}_t^{\text{sym}}\|_2 \le 1\)</span>), so the norm can never grow without new writes.</p>
-<p><strong>Honest scope.</strong> This toy isolates the <em>homogenous</em> stability of the erase operator (zero new writes, <span class="math inline">\(\mathbf{D}_t = \mathbf{I}\)</span>). In a full model, Stable GDN-2 also pairs symmetric erasure with <em>decay-regulated residual writing</em> to prove an <span class="math inline">\(O(\sqrt{T})\)</span> norm bound under active writes, and preserves chunkwise parallel training via WY-representation kernels. Equally important: <strong>operator stability (<span class="math inline">\(O(\sqrt{T})\)</span>) is not the same thing as lifelong plasticity</strong> — a non-expansive operator can still accumulate state norm up to <span class="math inline">\(O(\sqrt{T})\)</span> and drown out new writes’ signal-to-noise ratio (which Track 4 takes up directly).</p>
+<div class="figure-caption">
+<p><strong>Figure 2. With no new writes, the asymmetric erase multiplies the state norm by about 2.1 every two steps; the symmetric erase never grows it.</strong> Frobenius norm of <span class="math inline">\(\mathbf{S}_t\)</span> on a log scale over 60 erase-only steps (<span class="math inline">\(\mathbf{v}_t = 0\)</span>, <span class="math inline">\(\mathbf{D}_t = \mathbf{I}\)</span>) from a unit-norm <span class="math inline">\(16\times16\)</span> state, seed 42. Asymmetric GDN-2: each step has eigenvalues 1 and 0.36 and largest singular value 1.57, and the product of two consecutive steps has eigenvalue 2.15; the norm reaches <span class="math inline">\(2.7\times10^{9}\)</span>. Symmetric KDA+: same keys and gates, norm 0.92 after 60 steps.</p>
+</div>
+<p>After 60 steps the asymmetric erase has grown the state norm from 1 to <span class="math inline">\(2.72 \times 10^{9}\)</span>, with zero new writes. Every single step had eigenvalues 1 and 0.36; the growth comes from the shear compounding across steps, as Figure 2 shows. The symmetric erase leaves the norm at 0.9213: each step is a contraction (<span class="math inline">\(\|\mathbf{E}_t^{\text{sym}}\|_2 \le 1\)</span>), so without new writes the norm cannot grow.</p>
+<p><strong>Honest scope.</strong> The toy isolates the erase operator: no new writes and <span class="math inline">\(\mathbf{D}_t = \mathbf{I}\)</span>. Its erase gate entries of 3.0 lie outside the paper’s range of <span class="math inline">\((0,1)\)</span>, or <span class="math inline">\((0,2)\)</span> in the negative-eigenvalue variant, and that is also why the code caps <span class="math inline">\(\|\mathbf{u}_t\|_2^2\)</span> at 1.8, which keeps the symmetric eigenvalues in <span class="math inline">\([-0.8, 1]\)</span>. We use 3.0 to make the shear large enough to see in 60 steps. With admissible gates the per-step gain is smaller (gates 0.05 and 0.95 on the same first key give a largest singular value of 1.12 instead of 1.57), and KDA+ proves that unbounded growth without writes is still possible (Corollary 3.2, with an explicit two-step example in Appendix A.2). The paper reports the effect in training: 3 of 8 Gated DeltaNet-2 pretraining runs at 64K context ended in numerical failure (§3.2). In a full model, KDA+ also adds a residual write regulated by the decay, which gives the <span class="math inline">\(O(\sqrt{T})\)</span> bound on the state norm under continued writing (Proposition 4.2), and it keeps chunkwise parallel training through a WY-form kernel (§4.3). A bound of <span class="math inline">\(O(\sqrt{T})\)</span> on the operator is a different property from lifelong plasticity: a state whose norm grows like <span class="math inline">\(\sqrt{T}\)</span> can still drown out the signal of new writes. The <a href="../../../../materials/continual-learning/tracks/plasticity-and-capacity/index.html">Plasticity, Capacity &amp; Consolidation</a> track takes up that question.</p>
+</section>
 </section>
 <section id="exit-check" class="level2">
 <h2 data-anchor-id="exit-check">Exit check</h2>
 <ol type="1">
-<li>Why can’t plain DeltaNet (<span class="math inline">\(\alpha_t=1\)</span>) clear stale memories when the topic shifts?</li>
-<li>What concrete capability does KDA’s <span class="math inline">\(\operatorname{diag}(\boldsymbol\alpha_t)\)</span> add over GDN’s scalar <span class="math inline">\(\alpha_t\)</span>?</li>
-<li>How can a matrix have all eigenvalues in <span class="math inline">\([0, 1]\)</span> and still blow up <span class="math inline">\(\|\mathbf{S}_t\|_F\)</span> exponentially when multiplied repeatedly?</li>
-<li>Write the one-line structural change that turns GDN-2’s non-normal erase operator into Stable GDN-2’s non-expansive one.</li>
+<li>Why can plain DeltaNet (<span class="math inline">\(\alpha_t=1\)</span>) not clear stale memories after the topic changes?</li>
+<li>What does KDA’s <span class="math inline">\(\operatorname{diag}(\boldsymbol\alpha_t)\)</span> let a layer do that Gated DeltaNet’s scalar <span class="math inline">\(\alpha_t\)</span> does not?</li>
+<li>How can a matrix with all eigenvalues in <span class="math inline">\([0, 1]\)</span> still grow <span class="math inline">\(\|\mathbf{S}_t\|_F\)</span> exponentially when applied repeatedly?</li>
+<li>Write the change that turns Gated DeltaNet-2’s non-normal erase operator into KDA+’s non-expansive one.</li>
 </ol>
-<p><strong>Next →</strong> <a href="../../../../materials/continual-learning/tracks/delta-memory/dm2-preconditioned-and-two-sided.html">DM-2 — Preconditioned &amp; two-sided writes</a></p>
+<p><strong>Next →</strong> <a href="../../../../materials/continual-learning/tracks/delta-memory/dm2-preconditioned-and-two-sided.html">DM-2, Preconditioned and two-sided writes</a>.</p>
+</section>
+<section id="references" class="level2">
+<h2 data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-yang2025gated" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">S. Yang, J. Kautz, and A. Hatamizadeh, <span>“Gated delta networks: Improving Mamba2 with delta rule,”</span> in <em>International conference on learning representations (ICLR)</em>, 2025. Available: <a href="https://arxiv.org/abs/2412.06464">https://arxiv.org/abs/2412.06464</a></div>
+</div>
+<div id="ref-kimi2025linear" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">Kimi Team <em>et al.</em>, <span>“Kimi linear: An expressive, efficient attention architecture,”</span> <em>arXiv preprint arXiv:2510.26692</em>, 2025, Available: <a href="https://arxiv.org/abs/2510.26692">https://arxiv.org/abs/2510.26692</a></div>
+</div>
+<div id="ref-hatamizadeh2026gdn2" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">A. Hatamizadeh, Y. Choi, and J. Kautz, <span>“Gated <span>DeltaNet-2</span>: Decoupling erase and write in linear attention,”</span> in <em>Advances in neural information processing systems (NeurIPS)</em>, 2026. Available: <a href="https://arxiv.org/abs/2605.22791">https://arxiv.org/abs/2605.22791</a></div>
+</div>
+<div id="ref-zhang2026kdaplus" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">X. Zhang <em>et al.</em>, <span>“<span>KDA</span>+: Understanding and mitigating recurrent state instability,”</span> <em>arXiv preprint arXiv:2611.34051</em>, 2026, Available: <a href="https://arxiv.org/abs/2611.34051">https://arxiv.org/abs/2611.34051</a></div>
+</div>
+<div id="ref-gu2022efficiently" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">A. Gu, K. Goel, and C. Ré, <span>“Efficiently modeling long sequences with structured state spaces,”</span> in <em>International conference on learning representations (ICLR)</em>, 2022. Available: <a href="https://arxiv.org/abs/2111.00396">https://arxiv.org/abs/2111.00396</a></div>
+</div>
+<div id="ref-gu2023mamba" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">A. Gu and T. Dao, <span>“Mamba: Linear-time sequence modeling with selective state spaces,”</span> <em>arXiv preprint arXiv:2312.00752</em>, 2023, Available: <a href="https://arxiv.org/abs/2312.00752">https://arxiv.org/abs/2312.00752</a></div>
+</div>
+</div>
 
 
 </section>
+
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -1066,6 +1155,7 @@ window.Quarto = {
     </div>
   </div>
 </footer>
+<style>main.content div#refs .csl-entry a { overflow-wrap: anywhere; }</style>
 
 
 

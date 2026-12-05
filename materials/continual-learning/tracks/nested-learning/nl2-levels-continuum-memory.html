@@ -55,7 +55,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -72,9 +92,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../../site_libs/bootstrap/bootstrap-dark-fbb88e3de3605961310366f10073c04b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -162,7 +182,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -370,23 +390,28 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Contents</h2>
    
   <ul>
-  <li><a href="#why-this-module-exists-we-have-a-pile-of-memories-now-order-them" id="toc-why-this-module-exists-we-have-a-pile-of-memories-now-order-them" class="nav-link active" data-scroll-target="#why-this-module-exists-we-have-a-pile-of-memories-now-order-them">Why this module exists — we have a pile of memories, now order them</a></li>
-  <li><a href="#what-a-level-is-update-frequency-def.-2" id="toc-what-a-level-is-update-frequency-def.-2" class="nav-link" data-scroll-target="#what-a-level-is-update-frequency-def.-2">1. What a level is — update frequency (Def. 2)</a></li>
-  <li><a href="#a-transformer-is-the-two-frequency-extremes" id="toc-a-transformer-is-the-two-frequency-extremes" class="nav-link" data-scroll-target="#a-transformer-is-the-two-frequency-extremes">2. A Transformer is the two frequency <em>extremes</em></a></li>
-  <li><a href="#why-one-frequency-is-not-enough-the-stabilityplasticity-tradeoff" id="toc-why-one-frequency-is-not-enough-the-stabilityplasticity-tradeoff" class="nav-link" data-scroll-target="#why-one-frequency-is-not-enough-the-stabilityplasticity-tradeoff">3. Why one frequency is not enough — the stability–plasticity tradeoff</a></li>
-  <li><a href="#the-continuum-memory-system-fill-the-spectrum-eq.-7071" id="toc-the-continuum-memory-system-fill-the-spectrum-eq.-7071" class="nav-link" data-scroll-target="#the-continuum-memory-system-fill-the-spectrum-eq.-7071">4. The Continuum Memory System — fill the spectrum (Eq. 70–71)</a></li>
-  <li><a href="#a-second-payoff-levels-are-a-new-axis-of-computational-depth" id="toc-a-second-payoff-levels-are-a-new-axis-of-computational-depth" class="nav-link" data-scroll-target="#a-second-payoff-levels-are-a-new-axis-of-computational-depth">5. A second payoff — levels are a new axis of <em>computational depth</em></a></li>
-  <li><a href="#the-ladder-in-one-breath" id="toc-the-ladder-in-one-breath" class="nav-link" data-scroll-target="#the-ladder-in-one-breath">6. The ladder, in one breath</a></li>
-  <li><a href="#code-walkthrough-where-this-lives" id="toc-code-walkthrough-where-this-lives" class="nav-link" data-scroll-target="#code-walkthrough-where-this-lives">Code walkthrough — where this lives</a></li>
+  <li><a href="#objective" id="toc-objective" class="nav-link active" data-scroll-target="#objective">Objective</a></li>
+  <li><a href="#why-it-exists-the-role-it-plays" id="toc-why-it-exists-the-role-it-plays" class="nav-link" data-scroll-target="#why-it-exists-the-role-it-plays">Why it exists (the role it plays)</a></li>
+  <li><a href="#a-level-groups-the-components-that-update-equally-often-def.-2" id="toc-a-level-groups-the-components-that-update-equally-often-def.-2" class="nav-link" data-scroll-target="#a-level-groups-the-components-that-update-equally-often-def.-2">1. A level groups the components that update equally often (Def. 2)</a></li>
+  <li><a href="#a-transformer-block-sits-at-the-two-ends-of-the-frequency-range" id="toc-a-transformer-block-sits-at-the-two-ends-of-the-frequency-range" class="nav-link" data-scroll-target="#a-transformer-block-sits-at-the-two-ends-of-the-frequency-range">2. A Transformer block sits at the two ends of the frequency range</a></li>
+  <li><a href="#one-update-frequency-trades-stability-against-plasticity" id="toc-one-update-frequency-trades-stability-against-plasticity" class="nav-link" data-scroll-target="#one-update-frequency-trades-stability-against-plasticity">3. One update frequency trades stability against plasticity</a></li>
+  <li><a href="#the-continuum-memory-system-fills-the-range-eqs.-7071" id="toc-the-continuum-memory-system-fills-the-range-eqs.-7071" class="nav-link" data-scroll-target="#the-continuum-memory-system-fills-the-range-eqs.-7071">4. The Continuum Memory System fills the range (Eqs. 70–71)</a></li>
+  <li><a href="#levels-add-computational-depth-inside-one-forward-pass" id="toc-levels-add-computational-depth-inside-one-forward-pass" class="nav-link" data-scroll-target="#levels-add-computational-depth-inside-one-forward-pass">5. Levels add computational depth inside one forward pass</a></li>
+  <li><a href="#the-ladder-also-explains-in-context-learning" id="toc-the-ladder-also-explains-in-context-learning" class="nav-link" data-scroll-target="#the-ladder-also-explains-in-context-learning">6. The ladder also explains in-context learning</a></li>
+  <li><a href="#code-walkthrough-levels-and-the-cms-in-two-community-repos" id="toc-code-walkthrough-levels-and-the-cms-in-two-community-repos" class="nav-link" data-scroll-target="#code-walkthrough-levels-and-the-cms-in-two-community-repos">Code walkthrough: levels and the CMS in two community repos</a></li>
   <li><a href="#exit-check" id="toc-exit-check" class="nav-link" data-scroll-target="#exit-check">Exit check</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -418,39 +443,55 @@ window.Quarto = {
 </figure>
 </div>
 <p><strong>The question:</strong> what do you get when you order <em>every</em> memory in a model by how often it updates?</p>
-<p>Prerequisites: foundations M1–M7, and <a href="../../../../materials/continual-learning/tracks/nested-learning/nl1-test-time-learning.html">NL-1</a>.</p>
-<p>By the end of this module you should be able to:</p>
-<ul>
-<li>Define a <strong>level</strong> by <strong>update frequency</strong> (Def. 2) and sort a model’s changing parts into an ordered ladder, including the dependency tiebreak and same-level parallel components.</li>
-<li>Count the levels in the setups we already built: plain SGD (1), +momentum (2), linear attention (2), linear attention + momentum (3).</li>
-<li>Explain why a standard <strong>Transformer is just the two frequency extremes</strong>: attention at <span class="math inline">\(\infty\)</span>, the MLP at <span class="math inline">\(0\)</span>, with the middle of the spectrum empty.</li>
-<li>See the <strong>stability–plasticity tradeoff</strong> a single update frequency forces, and why that <em>motivates</em> a continuum of timescales.</li>
-<li>Read the <strong>Continuum Memory System</strong> (CMS) as a chain of MLP memories at <span class="math inline">\(k\)</span> different frequencies (Eq. 70–71), and say why filling the spectrum helps continual learning.</li>
-</ul>
+<p>Nested Learning track, module 2 of 4 · runs in seconds on a laptop CPU. Prerequisites: foundations M1–M7 and <a href="../../../../materials/continual-learning/tracks/nested-learning/nl1-test-time-learning.html">NL-1</a>.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled" title="Takeaway">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A level is a set of components that update equally often. Ordering a model’s components by update frequency, with a tiebreak for components computed from one another, sorts them into levels, and ordinary training setups already have two or three. A Transformer block uses only the two ends of that range: attention computes a fresh answer at every token (frequency <span class="math inline">\(\infty\)</span>) and the MLP stays fixed during a sequence (frequency <span class="math inline">\(0\)</span>). In a linear toy, no single update period both keeps an old task and learns a new one; the Continuum Memory System fills the frequencies in between with a chain of MLP blocks, each updated at the end of its own chunk.</p>
+</div>
+</div>
 <blockquote class="blockquote">
-<p>Grounding: <a href="https://arxiv.org/abs/2512.24695">Nested Learning</a> (Behrouz, Razaviyayn, Zhong &amp; Mirrokni, Dec 2025; the same group as Titans, Miras and Atlas, a year on from Titans; <em>levels</em>, the <span class="math inline">\(\succ\)</span> ordering and the CMS are all its own coinages) §3.2 (Def. 2, levels &amp; the <span class="math inline">\(\succ\)</span> ordering), §7.1 (CMS, Eq. 70–71). The <span class="math inline">\(\infty\)</span>/<span class="math inline">\(0\)</span> reading of a Transformer is stated in §1 and cashed out in §8 (attention at <span class="math inline">\(\infty\)</span>) and §7.1 (the MLP at <span class="math inline">\(0\)</span>). See §2’s note.</p>
+<p>Grounding: Nested Learning <span class="citation" data-cites="behrouz2025nested"><a href="#ref-behrouz2025nested" role="doc-biblioref">[1]</a></span> §3.2 (Definition 2, levels and the <span class="math inline">\(\succ\)</span> ordering) and §7.1 (the CMS, Eqs. 70–71). Its four authors, Behrouz, Razaviyayn, Zhong and Mirrokni, are all authors of Miras <span class="citation" data-cites="behrouz2025miras"><a href="#ref-behrouz2025miras" role="doc-biblioref">[2]</a></span> and Atlas <span class="citation" data-cites="behrouz2025atlas"><a href="#ref-behrouz2025atlas" role="doc-biblioref">[3]</a></span>, and three of them wrote Titans <span class="citation" data-cites="behrouz2024titans"><a href="#ref-behrouz2024titans" role="doc-biblioref">[4]</a></span>; its arXiv v1 (December 2025) came a year after Titans. Levels defined by update frequency, the <span class="math inline">\(\succ\)</span> ordering, and the CMS are this paper’s own definitions. The paper states the <span class="math inline">\(\infty\)</span>/<span class="math inline">\(0\)</span> reading of a Transformer in §1 and supports it in §8 (attention at <span class="math inline">\(\infty\)</span>) and §7.1 (the MLP at <span class="math inline">\(0\)</span>); the callout at the end of §2 explains why we cite those sections.</p>
 </blockquote>
 <blockquote class="blockquote">
-<p><strong>Prerequisite math</strong> — <em>orthogonality</em> and <em>effective rank</em> (why interference happens) are in the <a href="../../../../materials/continual-learning/primers/linear-algebra.html">linear-algebra primer</a>.</p>
+<p><strong>Prerequisite math.</strong> <em>Orthogonality</em> and <em>effective rank</em>, which explain why stored pairs interfere, are in the <a href="../../../../materials/continual-learning/primers/linear-algebra.html">linear-algebra primer</a> §1 and §3.</p>
 </blockquote>
-<section id="why-this-module-exists-we-have-a-pile-of-memories-now-order-them" class="level2">
-<h2 data-anchor-id="why-this-module-exists-we-have-a-pile-of-memories-now-order-them">Why this module exists — we have a pile of memories, now order them</h2>
-<p><a href="../../../../materials/continual-learning/tracks/nested-learning/nl1-test-time-learning.html">Test-time training</a> closed on a provocation: it put a real optimizer <em>inside</em> the memory, and the <a href="../../../../materials/continual-learning/foundations/m6-optimizers-as-memory.html">optimizer-as-memory reading</a> had already found a memory <em>inside</em> the optimizer. Between them there is no privileged number of learning loops in a model, so stop assuming and start counting.</p>
-<p>Look back at what the foundations actually built. Every module added <em>a thing that changes over time</em>:</p>
+<section id="objective" class="level2">
+<h2 data-anchor-id="objective">Objective</h2>
+<p>After this module you should be able to:</p>
 <ul>
-<li>the <strong>in-context memory</strong> <span class="math inline">\(\mathcal M_t\)</span> that rewrites itself every token (M1–M4, and NL-1’s test-time learner),</li>
-<li>the <strong>slow weights / projections</strong> <span class="math inline">\(W_\bullet\)</span> that move once per training step (M2),</li>
-<li>the <strong>momentum buffer</strong> <span class="math inline">\(\mathbf m_t\)</span> that compresses the gradient stream (M6).</li>
+<li>Define a <strong>level</strong> by <strong>update frequency</strong> (Def. 2) and sort a model’s changing parts into ordered levels, including the dependency tiebreak and components that share a level in parallel.</li>
+<li>Count the levels in setups the foundations built: plain SGD (1), SGD with momentum (2), linear attention (2), and linear attention with momentum (3).</li>
+<li>Explain why a standard Transformer block uses only the two extreme frequencies, attention at <span class="math inline">\(\infty\)</span> and the MLP at <span class="math inline">\(0\)</span>, and leaves the frequencies between them empty.</li>
+<li>Show the <strong>stability–plasticity tradeoff</strong> that a single update frequency forces, and why it motivates a range of timescales.</li>
+<li>Read the <strong>Continuum Memory System</strong> (CMS) as a chain of MLP memories at <span class="math inline">\(k\)</span> frequencies (Eqs. 70–71), and state the paper’s argument for why filling the range helps continual learning.</li>
 </ul>
-<p>Classic deep learning files these under two headings, “architecture” and “optimizer,” as if they were different <em>kinds</em> of object. The optimizer-as-memory view already dissolved that split (the optimizer is a memory too). So what actually distinguishes these pieces? <strong>Only one thing: how often each updates.</strong> Sort them by update rate and the model’s hidden structure falls out as a clean ladder — that ordering <em>is</em> Nested Learning’s central object, and everything else (ICL, the Transformer’s limits, CMS, HOPE) is a consequence.</p>
 </section>
-<section id="what-a-level-is-update-frequency-def.-2" class="level2">
-<h2 data-anchor-id="what-a-level-is-update-frequency-def.-2">1. What a level is — update frequency (Def. 2)</h2>
-<p>Set <strong>one update over one data point</strong> as the unit of time. A component’s <strong>frequency</strong> <span class="math inline">\(f_A\)</span> is how many times it updates per unit (<a href="https://arxiv.org/abs/2512.24695">NL</a> Def. 2 defines exactly this: “<em>its number of updates per unit of time</em>”). Then order components with <span class="math inline">\(\succ\)</span>:</p>
-<p><span class="math display">\[A\succ B\quad\text{("}A\text{ is faster")}\iff f_A&gt;f_B\quad\textbf{or}\quad\big(f_A=f_B\ \text{and computing }B\text{ needs }A\big).\]</span></p>
-<p>The second clause is a <strong>dependency tiebreak</strong>: two things that update equally often but where one is computed <em>from</em> the other are still on different levels. Two things that update equally often and <em>don’t</em> depend on each other sit on the <strong>same level, in parallel</strong>. Then: <strong>same frequency ⇒ same level; higher level ⇒ lower frequency.</strong> Level 1 is the fastest-changing; the top level is the slowest (“pre-training”).</p>
-<p>The demo implements exactly this <span class="math inline">\(\succ\)</span> ordering and runs it on the setups we built.</p>
-<div id="068d8c9b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-06-26T15:15:05.959296Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-06-26T15:15:05.959226Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-06-26T15:15:05.963861Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-06-26T15:15:05.963507Z&quot;}}" data-execution_count="5">
+<section id="why-it-exists-the-role-it-plays" class="level2">
+<h2 data-anchor-id="why-it-exists-the-role-it-plays">Why it exists (the role it plays)</h2>
+<p><a href="../../../../materials/continual-learning/tracks/nested-learning/nl1-test-time-learning.html">NL-1</a> ended by putting a real optimizer inside the memory, and <a href="../../../../materials/continual-learning/foundations/m6-optimizers-as-memory.html">M6</a> had already found a memory inside the optimizer. Between them, a model has no fixed number of learning loops, so this module counts them.</p>
+<p>Every foundations module added something that changes over time:</p>
+<ul>
+<li>the <strong>in-context memory</strong> <span class="math inline">\(\mathcal M_t\)</span>, rewritten at every token (M1–M4, and NL-1’s test-time learner);</li>
+<li>the <strong>slow weights and projections</strong> <span class="math inline">\(W_\bullet\)</span>, which change once per training step (M2);</li>
+<li>the <strong>momentum buffer</strong> <span class="math inline">\(\mathbf m_t\)</span>, which compresses the stream of gradients (M6).</li>
+</ul>
+<p>Deep learning usually files these under two headings, architecture and optimizer, as if they were different kinds of object. M6 already removed that split, because the optimizer is a memory too. Nested Learning tells the components apart by one property: how often each one updates. Sorting them by update rate gives an ordered set of levels, and the paper builds the rest of its argument on that ordering, including its account of in-context learning, the limits of a Transformer, the CMS, and HOPE.</p>
+</section>
+<section id="a-level-groups-the-components-that-update-equally-often-def.-2" class="level2">
+<h2 data-anchor-id="a-level-groups-the-components-that-update-equally-often-def.-2">1. A level groups the components that update equally often (Def. 2)</h2>
+<p>Take one update over one data point as the unit of time. A component’s <strong>frequency</strong> <span class="math inline">\(f_A\)</span> is the number of times it updates per unit of time. Nested Learning <span class="citation" data-cites="behrouz2025nested"><a href="#ref-behrouz2025nested" role="doc-biblioref">[1]</a></span> §3.2 (Definition 2) defines it in those words: “<em>its number of updates per unit of time</em>”. Components are then ordered with <span class="math inline">\(\succ\)</span>, read “is faster than”:</p>
+<p><span class="math display">\[A\succ B\iff f_A&gt;f_B\quad\textbf{or}\quad\big(f_A=f_B\ \text{and computing }B\text{ needs }A\big).\]</span></p>
+<p>The second clause is a <strong>dependency tiebreak</strong>. Two components that update equally often sit on different levels when one is computed from the other. Two components that update equally often and do not depend on each other sit on the <strong>same level</strong>, in parallel. Components on one level share a frequency, and a higher level has a lower frequency. Level 1 changes fastest, and the top level, which the paper identifies with pre-training, changes slowest.</p>
+<p>The cell below implements the <span class="math inline">\(\succ\)</span> ordering and applies it to five setups from the foundations.</p>
+<div id="068d8c9b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:07:12.373691Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:07:12.373510Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:07:12.379505Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:07:12.379234Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Faithful Def 2: A≻B if f_A &gt; f_B, OR (f_A == f_B and B depends on A).</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># level(X) = 1 + max(level(Y) for every Y faster than X); equal-freq &amp; independent → same level.</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> assign_levels(components):  <span class="co"># name -&gt; (freq, set of deps)</span></span>
@@ -514,34 +555,17 @@ E: AdamW — two moments are PARALLEL on one level  →  2 level(s)
 </code></pre>
 </div>
 </div>
-<p>Read the counts: plain SGD is <strong>1 level</strong>; momentum makes it <strong>2</strong> (the <em>optimizer</em> added a level, not the architecture, B); linear attention also makes <strong>2</strong>, but a <em>different</em> one: the per-token in-context memory is genuinely faster than the per-step projections (C); stack both and you get <strong>3</strong> (D). And AdamW shows the subtlety: its first and second moments update at the same rate and don’t depend on each other, so they sit <strong>side by side on one level</strong> (E). Ordinary setups are <em>already</em> multi-level. NL just makes the ladder visible.</p>
+<p>Plain SGD on an MLP has 1 level (A). Adding momentum makes 2 (B), and the new level comes from the optimizer, since the architecture did not change. Linear attention also makes 2 (C), but a different pair: the in-context memory updates per token, faster than the projections, which update per step. Combining both gives 3 (D). AdamW (E) shows the parallel case: its first and second moments update at the same rate and neither depends on the other, so they share level 1, and the weights sit on level 2. Ordinary training setups already have several levels, and Nested Learning gives them names.</p>
 </section>
-<section id="a-transformer-is-the-two-frequency-extremes" class="level2">
-<h2 data-anchor-id="a-transformer-is-the-two-frequency-extremes">2. A Transformer is the two frequency <em>extremes</em></h2>
-<p>Apply the ruler to a standard Transformer block and you get the paper’s punchline:</p>
+<section id="a-transformer-block-sits-at-the-two-ends-of-the-frequency-range" class="level2">
+<h2 data-anchor-id="a-transformer-block-sits-at-the-two-ends-of-the-frequency-range">2. A Transformer block sits at the two ends of the frequency range</h2>
+<p>Apply the same ordering to a standard Transformer block <span class="citation" data-cites="vaswani2017attention"><a href="#ref-vaswani2017attention" role="doc-biblioref">[5]</a></span>:</p>
 <ul>
-<li><strong>Attention</strong> keeps no parameters that update <em>within</em> a sequence; it is a <strong>non-parametric</strong> solution <em>re-solved from scratch at every token</em> over all the past. Its effective memory state changes every token → <strong>frequency <span class="math inline">\(\infty\)</span></strong>.</li>
-<li>The <strong>MLP block</strong> is <strong>frozen during the sequence</strong>: the same map is applied to every token; it only moves during pre-training → <strong>frequency <span class="math inline">\(0\)</span></strong>.</li>
+<li><strong>Attention</strong> has no parameters that change within a sequence. At every token it computes a fresh answer over all past tokens, a <strong>non-parametric</strong> solution, so its effective memory state changes at every token: <strong>frequency <span class="math inline">\(\infty\)</span></strong>.</li>
+<li>The <strong>MLP block</strong> applies the same map to every token and changes only during pre-training: <strong>frequency <span class="math inline">\(0\)</span></strong>.</li>
 </ul>
-<p>Under the ruler, a Transformer is <strong>one memory at the highest possible update frequency (<span class="math inline">\(\infty\)</span>) sitting next to one at the lowest (<span class="math inline">\(0\)</span>)</strong>, with <em>nothing in between</em>. The demo shows both facts directly: feed the same token at two positions and watch the MLP give an identical answer (frozen) while attention gives different answers (re-solved against a growing context).</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Where the paper actually says this — not where it says it will
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p><a href="https://arxiv.org/abs/2512.24695">NL</a> §1 makes the claim in one sentence: “<em>Later, in Section 6, however, we show that in-context learning provides an extreme case of this design and in fact, Transformer architectures are based on two extreme frequencies of update: i.e., <span class="math inline">\(\infty\)</span> and <span class="math inline">\(0\)</span> for attention and MLP blocks, respectively.</em>”</p>
-<p>Follow that pointer and you will not find it. §6 (<em>Takeaways and Revisiting Common Terms</em>) never mentions either frequency; the forward reference is broken. The two halves are delivered separately and elsewhere: attention at <span class="math inline">\(\infty\)</span> in <strong>§8</strong> (“<em>perfect memories … with frequency update of infinity as they are non-parametric solutions</em>”), the MLP at <span class="math inline">\(0\)</span> in <strong>§7.1</strong> (“<em>The conventional Transformer block … where <span class="math inline">\(k=1\)</span> and frequency of update is zero</em>”). We cite those rather than the promise.</p>
-</div>
-</div>
-</div>
-<div id="beeecea7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-06-26T15:15:05.965014Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-06-26T15:15:05.964941Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-06-26T15:15:06.498395Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-06-26T15:15:06.497982Z&quot;}}">
+<p>So a Transformer block pairs one memory at the highest possible update frequency with one at the lowest, and has nothing in between. The cell below checks both facts. It puts the same token at positions 3 and 9 of a sequence and compares the outputs of a fixed MLP and of causal softmax attention at those two positions.</p>
+<div id="beeecea7" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:07:12.380676Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:07:12.380618Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:07:12.808577Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:07:12.808219Z&quot;}}" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np, torch</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">1</span>)</span>
@@ -576,78 +600,102 @@ attention(tok) pos 3 vs pos 9 : differ by 0.094   → state re-solved every toke
 A Transformer block = {freq ∞ (attention)}  +  {freq 0 (MLP)}, with the middle of the spectrum empty.</code></pre>
 </div>
 </div>
+<p>The MLP returns the identical vector at both positions (<code>True</code>). Attention’s two outputs differ by 0.094 in norm, because at position 9 the query attends over ten tokens and at position 3 over four.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Q: Where does the paper actually make the <span class="math inline">\(\infty\)</span>/<span class="math inline">\(0\)</span> claim?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Nested Learning <span class="citation" data-cites="behrouz2025nested"><a href="#ref-behrouz2025nested" role="doc-biblioref">[1]</a></span> §1 states it in one sentence: “<em>Later, in Section 6, however, we show that in-context learning provides an extreme case of this design and in fact, Transformer architectures are based on two extreme frequencies of update: i.e., <span class="math inline">\(\infty\)</span> and <span class="math inline">\(0\)</span> for attention and MLP blocks, respectively.</em>”</p>
+<p>Section 6 (<em>Takeaways and Revisiting Common Terms</em>) does not deliver it: it never assigns attention or the MLP a frequency of <span class="math inline">\(\infty\)</span> or <span class="math inline">\(0\)</span>, so the forward reference points nowhere. The paper makes the two halves separately. §8 puts attention at <span class="math inline">\(\infty\)</span> (“<em>perfect memories … with frequency update of infinity as they are non-parametric solutions</em>”), and §7.1 puts the MLP at <span class="math inline">\(0\)</span> (“<em>The conventional Transformer block … where <span class="math inline">\(k = 1\)</span> and frequency of update is zero</em>”). This module cites those two passages.</p>
+</div>
+</div>
+</div>
 </section>
-<section id="why-one-frequency-is-not-enough-the-stabilityplasticity-tradeoff" class="level2">
-<h2 data-anchor-id="why-one-frequency-is-not-enough-the-stabilityplasticity-tradeoff">3. Why one frequency is not enough — the stability–plasticity tradeoff</h2>
-<p>Before filling that empty middle, see <em>why</em> you would want to. A single memory updated at one frequency faces an unavoidable tradeoff. Train it on task <strong>A</strong>, then on task <strong>B</strong> (same inputs, different target maps), and sweep its update period <span class="math inline">\(C\)</span> (how many steps between updates):</p>
+<section id="one-update-frequency-trades-stability-against-plasticity" class="level2">
+<h2 data-anchor-id="one-update-frequency-trades-stability-against-plasticity">3. One update frequency trades stability against plasticity</h2>
+<p>Before filling the empty middle, see why you would want to. A memory updated at one frequency faces a tradeoff. The cell below trains a 16×16 linear memory on task <strong>A</strong> for 300 steps and then on task <strong>B</strong> for 300 steps. Both tasks use random unit-norm inputs and differ only in the target map. It sweeps the update period <span class="math inline">\(C\)</span>, the number of steps between updates. At each update the memory takes one step along its gradient averaged over the last <span class="math inline">\(C\)</span> steps; Eq. 71 sums over the chunk instead, and averaging keeps a long chunk from taking an oversized step.</p>
 <ul>
-<li>update <strong>often</strong> (small <span class="math inline">\(C\)</span>) → it tracks <strong>B</strong> perfectly but <strong>overwrites A</strong> (catastrophic forgetting);</li>
-<li>update <strong>rarely</strong> (large <span class="math inline">\(C\)</span>) → it <strong>retains A</strong> but barely learns <strong>B</strong> (no plasticity).</li>
+<li>With a small <span class="math inline">\(C\)</span> (frequent updates), the memory tracks B and overwrites A. This is catastrophic forgetting.</li>
+<li>With a large <span class="math inline">\(C\)</span> (rare updates), the memory leaves A in place and learns little of B. It has lost plasticity.</li>
 </ul>
-<p>There is no single <span class="math inline">\(C\)</span> that is good at both: <em>plasticity and stability pull in opposite directions along the frequency axis.</em> That is the whole argument for a <strong>spectrum</strong> of frequencies.</p>
-<div id="8167bf50" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-06-26T15:15:06.499616Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-06-26T15:15:06.499514Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-06-26T15:15:06.913477Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-06-26T15:15:06.913097Z&quot;}}" data-execution_count="2">
+<p>For each <span class="math inline">\(C\)</span> the cell prints the forgetting of A, which is how much the error on A rose while the memory learned B, and the final error on B.</p>
+<div id="8167bf50" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:07:12.809830Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:07:12.809741Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:07:13.163434Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:07:13.163053Z&quot;}}" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> <span class="dv">16</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> torch.Generator().manual_seed(<span class="dv">3</span>)</span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>WA <span class="op">=</span> torch.randn(d, d, generator<span class="op">=</span>g) <span class="op">/</span> np.sqrt(d)</span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>WB <span class="op">=</span> torch.randn(d, d, generator<span class="op">=</span>g) <span class="op">/</span> np.sqrt(d)</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Course figure style: Okabe-Ito colors, transparent background (the page supplies the panel).</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>plt.rcParams.update({</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.prop_cycle"</span>: plt.cycler(color<span class="op">=</span>[<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>, <span class="st">"#009E73"</span>, <span class="st">"#7B3294"</span>, <span class="st">"#56B4E9"</span>, <span class="st">"#E69F00"</span>]),</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"figure.facecolor"</span>: <span class="st">"none"</span>, <span class="st">"axes.facecolor"</span>: <span class="st">"none"</span>, <span class="st">"savefig.transparent"</span>: <span class="va">True</span>,</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.spines.top"</span>: <span class="va">False</span>, <span class="st">"axes.spines.right"</span>: <span class="va">False</span>,</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
 <span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> evalW(M, Wt, n<span class="op">=</span><span class="dv">300</span>):</span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    e <span class="op">=</span> <span class="fl">0.0</span></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    ge <span class="op">=</span> torch.Generator().manual_seed(<span class="dv">999</span>)</span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(n):</span>
-<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>        x <span class="op">=</span> torch.randn(d, generator<span class="op">=</span>ge)</span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>        x <span class="op">/=</span> x.norm()</span>
-<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>        e <span class="op">+=</span> (M <span class="op">@</span> x <span class="op">-</span> Wt <span class="op">@</span> x).norm().item()</span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> e <span class="op">/</span> n</span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> single(C, lr<span class="op">=</span><span class="fl">1.0</span>, steps<span class="op">=</span><span class="dv">300</span>, seed<span class="op">=</span><span class="dv">5</span>):</span>
-<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    M <span class="op">=</span> torch.zeros(d, d)</span>
-<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    acc <span class="op">=</span> torch.zeros(d, d)</span>
-<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>    cnt <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>    gen <span class="op">=</span> torch.Generator().manual_seed(seed)</span>
-<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>    step <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>    a0 <span class="op">=</span> <span class="va">None</span></span>
-<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> Wt <span class="kw">in</span> (WA, WB):</span>
-<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(steps):</span>
-<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>            x <span class="op">=</span> torch.randn(d, generator<span class="op">=</span>gen)</span>
-<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>            x <span class="op">/=</span> x.norm()</span>
-<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>            acc <span class="op">+=</span> torch.outer(M <span class="op">@</span> x <span class="op">-</span> Wt <span class="op">@</span> x, x)</span>
-<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>            cnt <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> (step <span class="op">+</span> <span class="dv">1</span>) <span class="op">%</span> C <span class="op">==</span> <span class="dv">0</span>:  <span class="co"># chunk-AVERAGED gradient step (stable form of Eq.71)</span></span>
-<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>                M <span class="op">=</span> M <span class="op">-</span> lr <span class="op">*</span> acc <span class="op">/</span> cnt</span>
-<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>                acc <span class="op">=</span> torch.zeros(d, d)</span>
-<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>                cnt <span class="op">=</span> <span class="dv">0</span></span>
-<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>            step <span class="op">+=</span> <span class="dv">1</span></span>
-<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> Wt <span class="kw">is</span> WA:</span>
-<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>            a0 <span class="op">=</span> evalW(M, WA)  <span class="co"># err on A right after learning A</span></span>
-<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> a0, evalW(M, WA), evalW(M, WB)  <span class="co"># (errA_afterA, errA_afterB, errB)</span></span>
-<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>Cs <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">20</span>, <span class="dv">60</span>, <span class="dv">150</span>, <span class="dv">300</span>]</span>
-<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a>forget, plastic <span class="op">=</span> [], []</span>
-<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">'C (period)'</span><span class="sc">:&gt;10}{</span><span class="st">'errA (forgetting)'</span><span class="sc">:&gt;20}{</span><span class="st">'errB (plasticity)'</span><span class="sc">:&gt;20}</span><span class="ss">"</span>)</span>
-<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> C <span class="kw">in</span> Cs:</span>
-<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a>    a0, a1, b <span class="op">=</span> single(C)</span>
-<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a>    forget.append(a1 <span class="op">-</span> a0)</span>
-<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a>    plastic.append(b)</span>
-<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>C<span class="sc">:&gt;10}{</span>a1 <span class="op">-</span> a0<span class="sc">:&gt;20.3f}{</span>b<span class="sc">:&gt;20.3f}</span><span class="ss">"</span>)</span>
-<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">small C: plastic but forgets (errA↑) · large C: stable but rigid (errB↑) · no single C wins both"</span>)</span>
-<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="fl">6.2</span>, <span class="fl">3.6</span>))</span>
-<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a>plt.semilogx(Cs, forget, <span class="st">"-o"</span>, label<span class="op">=</span><span class="st">"forgetting of A  (lower = more stable)"</span>)</span>
-<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a>plt.semilogx(Cs, plastic, <span class="st">"-s"</span>, label<span class="op">=</span><span class="st">"error on B  (lower = more plastic)"</span>)</span>
-<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"update period C  (rare ← → frequent reversed: small C = high frequency)"</span>)</span>
-<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"error"</span>)</span>
-<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"One frequency cannot be both plastic and stable"</span>)</span>
-<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
-<span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
-<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> <span class="dv">16</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>g <span class="op">=</span> torch.Generator().manual_seed(<span class="dv">3</span>)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>WA <span class="op">=</span> torch.randn(d, d, generator<span class="op">=</span>g) <span class="op">/</span> np.sqrt(d)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>WB <span class="op">=</span> torch.randn(d, d, generator<span class="op">=</span>g) <span class="op">/</span> np.sqrt(d)</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> evalW(M, Wt, n<span class="op">=</span><span class="dv">300</span>):</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    e <span class="op">=</span> <span class="fl">0.0</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>    ge <span class="op">=</span> torch.Generator().manual_seed(<span class="dv">999</span>)</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(n):</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>        x <span class="op">=</span> torch.randn(d, generator<span class="op">=</span>ge)</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>        x <span class="op">/=</span> x.norm()</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>        e <span class="op">+=</span> (M <span class="op">@</span> x <span class="op">-</span> Wt <span class="op">@</span> x).norm().item()</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> e <span class="op">/</span> n</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> single(C, lr<span class="op">=</span><span class="fl">1.0</span>, steps<span class="op">=</span><span class="dv">300</span>, seed<span class="op">=</span><span class="dv">5</span>):</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>    M <span class="op">=</span> torch.zeros(d, d)</span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>    acc <span class="op">=</span> torch.zeros(d, d)</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>    cnt <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>    gen <span class="op">=</span> torch.Generator().manual_seed(seed)</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>    step <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>    a0 <span class="op">=</span> <span class="va">None</span></span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> Wt <span class="kw">in</span> (WA, WB):</span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(steps):</span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>            x <span class="op">=</span> torch.randn(d, generator<span class="op">=</span>gen)</span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>            x <span class="op">/=</span> x.norm()</span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>            acc <span class="op">+=</span> torch.outer(M <span class="op">@</span> x <span class="op">-</span> Wt <span class="op">@</span> x, x)</span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>            cnt <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> (step <span class="op">+</span> <span class="dv">1</span>) <span class="op">%</span> C <span class="op">==</span> <span class="dv">0</span>:  <span class="co"># chunk-AVERAGED gradient step (stable form of Eq.71)</span></span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a>                M <span class="op">=</span> M <span class="op">-</span> lr <span class="op">*</span> acc <span class="op">/</span> cnt</span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a>                acc <span class="op">=</span> torch.zeros(d, d)</span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>                cnt <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>            step <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> Wt <span class="kw">is</span> WA:</span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a>            a0 <span class="op">=</span> evalW(M, WA)  <span class="co"># err on A right after learning A</span></span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> a0, evalW(M, WA), evalW(M, WB)  <span class="co"># (errA_afterA, errA_afterB, errB)</span></span>
+<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a>Cs <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">5</span>, <span class="dv">20</span>, <span class="dv">60</span>, <span class="dv">150</span>, <span class="dv">300</span>]</span>
+<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a>forget, plastic <span class="op">=</span> [], []</span>
+<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span><span class="st">'C (period)'</span><span class="sc">:&gt;10}{</span><span class="st">'errA (forgetting)'</span><span class="sc">:&gt;20}{</span><span class="st">'errB (plasticity)'</span><span class="sc">:&gt;20}</span><span class="ss">"</span>)</span>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> C <span class="kw">in</span> Cs:</span>
+<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a>    a0, a1, b <span class="op">=</span> single(C)</span>
+<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a>    forget.append(a1 <span class="op">-</span> a0)</span>
+<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a>    plastic.append(b)</span>
+<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>C<span class="sc">:&gt;10}{</span>a1 <span class="op">-</span> a0<span class="sc">:&gt;20.3f}{</span>b<span class="sc">:&gt;20.3f}</span><span class="ss">"</span>)</span>
+<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">small C: plastic but forgets (errA↑) · large C: stable but rigid (errB↑) · no single C wins both"</span>)</span>
+<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="fl">6.2</span>, <span class="fl">3.6</span>))</span>
+<span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a>plt.semilogx(Cs, forget, <span class="st">"-o"</span>, label<span class="op">=</span><span class="st">"forgetting of A  (lower = more stable)"</span>)</span>
+<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a>plt.semilogx(Cs, plastic, <span class="st">"-s"</span>, label<span class="op">=</span><span class="st">"error on B  (lower = more plastic)"</span>)</span>
+<span id="cb5-63"><a href="#cb5-63" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"update period C  (rare ← → frequent reversed: small C = high frequency)"</span>)</span>
+<span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"error"</span>)</span>
+<span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"One frequency cannot be both plastic and stable"</span>)</span>
+<span id="cb5-66"><a href="#cb5-66" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
+<span id="cb5-67"><a href="#cb5-67" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb5-68"><a href="#cb5-68" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>C (period)   errA (forgetting)   errB (plasticity)
          1               1.406               0.000
@@ -667,16 +715,21 @@ small C: plastic but forgets (errA↑) · large C: stable but rigid (errB↑) ·
 </div>
 </div>
 </div>
+<div class="figure-caption">
+<p><strong>Figure 1. Frequent updates learn task B and forget task A; rare updates do the opposite.</strong> Forgetting of A (the rise in error on A while training on B) and the final error on B, against the update period <span class="math inline">\(C\)</span> on a log axis, for a 16×16 linear memory trained 300 steps per task (task maps from seed 3, inputs from seed 5). The two curves cross between <span class="math inline">\(C=20\)</span> and <span class="math inline">\(C=60\)</span>, and no period keeps both low.</p>
+</div>
+<p>At <span class="math inline">\(C=1\)</span> the memory fits B exactly (error 0.000) and its error on A rises by 1.406. At <span class="math inline">\(C=300\)</span> the rise is only 0.008, but the error on B is 0.895. The periods in between trade one for the other: at <span class="math inline">\(C=20\)</span>, forgetting is 0.589 and the error on B is 0.445. The right end flatters stability. With 300 steps per task, <span class="math inline">\(C=300\)</span> means one update per task, so the memory learned little of A in the first place, and part of its low forgetting reflects that. Either way, no single <span class="math inline">\(C\)</span> gives both low forgetting and a low error on B, and that is the argument for a range of frequencies.</p>
 </section>
-<section id="the-continuum-memory-system-fill-the-spectrum-eq.-7071" class="level2">
-<h2 data-anchor-id="the-continuum-memory-system-fill-the-spectrum-eq.-7071">4. The Continuum Memory System — fill the spectrum (Eq. 70–71)</h2>
-<p>The fix writes itself: don’t pick one frequency — use <strong>many</strong>. The <strong>Continuum Memory System</strong> is a chain of MLP memories at <span class="math inline">\(k\)</span> different frequencies <span class="math inline">\(f_1,\dots,f_k\)</span> (<a href="https://arxiv.org/abs/2512.24695">NL</a> Eq. 70):</p>
-<p><span class="math display">\[\mathbf y_t=\text{MLP}^{(f_k)}\big(\dots\text{MLP}^{(f_1)}(\mathbf x_t)\big),\]</span></p>
-<p>where block <span class="math inline">\(\ell\)</span> carries a chunk size <span class="math inline">\(C^{(\ell)}:=\max_i C^{(i)}/f_\ell\)</span> — the higher its frequency, the shorter its chunk — and updates only at chunk boundaries, accumulating over the chunk (Eq. 71):</p>
+<section id="the-continuum-memory-system-fills-the-range-eqs.-7071" class="level2">
+<h2 data-anchor-id="the-continuum-memory-system-fills-the-range-eqs.-7071">4. The Continuum Memory System fills the range (Eqs. 70–71)</h2>
+<p>The CMS uses many frequencies instead of one. Nested Learning §7.1 defines it as a chain of MLP blocks at <span class="math inline">\(k\)</span> frequencies <span class="math inline">\(f_1,\dots,f_k\)</span> (Eq. 70):</p>
+<p><span class="math display">\[\mathbf y_t=\text{MLP}^{(f_k)}\big(\dots\text{MLP}^{(f_1)}(\mathbf x_t)\big).\]</span></p>
+<p>Block <span class="math inline">\(\ell\)</span> has the chunk size <span class="math inline">\(C^{(\ell)}:=\max_i C^{(i)}/f_\ell\)</span>, so a higher frequency means a shorter chunk. The block stays frozen inside a chunk and, at the chunk boundary, applies the sum of its updates over the chunk (Eq. 71):</p>
 <p><span class="math display">\[\theta^{(f_\ell)}_{i+1}=\theta^{(f_\ell)}_i-\!\!\sum_{t=i-C^{(\ell)}}^{i}\!\!\eta^{(\ell)}_t\,f\big(\theta^{(f_\ell)}_t;\mathbf x_t\big)\quad\text{when }i\equiv 0\ (\mathrm{mod}\ C^{(\ell)}),\ \text{else frozen}.\]</span></p>
-<p>Here <span class="math inline">\(f(\cdot)\)</span> is, in the paper’s words, “<em>the error component of an arbitrary optimizer</em>” — read <span class="math inline">\(f=\nabla\mathcal L\)</span> and you have the plain gradient-descent instance it names, which is what the demo runs. A <strong>standard Transformer is the degenerate case <span class="math inline">\(k=1\)</span></strong> with frequency <span class="math inline">\(0\)</span> — one block, never updated in-sequence. CMS keeps the fast end <em>and</em> the slow end <em>and</em> the middle. The demo builds the chain and instruments the cadence: count how often each level updates and how far each moves over a stream.</p>
+<p>The paper calls <span class="math inline">\(f(\cdot)\)</span> “<em>the error component of an arbitrary optimizer</em>”. With <span class="math inline">\(f=\nabla\mathcal L\)</span> the update is plain gradient descent, the instance the paper names and the demo runs. A standard Transformer block is the case <span class="math inline">\(k=1\)</span> with frequency <span class="math inline">\(0\)</span>: one MLP block, never updated within a sequence. The CMS keeps both ends and fills the frequencies between them.</p>
+<p>The cell below builds a three-level CMS with update periods 1, 8, and 64 and counts, over a stream of 128 steps, how often each level updates and how far its parameters move. It uses linear memories in place of MLPs, and the head-wise variant of §7.1 (Eq. 74), which sums the levels’ outputs instead of chaining them.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -685,15 +738,15 @@ small C: plastic but forgets (errA↑) · large C: stable but rigid (errB↑) ·
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>§3.2’s convention is explicit — “<em>the higher the level is, the lower its frequency</em>” — so level 1 is the <strong>fastest</strong>. That is the convention §1 above uses.</p>
-<p>§7.1 indexes the CMS chain the other way. Two of its own statements force it: the chunk size <span class="math inline">\(C^{(\ell)}:=\max_i C^{(i)}/f_\ell\)</span> makes a <em>larger</em> <span class="math inline">\(f_\ell\)</span> a <em>shorter</em> chunk, and Eq. 73 then says “<em><span class="math inline">\(\mathcal C^{(1)}\)</span> is the context length of the MLP block in the <strong>lowest frequency</strong> level</em>” — pinning <span class="math inline">\(f_1\)</span> as the <strong>slowest</strong>. So in Eq. 70 the input meets the slowest block first and the fastest last. §7.1’s continual-learning argument needs that reading too: knowledge forgotten by <span class="math inline">\(\text{MLP}^{(f_s)}\)</span> survives in <span class="math inline">\(\text{MLP}^{(f_{s'})}\)</span> “<em>where <span class="math inline">\(s'&lt;s\)</span></em>”, which only means “in the slower blocks” if <span class="math inline">\(f_1\)</span> is the slowest.</p>
-<p>The paper never reconciles the two, so we write <span class="math inline">\(f_1,\dots,f_k\)</span> without asserting an order — nothing in this module turns on it. Just don’t carry a “<span class="math inline">\(f_1&gt;\dots&gt;f_k\)</span>” into §7.1: it is the reverse of what §7.1’s own equations say.</p>
+<p>§3.2 fixes one convention: “<em>the higher the level is, the lower its frequency</em>”, so level 1 is the <strong>fastest</strong>. §1 of this module uses that convention.</p>
+<p>§7.1 indexes the CMS chain the other way, and two of its own statements force that reading. The chunk size <span class="math inline">\(C^{(\ell)}:=\max_i C^{(i)}/f_\ell\)</span> gives a larger <span class="math inline">\(f_\ell\)</span> a shorter chunk, and the sentence after Eq. 73 calls <span class="math inline">\(\mathcal C^{(1)}\)</span> “<em>the context length of the MLP block in the lowest frequency level</em>”, which makes <span class="math inline">\(f_1\)</span> the <strong>slowest</strong>. In Eq. 70, then, the input meets the slowest block first and the fastest last. §7.1’s continual-learning argument needs the same reading: knowledge that <span class="math inline">\(\text{MLP}^{(f_s)}\)</span> forgets survives in <span class="math inline">\(\text{MLP}^{(f_{s'})}\)</span> “<em>where <span class="math inline">\(s' &lt; s\)</span></em>”, and that means “in the slower blocks” only if <span class="math inline">\(f_1\)</span> is the slowest.</p>
+<p>The paper never reconciles the two conventions. We write <span class="math inline">\(f_1,\dots,f_k\)</span> without assuming an order, and nothing in this module depends on one. Do not carry an ordering <span class="math inline">\(f_1&gt;\dots&gt;f_k\)</span> into §7.1, whose own equations imply the reverse.</p>
 </div>
 </div>
 </div>
-<div id="e6af248b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-06-26T15:15:06.914563Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-06-26T15:15:06.914471Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-06-26T15:15:06.922010Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-06-26T15:15:06.921662Z&quot;}}">
+<div id="e6af248b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:07:13.164599Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:07:13.164505Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:07:13.171518Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:07:13.171161Z&quot;}}" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -734,38 +787,58 @@ level 2  (period C=64):    2 updates / 128 steps,   cumulative |Δθ| = 0.04
 fast level churns every step (plastic, short-term store); slow level barely moves (persistent store).</code></pre>
 </div>
 </div>
-<p><strong>Why this helps continual learning (§7.1).</strong> Treat each block as a knowledge store. When you update a fast block, it can forget. The slow blocks, which update rarely, are what that forgotten knowledge falls back on. And because the blocks’ initial states are tied through backpropagation, a slow block can <strong>circle that knowledge back</strong> into a fast block later: “<em>a loop through time dimension, and so hardly forgetting important knowledge</em>”, in the paper’s words. The fast end gives plasticity; the slow end gives persistence; together they beat any single point on §3’s tradeoff curve.</p>
-<blockquote class="blockquote">
-<p><strong>Scope of the demo.</strong> The cells above show the two <em>ingredients</em> — the frequency ladder (§1, §4) and the stability–plasticity tradeoff it spans (§3) — with linear memories, where they are crisp. The <em>full</em> continual-learning win needs the <strong>nonlinear, nested</strong> CMS (MLP blocks, per-context re-initialization, the backprop circle-back); a linear head-wise sum can’t show it, because the fast level dominates the readout and re-forgets. That nonlinear assembly is exactly what <a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-hope.html">HOPE</a> puts together.</p>
-</blockquote>
+<p>The code numbers levels from 0, fastest first. Level 0 (period 1) updates at all 128 steps, and its parameters move a cumulative 7.47. Level 1 (period 8) updates 16 times and moves 0.43, and level 2 (period 64) updates twice and moves 0.04. The fast level rewrites itself at every step, and the slow level barely changes.</p>
+<p>Nested Learning §7.1 gives a short argument for why this structure helps continual learning. Treat each block as a store of knowledge. Updating a fast block can make it forget, but the slower blocks, which update rarely, still hold what it forgot. Because the blocks’ initial states are trained together through backpropagation, that knowledge can also flow back from a slower block into the fast one, “<em>resulting in a loop through time dimension, and so hardly forgetting important knowledge</em>”. The fast end supplies plasticity and the slow end supplies persistence, so the system does not have to pick one point on §3’s tradeoff curve. That is the paper’s argument; the demo above does not test it.</p>
+<p><strong>Honest scope.</strong> The cells above show two ingredients with linear memories, where both are easy to see: the frequency ordering (§1, §4) and the stability–plasticity tradeoff that motivates it (§3). They do not show the continual-learning gain. That gain needs the nonlinear, nested CMS, with MLP blocks, re-initialization for each context, and the backpropagation loop that carries knowledge back. A linear head-wise sum cannot show it, because the fast level dominates the readout and forgets again. <a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-hope.html">HOPE</a> assembles the nonlinear version.</p>
 </section>
-<section id="a-second-payoff-levels-are-a-new-axis-of-computational-depth" class="level2">
-<h2 data-anchor-id="a-second-payoff-levels-are-a-new-axis-of-computational-depth">5. A second payoff — levels are a new axis of <em>computational depth</em></h2>
-<p>Stacking more <em>layers</em> does not reliably let a model execute more complex algorithms: a Transformer’s program is fixed once trained, and its computational depth is bounded (§1, §8, grounded in the state-tracking / circuit-complexity literature). NL’s route to more depth is <strong>more levels, not more layers</strong>: each added level is extra computation <em>within</em> the forward pass (higher-order in-context learning, loops, self-modification).</p>
-<p>A useful caveat: “more computational depth” can be bought in <em>two</em> different places — in <strong>token space</strong> (chain-of-thought / reasoning models spend more forward passes across a longer generated sequence) or in <strong>latent / within-pass depth</strong> (loops, recurrent state, <strong>NL’s nested levels</strong>). NL sells the <em>latent-depth</em> route; it does <strong>not</strong> discuss chain-of-thought. They are sibling ways to “run a longer program,” not the same claim.</p>
+<section id="levels-add-computational-depth-inside-one-forward-pass" class="level2">
+<h2 data-anchor-id="levels-add-computational-depth-inside-one-forward-pass">5. Levels add computational depth inside one forward pass</h2>
+<p>Stacking more layers does not reliably let a model run more complex algorithms. Nested Learning §1 cites results showing that the computational depth of deep models “<em>might not change with more layers</em>”, and §8 connects the point to the state-tracking literature. The paper’s alternative is more levels. §3.2 says the depth of computation grows with the number of levels and lists the forms that extra depth can take: higher-order in-context learning, latent computation such as looped Transformers, multiple memory systems, and more expressive optimizers.</p>
+<p>One distinction keeps the claim precise. A model can spend extra computation in two places. Chain-of-thought and reasoning models spend it in <strong>token space</strong>: more forward passes over a longer generated sequence. Loops, recurrent state, and nested levels spend it in <strong>latent depth</strong>, within a single forward pass. Nested Learning argues for the latent route and does not discuss chain-of-thought. Both are ways to run a longer computation, and they are separate claims.</p>
 </section>
-<section id="the-ladder-in-one-breath" class="level2">
-<h2 data-anchor-id="the-ladder-in-one-breath">6. The ladder, in one breath</h2>
-<p>A model is a <strong>stack of memories sorted by update speed.</strong> Plain SGD on an MLP is one level; momentum makes the <em>optimizer</em> contribute a second; linear attention makes the <em>architecture</em> contribute a fast in-context level; a Transformer is just the two frequency extremes (<span class="math inline">\(\infty\)</span> and <span class="math inline">\(0\)</span>) with the middle empty. A single frequency can’t be both plastic and stable, so you fill the middle with a <strong>continuum</strong> of MLP memories (CMS) — fast levels adapt and forget, slow levels persist, and the loop between them resists catastrophic forgetting.</p>
-<p>Two consequences worth naming: <strong>in-context learning is demystified</strong> — it is simply “having more than one level,” a fast level adapting on top of a well-trained slow one; and <strong>computational depth</strong> gets a new knob: levels. What remains is to stack the <em>self-modifying</em> memory (M5’s SRWM, NL-1’s Titans) <strong>onto</strong> this continuum — a fast level that rewrites its own update rule, sitting in a spectrum of slower stores. That assembly is <strong>HOPE</strong> (<a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-hope.html">NL-3</a>).</p>
+<section id="the-ladder-also-explains-in-context-learning" class="level2">
+<h2 data-anchor-id="the-ladder-also-explains-in-context-learning">6. The ladder also explains in-context learning</h2>
+<p>A model is a stack of memories ordered by update speed. Plain SGD on an MLP has one level. Momentum adds a second level from the optimizer, and linear attention adds a fast in-context level from the architecture. A Transformer block occupies only the two ends of the range, <span class="math inline">\(\infty\)</span> and <span class="math inline">\(0\)</span>. One frequency cannot be both plastic and stable, so the CMS fills the middle with MLP memories at several frequencies.</p>
+<p>The ordering also changes how in-context learning reads. Nested Learning §6 calls it “<em>not an emergent characteristic but a direct consequence of having multiple levels</em>”, and adds that good in-context learning “<em>requires a powerful low-frequency level, enabling the high frequency level to adapt fast</em>”. In-context learning is then a fast level adapting on top of a well-trained slow one. Levels are also a second axis of computational depth (§5).</p>
+<p>What remains is to put the self-modifying memory (M5’s self-referential weight matrix, NL-1’s Titans) in front of this continuum: a fast level that rewrites its own update rule, followed by slower stores. That assembly is HOPE (<a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-hope.html">NL-3</a>).</p>
 </section>
-<section id="code-walkthrough-where-this-lives" class="level2">
-<h2 data-anchor-id="code-walkthrough-where-this-lives">Code walkthrough — where this lives</h2>
+<section id="code-walkthrough-levels-and-the-cms-in-two-community-repos" class="level2">
+<h2 data-anchor-id="code-walkthrough-levels-and-the-cms-in-two-community-repos">Code walkthrough: levels and the CMS in two community repos</h2>
+<p>The Nested Learning paper has no official code release. Two independent community reimplementations stand in for it.</p>
 <ul>
-<li><a href="https://github.com/kmccleary3301/nested_learning/blob/main/src/nested_learning/levels.py"><code>levels.py</code></a> — the level/frequency bookkeeping, made explicit: a <code>LevelSpec</code> carries each level’s update period, a <code>LevelClock</code> decides when each one fires, and <code>levels_in_frequency_order()</code> is the <span class="math inline">\(\succ\)</span> ordering turned into code.</li>
-<li><a href="https://github.com/kmccleary3301/nested_learning/blob/main/src/nested_learning/cms.py"><code>cms.py</code></a> — the chain of Eq. 70: one residual MLP block per level, applied in sequence. Worth knowing what is <em>not</em> here — the chunked per-level updates of Eq. 71. <code>cms.py</code> only stacks the blocks; the accumulate-over-<span class="math inline">\(C^{(\ell)}\)</span>-tokens-then-step logic lives inside the forward pass in <a href="https://github.com/kmccleary3301/nested_learning/blob/main/src/nested_learning/hope/block.py"><code>hope/block.py</code></a>, which <a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-hope.html">HOPE</a> walks through.</li>
-<li><a href="https://github.com/obekt/HOPE-nested-learning">the from-scratch HOPE</a> — its stack of <code>ContinuumMemoryBlock</code>s is a genuine three-frequency CMS (<code>cms_tiers</code> sets update periods 1, 4 and 16, each with its own optimizer). Note it is <em>attention-free</em>: there the CMS chain <strong>is</strong> the feed-forward stack rather than a replacement for a Transformer’s MLP.</li>
+<li><a href="https://github.com/kmccleary3301/nested_learning/blob/56463f3853552f17791bc10a40c534864724d614/src/nested_learning/levels.py"><code>levels.py</code></a> in kmccleary3301/nested_learning makes the level bookkeeping explicit. A <code>LevelSpec</code> holds each level’s <code>update_period</code>, a <code>LevelClock</code> decides when each level fires, and <code>levels_in_frequency_order()</code> sorts the levels by update period. That sort is the <span class="math inline">\(\succ\)</span> ordering without the dependency tiebreak.</li>
+<li><a href="https://github.com/kmccleary3301/nested_learning/blob/56463f3853552f17791bc10a40c534864724d614/src/nested_learning/cms.py"><code>cms.py</code></a> is the chain of Eq. 70: one residual MLP block per level, applied in sequence. It does not contain Eq. 71’s chunked per-level updates. Those run inside the forward pass in <a href="https://github.com/kmccleary3301/nested_learning/blob/56463f3853552f17791bc10a40c534864724d614/src/nested_learning/hope/block.py#L875"><code>hope/block.py</code></a>, where <code>_cms_forward_online</code> buffers each level’s inputs and calls <code>_update_cms_chunk</code> whenever a level has collected <code>update_period</code> tokens. <a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-hope.html">NL-3</a> walks through that file.</li>
+<li><a href="https://github.com/obekt/HOPE-nested-learning">obekt/HOPE-nested-learning</a> builds HOPE from scratch. In <a href="https://github.com/obekt/HOPE-nested-learning/blob/599244e65fedf26f4db9844beb631c3dbca41188/train_hope.py#L44"><code>train_hope.py</code></a>, the setting <code>cms_tiers</code> splits its 16 <code>ContinuumMemoryBlock</code> layers into three tiers: 8 layers updated at every optimizer step, 5 every 4 steps, and 3 every 16 steps, each tier with its own AdamW optimizer. These periods count optimizer steps, so the tiers update across training batches, while Eq. 71’s chunks run over the tokens of one sequence. The model has no attention, so its CMS stack is the feed-forward stack itself rather than a replacement for a Transformer’s MLP.</li>
 </ul>
-<p>The two repos are independent community reimplementations, not the authors’ code.</p>
 </section>
 <section id="exit-check" class="level2">
 <h2 data-anchor-id="exit-check">Exit check</h2>
-<p><strong>1. How is a “level” defined, and what are the two ways two components can share or split a level?</strong> A level is a set of components with the same <strong>update frequency</strong> <span class="math inline">\(f\)</span> (updates per data point, NL Def. 2), ordered so higher level = lower frequency (§1). Two components <strong>split</strong> into different levels either because their frequencies differ, or because they update equally often but one is <strong>computed from</strong> the other (the dependency tiebreak: <span class="math inline">\(A\succ B\)</span> if <span class="math inline">\(f_A=f_B\)</span> and <span class="math inline">\(B\)</span> needs <span class="math inline">\(A\)</span>). Two components that update equally often and are <strong>independent</strong> share one level, in parallel; AdamW’s first and second moments are the canonical example (§1, demo E).</p>
-<p><strong>2. Why is a Transformer block “two frequency extremes,” and which is which?</strong> Attention keeps no in-sequence parameters: it is <strong>re-solved from scratch every token</strong> over the whole past, so its state changes at <strong>frequency <span class="math inline">\(\infty\)</span></strong>; the MLP is <strong>frozen during the sequence</strong> (same map for every token, moves only in pre-training), so <strong>frequency <span class="math inline">\(0\)</span></strong> (§2). The demo confirms it: the MLP returns an identical output for the same token at two positions, while attention returns different outputs. A Transformer is the two endpoints of the frequency spectrum with the middle empty.</p>
-<p><strong>3. What tradeoff makes a single update frequency insufficient, and how does CMS resolve it?</strong> The <strong>stability–plasticity tradeoff</strong> (§3): a memory updated often is plastic but forgets old tasks (catastrophic forgetting); updated rarely it retains but cannot learn new ones, and no single update period <span class="math inline">\(C\)</span> is good at both. <strong>CMS</strong> (Eq. 70–71) resolves it by using a <strong>chain of MLP memories at <span class="math inline">\(k\)</span> different frequencies</strong> (§4): fast levels supply plasticity, slow levels supply persistence, and because forgotten knowledge survives in slower blocks (and can be circled back via backprop), the system resists forgetting. A Transformer is the degenerate <span class="math inline">\(k=1,\ f=0\)</span> case.</p>
-<p><strong>4. In what sense do “levels” add computational depth, and what is the boundary of that claim?</strong> Adding <strong>levels</strong> (not layers) adds computation <em>within</em> a forward pass — higher-order in-context learning, loops, self-modification — which is NL’s route to executing more complex algorithms (§5). The boundary: this is the <strong>latent / within-pass</strong> depth axis; it is distinct from the <strong>token-space</strong> depth that chain-of-thought / reasoning models buy by generating more tokens. NL advocates the former and does not discuss the latter; they are siblings, not the same claim.</p>
+<p><strong>1. How is a level defined, and in which two ways can two components share or split a level?</strong> A level is a set of components with the same update frequency <span class="math inline">\(f\)</span>, the number of updates per data point (Nested Learning Def. 2), and a higher level has a lower frequency (§1). Two components split into different levels when their frequencies differ, or when they update equally often and one is computed from the other (the dependency tiebreak: <span class="math inline">\(A\succ B\)</span> if <span class="math inline">\(f_A=f_B\)</span> and computing <span class="math inline">\(B\)</span> needs <span class="math inline">\(A\)</span>). Two components that update equally often and are independent share one level, in parallel. AdamW’s first and second moments are the example (§1, setup E).</p>
+<p><strong>2. Why is a Transformer block called the two frequency extremes, and which part is which?</strong> Attention has no parameters that change within a sequence. It computes a fresh answer over all past tokens at every token, so its state changes at frequency <span class="math inline">\(\infty\)</span>. The MLP applies the same map to every token and changes only during pre-training, so its frequency is <span class="math inline">\(0\)</span> (§2). The demo confirms both: the MLP returns the identical output for the same token at positions 3 and 9, and attention’s two outputs differ by 0.094. Nothing in the block updates at a frequency in between.</p>
+<p><strong>3. Which tradeoff makes one update frequency insufficient, and how does the CMS address it?</strong> The stability–plasticity tradeoff (§3). In the demo, updating at every step (<span class="math inline">\(C=1\)</span>) fits task B exactly and raises the error on A by 1.406, while updating every 300 steps keeps that rise at 0.008 and leaves an error of 0.895 on B; no period keeps both low. The CMS (Eqs. 70–71) uses a chain of MLP blocks at <span class="math inline">\(k\)</span> frequencies (§4). Fast blocks supply plasticity and slow blocks supply persistence. Knowledge that a fast block forgets survives in slower blocks, and backpropagation through the shared initial states can carry it back, which §7.1 argues makes the system resist forgetting. A standard Transformer block is the case <span class="math inline">\(k=1\)</span>, <span class="math inline">\(f=0\)</span>.</p>
+<p><strong>4. In what sense do levels add computational depth, and where does that claim stop?</strong> Adding levels, rather than layers, adds computation within one forward pass: higher-order in-context learning, latent computation such as loops, multiple memory systems, and more expressive optimizers (§5, from Nested Learning §3.2). That is the latent-depth axis. Chain-of-thought and reasoning models buy depth on the token-space axis by generating more tokens. Nested Learning argues for the first and does not discuss the second, so the two are separate claims.</p>
 <hr>
-<p><strong>Next → <a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-hope.html">NL-3</a>, HOPE.</strong> We finally assemble everything: take the <strong>self-modifying</strong> sequence memory (M5’s SRWM, NL-1’s Titans, optimized with M6’s DGD) and drop it into this <strong>continuum</strong> of MLP memories. The fast level rewrites its own update rule while a spectrum of slower levels holds persistent knowledge — one continual-learning architecture, every piece of the course in its place.</p>
+<p><strong>Next → <a href="../../../../materials/continual-learning/tracks/nested-learning/nl3-hope.html">NL-3</a>, HOPE.</strong> NL-3 assembles the pieces. It takes the self-modifying sequence memory (M5’s self-referential weight matrix and NL-1’s Titans, optimized with M6’s delta gradient descent) and places it in front of this continuum of MLP memories. The fast level rewrites its own update rule while slower levels hold persistent knowledge.</p>
+</section>
+<section id="references" class="level2">
+<h2 data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-behrouz2025nested" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">A. Behrouz, M. Razaviyayn, P. Zhong, and V. Mirrokni, <span>“Nested learning: The illusion of deep learning architectures,”</span> <em>arXiv preprint arXiv:2512.24695</em>, 2025, Available: <a href="https://arxiv.org/abs/2512.24695">https://arxiv.org/abs/2512.24695</a></div>
+</div>
+<div id="ref-behrouz2025miras" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">A. Behrouz, M. Razaviyayn, P. Zhong, and V. Mirrokni, <span>“It’s all connected: A journey through test-time memorization, attentional bias, retention, and online optimization,”</span> <em>arXiv preprint arXiv:2504.13173</em>, 2025, Available: <a href="https://arxiv.org/abs/2504.13173">https://arxiv.org/abs/2504.13173</a></div>
+</div>
+<div id="ref-behrouz2025atlas" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">A. Behrouz <em>et al.</em>, <span>“<span>ATLAS</span>: Learning to optimally memorize the context at test time,”</span> <em>arXiv preprint arXiv:2505.23735</em>, 2025, Available: <a href="https://arxiv.org/abs/2505.23735">https://arxiv.org/abs/2505.23735</a></div>
+</div>
+<div id="ref-behrouz2024titans" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">A. Behrouz, P. Zhong, and V. Mirrokni, <span>“Titans: Learning to memorize at test time,”</span> <em>arXiv preprint arXiv:2501.00663</em>, 2024, Available: <a href="https://arxiv.org/abs/2501.00663">https://arxiv.org/abs/2501.00663</a></div>
+</div>
+<div id="ref-vaswani2017attention" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">A. Vaswani <em>et al.</em>, <span>“Attention is all you need,”</span> <em>arXiv preprint arXiv:1706.03762</em>, 2017, Available: <a href="https://arxiv.org/abs/1706.03762">https://arxiv.org/abs/1706.03762</a></div>
+</div>
+</div>
 
 
 </section>
@@ -1191,6 +1264,7 @@ fast level churns every step (plastic, short-term store); slow level barely move
     </div>
   </div>
 </footer>
+<style>main.content div#refs .csl-entry a { overflow-wrap: anywhere; }</style>
 
 
 

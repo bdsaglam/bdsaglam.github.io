@@ -55,7 +55,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -72,9 +92,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../../site_libs/bootstrap/bootstrap-dark-fbb88e3de3605961310366f10073c04b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -162,7 +182,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="floating nav-fixed slimcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -370,41 +390,49 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Contents</h2>
    
   <ul>
-  <li><a href="#what-the-paper-contributes" id="toc-what-the-paper-contributes" class="nav-link active" data-scroll-target="#what-the-paper-contributes">What the paper contributes</a></li>
-  <li><a href="#learning-goals" id="toc-learning-goals" class="nav-link" data-scroll-target="#learning-goals">Learning goals</a></li>
+  <li><a href="#objective" id="toc-objective" class="nav-link active" data-scroll-target="#objective">Objective</a></li>
+  <li><a href="#why-it-exists-the-assumption-it-drops" id="toc-why-it-exists-the-assumption-it-drops" class="nav-link" data-scroll-target="#why-it-exists-the-assumption-it-drops">Why it exists (the assumption it drops)</a>
+  <ul class="collapse">
+  <li><a href="#reading" id="toc-reading" class="nav-link" data-scroll-target="#reading">Reading</a></li>
+  </ul></li>
   <li><a href="#notation-two-different-batch-sizes" id="toc-notation-two-different-batch-sizes" class="nav-link" data-scroll-target="#notation-two-different-batch-sizes">Notation: two different batch sizes</a></li>
-  <li><a href="#from-kv-binding-to-the-real-task-loss" id="toc-from-kv-binding-to-the-real-task-loss" class="nav-link" data-scroll-target="#from-kv-binding-to-the-real-task-loss">1. From KV Binding to the real task loss</a>
+  <li><a href="#ttt-e2e-replaces-kv-binding-with-the-next-token-loss" id="toc-ttt-e2e-replaces-kv-binding-with-the-next-token-loss" class="nav-link" data-scroll-target="#ttt-e2e-replaces-kv-binding-with-the-next-token-loss">1. TTT-E2E replaces KV Binding with the next-token loss</a>
   <ul class="collapse">
-  <li><a href="#a-small-objective-check" id="toc-a-small-objective-check" class="nav-link" data-scroll-target="#a-small-objective-check">A small objective check</a></li>
+  <li><a href="#a-toy-check-only-the-e2e-gradient-depends-on-the-next-token" id="toc-a-toy-check-only-the-e2e-gradient-depends-on-the-next-token" class="nav-link" data-scroll-target="#a-toy-check-only-the-e2e-gradient-depends-on-the-next-token">A toy check: only the E2E gradient depends on the next token</a></li>
   </ul></li>
-  <li><a href="#what-is-actually-plastic" id="toc-what-is-actually-plastic" class="nav-link" data-scroll-target="#what-is-actually-plastic">2. What is actually plastic?</a></li>
-  <li><a href="#the-inner-loop-in-the-released-implementation" id="toc-the-inner-loop-in-the-released-implementation" class="nav-link" data-scroll-target="#the-inner-loop-in-the-released-implementation">3. The inner loop in the released implementation</a>
+  <li><a href="#ttt-updates-one-mlp-in-each-block-of-the-last-quarter" id="toc-ttt-updates-one-mlp-in-each-block-of-the-last-quarter" class="nav-link" data-scroll-target="#ttt-updates-one-mlp-in-each-block-of-the-last-quarter">2. TTT updates one MLP in each block of the last quarter</a></li>
+  <li><a href="#the-inner-loop-scores-a-chunk-then-takes-one-sgd-step" id="toc-the-inner-loop-scores-a-chunk-then-takes-one-sgd-step" class="nav-link" data-scroll-target="#the-inner-loop-scores-a-chunk-then-takes-one-sgd-step">3. The inner loop scores a chunk, then takes one SGD step</a>
   <ul class="collapse">
-  <li><a href="#where-this-appears-in-the-code" id="toc-where-this-appears-in-the-code" class="nav-link" data-scroll-target="#where-this-appears-in-the-code">Where this appears in the code</a></li>
+  <li><a href="#where-each-step-lives-in-the-released-code" id="toc-where-each-step-lives-in-the-released-code" class="nav-link" data-scroll-target="#where-each-step-lives-in-the-released-code">Where each step lives in the released code</a></li>
   </ul></li>
-  <li><a href="#how-k-and-b-interact" id="toc-how-k-and-b-interact" class="nav-link" data-scroll-target="#how-k-and-b-interact">4. How <span class="math inline">\(k\)</span> and <span class="math inline">\(b\)</span> interact</a>
+  <li><a href="#the-window-k-must-cover-the-chunk-b" id="toc-the-window-k-must-cover-the-chunk-b" class="nav-link" data-scroll-target="#the-window-k-must-cover-the-chunk-b">4. The window <span class="math inline">\(k\)</span> must cover the chunk <span class="math inline">\(b\)</span></a>
   <ul class="collapse">
-  <li><a href="#a-concrete-timeline" id="toc-a-concrete-timeline" class="nav-link" data-scroll-target="#a-concrete-timeline">A concrete timeline</a></li>
-  <li><a href="#practical-consequences" id="toc-practical-consequences" class="nav-link" data-scroll-target="#practical-consequences">Practical consequences</a></li>
+  <li><a href="#a-timeline-with-b4-a-window-shorter-than-the-chunk-leaves-a-gap" id="toc-a-timeline-with-b4-a-window-shorter-than-the-chunk-leaves-a-gap" class="nav-link" data-scroll-target="#a-timeline-with-b4-a-window-shorter-than-the-chunk-leaves-a-gap">A timeline with <span class="math inline">\(b=4\)</span>: a window shorter than the chunk leaves a gap</a></li>
+  <li><a href="#the-update-clock-the-weights-change-only-at-chunk-boundaries" id="toc-the-update-clock-the-weights-change-only-at-chunk-boundaries" class="nav-link" data-scroll-target="#the-update-clock-the-weights-change-only-at-chunk-boundaries">The update clock: the weights change only at chunk boundaries</a></li>
+  <li><a href="#what-changing-b-k-or-b-does" id="toc-what-changing-b-k-or-b-does" class="nav-link" data-scroll-target="#what-changing-b-k-or-b-does">What changing <span class="math inline">\(b\)</span>, <span class="math inline">\(k\)</span>, or <span class="math inline">\(B\)</span> does</a></li>
   </ul></li>
-  <li><a href="#why-the-outer-loop-must-include-the-inner-loop" id="toc-why-the-outer-loop-must-include-the-inner-loop" class="nav-link" data-scroll-target="#why-the-outer-loop-must-include-the-inner-loop">5. Why the outer loop must include the inner loop</a>
+  <li><a href="#the-outer-loop-must-differentiate-through-the-inner-updates" id="toc-the-outer-loop-must-differentiate-through-the-inner-updates" class="nav-link" data-scroll-target="#the-outer-loop-must-differentiate-through-the-inner-updates">5. The outer loop must differentiate through the inner updates</a>
   <ul class="collapse">
-  <li><a href="#changing-b-after-meta-training" id="toc-changing-b-after-meta-training" class="nav-link" data-scroll-target="#changing-b-after-meta-training">Changing <span class="math inline">\(b\)</span> after meta-training</a></li>
+  <li><a href="#a-model-meta-trained-at-one-b-does-worse-at-most-others" id="toc-a-model-meta-trained-at-one-b-does-worse-at-most-others" class="nav-link" data-scroll-target="#a-model-meta-trained-at-one-b-does-worse-at-most-others">A model meta-trained at one <span class="math inline">\(b\)</span> does worse at most others</a></li>
   </ul></li>
-  <li><a href="#what-the-method-buysand-what-it-does-not" id="toc-what-the-method-buysand-what-it-does-not" class="nav-link" data-scroll-target="#what-the-method-buysand-what-it-does-not">6. What the method buys—and what it does not</a></li>
-  <li><a href="#synthesis" id="toc-synthesis" class="nav-link" data-scroll-target="#synthesis">7. Synthesis</a></li>
+  <li><a href="#what-ttt-e2e-buys-and-what-it-costs" id="toc-what-ttt-e2e-buys-and-what-it-costs" class="nav-link" data-scroll-target="#what-ttt-e2e-buys-and-what-it-costs">6. What TTT-E2E buys, and what it costs</a></li>
+  <li><a href="#synthesis-a-local-window-plus-periodic-consolidation" id="toc-synthesis-a-local-window-plus-periodic-consolidation" class="nav-link" data-scroll-target="#synthesis-a-local-window-plus-periodic-consolidation">7. Synthesis: a local window plus periodic consolidation</a></li>
   <li><a href="#exit-check" id="toc-exit-check" class="nav-link" data-scroll-target="#exit-check">Exit check</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -432,29 +460,51 @@ window.Quarto = {
 <figcaption>Open In Colab</figcaption>
 </figure>
 </div>
-<section id="what-the-paper-contributes" class="level2">
-<h2 data-anchor-id="what-the-paper-contributes">What the paper contributes</h2>
-<p>Full attention can use long contexts well, but its cost grows with the context length. Efficient alternatives such as sliding-window attention have bounded cost, but lose direct access to older tokens. TTT-E2E reframes this as a continual-learning problem: instead of retaining the entire context in an attention cache, the model compresses what it reads into selected MLP weights.</p>
-<p>The method is <em>end-to-end</em> in two senses. At test time, it updates those MLP weights using the model’s real next-token loss rather than a layer-local proxy. At training time, it meta-learns an initialization that is optimized for the sequence of updates the model will perform at test time. The resulting model combines sliding-window attention for recent context with plastic MLP weights for compressed longer-term context.</p>
-<p>The paper’s main empirical claim is that this combination keeps improving with longer language-modeling contexts like full attention, while keeping the bounded per-token cost of SWA. The trade-off is lossy recall and a more expensive meta-training procedure.</p>
-<p>This notebook explains how that proposal becomes an actual loop. The key implementation detail is that the model does <strong>not</strong> update after every token. It predicts a chunk of <span class="math inline">\(b\)</span> tokens with one version of the fast weights, averages their losses, and then takes one SGD step. Sliding-window attention (SWA), with window size <span class="math inline">\(k\)</span>, supplies the recent context that those temporarily stale weights do not yet contain.</p>
-<p>We develop this mechanism from the objective to the actual loop used in the released JAX code. Prerequisites: foundations M1–M7 and <a href="../../../../materials/continual-learning/tracks/nested-learning/nl1-test-time-learning.html">NL-1</a>.</p>
-</section>
-<section id="learning-goals" class="level2">
-<h2 data-anchor-id="learning-goals">Learning goals</h2>
-<p>After this module, you should be able to:</p>
+<p><strong>The question:</strong> was the objective that every memory in this track shares ever necessary?</p>
+<p>Nested Learning track, module 4 of 4 · runs in seconds on a laptop CPU. Prerequisites: foundations M1–M7 and <a href="../../../../materials/continual-learning/tracks/nested-learning/nl1-test-time-learning.html">NL-1</a>.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled" title="Takeaway">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Every memory in NL-1 to NL-3 trains on a layer-local key–value objective. TTT-E2E drops it: it updates selected MLP weights with the network’s own next-token loss, one SGD step per chunk of <span class="math inline">\(b\)</span> tokens, while sliding-window attention with a window <span class="math inline">\(k\ge b\)</span> covers the tokens the weights have not absorbed yet. Training the initial weights through those updates is what makes them pay off: in this module’s toy, test-time training from the end-to-end initialization reaches a mean loss of 0.374, against 0.888 from an initialization trained without the updates and 2.778 with no update at all.</p>
+</div>
+</div>
+<section id="objective" class="level2">
+<h2 data-anchor-id="objective">Objective</h2>
+<p>After this module you should be able to:</p>
 <ul>
-<li>distinguish the layer-local <strong>KV Binding</strong> objective from TTT-E2E’s next-token objective;</li>
-<li>trace one inner-loop chunk in the correct order: forward pass, loss, gradient, update;</li>
-<li>distinguish the TTT mini-batch size <span class="math inline">\(b\)</span> from the outer training batch size <span class="math inline">\(B\)</span>;</li>
-<li>explain why the paper chooses <span class="math inline">\(k \ge b\)</span>, and what fails when <span class="math inline">\(k &lt; b\)</span>;</li>
-<li>identify exactly which parameters and states are carried across chunks; and</li>
-<li>explain why the outer loop must differentiate through the inner updates.</li>
+<li>Distinguish the layer-local <strong>KV Binding</strong> objective from TTT-E2E’s next-token objective.</li>
+<li>Trace one inner-loop chunk in the correct order: forward pass, loss, gradient, update.</li>
+<li>Distinguish the TTT mini-batch size <span class="math inline">\(b\)</span> from the outer training batch size <span class="math inline">\(B\)</span>.</li>
+<li>Explain why the paper chooses <span class="math inline">\(k \ge b\)</span>, and what fails when <span class="math inline">\(k &lt; b\)</span>.</li>
+<li>Identify which parameters and states carry over from one chunk to the next.</li>
+<li>Explain why the outer loop must differentiate through the inner updates.</li>
 </ul>
+</section>
+<section id="why-it-exists-the-assumption-it-drops" class="level2">
+<h2 data-anchor-id="why-it-exists-the-assumption-it-drops">Why it exists (the assumption it drops)</h2>
+<p>Every memory in NL-1 to NL-3 learns at test time by predicting a value from a key: each layer projects its input into a key and a value, and a gradient step makes the memory map one to the other. End-to-End Test-Time Training <span class="citation" data-cites="tandon2025end"><a href="#ref-tandon2025end" role="doc-biblioref">[1]</a></span>, TTT-E2E for short, names this objective <em>KV Binding</em> and lists Titans <span class="citation" data-cites="behrouz2024titans"><a href="#ref-behrouz2024titans" role="doc-biblioref">[2]</a></span>, MesaNet <span class="citation" data-cites="vonoswald2026mesanet"><a href="#ref-vonoswald2026mesanet" role="doc-biblioref">[3]</a></span>, and Nested Learning <span class="citation" data-cites="behrouz2025nested"><a href="#ref-behrouz2025nested" role="doc-biblioref">[4]</a></span> among the methods built on it (§2.4.1). TTT-E2E drops the objective. Seven of the twelve authors of the TTT layer <span class="citation" data-cites="sun2024learning"><a href="#ref-sun2024learning" role="doc-biblioref">[5]</a></span>, where NL-1 starts, are among its authors, so the paper questions a construction its own authors helped build.</p>
+<p>The paper’s starting problem is long context. Full attention uses long contexts well, but its cost per token grows with the context length. Efficient alternatives such as sliding-window attention (SWA) have a bounded cost per token, but they lose direct access to older tokens. TTT-E2E treats long context as a continual-learning problem: instead of keeping the whole context in an attention cache, the model compresses what it reads into selected MLP weights.</p>
+<p>The method is <em>end-to-end</em> in two senses. At test time, it updates those MLP weights with the model’s own next-token loss instead of a layer-local proxy. At training time, it meta-learns an initialization for the sequence of updates the model will make at test time. The resulting model combines SWA for recent context with plastic MLP weights for older, compressed context.</p>
+<p>The paper’s main empirical claim is that this combination keeps improving with longer language-modeling contexts, as full attention does, while keeping the bounded cost per token of SWA. The price is lossy recall and a more expensive meta-training procedure.</p>
+<p>This module builds the mechanism from the objective up to the loop in the released JAX code. One implementation detail matters most: the model does <strong>not</strong> update after every token. It predicts a chunk of <span class="math inline">\(b\)</span> tokens with one version of the fast weights, averages their losses, and then takes one SGD step. SWA with window <span class="math inline">\(k\)</span> supplies the recent context that those temporarily stale weights do not yet contain.</p>
+<section id="reading" class="level3">
+<h3 data-anchor-id="reading">Reading</h3>
+<ul>
+<li>End-to-End Test-Time Training for Long Context <span class="citation" data-cites="tandon2025end"><a href="#ref-tandon2025end" role="doc-biblioref">[1]</a></span> §2.1–§2.3 (Eqs. 1–6: the next-token inner loss, the meta-learned initialization, mini-batch TTT, and the condition <span class="math inline">\(k\ge b\)</span>), §2.4 (Eq. 7, KV Binding, and the derivation from TTT with KV Binding), §3.2 (ablations on <span class="math inline">\(k\)</span>, <span class="math inline">\(b\)</span>, and the number of updated layers), §3.5 (needle in a haystack), and §3.7 (computational efficiency). This is the module’s grounding source.</li>
+<li>The released JAX code, <a href="https://github.com/test-time-training/e2e/tree/a4fc4788ace38e29b5067916d4f4be33da894085">test-time-training/e2e</a>, pinned at commit <code>a4fc478</code>. §3 maps the inner loop onto it.</li>
+</ul>
+</section>
 </section>
 <section id="notation-two-different-batch-sizes" class="level2">
 <h2 data-anchor-id="notation-two-different-batch-sizes">Notation: two different batch sizes</h2>
-<p>The word <em>batch</em> refers to two unrelated axes in this method. Keeping them separate removes much of the confusion.</p>
+<p>The word <em>batch</em> names two unrelated axes in this method, and keeping them apart removes most of the confusion.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -486,7 +536,7 @@ window.Quarto = {
 </tr>
 <tr class="even">
 <td><span class="math inline">\(B\)</span></td>
-<td><strong>outer-loop</strong> batch of independent sequences used for an AdamW update</td>
+<td><strong>outer-loop</strong> batch of independent sequences used for one AdamW update</td>
 <td>configured separately as <code>global_batch_size</code></td>
 </tr>
 <tr class="odd">
@@ -501,11 +551,11 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>Changing <span class="math inline">\(B\)</span> changes the variance and cost of the meta-gradient. Changing <span class="math inline">\(b\)</span> changes the model’s computation and predictions. They are not interchangeable.</p>
+<p>Changing <span class="math inline">\(B\)</span> changes the variance and the cost of the meta-gradient. Changing <span class="math inline">\(b\)</span> changes the model’s computation and its predictions. One cannot stand in for the other.</p>
 </section>
-<section id="from-kv-binding-to-the-real-task-loss" class="level2">
-<h2 data-anchor-id="from-kv-binding-to-the-real-task-loss">1. From KV Binding to the real task loss</h2>
-<p>Earlier TTT-style memories use a layer-local reconstruction objective. At layer <span class="math inline">\(l\)</span>, the basic KV Binding (KVB) loss is</p>
+<section id="ttt-e2e-replaces-kv-binding-with-the-next-token-loss" class="level2 page-columns page-full">
+<h2 data-anchor-id="ttt-e2e-replaces-kv-binding-with-the-next-token-loss">1. TTT-E2E replaces KV Binding with the next-token loss</h2>
+<p>Earlier TTT-style memories use a layer-local reconstruction objective. At layer <span class="math inline">\(l\)</span>, the basic KV Binding (KVB) loss is (Eq. 7)</p>
 <p><span class="math display">\[
 \ell_t^{(l)}\!\left(W_{t-1}^{(l)}\right)
 =\left\lVert
@@ -513,23 +563,23 @@ g\!\left(\theta_K^{(l)}\mathbf{x}_t^{(l)};W_{t-1}^{(l)}\right)
 -\theta_V^{(l)}\mathbf{x}_t^{(l)}
 \right\rVert^2.
 \]</span></p>
-<p>The outer loop learns the key and value projections, so this proxy can be useful. But it is not the language-model loss: each layer trains its memory to reconstruct a projected value, rather than training the complete network to predict the next token.</p>
-<p>TTT-E2E replaces all of those local objectives with one cross-entropy loss at the output of the network:</p>
+<p>The outer loop learns the key and value projections <span class="math inline">\(\theta_K\)</span> and <span class="math inline">\(\theta_V\)</span>, so this proxy can be useful. It is still not the language-model loss: each layer trains its memory to reconstruct a projected value, and nothing in this loss asks the network to predict the next token.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;The paper’s footnote 1, crediting TTT <span class="citation" data-cites="sun2024learning"><a href="#ref-sun2024learning" role="doc-biblioref">[5]</a></span>, records how much this one objective covers: a linear <span class="math inline">\(g\)</span> gives DeltaNet (M4), taking the gradient at <span class="math inline">\(W_0\)</span> instead of <span class="math inline">\(W_{t-1}\)</span> gives linear attention (M3), and learning the loss with a non-parametric kernel estimator gives self-attention.</p></div></div><p>TTT-E2E replaces all of those local objectives with one cross-entropy loss at the output of the network (Eq. 1):</p>
 <p><span class="math display">\[
 \ell_t(W)=\operatorname{CE}\!\left(f(x_{t-1};W),x_t\right).
 \]</span></p>
-<p>For online updates (<span class="math inline">\(b=1\)</span>), the update is <span class="math inline">\(W_t=W_{t-1}-\eta\nabla\ell_t(W_{t-1})\)</span>. The scalable implementation uses chunks instead. For chunk <span class="math inline">\(i\)</span>,</p>
+<p>For online updates (<span class="math inline">\(b=1\)</span>), the update is <span class="math inline">\(W_t=W_{t-1}-\eta\nabla\ell_t(W_{t-1})\)</span> (Eq. 2). The scalable implementation uses chunks instead (Eq. 5). For chunk <span class="math inline">\(i\)</span>,</p>
 <p><span class="math display">\[
 L_i(W_{i-1})
 =\frac{1}{b}\sum_{t=(i-1)b+1}^{ib}\ell_t(W_{i-1}),
 \qquad
 W_i=W_{i-1}-\eta\nabla L_i(W_{i-1}).
 \]</span></p>
-<p>Every prediction in chunk <span class="math inline">\(i\)</span> is scored with <span class="math inline">\(W_{i-1}\)</span>. The update to <span class="math inline">\(W_i\)</span> happens <strong>after</strong> those predictions, so the target tokens do not leak into their own predictions. <span class="math inline">\(W_i\)</span> is used by the next chunk.</p>
-<section id="a-small-objective-check" class="level3">
-<h3 data-anchor-id="a-small-objective-check">A small objective check</h3>
-<p>The following toy model isolates the difference between the two losses. Hold the current representation fixed and consider two possible successor tokens. The KVB gradient is determined by the current representation and its learned projections. The E2E gradient changes when the observed successor changes.</p>
-<p>This is not an argument that KVB is useless. It shows precisely where the supervision enters: indirectly through outer-learned projections in KVB, and directly through the next-token label in E2E.</p>
+<p>Every prediction in chunk <span class="math inline">\(i\)</span> is scored with <span class="math inline">\(W_{i-1}\)</span>. The update to <span class="math inline">\(W_i\)</span> happens <strong>after</strong> those predictions, so the target tokens do not leak into their own predictions, and <span class="math inline">\(W_i\)</span> is first used by the next chunk.</p>
+<section id="a-toy-check-only-the-e2e-gradient-depends-on-the-next-token" class="level3">
+<h3 data-anchor-id="a-toy-check-only-the-e2e-gradient-depends-on-the-next-token">A toy check: only the E2E gradient depends on the next token</h3>
+<p>The toy below isolates the difference between the two losses. It holds the current representation fixed and considers two candidate successor tokens. The KVB gradient depends only on the current representation and its learned projections. The E2E gradient changes when the observed successor changes.</p>
+<p>The check does not argue that KVB is useless. It shows where the supervision enters: indirectly, through the outer-learned projections, in KVB, and directly, through the next-token label, in E2E.</p>
 <div id="4b918bbe-e81b-41df-ade3-c10157186fc1" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-09-01T19:07:01.310902Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-09-01T19:07:01.310787Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-09-01T19:07:02.037534Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-09-01T19:07:02.037321Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
@@ -601,25 +651,25 @@ W_i=W_{i-1}-\eta\nabla L_i(W_{i-1}).
 distance between E2E gradients for targets 5 and 11: 6.3737</code></pre>
 </div>
 </div>
-<p>For the prediction of <span class="math inline">\(x_t\)</span>, a KVB layer at position <span class="math inline">\(t-1\)</span> constructs its update from the representation of <span class="math inline">\(x_{t-1}\)</span>; changing the candidate label <span class="math inline">\(x_t\)</span> does not change that update. TTT-E2E first scores <span class="math inline">\(x_t\)</span>, then uses the observed <span class="math inline">\(x_t\)</span> in cross-entropy to construct an update for future predictions.</p>
-<p>The distinction is about the training signal, not merely the optimizer. Both methods can use gradient descent and both can be meta-learned.</p>
+<p>The E2E gradients for the two candidate successors, tokens 5 and 11, differ by 6.3737 in norm. The KVB gradient takes no successor as input, so it is one fixed gradient, of norm 30.4396, whichever token comes next. For the prediction of <span class="math inline">\(x_t\)</span>, a KVB layer at position <span class="math inline">\(t-1\)</span> builds its update from the representation of <span class="math inline">\(x_{t-1}\)</span>, and changing the candidate label <span class="math inline">\(x_t\)</span> does not change that update. TTT-E2E first scores <span class="math inline">\(x_t\)</span> and then uses the observed <span class="math inline">\(x_t\)</span> in the cross-entropy to build an update for later predictions.</p>
+<p>The difference lies in the training signal. Both methods can use gradient descent, and both can be meta-learned.</p>
 </section>
 </section>
-<section id="what-is-actually-plastic" class="level2">
-<h2 data-anchor-id="what-is-actually-plastic">2. What is actually plastic?</h2>
-<p>The released model is a Transformer with SWA in every block. Its inner loop does not update the whole Transformer.</p>
+<section id="ttt-updates-one-mlp-in-each-block-of-the-last-quarter" class="level2 page-columns page-full">
+<h2 data-anchor-id="ttt-updates-one-mlp-in-each-block-of-the-last-quarter">2. TTT updates one MLP in each block of the last quarter</h2>
+<p>The released model is a Transformer with SWA in every block, and its inner loop updates a small part of it (§2.3.1):</p>
 <ul>
-<li>Only the last quarter of the blocks are plastic: 3 of 12 blocks in the 125M model and 8 of 32 in the 3B model.</li>
-<li>A plastic block contains two MLPs. The added <code>feed_forward_prime</code> MLP is updated by TTT; the ordinary MLP remains static as a protected store of pre-trained knowledge.</li>
-<li>Embeddings, attention projections, normalization parameters, the language-model head, and all earlier blocks remain fixed during the inner loop.</li>
-<li>The plastic weights start from the meta-learned <span class="math inline">\(W_0\)</span> at the beginning of every sequence. They are not carried between independent documents.</li>
-<li>Inner optimization is plain SGD with gradient clipping in the reported configurations. The outer optimizer is AdamW.</li>
+<li>Only the last quarter of the blocks is plastic: 3 of 12 blocks in the 125M model and 8 of 32 in the 3B model.</li>
+<li>Each plastic block contains two MLPs. TTT updates one of them, <code>feed_forward_prime</code>, and the other stays static as “safe” storage for pre-trained knowledge.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></li>
+<li>Embeddings, attention projections, normalization parameters, the language-model head, and all earlier blocks stay fixed during the inner loop.</li>
+<li>The plastic weights start from the meta-learned <span class="math inline">\(W_0\)</span> at the beginning of every sequence and are not carried between independent documents.</li>
+<li>The inner optimizer is plain SGD with gradient clipping in the released configurations, and the outer optimizer is AdamW.</li>
 </ul>
-<p>The model therefore has three kinds of state while reading one sequence: plastic MLP weights <span class="math inline">\(W_i\)</span>, per-layer SWA KV caches, and the inner optimizer state. Plain SGD has no momentum buffer, but the code still carries the optimizer state through the scan.</p>
+<div class="no-row-height column-margin column-container"><div id="fn2"><p><sup>2</sup>&nbsp;The paper and the code name the two MLPs in opposite ways. §2.3.1 says the blocks updated during TTT “add a static, second MLP layer” as the safe storage. In the code, the extra MLP is <code>feed_forward_prime</code>, and the configurations select it for the inner updates (<code>spec_inner</code>). Either way, one MLP per plastic block adapts and the other stays fixed.</p></div></div><p>The model therefore carries three kinds of state while it reads one sequence: the plastic MLP weights <span class="math inline">\(W_i\)</span>, the per-layer SWA KV caches, and the inner optimizer state. Plain SGD has no momentum buffer, but the code still carries the optimizer state through the scan.</p>
 </section>
-<section id="the-inner-loop-in-the-released-implementation" class="level2">
-<h2 data-anchor-id="the-inner-loop-in-the-released-implementation">3. The inner loop in the released implementation</h2>
-<p>The first three quarters of the Transformer never change inside a sequence. The code therefore evaluates this frozen prefix over the full sequence once, using causal SWA, and then splits its hidden states into chunks of length <span class="math inline">\(b\)</span>. It scans the plastic suffix one chunk at a time. This is a safe optimization because the prefix is causal and has no fast weights.</p>
+<section id="the-inner-loop-scores-a-chunk-then-takes-one-sgd-step" class="level2">
+<h2 data-anchor-id="the-inner-loop-scores-a-chunk-then-takes-one-sgd-step">3. The inner loop scores a chunk, then takes one SGD step</h2>
+<p>The first three quarters of the Transformer never change inside a sequence. The code therefore runs this frozen prefix over the full sequence once, with causal SWA, splits its hidden states into chunks of length <span class="math inline">\(b\)</span>, and scans the plastic suffix one chunk at a time. The shortcut is safe because the prefix is causal and has no fast weights.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Code-aligned pseudocode; one independent sequence</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>prefix <span class="op">=</span> frozen_prefix(full_sequence)       <span class="co"># causal SWA, computed once</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>chunks <span class="op">=</span> split((sequence, prefix), size<span class="op">=</span>b)</span>
@@ -642,11 +692,11 @@ distance between E2E gradients for targets 5 and 11: 6.3737</code></pre>
 <span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>    losses.append(loss_i)                   <span class="co"># loss was measured before update</span></span>
 <span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>outer_loss_for_sequence <span class="op">=</span> mean(losses)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Before each chunk, the implementation combines the carried plastic parameters with a fresh view of the unchanged outer parameters. This is how it enforces that only the selected MLP weights persist as fast state.</p>
-<p>At training time, the outer objective includes the complete sequence of inner updates. At evaluation time, the same scan adapts <span class="math inline">\(W\)</span>, but no outer update is taken. The scan also computes an SGD step after the final chunk. That step cannot change an already-recorded loss. A streaming decoder would retain it for a continuation; <code>loss_for_sequence</code> discards the final carry because this evaluation API returns only losses and metrics.</p>
-<section id="where-this-appears-in-the-code" class="level3">
-<h3 data-anchor-id="where-this-appears-in-the-code">Where this appears in the code</h3>
-<p>The pseudocode above is a direct simplification of commit <code>a4fc478</code> in the paper repository:</p>
+<p>Before each chunk, the implementation combines the carried plastic parameters with a fresh copy of the unchanged outer parameters. That is how it ensures that only the selected MLP weights persist as fast state.</p>
+<p>At training time, the outer objective includes the complete sequence of inner updates. At evaluation time, the same scan adapts <span class="math inline">\(W\)</span>, but no outer update follows. The scan also computes an SGD step after the final chunk, which cannot change any loss already recorded. A streaming decoder would keep that step for a continuation; <code>loss_for_sequence</code> discards the final carry because it returns only losses and metrics.</p>
+<section id="where-each-step-lives-in-the-released-code" class="level3">
+<h3 data-anchor-id="where-each-step-lives-in-the-released-code">Where each step lives in the released code</h3>
+<p>The pseudocode above simplifies commit <code>a4fc478</code> of the paper’s repository:</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -656,15 +706,15 @@ distance between E2E gradients for targets 5 and 11: 6.3737</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td>compute frozen prefix, reshape to <span class="math inline">\(b\)</span>-token chunks, scan suffix</td>
+<td>compute the frozen prefix, reshape into <span class="math inline">\(b\)</span>-token chunks, scan the suffix</td>
 <td><a href="https://github.com/test-time-training/e2e/blob/a4fc4788ace38e29b5067916d4f4be33da894085/ttt/model/transformer.py#L647-L720"><code>MetaModel.loss_for_sequence</code></a></td>
 </tr>
 <tr class="even">
-<td>forward, cross-entropy gradient, inner SGD update</td>
+<td>forward pass, cross-entropy gradient, inner SGD update</td>
 <td><a href="https://github.com/test-time-training/e2e/blob/a4fc4788ace38e29b5067916d4f4be33da894085/ttt/model/transformer.py#L593-L629"><code>MetaModel.inner_loop_step</code></a></td>
 </tr>
 <tr class="odd">
-<td>concatenate a <span class="math inline">\(k\)</span>-entry cache with the current <span class="math inline">\(b\)</span> keys/values and build a causal mask</td>
+<td>concatenate a <span class="math inline">\(k\)</span>-entry cache with the current <span class="math inline">\(b\)</span> keys and values, build a causal mask</td>
 <td><a href="https://github.com/test-time-training/e2e/blob/a4fc4788ace38e29b5067916d4f4be33da894085/ttt/model/attention.py#L322-L365"><code>SWA.__call__</code></a></td>
 </tr>
 <tr class="even">
@@ -673,11 +723,11 @@ distance between E2E gradients for targets 5 and 11: 6.3737</code></pre>
 </tr>
 </tbody>
 </table>
-<p>Inside each suffix SWA layer, the current query tensor has shape <span class="math inline">\([b,h,d]\)</span>. The code concatenates the previous cache and current keys/values to obtain <span class="math inline">\([k+b,h,d]\)</span>, applies a <span class="math inline">\([b,k+b]\)</span> causal sliding-window mask, and retains the newest <span class="math inline">\(k\)</span> keys and values. The cache produced by the forward pass is carried as-is; it is not recomputed after the subsequent MLP update.</p>
+<p>Inside each suffix SWA layer, the current query tensor has shape <span class="math inline">\([b,h,d]\)</span>. The code concatenates the previous cache with the current keys and values to get <span class="math inline">\([k+b,h,d]\)</span>, applies a <span class="math inline">\([b,k+b]\)</span> causal sliding-window mask, and keeps the newest <span class="math inline">\(k\)</span> keys and values as the next cache. The cache from the forward pass is carried as it is; the code does not recompute it after the MLP update that follows.</p>
 </section>
 </section>
-<section id="how-k-and-b-interact" class="level2">
-<h2 data-anchor-id="how-k-and-b-interact">4. How <span class="math inline">\(k\)</span> and <span class="math inline">\(b\)</span> interact</h2>
+<section id="the-window-k-must-cover-the-chunk-b" class="level2">
+<h2 data-anchor-id="the-window-k-must-cover-the-chunk-b">4. The window <span class="math inline">\(k\)</span> must cover the chunk <span class="math inline">\(b\)</span></h2>
 <p><span class="math inline">\(b\)</span> and <span class="math inline">\(k\)</span> control different mechanisms:</p>
 <table class="caption-top table">
 <colgroup>
@@ -687,29 +737,29 @@ distance between E2E gradients for targets 5 and 11: 6.3737</code></pre>
 </colgroup>
 <thead>
 <tr class="header">
-<th>knob</th>
+<th>setting</th>
 <th>directly controls</th>
-<th>increasing it does what?</th>
+<th>what increasing it does</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>TTT chunk <span class="math inline">\(b\)</span></td>
 <td>number of losses averaged per inner SGD step</td>
-<td>fewer sequential updates and better hardware utilization, but fast weights remain stale for longer</td>
+<td>fewer sequential updates and better hardware utilization, but the fast weights stay stale for longer</td>
 </tr>
 <tr class="even">
 <td>SWA window <span class="math inline">\(k\)</span></td>
 <td>direct attention span and KV-cache length at each layer</td>
-<td>gives each layer a longer local path, but increases attention/cache cost; it does not make SGD more frequent</td>
+<td>a longer local path for each layer at a higher attention and cache cost; SGD does not become more frequent</td>
 </tr>
 </tbody>
 </table>
-<p>While chunk <span class="math inline">\(i\)</span> is being scored, <span class="math inline">\(W_{i-1}\)</span> contains information only from completed chunks. Tokens already seen inside the current chunk cannot enter the fast weights until the chunk ends. SWA must cover this delay. At the final prediction in a chunk, as many as <span class="math inline">\(b-1\)</span> newly observed tokens from that chunk may be needed. A window of <span class="math inline">\(k\ge b\)</span> keeps all of them on a direct attention path.</p>
-<p>The released code does not assert <span class="math inline">\(k\ge b\)</span>; it can construct a mask for <span class="math inline">\(k&lt;b\)</span>. The inequality is a design condition from §2.3 of the paper. If <span class="math inline">\(k&lt;b\)</span>, an early token in the current chunk can leave the attention window before the SGD update that could consolidate it. That creates a recurring coverage gap.</p>
-<section id="a-concrete-timeline" class="level3">
-<h3 data-anchor-id="a-concrete-timeline">A concrete timeline</h3>
-<p>Let <span class="math inline">\(b=4\)</span>. Chunk 1 scores targets <span class="math inline">\(x_1,\ldots,x_4\)</span> with <span class="math inline">\(W_0\)</span>, then produces <span class="math inline">\(W_1\)</span>. Chunk 2 scores <span class="math inline">\(x_5,\ldots,x_8\)</span> with <span class="math inline">\(W_1\)</span>, then produces <span class="math inline">\(W_2\)</span>. Consider the last prediction in chunk 2: the model is at input <span class="math inline">\(x_7\)</span> and predicts <span class="math inline">\(x_8\)</span>.</p>
+<p>While chunk <span class="math inline">\(i\)</span> is being scored, <span class="math inline">\(W_{i-1}\)</span> holds information only from completed chunks. Tokens already seen inside the current chunk cannot enter the fast weights until the chunk ends, and SWA must cover this delay. At the last prediction in a chunk, up to <span class="math inline">\(b-1\)</span> tokens observed earlier in that chunk may be needed. A window with <span class="math inline">\(k\ge b\)</span> keeps all of them on a direct attention path.</p>
+<p>The released code does not assert <span class="math inline">\(k\ge b\)</span> and can build a mask for <span class="math inline">\(k&lt;b\)</span>. The inequality is a design condition from §2.3 of the paper, which sets <span class="math inline">\(k\ge b\)</span> “so our model can remember the context within each mini-batch before TTT has a chance to update its weights.” If <span class="math inline">\(k&lt;b\)</span>, an early token in the current chunk can leave the attention window before the SGD update that could consolidate it, and the gap recurs in every chunk.</p>
+<section id="a-timeline-with-b4-a-window-shorter-than-the-chunk-leaves-a-gap" class="level3">
+<h3 data-anchor-id="a-timeline-with-b4-a-window-shorter-than-the-chunk-leaves-a-gap">A timeline with <span class="math inline">\(b=4\)</span>: a window shorter than the chunk leaves a gap</h3>
+<p>Let <span class="math inline">\(b=4\)</span>. Chunk 1 scores targets <span class="math inline">\(x_1,\ldots,x_4\)</span> with <span class="math inline">\(W_0\)</span> and then produces <span class="math inline">\(W_1\)</span>. Chunk 2 scores <span class="math inline">\(x_5,\ldots,x_8\)</span> with <span class="math inline">\(W_1\)</span> and then produces <span class="math inline">\(W_2\)</span>. Take the last prediction in chunk 2: the model is at input <span class="math inline">\(x_7\)</span> and predicts <span class="math inline">\(x_8\)</span>.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 7%">
@@ -766,9 +816,10 @@ distance between E2E gradients for targets 5 and 11: 6.3737</code></pre>
 </tr>
 </tbody>
 </table>
-<p>With <span class="math inline">\(k=b=4\)</span>, <span class="math inline">\(x_5\)</span> is still directly visible when the chunk’s last prediction is made. With <span class="math inline">\(k=2&lt;b\)</span>, <span class="math inline">\(x_5\)</span> is too new to be in <span class="math inline">\(W_1\)</span> and too old to be in the local window. The next update <span class="math inline">\(W_2\)</span> comes too late to help the prediction of <span class="math inline">\(x_8\)</span>.</p>
-<section id="the-update-clock" class="level4">
-<h4 data-anchor-id="the-update-clock">The update clock</h4>
+<p>With <span class="math inline">\(k=b=4\)</span>, <span class="math inline">\(x_5\)</span> is still directly visible when the chunk’s last prediction is made. With <span class="math inline">\(k=2&lt;b\)</span>, <span class="math inline">\(x_5\)</span> is too new to be in <span class="math inline">\(W_1\)</span> and too old to be in the local window, and the next update, <span class="math inline">\(W_2\)</span>, comes too late to help predict <span class="math inline">\(x_8\)</span>.</p>
+</section>
+<section id="the-update-clock-the-weights-change-only-at-chunk-boundaries" class="level3">
+<h3 data-anchor-id="the-update-clock-the-weights-change-only-at-chunk-boundaries">The update clock: the weights change only at chunk boundaries</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -805,35 +856,34 @@ distance between E2E gradients for targets 5 and 11: 6.3737</code></pre>
 </tr>
 </tbody>
 </table>
-<p>The weights change at the <strong>chunk boundary</strong>, not between tokens. SWA is what lets the four predictions inside a chunk use one another while they are all sharing the same version of <span class="math inline">\(W\)</span>.</p>
-<p>For the paper’s defaults, <span class="math inline">\(k/b=8192/1024=8\)</span>: the attention buffer spans roughly eight chunk lengths. The extra overlap is useful; <span class="math inline">\(k\)</span> does not have to equal <span class="math inline">\(b\)</span>. Also, <span class="math inline">\(k\)</span> is a <strong>per-layer</strong> direct window, not a strict end-to-end receptive-field cutoff. Information can propagate farther through a stack of SWA layers, even without TTT.</p>
+<p>The weights change at the <strong>chunk boundary</strong> and stay fixed between the tokens of a chunk. SWA lets the four predictions inside a chunk use one another while they all share the same version of <span class="math inline">\(W\)</span>.</p>
+<p>For the paper’s defaults, <span class="math inline">\(k/b=8192/1024=8\)</span>: the attention window spans eight chunk lengths. The extra overlap is useful, and <span class="math inline">\(k\)</span> does not have to equal <span class="math inline">\(b\)</span>. Also, <span class="math inline">\(k\)</span> is a <strong>per-layer</strong> direct window and does not cap the receptive field of the whole network: information can travel farther through a stack of SWA layers, even without TTT.</p>
 </section>
-</section>
-<section id="practical-consequences" class="level3">
-<h3 data-anchor-id="practical-consequences">Practical consequences</h3>
+<section id="what-changing-b-k-or-b-does" class="level3">
+<h3 data-anchor-id="what-changing-b-k-or-b-does">What changing <span class="math inline">\(b\)</span>, <span class="math inline">\(k\)</span>, or <span class="math inline">\(B\)</span> does</h3>
 <ul>
-<li><strong>Larger <span class="math inline">\(b\)</span>:</strong> more tokens are processed in parallel and each gradient is averaged over more examples, but there are fewer chances to consolidate context. If <span class="math inline">\(b=T\)</span>, an update is still taken after the sequence, but no token in that sequence benefits from it.</li>
-<li><strong>Smaller <span class="math inline">\(b\)</span>:</strong> the fast weights are fresher, but there are more sequential gradient steps. The learning rate and initialization are coupled to this update schedule; changing <span class="math inline">\(b\)</span> only at test time is a distribution shift.</li>
-<li><strong>Larger <span class="math inline">\(k\)</span>:</strong> local context improves independently of TTT. It also increases the cache and attention work. In the paper’s ablation, larger windows helped SWA, Gated DeltaNet, and TTT-E2E.</li>
-<li><strong>Outer batch <span class="math inline">\(B\)</span>:</strong> each sequence in <span class="math inline">\(B\)</span> has its own <span class="math inline">\(W_i\)</span> and caches. Gradients are averaged only for the outer AdamW update. Increasing <span class="math inline">\(B\)</span> does not change the inner timeline above.</li>
-<li><strong>Long decoding:</strong> in the procedure described in §2.3.2, the model waits until <span class="math inline">\(b\)</span> generated tokens have accumulated, then takes one TTT step on those self-generated tokens before continuing. Before the chunk fills, decoding is ordinary SWA decoding with the current <span class="math inline">\(W_i\)</span>.</li>
+<li><strong>Larger <span class="math inline">\(b\)</span>.</strong> More tokens are processed in parallel and each gradient averages more examples, but the model gets fewer chances to consolidate context. If <span class="math inline">\(b=T\)</span>, an update still follows the sequence, but no token in that sequence benefits from it.</li>
+<li><strong>Smaller <span class="math inline">\(b\)</span>.</strong> The fast weights are fresher, but there are more sequential gradient steps. The learning rate and the initialization are tuned to this update schedule, so changing <span class="math inline">\(b\)</span> only at test time is a distribution shift.</li>
+<li><strong>Larger <span class="math inline">\(k\)</span>.</strong> Local context improves independently of TTT, and the cache and attention work grow. In the paper’s ablation (§3.2), larger windows helped SWA, Gated DeltaNet <span class="citation" data-cites="yang2025gated"><a href="#ref-yang2025gated" role="doc-biblioref">[6]</a></span>, and TTT-E2E.</li>
+<li><strong>Outer batch <span class="math inline">\(B\)</span>.</strong> Each sequence in <span class="math inline">\(B\)</span> has its own <span class="math inline">\(W_i\)</span> and caches, and their gradients are averaged only for the outer AdamW update. Increasing <span class="math inline">\(B\)</span> does not change the inner timeline above.</li>
+<li><strong>Long decoding.</strong> In the procedure of §2.3.2, the model waits until <span class="math inline">\(b\)</span> generated tokens have accumulated, then takes one TTT step on those self-generated tokens before it continues. Until the chunk fills, decoding is ordinary SWA decoding with the current <span class="math inline">\(W_i\)</span>.</li>
 </ul>
 </section>
 </section>
-<section id="why-the-outer-loop-must-include-the-inner-loop" class="level2">
-<h2 data-anchor-id="why-the-outer-loop-must-include-the-inner-loop">5. Why the outer loop must include the inner loop</h2>
-<p>The fast weights need a good starting point. Ordinary pre-training minimizes the loss of a model that never changes:</p>
+<section id="the-outer-loop-must-differentiate-through-the-inner-updates" class="level2 page-columns page-full">
+<h2 data-anchor-id="the-outer-loop-must-differentiate-through-the-inner-updates">5. The outer loop must differentiate through the inner updates</h2>
+<p>The fast weights need a good starting point. Ordinary pre-training minimizes the loss of a model that never changes (Eq. 4):</p>
 <p><span class="math display">\[
 \mathcal{L}_{\text{naive}}(W_0;X)
 =\frac{1}{T}\sum_{t=1}^{T}\ell_t(W_0).
 \]</span></p>
-<p>TTT-E2E instead minimizes the losses produced along the adaptation trajectory:</p>
+<p>TTT-E2E instead minimizes the losses along the adaptation trajectory (Eq. 6):</p>
 <p><span class="math display">\[
 \mathcal{L}(W_0;X)
 =\frac{1}{T}\sum_{i=1}^{T/b}\sum_{t=(i-1)b+1}^{ib}\ell_t(W_{i-1}).
 \]</span></p>
-<p>Because every <span class="math inline">\(W_i\)</span> depends on <span class="math inline">\(W_0\)</span> through the earlier updates, this objective trains the initialization for two jobs: making good immediate predictions and producing useful future weights after SGD. This is the meta-learning step. See the <a href="../../../../materials/continual-learning/primers/backpropagation.html">backpropagation primer</a> for the differentiation machinery.</p>
-<p>The toy task below isolates this distinction. Every sequence follows its own random permutation <span class="math inline">\(x_t=\pi(x_{t-1})\)</span>. Since <span class="math inline">\(\pi\)</span> is redrawn for each sequence, a static model cannot learn it across sequences. It must infer the mapping from the current context and store it in its fast weights.</p>
+<p>Every <span class="math inline">\(W_i\)</span> depends on <span class="math inline">\(W_0\)</span> through the earlier updates, so this objective trains the initialization for two jobs: making good predictions right away and producing useful weights after SGD. This is the meta-learning step, the same move as MAML in <a href="../../../../materials/continual-learning/foundations/m5-meta-learning-self-reference.html">M5</a>, and its gradient needs gradients of gradients. The <a href="../../../../materials/continual-learning/primers/backpropagation.html">backpropagation primer</a> covers the differentiation machinery.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<div class="no-row-height column-margin column-container"><div id="fn3"><p><sup>3</sup>&nbsp;The paper calls the approach of Eq. 4 <em>TTT-naive</em> and notes that it has been the mainstream approach in dynamic evaluation <span class="citation" data-cites="krause2017dynamic"><a href="#ref-krause2017dynamic" role="doc-biblioref">[7]</a></span>.</p></div></div><p>The toy task below isolates this difference. Every sequence follows its own random permutation, <span class="math inline">\(x_t=\pi(x_{t-1})\)</span>. Since <span class="math inline">\(\pi\)</span> is drawn fresh for each sequence, a static model cannot learn it across sequences: it must infer the mapping from the current context and store it in its fast weights. Two initializations are trained for 300 steps on batches of 64 sequences of 64 tokens over a 16-token vocabulary, one with Eq. 6 at <span class="math inline">\(b=4\)</span> and one with Eq. 4. The toy has no attention. It isolates the fast-weight and meta-learning mechanism and does not reproduce the paper’s architecture or its losses.</p>
 <div id="e3a9885e-00bf-4e08-bc82-15cdb524a452" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-09-01T19:07:02.038743Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-09-01T19:07:02.038633Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-09-01T19:07:17.245725Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-09-01T19:07:17.245413Z&quot;}}" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> make_batch(n, gen):</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Generate n sequences, each with its own random transition permutation."""</span></span>
@@ -941,11 +991,10 @@ loss by token index          first 8    last 8
   TTT, E2E init                2.267     0.000</code></pre>
 </div>
 </div>
-<p>The static loss is at chance because the transition rule is private to each sequence. Both adapted models improve later in the sequence, which means the inner updates are storing the permutation. The E2E initialization is substantially better because it was trained for the trajectory it will actually follow.</p>
-<p>This toy model has no attention. Its purpose is to isolate the fast-weight and meta-learning mechanism, not to reproduce the paper’s architecture or reported losses.</p>
-<section id="changing-b-after-meta-training" class="level3">
-<h3 data-anchor-id="changing-b-after-meta-training">Changing <span class="math inline">\(b\)</span> after meta-training</h3>
-<p>The initialization above was trained with <span class="math inline">\(b=4\)</span>. Evaluating it with another <span class="math inline">\(b\)</span> changes both the update frequency and the scale/variance of the inner gradients. The following sweep demonstrates that coupling in the toy problem.</p>
+<p>With no update reaching a scored token, the loss is 2.778, within 0.005 of the chance level <span class="math inline">\(\ln 16=2.773\)</span>, because the transition rule is private to each sequence. Both adapted models improve later in the sequence, so the inner updates are storing the permutation: the loss falls from 2.566 over the first 8 tokens to 0.104 over the last 8 with the naive initialization, and from 2.267 to 0.000 with the E2E initialization. The mean loss from the E2E initialization, 0.374, is 42% of the 0.888 from the naive one, because the E2E initialization was trained for the trajectory it actually follows.</p>
+<section id="a-model-meta-trained-at-one-b-does-worse-at-most-others" class="level3">
+<h3 data-anchor-id="a-model-meta-trained-at-one-b-does-worse-at-most-others">A model meta-trained at one <span class="math inline">\(b\)</span> does worse at most others</h3>
+<p>The initialization above was trained with <span class="math inline">\(b=4\)</span>. Evaluating it with another <span class="math inline">\(b\)</span> changes both how often the weights update and the scale and variance of the inner gradients. The sweep below shows that coupling in the toy problem.</p>
 <div id="334e8892-b5ec-4b1c-ada8-48a0399a7e73" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-09-01T19:07:17.247163Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-09-01T19:07:17.247045Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-09-01T19:07:17.841139Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-09-01T19:07:17.840816Z&quot;}}" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"test-time b    mean loss"</span>)</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> b <span class="kw">in</span> (<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">16</span>, <span class="dv">64</span>):</span>
@@ -970,19 +1019,19 @@ loss by token index          first 8    last 8
         64         2.778  &lt;- no scored token benefits from the update</code></pre>
 </div>
 </div>
-<p>Two effects are visible. Large chunks postpone useful updates, so performance approaches the static baseline. At <span class="math inline">\(b=1\)</span>, this particular initialization and learning rate are unstable because they were tuned for gradients averaged over four tokens. That is an illustration of hyper-parameter coupling, not a claim that single-token TTT must always diverge.</p>
-<p>The paper reports the same qualitative pressure at scale: larger <span class="math inline">\(b\)</span> significantly hurts loss, while values below 1K make hardware utilization and stability poor. It therefore uses <span class="math inline">\(b=1\)</span>K. The paper separately chooses <span class="math inline">\(k=8\)</span>K because larger SWA windows helped and smaller ones did not substantially improve runtime.</p>
+<p>Two effects show. Large chunks postpone useful updates: the mean loss rises from 0.374 at <span class="math inline">\(b=4\)</span> to 0.455 at <span class="math inline">\(b=8\)</span>, 0.781 at <span class="math inline">\(b=16\)</span>, and 2.778 at <span class="math inline">\(b=64\)</span>, where no scored token benefits from an update and the loss equals that of the static model. At <span class="math inline">\(b=2\)</span> the loss is 0.372, as good as at the training value. At <span class="math inline">\(b=1\)</span> the loss explodes to about <span class="math inline">\(5.4\times10^4\)</span>, because this initialization and learning rate were tuned for gradients averaged over four tokens. That illustrates how the hyperparameters couple to <span class="math inline">\(b\)</span>; it does not show that single-token TTT must always diverge.</p>
+<p>The paper reports the same pressure at scale (§3.2): a larger <span class="math inline">\(b\)</span> “significantly hurts performance”, while a <span class="math inline">\(b\)</span> below 1K hurts hardware utilization and stability “to the point that it becomes difficult to experiment with”. It therefore uses <span class="math inline">\(b=1\)</span>K. It chooses <span class="math inline">\(k=8\)</span>K separately, because larger windows helped and a smaller <span class="math inline">\(k\)</span> “does not significantly improve runtime”.</p>
 </section>
 </section>
-<section id="what-the-method-buysand-what-it-does-not" class="level2">
-<h2 data-anchor-id="what-the-method-buysand-what-it-does-not">6. What the method buys—and what it does not</h2>
-<p>For 3B models trained on 164B tokens, TTT-E2E’s language-model loss continues to improve with longer context in a way that the efficient baselines in the paper do not. With fixed <span class="math inline">\(k\)</span> and <span class="math inline">\(b\)</span>, prefill is linear in sequence length and decode has constant cost per token apart from the periodic TTT step; the paper reports 2.7× faster inference than full attention at 128K.</p>
-<p>The updated weights are a lossy compressor, not an exact archive. On Needle-in-a-Haystack, full attention is much better, especially at long context. SWA offers a direct path to recent tokens; older information can influence the model through updated weights, but the method does not guarantee verbatim recall.</p>
-<p>Training is also expensive. The outer loop differentiates through inner gradients and a long recurrent scan. The reported implementation is 3.4× slower than full-attention training at 8K, although it becomes 1.2× faster at 128K. Gradient checkpointing through time controls memory use at the cost of recomputation.</p>
-<p>Finally, the architecture alone is not the result. In the 8K pre-training ablation, setting <span class="math inline">\(b=8\)</span>K means no scored token benefits from TTT; that modified architecture performs almost identically to full attention. The gain comes from the adaptation procedure and the initialization trained for it.</p>
+<section id="what-ttt-e2e-buys-and-what-it-costs" class="level2">
+<h2 data-anchor-id="what-ttt-e2e-buys-and-what-it-costs">6. What TTT-E2E buys, and what it costs</h2>
+<p>For 3B models trained on 164B tokens, the language-model loss of TTT-E2E keeps improving with longer context the way full attention’s does, while the efficient baselines in the paper, such as Mamba 2 <span class="citation" data-cites="dao2024transformers"><a href="#ref-dao2024transformers" role="doc-biblioref">[8]</a></span> and Gated DeltaNet, do not (Figure 1 of the paper). With fixed <span class="math inline">\(k\)</span> and <span class="math inline">\(b\)</span>, prefill cost grows linearly with sequence length and decoding costs a constant amount per token, apart from the periodic TTT step. The paper measures prefill 2.7× faster than full attention at 128K context on an H100.</p>
+<p>The updated weights are a lossy compressor rather than an exact archive. On single-needle Needle-in-a-Haystack tasks, full attention “dramatically outperforms the other methods, including ours, especially in long context” (§3.5, Table 2). SWA gives a direct path to recent tokens, and older information can influence the model through the updated weights, but the method does not guarantee verbatim recall.</p>
+<p>Training is also expensive. The outer loop differentiates through inner gradients and a long recurrent scan. The reported implementation trains 3.4× slower than full attention at 8K context and 1.2× faster at 128K (§3.7). Gradient checkpointing through time keeps memory use in check at the cost of recomputation.</p>
+<p>Finally, the architecture alone does not produce the result. In the 8K pre-training ablation, setting <span class="math inline">\(b=8\)</span>K means that no scored token benefits from TTT, and that modified architecture reaches a loss of 2.825, against 2.827 for full attention. The paper concludes that “architecture design plays a minor, supporting role in our method” (§3.2). The gain comes from the adaptation procedure.</p>
 </section>
-<section id="synthesis" class="level2">
-<h2 data-anchor-id="synthesis">7. Synthesis</h2>
+<section id="synthesis-a-local-window-plus-periodic-consolidation" class="level2">
+<h2 data-anchor-id="synthesis-a-local-window-plus-periodic-consolidation">7. Synthesis: a local window plus periodic consolidation</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -1005,7 +1054,7 @@ loss by token index          first 8    last 8
 <tr class="even">
 <td>fast state</td>
 <td>weights of a memory module</td>
-<td>added MLP weights in the last quarter of Transformer blocks</td>
+<td>one MLP’s weights in each of the last quarter of Transformer blocks</td>
 </tr>
 <tr class="odd">
 <td>update schedule</td>
@@ -1015,7 +1064,7 @@ loss by token index          first 8    last 8
 <tr class="even">
 <td>short-range path</td>
 <td>depends on the hybrid architecture</td>
-<td>SWA with per-layer window/cache <span class="math inline">\(k\)</span></td>
+<td>SWA with per-layer window and cache <span class="math inline">\(k\)</span></td>
 </tr>
 <tr class="odd">
 <td>long-range path</td>
@@ -1029,26 +1078,52 @@ loss by token index          first 8    last 8
 </tr>
 </tbody>
 </table>
-<p>The clean mental model is <strong>local buffer plus periodic consolidation</strong>. SWA supplies a direct, finite-span path. The plastic MLPs are a recurrent, lossy state updated every <span class="math inline">\(b\)</span> tokens. The condition <span class="math inline">\(k\ge b\)</span> aligns the buffer with the consolidation interval so that newly read information does not fall between them.</p>
-<p>There is no explicit decay gate on <span class="math inline">\(W\)</span>. Old KV entries leave each layer’s sliding cache, while old information in <span class="math inline">\(W\)</span> can be overwritten indirectly by later SGD updates. That is interference, not a programmed forgetting rate.</p>
+<p>TTT-E2E is a <strong>local buffer plus periodic consolidation</strong>. SWA supplies a direct path of finite span. The plastic MLPs are a recurrent, lossy state updated every <span class="math inline">\(b\)</span> tokens. The condition <span class="math inline">\(k\ge b\)</span> aligns the buffer with the consolidation interval, so newly read information does not fall between the two.</p>
+<p><span class="math inline">\(W\)</span> has no explicit decay gate. Old KV entries leave each layer’s sliding cache, while old information in <span class="math inline">\(W\)</span> can be overwritten indirectly by later SGD updates. That forgetting is interference between updates; nothing in the method sets a forgetting rate.</p>
 </section>
 <section id="exit-check" class="level2">
 <h2 data-anchor-id="exit-check">Exit check</h2>
-<p><strong>1. When are the <span class="math inline">\(b\)</span> predictions in a chunk made relative to the SGD update?</strong><br>
-All are made with <span class="math inline">\(W_{i-1}\)</span>. Their mean next-token loss produces one gradient, and only then is <span class="math inline">\(W_i\)</span> created. Therefore, the write from chunk <span class="math inline">\(i\)</span> first helps chunk <span class="math inline">\(i+1\)</span>.</p>
-<p><strong>2. Why does the paper choose <span class="math inline">\(k\ge b\)</span>?</strong><br>
-The fast weights do not yet contain tokens from the current chunk. A direct SWA window at least as long as the chunk keeps those tokens reachable until the boundary update can consolidate them. If <span class="math inline">\(k&lt;b\)</span>, an early current-chunk token can be outside both stores for later predictions in that chunk.</p>
-<p><strong>3. Does <span class="math inline">\(k=8\)</span>K mean the whole network has a hard 8K receptive field?</strong><br>
-No.&nbsp;It is the direct window of each attention layer and the length of each layer’s cache. Stacked SWA layers can propagate information farther, and TTT adds a separate path through updated weights.</p>
-<p><strong>4. Which weights change at test time?</strong><br>
-Only the added <code>feed_forward_prime</code> MLPs in the last quarter of blocks. Attention, embeddings, normalization, the language-model head, and the ordinary MLPs stay fixed in the inner loop.</p>
-<p><strong>5. What are the two meanings of “end-to-end”?</strong><br>
-At test time, the inner objective is the final next-token loss rather than a layer-local proxy. At training time, the outer loss is differentiated through the actual sequence of inner updates, so <span class="math inline">\(W_0\)</span> and the rest of the model are optimized for post-update behavior.</p>
-<p><strong>6. What resets between documents?</strong><br>
-The plastic weights return to the shared meta-learned <span class="math inline">\(W_0\)</span>, and the SWA caches and inner optimizer state are reinitialized. The released training loop does not carry memory across independent sequences.</p>
+<p>You are done with the track when you can answer these:</p>
+<p><strong>1. When are the <span class="math inline">\(b\)</span> predictions in a chunk made, relative to the SGD update?</strong> All of them use <span class="math inline">\(W_{i-1}\)</span>. Their mean next-token loss produces one gradient, and only then is <span class="math inline">\(W_i\)</span> created, so the write from chunk <span class="math inline">\(i\)</span> first helps chunk <span class="math inline">\(i+1\)</span> (§1, §4).</p>
+<p><strong>2. Why does the paper choose <span class="math inline">\(k\ge b\)</span>?</strong> The fast weights do not yet contain the tokens of the current chunk. A direct SWA window at least as long as the chunk keeps those tokens reachable until the boundary update can consolidate them. If <span class="math inline">\(k&lt;b\)</span>, an early token of the current chunk can be outside both stores for later predictions in that chunk (§4).</p>
+<p><strong>3. Does <span class="math inline">\(k=8\)</span>K mean the whole network has a hard 8K receptive field?</strong> No.&nbsp;It is the direct window of each attention layer and the length of each layer’s cache. Stacked SWA layers can carry information farther, and TTT adds a separate path through the updated weights (§4).</p>
+<p><strong>4. Which weights change at test time?</strong> Only the <code>feed_forward_prime</code> MLPs in the last quarter of blocks. Attention, embeddings, normalization, the language-model head, and the ordinary MLPs stay fixed in the inner loop (§2).</p>
+<p><strong>5. What are the two meanings of “end-to-end”?</strong> At test time, the inner objective is the network’s final next-token loss instead of a layer-local proxy. At training time, the outer loss is differentiated through the actual sequence of inner updates, so <span class="math inline">\(W_0\)</span> and the rest of the model are optimized for their behavior after the updates (§1, §5).</p>
+<p><strong>6. What resets between documents?</strong> The plastic weights return to the shared meta-learned <span class="math inline">\(W_0\)</span>, and the SWA caches and the inner optimizer state start fresh. The released training loop carries no memory across independent sequences (§2).</p>
+<p><strong>Next →</strong> back to <a href="../../../../materials/continual-learning/foundations/m7-three-dials.html">M7 — the three dials</a>. This module completes the Nested Learning track. M7 §5’s write-rule zoo has an <em>end-to-end</em> row for TTT-E2E, the write rule with no key and no value, and the <a href="../../../../materials/continual-learning/tracks/nested-learning/index.html">track page</a> lists the lineage this module reads back.</p>
+</section>
+<section id="references" class="level2">
+<h2 data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-tandon2025end" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">A. Tandon <em>et al.</em>, <span>“End-to-end test-time training for long context,”</span> <em>arXiv preprint arXiv:2512.23675</em>, 2025, Available: <a href="https://arxiv.org/abs/2512.23675">https://arxiv.org/abs/2512.23675</a></div>
+</div>
+<div id="ref-behrouz2024titans" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">A. Behrouz, P. Zhong, and V. Mirrokni, <span>“Titans: Learning to memorize at test time,”</span> <em>arXiv preprint arXiv:2501.00663</em>, 2024, Available: <a href="https://arxiv.org/abs/2501.00663">https://arxiv.org/abs/2501.00663</a></div>
+</div>
+<div id="ref-vonoswald2026mesanet" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">J. von Oswald <em>et al.</em>, <span>“<span>MesaNet</span>: Sequence modeling by locally optimal test-time training,”</span> in <em>International conference on learning representations (ICLR)</em>, 2026. Available: <a href="https://arxiv.org/abs/2506.05233">https://arxiv.org/abs/2506.05233</a></div>
+</div>
+<div id="ref-behrouz2025nested" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">A. Behrouz, M. Razaviyayn, P. Zhong, and V. Mirrokni, <span>“Nested learning: The illusion of deep learning architectures,”</span> <em>arXiv preprint arXiv:2512.24695</em>, 2025, Available: <a href="https://arxiv.org/abs/2512.24695">https://arxiv.org/abs/2512.24695</a></div>
+</div>
+<div id="ref-sun2024learning" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">Y. Sun <em>et al.</em>, <span>“Learning to (learn at test time): <span>RNNs</span> with expressive hidden states,”</span> <em>arXiv preprint arXiv:2407.04620</em>, 2024, Available: <a href="https://arxiv.org/abs/2407.04620">https://arxiv.org/abs/2407.04620</a></div>
+</div>
+<div id="ref-yang2025gated" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">S. Yang, J. Kautz, and A. Hatamizadeh, <span>“Gated delta networks: Improving Mamba2 with delta rule,”</span> in <em>International conference on learning representations (ICLR)</em>, 2025. Available: <a href="https://arxiv.org/abs/2412.06464">https://arxiv.org/abs/2412.06464</a></div>
+</div>
+<div id="ref-krause2017dynamic" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div><div class="csl-right-inline">B. Krause, E. Kahembwe, I. Murray, and S. Renals, <span>“Dynamic evaluation of neural sequence models,”</span> <em>arXiv preprint arXiv:1709.07432</em>, 2017, Available: <a href="https://arxiv.org/abs/1709.07432">https://arxiv.org/abs/1709.07432</a></div>
+</div>
+<div id="ref-dao2024transformers" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[8] </div><div class="csl-right-inline">T. Dao and A. Gu, <span>“Transformers are <span>SSMs</span>: Generalized models and efficient algorithms through structured state space duality,”</span> in <em>International conference on machine learning (ICML)</em>, 2024. Available: <a href="https://arxiv.org/abs/2405.21060">https://arxiv.org/abs/2405.21060</a></div>
+</div>
+</div>
 
 
 </section>
+
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -1471,6 +1546,7 @@ The plastic weights return to the shared meta-learned <span class="math inline">
     </div>
   </div>
 </footer>
+<style>main.content div#refs .csl-entry a { overflow-wrap: anywhere; }</style>
 
 
 

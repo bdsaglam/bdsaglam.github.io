@@ -20,7 +20,27 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -37,9 +57,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-fbb88e3de3605961310366f10073c04b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -127,7 +147,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed cheatsheet quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="floating nav-fixed cheatsheet quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -335,9 +355,8 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Contents</h2>
    
   <ul>
@@ -358,8 +377,13 @@ window.Quarto = {
   <li><a href="#dm-1..dm-4-modern-delta-memory-20242026" id="toc-dm-1..dm-4-modern-delta-memory-20242026" class="nav-link" data-scroll-target="#dm-1..dm-4-modern-delta-memory-20242026">DM-1..DM-4 — Modern Delta Memory (2024–2026)</a></li>
   <li><a href="#pc-1..pc-4-plasticity-capacity-consolidation" id="toc-pc-1..pc-4-plasticity-capacity-consolidation" class="nav-link" data-scroll-target="#pc-1..pc-4-plasticity-capacity-consolidation">PC-1..PC-4 — Plasticity, Capacity &amp; Consolidation</a></li>
   <li><a href="#the-unifying-view" id="toc-the-unifying-view" class="nav-link" data-scroll-target="#the-unifying-view">The unifying view</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -385,17 +409,17 @@ window.Quarto = {
 </header>
 
 
-<p>Compact reference for the <a href="../../materials/continual-learning/index.html">course</a>. One line per formula, in module order, then the unifying view.</p>
+<p>Compact reference for the <a href="../../materials/continual-learning/index.html">course</a>: one line per formula, in module order, then the unifying view. Each module derives and cites what is summarized here.</p>
 <p><strong>Symbols.</strong> <span class="math inline">\(\mathbf{x}_t\)</span> input token · <span class="math inline">\(\mathbf{k},\mathbf{v},\mathbf{q}\)</span> key/value/query · <span class="math inline">\(\mathcal{M},\mathbf{S}\)</span> memory (fast weights) · <span class="math inline">\(\phi\)</span> feature map · <span class="math inline">\(\beta\)</span> write strength · <span class="math inline">\(\alpha\)</span> forget gate · <span class="math inline">\(\bar{\mathbf{v}}\)</span> value currently stored at a key. Slow weights <span class="math inline">\(W_\bullet\)</span> (trained, frozen in the forward pass); fast weights <span class="math inline">\(\mathcal{M}\)</span> (rewritten per token, reset per sequence).</p>
 <hr>
 <section id="m1-associative-memory-the-hebbian-write" class="level2">
 <h2 data-anchor-id="m1-associative-memory-the-hebbian-write">M1 — Associative memory &amp; the Hebbian write</h2>
 <p><span class="math display">\[\text{write (Hebbian): } \mathcal{M}\mathrel{+}=\mathbf{v}\mathbf{k}^\top \qquad \text{read: } \mathbf{y}=\mathcal{M}\mathbf{q}\]</span></p>
 <ul>
-<li>One Hebbian write = one gradient step on the dot-product objective <span class="math inline">\(-\langle\mathcal{M}\mathbf{k},\mathbf{v}\rangle\)</span> (since <span class="math inline">\(\nabla_{\mathcal{M}}\langle\mathcal{M}\mathbf{k},\mathbf{v}\rangle=\mathbf{v}\mathbf{k}^\top\)</span>) — ascent on the similarity.</li>
+<li>One Hebbian write = one gradient step on the dot-product objective <span class="math inline">\(-\langle\mathcal{M}\mathbf{k},\mathbf{v}\rangle\)</span> (since <span class="math inline">\(\nabla_{\mathcal{M}}\langle\mathcal{M}\mathbf{k},\mathbf{v}\rangle=\mathbf{v}\mathbf{k}^\top\)</span>), that is, gradient ascent on the similarity.</li>
 <li>Recall a stored key: <span class="math inline">\(\mathcal{M}\mathbf{q}=\sum_i\mathbf{v}_i(\mathbf{k}_i^\top\mathbf{q})\)</span> → clean iff keys orthonormal; else <strong>crosstalk</strong>.</li>
 <li>Capacity <span class="math inline">\(\approx\)</span> #near-orthogonal keys <span class="math inline">\(\approx\)</span> <strong>effective rank</strong> of <span class="math inline">\(\{\mathbf{k}_i\}\)</span>.</li>
-<li><strong>Backprop is the same write:</strong> a linear layer’s gradient is <span class="math inline">\(\partial\mathcal{L}/\partial W=\boldsymbol{\delta}\mathbf{x}^\top\)</span> — key = input <span class="math inline">\(\mathbf{x}\)</span>, value = <span class="math inline">\(-\eta\boldsymbol{\delta}\)</span> (negative output surprise, <span class="math inline">\(\boldsymbol{\delta}=\partial\mathcal{L}/\partial\mathbf{y}\)</span>). NL §3.1, Eq. 8 names <span class="math inline">\(\boldsymbol\delta\)</span> the <em>Local Surprise Signal</em> → the M6 thread.</li>
+<li><strong>Backprop is the same write:</strong> a linear layer’s gradient is <span class="math inline">\(\partial\mathcal{L}/\partial W=\boldsymbol{\delta}\mathbf{x}^\top\)</span>; key = input <span class="math inline">\(\mathbf{x}\)</span>, value = <span class="math inline">\(-\eta\boldsymbol{\delta}\)</span> (negative output surprise, <span class="math inline">\(\boldsymbol{\delta}=\partial\mathcal{L}/\partial\mathbf{y}\)</span>). Nested Learning <span class="citation" data-cites="behrouz2025nested"><a href="#ref-behrouz2025nested" role="doc-biblioref">[1]</a></span> §3.1 (Eqs. 8–9) names <span class="math inline">\(\boldsymbol\delta\)</span> the <em>Local Surprise Signal</em>; M6 picks up the thread.</li>
 </ul>
 </section>
 <section id="m2-fast-weight-programmers-fwp" class="level2">
@@ -403,7 +427,7 @@ window.Quarto = {
 <p><span class="math display">\[\mathbf{k}_t,\mathbf{v}_t,\mathbf{q}_t=W_k\mathbf{x}_t,\,W_v\mathbf{x}_t,\,W_q\mathbf{x}_t \qquad \mathcal{M}_t=\mathcal{M}_{t-1}+\mathbf{v}_t\mathbf{k}_t^\top \qquad \mathbf{y}_t=\mathcal{M}_t\mathbf{q}_t\]</span></p>
 <ul>
 <li>Slow net <strong>programs</strong> fast weights via outer products of self-invented <span class="math inline">\(\mathbf{k},\mathbf{v}\)</span>. Nesting: one net’s outputs = another’s weights.</li>
-<li><strong>Capacity law:</strong> <span class="math inline">\(\text{capacity}\approx d_{\text{key}}\)</span> (refined: effective rank of the key set).</li>
+<li><strong>Capacity law</strong> (FWP <span class="citation" data-cites="schlag2021linear"><a href="#ref-schlag2021linear" role="doc-biblioref">[2]</a></span> §4.1): at most <span class="math inline">\(d_{\text{key}}\)</span> orthogonal keys, so capacity scales with <span class="math inline">\(d_{\text{key}}\)</span> (refined: the effective rank of the key set). In M2’s random-key demo the error rises from the first pair and passes 1 at <span class="math inline">\(N\)</span> = 18, 30, 62 for <span class="math inline">\(d_{\text{key}}\)</span> = 16, 32, 64; there is no sharp wall.</li>
 <li>Loss reaches slow weights <em>through</em> <span class="math inline">\(\mathcal{M}\)</span> (inner loop = autograd through the memory; outer loop = GD on <span class="math inline">\(W_\bullet\)</span>).</li>
 </ul>
 </section>
@@ -411,7 +435,7 @@ window.Quarto = {
 <h2 data-anchor-id="m3-linear-attention-is-fast-weights">M3 — Linear attention <em>is</em> fast weights</h2>
 <p><span class="math display">\[\text{softmax: } \mathbf{o}_t=\frac{\sum_{j\le t}\exp(\mathbf{q}_t^\top\mathbf{k}_j/\sqrt d)\,\mathbf{v}_j}{\sum_{j\le t}\exp(\mathbf{q}_t^\top\mathbf{k}_j/\sqrt d)} \qquad\xrightarrow[\text{drop softmax}]{\text{general kernel}}\qquad \mathbf{o}_t=\frac{\sum_{j\le t}\mathrm{sim}(\mathbf{q}_t,\mathbf{k}_j)\,\mathbf{v}_j}{\sum_{j\le t}\mathrm{sim}(\mathbf{q}_t,\mathbf{k}_j)}\]</span></p>
 <ul>
-<li>Same shape both sides — the only change is <span class="math inline">\(\exp(\cdot)\to\mathrm{sim}(\cdot)\)</span>.</li>
+<li>Same shape both sides; the only change is <span class="math inline">\(\exp(\cdot)\to\mathrm{sim}(\cdot)\)</span>.</li>
 </ul>
 <p>Factorize <span class="math inline">\(\mathrm{sim}(\mathbf{q},\mathbf{k})=\phi(\mathbf{q})^\top\phi(\mathbf{k})\)</span> → pull <span class="math inline">\(\phi(\mathbf{q}_t)\)</span> out of the sum → <strong>collapse</strong>:</p>
 <p><span class="math display">\[\mathbf{S}_t=\sum_{j\le t}\mathbf{v}_j\phi(\mathbf{k}_j)^\top,\quad \mathbf{z}_t=\sum_{j\le t}\phi(\mathbf{k}_j) \qquad\Rightarrow\qquad \mathbf{o}_t=\frac{\mathbf{S}_t\,\phi(\mathbf{q}_t)}{\mathbf{z}_t^\top\phi(\mathbf{q}_t)}\]</span></p>
@@ -448,7 +472,7 @@ window.Quarto = {
 </table>
 <ul>
 <li>Identical because reassociation + state-Jacobian <span class="math inline">\(\partial\mathbf{S}_t/\partial\mathbf{S}_{t-1}=I\)</span> (Mamba-2 SSD duality).</li>
-<li><span class="math inline">\(\phi=\mathrm{elu}+1&gt;0\)</span>: (1) keeps the normalizer positive, (2) raises <span class="math inline">\(\dim\phi\)</span> → capacity.</li>
+<li><span class="math inline">\(\phi=\mathrm{elu}+1&gt;0\)</span> keeps the normalizer positive <span class="citation" data-cites="katharopoulos2020transformers"><a href="#ref-katharopoulos2020transformers" role="doc-biblioref">[3]</a></span>. It does not change <span class="math inline">\(\dim\phi\)</span>, so it adds no capacity; a wider map (DPFP in FWP) does.</li>
 <li>Cost of linearizing: <strong>lossy superposition</strong>. Softmax = <span class="math inline">\(\exp\)</span> kernel = infinite-dim feature map → exact recall, uncollapsible. Finite <span class="math inline">\(\phi\)</span> = finite-rank approx → collapsible, blurry.</li>
 </ul>
 </section>
@@ -458,9 +482,9 @@ window.Quarto = {
 <ul>
 <li><strong>Write new − remove old</strong> (FWP Eq. 23): <span class="math inline">\(\mathcal{M}_t=\mathcal{M}_{t-1}+\mathbf{v}^{\text{new}}_t\phi(\mathbf{k}_t)^\top-\bar{\mathbf{v}}_t\phi(\mathbf{k}_t)^\top\)</span>, with <span class="math inline">\(\mathbf{v}^{\text{new}}_t=\beta_t\mathbf{v}_t+(1-\beta_t)\bar{\mathbf{v}}_t\)</span>.</li>
 <li><strong>= one SGD step</strong> on <span class="math inline">\(\tfrac12\lVert\mathcal{M}\phi(\mathbf{k})-\mathbf{v}\rVert^2\)</span>, since <span class="math inline">\(\nabla_{\mathcal{M}}=(\bar{\mathbf{v}}-\mathbf{v})\phi(\mathbf{k})^\top\)</span>; step size <span class="math inline">\(=\beta_t\)</span>.</li>
-<li><strong>Erase-then-write (matrix form):</strong> <span class="math inline">\(\mathcal{M}_t=\mathcal{M}_{t-1}\big(I-\beta_t\phi(\mathbf{k}_t)\phi(\mathbf{k}_t)^\top\big)+\beta_t\mathbf{v}_t\phi(\mathbf{k}_t)^\top\)</span> — a targeted erase along <span class="math inline">\(\mathbf{k}_t\)</span>, vs.&nbsp;the <strong>global</strong> decay gate <span class="math inline">\(\mathcal{M}_t=(1-\beta)\mathcal{M}_{t-1}+\beta\mathbf{v}_t\mathbf{k}_t^\top\)</span>.</li>
-<li>DeltaNet = linear Transformer with this write; wins in overcapacity / revisited-key regimes.</li>
-<li><strong>Decoupled erase/write (GDN2, M4 §6):</strong> <span class="math inline">\(\mathcal{M}_t=\mathcal{M}_{t-1}\big(I-(\mathbf{b}_t\odot\mathbf{k}_t)\mathbf{k}_t^\top\big)+(\mathbf{w}_t\odot\mathbf{v}_t)\mathbf{k}_t^\top\)</span> — channel-wise <strong>erase gate</strong> <span class="math inline">\(\mathbf{b}_t\)</span> (key side) and <strong>write gate</strong> <span class="math inline">\(\mathbf{w}_t\)</span> (value side) replace the single <span class="math inline">\(\beta_t\)</span>; tie <span class="math inline">\(\mathbf{b}_t{=}\mathbf{w}_t{=}\beta_t\mathbf{1}\)</span> ⇒ the coupled form above. <a href="https://arxiv.org/abs/2605.22791">Gated DeltaNet-2</a> → KDA (gates tied, decay channel-wise) → gated delta (decay scalar).</li>
+<li><strong>Erase-then-write (matrix form):</strong> <span class="math inline">\(\mathcal{M}_t=\mathcal{M}_{t-1}\big(I-\beta_t\phi(\mathbf{k}_t)\phi(\mathbf{k}_t)^\top\big)+\beta_t\mathbf{v}_t\phi(\mathbf{k}_t)^\top\)</span>; a targeted erase along <span class="math inline">\(\mathbf{k}_t\)</span>, vs.&nbsp;the <strong>global</strong> decay gate <span class="math inline">\(\mathcal{M}_t=(1-\beta)\mathcal{M}_{t-1}+\beta\mathbf{v}_t\mathbf{k}_t^\top\)</span>.</li>
+<li>DeltaNet = linear Transformer with this write. On M4 §5’s revisited-key stream its error is 2.4–6× below the additive write at every number of keys, and still rises with the number of keys (random keys are not orthogonal).</li>
+<li><strong>Decoupled erase/write (GDN2, M4 §6):</strong> <span class="math inline">\(\mathcal{M}_t=\mathcal{M}_{t-1}\big(I-(\mathbf{b}_t\odot\mathbf{k}_t)\mathbf{k}_t^\top\big)+(\mathbf{w}_t\odot\mathbf{v}_t)\mathbf{k}_t^\top\)</span>; channel-wise <strong>erase gate</strong> <span class="math inline">\(\mathbf{b}_t\)</span> (key side) and <strong>write gate</strong> <span class="math inline">\(\mathbf{w}_t\)</span> (value side) replace the single <span class="math inline">\(\beta_t\)</span>; tie <span class="math inline">\(\mathbf{b}_t{=}\mathbf{w}_t{=}\beta_t\mathbf{1}\)</span> ⇒ the coupled form above. Gated DeltaNet-2 <span class="citation" data-cites="hatamizadeh2026gdn2"><a href="#ref-hatamizadeh2026gdn2" role="doc-biblioref">[4]</a></span>; tie the gates to get KDA (decay channel-wise), and make the decay scalar to get the gated delta rule.</li>
 </ul>
 </section>
 <section id="m5-meta-learning-self-reference" class="level2">
@@ -482,39 +506,39 @@ window.Quarto = {
 <p><span class="math display">\[\frac{\partial\mathcal L}{\partial W}=\boldsymbol\delta\,\hat{\mathbf x}^\top \quad\Rightarrow\quad W_{t+1}=W_t-\eta\,\boldsymbol\delta_t\hat{\mathbf x}_t^\top=W_t+\eta\,\mathbf u_t\hat{\mathbf x}_t^\top,\qquad \mathbf u_t=-\boldsymbol\delta_t=-\tfrac{\partial\mathcal L}{\partial\mathbf y_t}\]</span></p>
 <ul>
 <li><strong>key <span class="math inline">\(=\hat{\mathbf x}\)</span></strong> (layer input), <strong>value <span class="math inline">\(=-\boldsymbol\delta\)</span></strong> (output surprise; zero at a perfect prediction). Training = the matrix accumulating (input → surprise) outer products.</li>
-<li><strong>Self-referential</strong> (≠ linear attention): the value <span class="math inline">\(\mathbf u_t\)</span> is a function of the current <span class="math inline">\(W_t\)</span> — the memory generates its own write targets. This is what licenses a delta-rule optimizer (§4.5).</li>
+<li><strong>Self-referential</strong> (≠ linear attention): the value <span class="math inline">\(\mathbf u_t\)</span> is a function of the current <span class="math inline">\(W_t\)</span>; the memory generates its own write targets. This is what licenses a delta-rule optimizer (§4.5).</li>
 </ul>
 <p><strong>Momentum = a memory over the gradient stream</strong> (Eq. 32–34): <span class="math inline">\(\ \mathbf m_{t+1}=\alpha_t\mathbf m_t-\eta_t\nabla_{W_t}\mathcal L,\quad W_{t+1}=W_t+\mathbf m_{t+1}\)</span>.</p>
 <ul>
 <li><span class="math inline">\(\alpha{=}1\)</span> ⇒ GD on <span class="math inline">\(\langle\mathbf m\hat{\mathbf x},\boldsymbol\delta\rangle\)</span> (a value-less AM compressing past gradients); <span class="math inline">\(\alpha{\neq}1\)</span> ⇒ + an <span class="math inline">\(\ell_2\)</span> forget term. Two-level: inner learns <span class="math inline">\(\mathbf m\)</span>, outer steps <span class="math inline">\(W\)</span>.</li>
-<li><strong>Capacity limit (§4.3):</strong> the EMA is a low-pass filter — the <span class="math inline">\(i\)</span>-th-back gradient carries weight <span class="math inline">\(\beta^i(1-\beta)\)</span>, so the <span class="math inline">\(n\)</span> most recent carry <span class="math inline">\(1-\beta^n\)</span>. At <span class="math inline">\(\beta{=}0.9\)</span> the last <strong>7</strong> carry 50%, the last <strong>44</strong> carry 99% → optimizer-level catastrophic forgetting on orthogonal tasks. (§4.3 prints <em>6 and 43</em>; its cumulative sum runs over <span class="math inline">\(t+1\)</span> terms, so it quotes the index, not the count — M6 Q1 derives it.)</li>
+<li><strong>Capacity limit (§4.3):</strong> the EMA is a low-pass filter: the <span class="math inline">\(i\)</span>-th-back gradient carries weight <span class="math inline">\(\beta^i(1-\beta)\)</span>, so the <span class="math inline">\(n\)</span> most recent carry <span class="math inline">\(1-\beta^n\)</span>. At <span class="math inline">\(\beta{=}0.9\)</span> the last <strong>7</strong> carry 50%, the last <strong>44</strong> carry 99% → optimizer-level catastrophic forgetting on orthogonal tasks. (§4.3 prints <em>6 and 43</em>; its cumulative sum runs over <span class="math inline">\(t+1\)</span> terms, so it quotes the index, not the count; M6 Q1 derives it.)</li>
 </ul>
 <p><strong>The delta-rule fix, one level up:</strong></p>
 <p><span class="math display">\[\text{DGD (§4.5, Eq. 57): }\ \boxed{\,W_{t+1}=W_t(\mathbf I-\eta'_t\hat{\mathbf x}_t\hat{\mathbf x}_t^\top)-\eta'_t\nabla_{W_t}\mathcal L\,}\quad \eta'_t=\tfrac{\eta_t}{1+\eta_t}\]</span></p>
 <ul>
 <li>= DeltaNet’s matrix form (M4) applied to <strong>weights</strong>: erase what <span class="math inline">\(\hat{\mathbf x}\)</span> predicts, then write. Bounded/interference-resistant under correlated inputs (SGD diverges at aggressive lr, DGD stays bounded).</li>
-<li><strong>Delta Momentum (§4.4, Eq. 48–49):</strong> the delta rule on the <em>buffer</em> — <span class="math inline">\(\mathbf m_{i+1}=\mathbf m_i(\alpha_{i+1}-\nabla\mathcal L^\top\nabla\mathcal L)-\eta_t\mathbf P_i\nabla\mathcal L\)</span> — M4’s erase factor with <span class="math inline">\(\mathbf k=\nabla\mathcal L\)</span>, collapsed to a scalar; the buffer compresses the gradient→preconditioner mapping (internal objective <span class="math inline">\(\lVert\mathbf m\nabla\mathcal L^\top-\mathbf P_i\rVert_2^2\)</span>), so the write is preconditioned by <span class="math inline">\(\mathbf P_i\)</span> (next bullet; <span class="math inline">\(\mathbf P=\mathbf I\)</span> ⇒ the plain buffer). Actively forgets stale gradients (wins on time-varying curvature).</li>
+<li><strong>Delta Momentum (§4.4, Eq. 48–49):</strong> the delta rule on the <em>buffer</em>; <span class="math inline">\(\mathbf m_{i+1}=\mathbf m_i(\alpha_{i+1}-\nabla\mathcal L^\top\nabla\mathcal L)-\eta_t\mathbf P_i\nabla\mathcal L\)</span>; M4’s erase factor with <span class="math inline">\(\mathbf k=\nabla\mathcal L\)</span>, collapsed to a scalar; the buffer compresses the gradient→preconditioner mapping (internal objective <span class="math inline">\(\lVert\mathbf m\nabla\mathcal L^\top-\mathbf P_i\rVert_2^2\)</span>), so the write is preconditioned by <span class="math inline">\(\mathbf P_i\)</span> (next bullet; <span class="math inline">\(\mathbf P=\mathbf I\)</span> ⇒ the plain buffer). Actively forgets stale gradients (wins on time-varying curvature).</li>
 </ul>
-<p><strong>Preconditioning &amp; deeper buffers:</strong> <span class="math inline">\(\ W_{t+1}=W_t-\eta P^{-1}\mathbf g\)</span> (Eq. 38) = an AM mapping gradients into a better coordinate system (Eq. 39–40). <strong>Adam</strong> = the optimal element-wise <span class="math inline">\(\ell_2\)</span> memory of the gradient <em>variance</em>; <strong>Muon</strong> = momentum buffer + a Newton–Schulz non-linearity on its output (<span class="math inline">\(\sigma=\mathrm{NS}_k\)</span>, Eq. 52); <strong>DMGD</strong> = MLP-valued buffer.</p>
-<p><strong>Payoff:</strong> the optimizer is an AM over a second stream (gradients, keyed by layer inputs, valued by surprises) — same problems (interference, finite capacity), same fixes (delta, forget gate, depth). Every write rule from M1–M5 is now available to it.</p>
+<p><strong>Preconditioning &amp; deeper buffers:</strong> <span class="math inline">\(\ W_{t+1}=W_t-\eta P^{-1}\mathbf g\)</span> (Eq. 38) = an AM mapping gradients into a better coordinate system (Eq. 39–40). <strong>Adam</strong> = the optimal element-wise <span class="math inline">\(\ell_2\)</span> memory of the gradient <em>variance</em>; <strong>Muon</strong> <span class="citation" data-cites="jordan2024muon"><a href="#ref-jordan2024muon" role="doc-biblioref">[5]</a></span> = momentum buffer + a Newton–Schulz non-linearity on its output (<span class="math inline">\(\sigma=\mathrm{NS}_k\)</span>, Eq. 52; NL derives a cubic step, Muon tunes a quintic); <strong>DMGD</strong> = MLP-valued buffer.</p>
+<p><strong>Payoff:</strong> the optimizer is an AM over a second stream (gradients, keyed by layer inputs, valued by surprises). It has the same problems (interference, finite capacity) and takes the same fixes (delta, forget gate, depth). Every write rule from M1–M5 is now available to it.</p>
 </section>
 <section id="nl-1-test-time-learning-ttt-titans-miras-atlas" class="level2">
 <h2 data-anchor-id="nl-1-test-time-learning-ttt-titans-miras-atlas">NL-1 — Test-time learning (TTT · Titans · Miras · Atlas)</h2>
-<p><strong>TTT</strong> — the hidden state <em>is</em> a model <span class="math inline">\(f_W\)</span>; the write = a GD step on a self-supervised loss:</p>
+<p><strong>TTT</strong> <span class="citation" data-cites="sun2024learning"><a href="#ref-sun2024learning" role="doc-biblioref">[6]</a></span>: the hidden state <em>is</em> a model <span class="math inline">\(f_W\)</span>; the write = a GD step on a self-supervised loss:</p>
 <p><span class="math display">\[\ell(W;x_t)=\lVert f_W(\mathbf{k}_t)-\mathbf{v}_t\rVert^2,\qquad W_t=W_{t-1}-\eta\nabla_W\ell(W_{t-1};x_t),\qquad \mathbf{y}_t=f_{W_t}(\mathbf{q}_t)\]</span></p>
 <ul>
 <li>Linear <span class="math inline">\(f_W\)</span>, one step, <span class="math inline">\(\eta=\tfrac12\)</span> ⇒ M4’s delta rule. MLP <span class="math inline">\(f_W\)</span> ⇒ deep memory (more capacity, nonlinear maps).</li>
 </ul>
-<p><strong>Titans</strong> — the write becomes GD + momentum + weight decay:</p>
+<p><strong>Titans</strong> <span class="citation" data-cites="behrouz2024titans"><a href="#ref-behrouz2024titans" role="doc-biblioref">[7]</a></span>: the write becomes GD + momentum + weight decay:</p>
 <p><span class="math display">\[\boxed{\,M_t=(1-\alpha_t)M_{t-1}+S_t,\quad S_t=\eta_t S_{t-1}-\theta_t\nabla\ell(M_{t-1};x_t)\,}\]</span></p>
 <ul>
 <li><span class="math inline">\(\nabla\ell\)</span> = momentary surprise · <span class="math inline">\(\eta_t S_{t-1}\)</span> = momentum / past surprise · <span class="math inline">\((1-\alpha_t)\)</span> = adaptive forgetting (bounds <span class="math inline">\(\lVert M\rVert\)</span>, recency).</li>
 </ul>
-<p><strong>Miras</strong> — the design space, four axes: <strong>memory architecture · attentional bias (the inner objective) · retention gate · optimizer</strong>. Every model above, plus linear attention / DeltaNet / softmax, is a point in it. The bias need not be <span class="math inline">\(\ell_2\)</span> (Huber / <span class="math inline">\(\ell_p\)</span> → robust to outliers). <em>The write rule is an optimizer at test time</em> — M7’s three dials with the write pulled apart into architecture and objective.</p>
-<p><strong>Atlas</strong> — takes Miras’ axes and moves two at once: the Omega rule (memorize a window, §3.2 Eq. 9) + a Muon-style step (§5, Eqs. 32–33):</p>
+<p><strong>Miras</strong> <span class="citation" data-cites="behrouz2025miras"><a href="#ref-behrouz2025miras" role="doc-biblioref">[8]</a></span>: the design space, four axes: <strong>memory architecture · attentional bias (the inner objective) · retention gate · optimizer</strong>. Every model above, plus linear attention / DeltaNet / softmax, is a point in it. The bias need not be <span class="math inline">\(\ell_2\)</span> (Huber / <span class="math inline">\(\ell_p\)</span> → robust to outliers). <em>The write rule is an optimizer at test time</em>: M7’s three dials with the write pulled apart into architecture and objective.</p>
+<p><strong>Atlas</strong> <span class="citation" data-cites="behrouz2025atlas"><a href="#ref-behrouz2025atlas" role="doc-biblioref">[9]</a></span>: takes Miras’ axes and moves two at once: the Omega rule (memorize a window, §3.2 Eq. 9) + a Muon-style step (§5, Eqs. 32–33):</p>
 <p><span class="math display">\[\min_{\mathcal M}\!\!\sum_{i=t-c+1}^{t}\!\!\gamma_i^{(t)}\lVert \mathcal M(\mathbf{k}_i)-\mathbf{v}_i\rVert_2^2,\qquad \mathcal M_t=\alpha_t \mathcal M_{t-1}-\eta_t\,\mathrm{NS}_k(\mathcal S_t)\]</span></p>
 <ul>
-<li><span class="math inline">\(c{=}1\)</span> ⇒ the delta rule; larger <span class="math inline">\(c\)</span> ⇒ context memorization. <span class="math inline">\(\mathrm{NS}_k\)</span> = Newton–Schulz orthogonalization (whitens the update → <em>approximate</em> second-order information, not a second-order method). Atlas’ own model <strong>OmegaNet</strong> adds polynomial <span class="math inline">\(\phi\)</span> on keys/queries (§3.1) — at the update rule (Eq. 10), not in the objective above.</li>
+<li><span class="math inline">\(c{=}1\)</span> ⇒ the delta rule; larger <span class="math inline">\(c\)</span> ⇒ context memorization. <span class="math inline">\(\mathrm{NS}_k\)</span> = Newton–Schulz orthogonalization (whitens the update → <em>approximate</em> second-order information, not a second-order method). Atlas’ own model <strong>OmegaNet</strong> adds polynomial <span class="math inline">\(\phi\)</span> on keys and queries (§3.1), at the update rule (Eq. 10) and not in the objective above.</li>
 </ul>
 </section>
 <section id="nl-2-levels-the-continuum-memory-system" class="level2">
@@ -526,7 +550,7 @@ window.Quarto = {
 <li><strong>Level counts:</strong> MLP+SGD = 1 · +momentum = 2 (the optimizer adds a level) · linear attention = 2 · linear attention + momentum = 3.</li>
 <li><strong>Transformer = the two frequency extremes:</strong> attention re-solved every token ⇒ <span class="math inline">\(f=\infty\)</span>; the MLP frozen in-sequence ⇒ <span class="math inline">\(f=0\)</span>; the middle empty.</li>
 </ul>
-<p><strong>Stability–plasticity tradeoff:</strong> a single update period <span class="math inline">\(C\)</span> is either plastic (small <span class="math inline">\(C\)</span> → learns new, forgets old) or stable (large <span class="math inline">\(C\)</span> → retains, can’t adapt) — never both ⇒ motivates a spectrum.</p>
+<p><strong>Stability–plasticity tradeoff:</strong> a single update period <span class="math inline">\(C\)</span> is either plastic (small <span class="math inline">\(C\)</span> → learns new, forgets old) or stable (large <span class="math inline">\(C\)</span> → retains, can’t adapt); never both, which motivates a spectrum.</p>
 <p><strong>Continuum Memory System (CMS, Eq. 70–71):</strong> a chain of MLP memories at <span class="math inline">\(k\)</span> frequencies <span class="math inline">\(f_1,\dots,f_k\)</span>,</p>
 <p><span class="math display">\[\mathbf y_t=\text{MLP}^{(f_k)}\!\big(\dots\text{MLP}^{(f_1)}(\mathbf x_t)\big),\qquad \theta^{(f_\ell)}\ \text{updates every}\ C^{(\ell)}:=\tfrac{\max_i C^{(i)}}{f_\ell}\ \text{steps (chunked grad)}.\]</span></p>
 <ul>
@@ -538,76 +562,81 @@ window.Quarto = {
 <section id="nl-3-hope-assembling-it-all" class="level2">
 <h2 data-anchor-id="nl-3-hope-assembling-it-all">NL-3 — HOPE (assembling it all)</h2>
 <p><strong>HOPE = self-modifying Titans → CMS</strong> (NL §8.3). Two complementary halves: self-modifying Titans = <em>small capacity, expressive learned rule</em>; CMS = <em>large capacity, simple rule, persistent</em>.</p>
-<p><strong>Self-modifying memory</strong> (vs merely adaptive) — §8.1’s three rungs:</p>
+<p><strong>Self-modifying memory</strong> (vs merely adaptive), §8.1’s three levels of adaptivity:</p>
 <ul>
 <li><strong>plain</strong> (Eq. 76): <span class="math inline">\(\mathbf k,\mathbf v,\mathbf q,\eta_t,\alpha_t\)</span> from static projections.</li>
-<li><strong>adaptive</strong> (Eq. 79): each produced by <em>its own in-context memory</em> — the paper is explicit that this “<em>still lacks self-modification</em>”.</li>
+<li><strong>adaptive</strong> (Eq. 79): each produced by <em>its own in-context memory</em>; the paper is explicit that this “<em>still lacks self-modification</em>”.</li>
 <li><strong>self-modifying</strong> (Eq. 83–85): each memory <strong>generates its own target</strong> <span class="math inline">\(\hat{\mathbf v}_{\square,t}=\mathcal M_{\square,t-1}(\mathbf v_t)\)</span> for <span class="math inline">\(\square\in\{\mathbf k,\mathbf v,\eta,\alpha,\text{memory}\}\)</span> → it learns <em>how</em> to update. Self-referential in <strong>state and rule</strong>; backprop is self-referential in state only.</li>
-<li>Inner objective <span class="math inline">\(\lVert\mathcal M(\mathbf k)-\hat{\mathbf v}\rVert^2\)</span>; inner optimizer = <strong>DGD + weight decay</strong> (M6 — tokens are correlated); every memory is a 2-layer <strong>residual MLP</strong> (Eq. 89): <span class="math inline">\(\mathcal M_\square(\cdot)=(\cdot)+W_{\square,1}\sigma(W_{\square,2}(\cdot))\)</span>. <span class="math inline">\(\mathbf q_t=\mathbf x_tW_q\)</span> is the only non-adaptive projection (§8.1).</li>
+<li>Inner objective <span class="math inline">\(\lVert\mathcal M(\mathbf k)-\hat{\mathbf v}\rVert^2\)</span>; inner optimizer = <strong>DGD + weight decay</strong> (M6; tokens are correlated); every memory is a 2-layer <strong>residual MLP</strong> (Eq. 89): <span class="math inline">\(\mathcal M_\square(\cdot)=(\cdot)+W_{\square,1}\sigma(W_{\square,2}(\cdot))\)</span>. <span class="math inline">\(\mathbf q_t=\mathbf x_tW_q\)</span> is the only non-adaptive projection (§8.1).</li>
 </ul>
-<p><strong>No collapse</strong> — the inner self-target is wrapped in an outer loss with ground truth. Four anchors: (1) the output predicts real tokens via the LM head; (2) the value-generators and initial states are <strong>meta-learned</strong>; (3) the inputs are real data; (4) the update is a bounded gated step from the init. Same MAML/TTT trick (M5, NL-1): a label-free inner procedure validated by a labeled outer loop. Only (2) is the paper’s own argument — it never raises collapse as a failure mode (NL-3 §3).</p>
+<p><strong>No collapse:</strong> the inner self-target is wrapped in an outer loss with ground truth. Four anchors: (1) the output predicts real tokens via the LM head; (2) the value-generators and initial states are <strong>meta-learned</strong>; (3) the inputs are real data; (4) the update is a bounded gated step from the init. Same MAML/TTT trick (M5, NL-1): a label-free inner procedure validated by a labeled outer loop. Only (2) is the paper’s own argument; it never raises collapse as a failure mode (NL-3 §3).</p>
 <p><strong>Each piece ↔︎ module:</strong> store (M1) · projections/FWP (M2) · linear-attention write (M3) · delta correction (M4) · self-reference/meta-init (M5) · DGD inside (M6) · test-time write + gate (NL-1) · CMS continuum (NL-2). HOPE = NL’s existence proof that “add nested levels” yields one uniform feed-forward memory stack that continually learns.</p>
 </section>
 <section id="nl-4-end-to-end-ttt-ttt-e2e" class="level2">
 <h2 data-anchor-id="nl-4-end-to-end-ttt-ttt-e2e">NL-4 — End-to-end TTT (TTT-E2E)</h2>
-<p><strong>The objective every memory above shares</strong> — <em>KV Binding</em>, layer-local (TTT-E2E Eq. 7):</p>
+<p><strong>The objective every memory above shares</strong>: <em>KV Binding</em>, layer-local (TTT-E2E <span class="citation" data-cites="tandon2025end"><a href="#ref-tandon2025end" role="doc-biblioref">[10]</a></span> Eq. 7):</p>
 <p><span class="math display">\[\ell_t^{(l)}\big(W_{t-1}^{(l)}\big)=\big\lVert g\big(\theta_K^{(l)}\mathbf{x}_t^{(l)};W_{t-1}^{(l)}\big)-\theta_V^{(l)}\mathbf{x}_t^{(l)}\big\rVert^2\]</span></p>
 <ul>
-<li><strong>§2.4.1 fn. 1</strong> (crediting <a href="https://arxiv.org/abs/2407.04620">TTT</a>): linear <span class="math inline">\(g\)</span> ⇒ <strong>DeltaNet</strong> (M4); gradient taken at <span class="math inline">\(W_0^{(l)}\)</span> instead of <span class="math inline">\(W_{t-1}^{(l)}\)</span> ⇒ <strong>linear attention</strong> (M3); <span class="math inline">\(\ell_t^{(l)}\)</span> by non-parametric kernel estimator ⇒ <strong>self-attention</strong>. One construction, three knobs — M7’s thesis reached from outside the course.</li>
+<li><strong>§2.4.1 fn. 1</strong> (crediting TTT <span class="citation" data-cites="sun2024learning"><a href="#ref-sun2024learning" role="doc-biblioref">[6]</a></span>): linear <span class="math inline">\(g\)</span> ⇒ <strong>DeltaNet</strong> (M4); gradient taken at <span class="math inline">\(W_0^{(l)}\)</span> instead of <span class="math inline">\(W_{t-1}^{(l)}\)</span> ⇒ <strong>linear attention</strong> (M3); <span class="math inline">\(\ell_t^{(l)}\)</span> by non-parametric kernel estimator ⇒ <strong>self-attention</strong>.</li>
 </ul>
-<p><strong>E2E at test time</strong> — delete the proxy, descend on the real loss (Eqs. 1–2, generalized to mini-batches in Eq. 5):</p>
+<p><strong>E2E at test time</strong>: delete the proxy, descend on the real loss (Eqs. 1–2, generalized to mini-batches in Eq. 5):</p>
 <p><span class="math display">\[\ell_t(W)=\texttt{CE}\big(f(x_{t-1};W),x_t\big),\qquad W_i=W_{i-1}-\eta\,\frac1b\!\!\sum_{t=(i-1)b+1}^{ib}\!\!\nabla\ell_t(W_{i-1})\]</span></p>
 <ul>
-<li>No <span class="math inline">\(\theta_K\)</span>, no <span class="math inline">\(\theta_V\)</span>, no key, no value, no per-layer target — one loss at the <strong>end of the network</strong>. Memory = the MLP weights of the last <span class="math inline">\(\tfrac14\)</span> of blocks; reading it = the forward pass. Gate <span class="math inline">\(\alpha_t=1\)</span> (Eq. 5 has no decay term); inner optimizer = <strong>plain SGD</strong>, one step per mini-batch.</li>
-<li>The KVB write is <em>blind to <span class="math inline">\(x_t\)</span></em> (Eq. 7 is built from <span class="math inline">\(\mathbf{x}_t^{(l)}\)</span> alone); the E2E write is not. That is the whole of “E2E at test time”.</li>
+<li>No <span class="math inline">\(\theta_K\)</span>, no <span class="math inline">\(\theta_V\)</span>, no key, no value, no per-layer target: one loss at the <strong>end of the network</strong>. Memory = one MLP (<code>feed_forward_prime</code> in the code) in each of the last <span class="math inline">\(\tfrac14\)</span> of blocks; reading it = the forward pass. Gate <span class="math inline">\(\alpha_t=1\)</span> (Eq. 5 has no decay term); inner optimizer = <strong>plain SGD</strong> in the released configurations, one step per mini-batch.</li>
+<li>The KVB write is <em>blind to <span class="math inline">\(x_t\)</span></em> (Eq. 7 is built from <span class="math inline">\(\mathbf{x}_t^{(l)}\)</span> alone); the E2E write is not.</li>
 </ul>
-<p><strong>E2E at training time</strong> — meta-learn <span class="math inline">\(W_0\)</span> <strong>through</strong> the inner steps (M5’s MAML), not around them:</p>
+<p><strong>E2E at training time</strong>: meta-learn <span class="math inline">\(W_0\)</span> <strong>through</strong> the inner steps (M5’s MAML), not around them:</p>
 <p><span class="math display">\[\mathcal{L}(W_0;X)=\frac1T\sum_{i=1}^{T/b}\ \sum_{t=(i-1)b+1}^{ib}\ell_t(W_{i-1})\qquad\text{vs.}\qquad \mathcal{L}_{\texttt{naive}}(W_0;X)=\frac1T\sum_{t=1}^{T}\ell_t(W_0)\]</span></p>
 <ul>
-<li><span class="math inline">\(W_{i-1}\)</span> vs <span class="math inline">\(W_0\)</span> is the entire difference: Eq. 6 scores the model <em>after</em> TTT ⇒ <strong>gradients of gradients</strong>; Eq. 4 pretends the inner steps won’t happen (= dynamic evaluation, <a href="https://arxiv.org/abs/1709.07432">Krause et al.</a>). Cost: <strong>3.4× slower</strong> training at 8K (FlashAttention has no grad-of-grad), 1.2× <em>faster</em> at 128K.</li>
+<li><span class="math inline">\(W_{i-1}\)</span> vs <span class="math inline">\(W_0\)</span> is the difference: Eq. 6 scores the model <em>after</em> TTT ⇒ <strong>gradients of gradients</strong>; Eq. 4 pretends the inner steps won’t happen (= dynamic evaluation <span class="citation" data-cites="krause2017dynamic"><a href="#ref-krause2017dynamic" role="doc-biblioref">[11]</a></span>). Cost: <strong>3.4× slower</strong> training at 8K (FlashAttention has no grad-of-grad), 1.2× <em>faster</em> at 128K.</li>
 <li><strong>Division of labour</strong> (§5): updated weights = <strong>long-term</strong> memory (lossy, compressed); <strong>sliding window</strong> <span class="math inline">\(k\)</span> = <strong>short-term</strong> memory (exact). <span class="math inline">\(k\ge b\)</span> required, else the model is “a bigram again within each batch” (§2.3). Forgetting lives in the <em>architecture</em>, not the gate.</li>
-<li>Defaults <span class="math inline">\(k{=}8\)</span>K, <span class="math inline">\(b{=}1\)</span>K, last <span class="math inline">\(1/4\)</span> of blocks (§2.3, §3.2). Scales with context like full attention at 3B/164B tokens, 2.7× faster at 128K — but <strong>loses badly on NIAH</strong> (§3.5): compression ≠ recall. Both halves predate it in <a href="https://arxiv.org/abs/2212.02475">Clark et al., 2022</a>; what is new is linear complexity and the scaling evidence (§4.3).</li>
+<li>Defaults <span class="math inline">\(k{=}8\)</span>K, <span class="math inline">\(b{=}1\)</span>K, last <span class="math inline">\(1/4\)</span> of blocks (§2.3, §3.2). Scales with context like full attention at 3B/164B tokens, with prefill 2.7× faster at 128K on an H100; on Needle-in-a-Haystack full attention “dramatically outperforms the other methods, including ours” (§3.5): compression is not recall. Both halves predate it in Fast Weight Layers <span class="citation" data-cites="clark2022meta"><a href="#ref-clark2022meta" role="doc-biblioref">[12]</a></span>; what is new is linear complexity and the scaling evidence (§4.3).</li>
 </ul>
 </section>
 <section id="ssm-1-the-linear-state-space-model" class="level2">
 <h2 data-anchor-id="ssm-1-the-linear-state-space-model">SSM-1 — The linear state-space model</h2>
-<p>Continuous system <span class="math inline">\(h'(t)=Ah(t)+Bx(t)\)</span>, <span class="math inline">\(y(t)=Ch(t)\)</span>; zero-order hold discretizes it (<a href="https://arxiv.org/abs/2206.11893">S4D</a> §3.1):</p>
+<p>Continuous system <span class="math inline">\(h'(t)=Ah(t)+Bx(t)\)</span>, <span class="math inline">\(y(t)=Ch(t)\)</span>; zero-order hold discretizes it (S4D <span class="citation" data-cites="gu2022parameterization"><a href="#ref-gu2022parameterization" role="doc-biblioref">[13]</a></span> §3.1):</p>
 <p><span class="math display">\[\bar A=\exp(\Delta A),\qquad \bar B=(\Delta A)^{-1}\big(\exp(\Delta A)-I\big)\,\Delta B\]</span></p>
 <p><span class="math display">\[\boxed{\ h_t=\bar A\,h_{t-1}+\bar B\,x_t,\quad y_t=C\,h_t\ }\qquad\xrightarrow{\text{unroll}}\qquad y=\bar K * x,\quad \bar K_\ell=C\,\bar A^{\,\ell}\,\bar B\]</span></p>
 <ul>
-<li><strong>Gate <span class="math inline">\(=\bar A\)</span>.</strong> M3 multiplied the old state by <span class="math inline">\(1\)</span>; this multiplies by <span class="math inline">\(\bar A=\exp(\Delta A)\)</span>, a <em>fixed, structured</em> per-channel decay — M7’s gate <span class="math inline">\(\alpha_t\)</span> off its <span class="math inline">\(1\)</span> pin (SSM-1 §2).</li>
-<li><strong>Two schedules, one function</strong> (<a href="https://arxiv.org/abs/2111.00396">S4</a> Eq. 5): train as the convolution <span class="math inline">\(y=\bar K*x\)</span> (<span class="math inline">\(O(L\log L)\)</span> by FFT), infer by the recurrence (<span class="math inline">\(O(1)\)</span>/token) — M3’s parallel/recurrent duality again.</li>
-<li><strong>Why a structured <span class="math inline">\(A\)</span> remembers</strong> (<a href="https://arxiv.org/abs/2008.07669">HiPPO</a>): a random diagonal forgets; S4D-Lin <span class="math inline">\(a_n=-\tfrac12+i\pi n\)</span> tiles the frequency axis so a fixed-size state reconstructs the far past. Diagonal kernel <span class="math inline">\(\bar K_\ell=\sum_n C_n\bar A_n^{\,\ell}\bar B_n\)</span> (S4D Eq. 7).</li>
+<li><strong>Gate <span class="math inline">\(=\bar A\)</span>.</strong> M3 multiplied the old state by <span class="math inline">\(1\)</span>; this multiplies by <span class="math inline">\(\bar A=\exp(\Delta A)\)</span>, a <em>fixed, structured</em> per-channel decay: M7’s gate <span class="math inline">\(\alpha_t\)</span> off its <span class="math inline">\(1\)</span> pin (SSM-1 §2).</li>
+<li><strong>Two schedules, one function</strong> (S4 <span class="citation" data-cites="gu2022efficiently"><a href="#ref-gu2022efficiently" role="doc-biblioref">[14]</a></span> Eq. 5): train as the convolution <span class="math inline">\(y=\bar K*x\)</span> (<span class="math inline">\(O(L\log L)\)</span> by FFT), infer by the recurrence (<span class="math inline">\(O(1)\)</span>/token), M3’s parallel/recurrent duality again.</li>
+<li><strong>Why a structured <span class="math inline">\(A\)</span> remembers:</strong> HiPPO <span class="citation" data-cites="gu2020hippo"><a href="#ref-gu2020hippo" role="doc-biblioref">[15]</a></span> derives <span class="math inline">\(A\)</span> as the optimal online projection of the input’s history. The toy’s S4D-Lin <span class="math inline">\(a_n=-\tfrac12+i\pi n\)</span> (S4D Eq. 9, a diagonal approximation of a Fourier variant of S4) spaces its frequencies evenly, so a fixed-size state recovers a delayed input that a random stable diagonal loses. Diagonal kernel <span class="math inline">\(\bar K_\ell=\sum_n C_n\bar A_n^{\,\ell}\bar B_n\)</span> (S4D Eq. 7).</li>
 </ul>
 </section>
 <section id="ssm-2-selectivity-mamba-s6" class="level2">
 <h2 data-anchor-id="ssm-2-selectivity-mamba-s6">SSM-2 — Selectivity (Mamba / S6)</h2>
-<p>Make the SSM parameters input-dependent (<a href="https://arxiv.org/abs/2312.00752">Mamba</a> §3.2, Alg. 2), with <span class="math inline">\(A\)</span> left a learned parameter:</p>
+<p>Make the SSM parameters input-dependent (Mamba <span class="citation" data-cites="gu2023mamba"><a href="#ref-gu2023mamba" role="doc-biblioref">[16]</a></span> §3.2, Alg. 2), with <span class="math inline">\(A\)</span> left a learned parameter:</p>
 <p><span class="math display">\[\Delta_t=\operatorname{softplus}\big(\text{param}+s_\Delta(x_t)\big),\quad B_t=s_B(x_t),\quad C_t=s_C(x_t),\qquad \bar A_t=\exp(\Delta_t A)\]</span></p>
 <p>At a single mode <span class="math inline">\(N{=}1,\,A{=}-1\)</span> the recurrence is exactly a gate (Mamba Thm 1):</p>
 <p><span class="math display">\[\boxed{\ h_t=(1-g_t)\,h_{t-1}+g_t\,x_t,\qquad g_t=1-e^{-\Delta_t}=\sigma\big(\text{param}+s_\Delta(x_t)\big)\ }\]</span></p>
 <ul>
 <li><strong><span class="math inline">\(\Delta_t\)</span> is the gate and step size</strong> (Mamba §3.5.2): large <span class="math inline">\(\Delta_t\Rightarrow\bar A_t\to0\)</span>, write the token and reset; small <span class="math inline">\(\Delta_t\Rightarrow\bar A_t\to1\)</span>, hold the state and ignore it. Same gate M4, the LSTM and GRU use.</li>
 <li><strong>Dial move:</strong> the gate <span class="math inline">\(\alpha_t=\bar A_t\)</span> goes from fixed-structured (SSM-1) to <em>input-dependent, channel-wise</em> (diagonal <span class="math inline">\(A\)</span>). The write stays additive.</li>
-<li><strong>Cost:</strong> input-dependence makes the influence matrix <span class="math inline">\(W_{t,j}=C_t\big(\prod_{k=j+1}^{t}\bar A_k\big)B_j\)</span> non-Toeplitz — no single convolution, so a parallel scan replaces the FFT.</li>
+<li><strong>Cost:</strong> input-dependence makes the influence matrix <span class="math inline">\(W_{t,j}=C_t\big(\prod_{k=j+1}^{t}\bar A_k\big)B_j\)</span> non-Toeplitz, so no single convolution computes it and a parallel scan replaces the FFT.</li>
 </ul>
 </section>
 <section id="ssm-3-mamba-2-and-the-duality-ssd" class="level2">
 <h2 data-anchor-id="ssm-3-mamba-2-and-the-duality-ssd">SSM-3 — Mamba-2 and the duality (SSD)</h2>
-<p>Restrict the state matrix to a scalar, <span class="math inline">\(A_t=a_tI\)</span> (<a href="https://arxiv.org/abs/2405.21060">Mamba-2</a> §5.1). The whole sequence-to-sequence map collapses to one matrix:</p>
+<p>Restrict the state matrix to a scalar, <span class="math inline">\(A_t=a_tI\)</span> (Mamba-2 <span class="citation" data-cites="dao2024transformers"><a href="#ref-dao2024transformers" role="doc-biblioref">[17]</a></span> §5.1). The whole sequence-to-sequence map collapses to one matrix:</p>
 <p><span class="math display">\[\boxed{\ M=L\circ(CB^\top),\qquad L_{ij}=\prod_{k=j+1}^{i}a_k\ \ (j\le i)\ }\qquad y_i=\sum_{j\le i}L_{ij}\,(C_i^\top B_j)\,x_j\]</span></p>
 <ul>
-<li><strong>= masked linear attention:</strong> query <span class="math inline">\(q_i=C_i\)</span>, key <span class="math inline">\(k_j=B_j\)</span>, value <span class="math inline">\(v_j=x_j\)</span>, decay mask <span class="math inline">\(L\)</span> — M3’s <span class="math inline">\((L\circ(QK^\top))V\)</span> with the causal ones replaced by running decays (Mamba-2 Cor. 5.1). Set every <span class="math inline">\(a_t=1\)</span> ⇒ M3 exactly.</li>
-<li><strong>Structured state-space duality:</strong> one <span class="math inline">\(M\)</span>, a linear <span class="math inline">\(O(T)\)</span> recurrence and a quadratic <span class="math inline">\(O(T^2)\)</span> attention form; the chunked block algorithm interpolates (diagonal blocks = intra-chunk attention, off-diagonal = recurrence over chunk states) — why Mamba-2 runs 2–8× over Mamba’s scan (§6).</li>
-<li><strong>Dial:</strong> additive (Hebbian) write, selective <strong>scalar</strong> gate <span class="math inline">\(\alpha_t=a_t\)</span> — M7 §5’s gated-Hebbian row, beside RetNet. “Transformers are SSMs” = scalar-identity SSM <span class="math inline">\(\equiv\)</span> 1-semiseparable masked linear attention (not softmax).</li>
+<li><strong>= masked linear attention:</strong> query <span class="math inline">\(q_i=C_i\)</span>, key <span class="math inline">\(k_j=B_j\)</span>, value <span class="math inline">\(v_j=x_j\)</span>, decay mask <span class="math inline">\(L\)</span>; M3’s <span class="math inline">\((L\circ(QK^\top))V\)</span> with the causal ones replaced by running decays (Mamba-2 §5.2, Cor. 5.1). Set every <span class="math inline">\(a_t=1\)</span> ⇒ M3 exactly (§5.2).</li>
+<li><strong>Structured state-space duality:</strong> one <span class="math inline">\(M\)</span>, a linear <span class="math inline">\(O(T)\)</span> recurrence and a quadratic <span class="math inline">\(O(T^2)\)</span> attention form; the chunked block algorithm interpolates (diagonal blocks = intra-chunk attention, off-diagonal = recurrence over chunk states). Mamba-2 reports 2–8× over Mamba’s fused selective scan at state size <span class="math inline">\(N=64\)</span> (§9.3, Fig. 10).</li>
+<li><strong>Dial:</strong> additive (Hebbian) write, selective <strong>scalar</strong> gate <span class="math inline">\(\alpha_t=a_t\)</span>; M7 §5’s gated-Hebbian row, beside RetNet. “Transformers are SSMs” = scalar-identity SSM <span class="math inline">\(\equiv\)</span> 1-semiseparable masked linear attention (not softmax).</li>
 </ul>
 </section>
 <section id="ssm-4-the-gate-from-none-to-selective" class="level2">
 <h2 data-anchor-id="ssm-4-the-gate-from-none-to-selective">SSM-4 — The gate, from none to selective</h2>
-<p>The master recurrence with the gate <span class="math inline">\(\alpha_t\)</span> swept across its range, and the write axis (additive vs.&nbsp;delta) crossing it — M7 §5’s zoo read down the gate column.</p>
+<p>The master recurrence with the gate <span class="math inline">\(\alpha_t\)</span> swept across its range, and the write axis (additive vs.&nbsp;delta) crossing it: M7 §5’s zoo read down the gate column.</p>
 <p><span class="math display">\[\mathbf{S}_t=\alpha_t\,\mathbf{S}_{t-1}+\beta_t\,(\text{write}_t)\,\phi(\mathbf{k}_t)^\top,\qquad \mathbf{o}_t\propto\mathbf{S}_t\,\phi(\mathbf{q}_t)\]</span></p>
 <p>Two independent bits set the gate: input-dependent or not, scalar or channel-wise. Crossed with the write:</p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
 <thead>
 <tr class="header">
 <th>gate <span class="math inline">\(\alpha_t\)</span></th>
@@ -623,7 +652,7 @@ window.Quarto = {
 </tr>
 <tr class="even">
 <td>fixed scalar <span class="math inline">\(\gamma\)</span></td>
-<td><a href="https://arxiv.org/abs/2307.08621">RetNet</a></td>
+<td>RetNet <span class="citation" data-cites="sun2023retentive"><a href="#ref-sun2023retentive" role="doc-biblioref">[18]</a></span></td>
 <td>—</td>
 </tr>
 <tr class="odd">
@@ -634,46 +663,46 @@ window.Quarto = {
 <tr class="even">
 <td>input-dep. scalar <span class="math inline">\(a_t\)</span></td>
 <td>Mamba-2 (SSM-3)</td>
-<td>Gated DeltaNet</td>
+<td>Gated DeltaNet <span class="citation" data-cites="yang2025gated"><a href="#ref-yang2025gated" role="doc-biblioref">[19]</a></span></td>
 </tr>
 <tr class="odd">
 <td>input-dep. channel-wise <span class="math inline">\(\mathrm{diag}(\boldsymbol\alpha_t)\)</span></td>
-<td>Mamba / S6 (SSM-2), <a href="https://arxiv.org/abs/2312.06635">GLA</a></td>
-<td>KDA</td>
+<td>Mamba / S6 (SSM-2), GLA <span class="citation" data-cites="yang2023gla"><a href="#ref-yang2023gla" role="doc-biblioref">[20]</a></span></td>
+<td>KDA <span class="citation" data-cites="kimi2025linear"><a href="#ref-kimi2025linear" role="doc-biblioref">[21]</a></span></td>
 </tr>
 </tbody>
 </table>
 <ul>
 <li>Endpoints are exact identities: gate <span class="math inline">\(1\)</span> = M3 linear attention; a scalar gate = SSM-3’s masked attention. A channel-wise gate is a memory neither can express (fade one channel, hold another).</li>
-<li>Two of M7’s three dials (write × gate). The <strong>optimizer</strong> dial is the one this track never turns — every cell here is a single plain step; turn it and the memory becomes a network trained at test time (another track’s departure).</li>
+<li>Two of M7’s three dials (write × gate). The track never turns the <strong>optimizer</strong> dial: every cell here is a single plain step. Turning it makes the memory a network trained at test time, which is the Nested Learning track’s subject.</li>
 </ul>
 </section>
 <section id="dm-1..dm-4-modern-delta-memory-20242026" class="level2">
 <h2 data-anchor-id="dm-1..dm-4-modern-delta-memory-20242026">DM-1..DM-4 — Modern Delta Memory (2024–2026)</h2>
 <ul>
 <li><strong>Gated DeltaNet (GDN) / KDA (DM-1):</strong> <span class="math inline">\(\mathbf{S}_t=\mathbf{S}_{t-1}\mathbf{D}_t(\mathbf{I}-\beta_t\mathbf{k}_t\mathbf{k}_t^\top)+\beta_t\mathbf{v}_t\mathbf{k}_t^\top\)</span> (scalar <span class="math inline">\(\mathbf{D}_t=\alpha_t\mathbf{I}\)</span> for GDN; channel-wise <span class="math inline">\(\mathrm{diag}(\boldsymbol\alpha_t)\)</span> for KDA).</li>
-<li><strong>Stable GDN-2 (DM-1):</strong> decouples key erase <span class="math inline">\(\mathbf{b}_t\)</span> and value write <span class="math inline">\(\mathbf{w}_t\)</span>, then <strong>symmetrizes</strong> erasure <span class="math inline">\(\tilde{\mathbf{k}}_t=\sqrt{\mathbf{b}_t}\odot\mathbf{k}_t\)</span> so <span class="math inline">\((\mathbf{I}-\tilde{\mathbf{k}}_t\tilde{\mathbf{k}}_t^\top)\)</span> is non-expansive (fixing GDN-2’s non-normal shear blow-up, <span class="math inline">\(O(\sqrt{T})\)</span> state bound).</li>
-<li><strong>KLA / OSDN / MesaNet (DM-2):</strong> KLA normalizes <span class="math inline">\(\beta_t=\eta_t/(\lVert\mathbf{k}_t\rVert_2^2+\varepsilon)\)</span>; OSDN maintains an online diagonal preconditioner <span class="math inline">\(\mathbf{d}_t\)</span>; MesaNet stores <span class="math inline">\(\mathbf{G}_t,\mathbf{H}_t\)</span> and solves <span class="math inline">\(\mathbf{o}_t=\mathbf{G}_t(\mathbf{H}_t+\Lambda)^{-1}\mathbf{q}_t\)</span> via Conjugate Gradient.</li>
-<li><strong>Two-sided &amp; address-decoupled (DM-2):</strong> EDA decouples erase address from write address; GSA2 pairs <strong>Gated Oja Rule-2</strong> (key-side slot correction) with <strong>Gated Delta Rule-2</strong> (value-side slot correction).</li>
-<li><strong>Beyond 2D matrices (DM-3):</strong> Triadic 3D state <span class="math inline">\(\mathbf{S}_t\mathrel{+}=\mathbf{k}_t\otimes\mathbf{k}'_t\otimes\mathbf{v}_t\)</span> (<span class="math inline">\(E\times\)</span> rank); Log-Linear / Bilateral (<span class="math inline">\(O(\log T)\)</span> Fenwick hierarchies); HOLA (<span class="math inline">\(\mathbf{o}_t=\mathbf{q}_t^\top\mathbf{S}_t+\lambda_t g_{\text{attn},t}(\mathbf{q}_t)\)</span>); Delta N-gram (sparse hashed rows with state-dependent gate, exposed to <abbr title="Following Zipf's law: a steep power-law frequency distribution where the r-th most common item appears ~1/r as often as the #1 item — so a tiny handful of frequent tokens/bigrams account for a huge share of all occurrences, while most others are rare.">Zipfian</abbr> hot-row drift).</li>
-<li><strong>SDG &amp; Memory Forensics (DM-4):</strong> SDG applies an element-wise boundary gate <span class="math inline">\(\mathbf{S}_{[n+1]}^+=\boldsymbol\Lambda_{[n]}\odot\mathbf{S}_{[n+1]}^-\)</span> computed from <span class="math inline">\(\Delta\mathbf{S}_{[n]}\)</span> (element-wise ridge proximal step, preserving intra-chunk parallelism); <em>How Linear Attention Remembers</em> tracks exact per-token survival <span class="math inline">\(\mathbf{S}_t=\sum_{i=1}^t\mathbf{C}_i^{(t)}\)</span>.</li>
+<li><strong>KDA+ (DM-1)</strong> <span class="citation" data-cites="zhang2026kdaplus"><a href="#ref-zhang2026kdaplus" role="doc-biblioref">[22]</a></span>, titled <em>Stable Gated DeltaNet-2</em> in arXiv v1–v2: keeps GDN-2’s decoupled key erase <span class="math inline">\(\mathbf{b}_t\)</span> and value write <span class="math inline">\(\mathbf{w}_t\)</span> <span class="citation" data-cites="hatamizadeh2026gdn2"><a href="#ref-hatamizadeh2026gdn2" role="doc-biblioref">[4]</a></span>, then <strong>symmetrizes</strong> erasure <span class="math inline">\(\tilde{\mathbf{k}}_t=\sqrt{\mathbf{b}_t}\odot\mathbf{k}_t\)</span> so <span class="math inline">\((\mathbf{I}-\tilde{\mathbf{k}}_t\tilde{\mathbf{k}}_t^\top)\)</span> is non-expansive. This removes GDN-2’s non-normal shear growth and bounds the state by <span class="math inline">\(O(\sqrt{T})\)</span> (Prop. 4.2).</li>
+<li><strong>KLA / OSDN / MesaNet (DM-2):</strong> KLA <span class="citation" data-cites="zou2026kaczmarz"><a href="#ref-zou2026kaczmarz" role="doc-biblioref">[23]</a></span> normalizes <span class="math inline">\(\beta_t=\eta_t/(\lVert\mathbf{k}_t\rVert_2^2+\varepsilon)\)</span> with <span class="math inline">\(\eta_t\in(0,1)\)</span>; OSDN <span class="citation" data-cites="zhou2026osdn"><a href="#ref-zhou2026osdn" role="doc-biblioref">[24]</a></span> maintains an online diagonal preconditioner <span class="math inline">\(\mathbf{d}_t\)</span>; MesaNet <span class="citation" data-cites="vonoswald2026mesanet"><a href="#ref-vonoswald2026mesanet" role="doc-biblioref">[25]</a></span> stores <span class="math inline">\(\mathbf{G}_t,\mathbf{H}_t\)</span> and solves <span class="math inline">\(\mathbf{o}_t=\mathbf{G}_t(\mathbf{H}_t+\Lambda)^{-1}\mathbf{q}_t\)</span> via Conjugate Gradient.</li>
+<li><strong>Two-sided &amp; address-decoupled (DM-2):</strong> EDA <span class="citation" data-cites="li2026eda"><a href="#ref-li2026eda" role="doc-biblioref">[26]</a></span> decouples erase address from write address; GSA2 <span class="citation" data-cites="li2026gsa2"><a href="#ref-li2026gsa2" role="doc-biblioref">[27]</a></span> pairs <strong>Gated Oja Rule-2</strong> (key-side slot correction) with <strong>Gated Delta Rule-2</strong> (value-side slot correction).</li>
+<li><strong>Beyond 2D matrices (DM-3):</strong> Triadic 3D state <span class="citation" data-cites="sieberling2026triadic"><a href="#ref-sieberling2026triadic" role="doc-biblioref">[28]</a></span> <span class="math inline">\(\mathbf{S}_t\mathrel{+}=\mathbf{k}_t\otimes\mathbf{k}'_t\otimes\mathbf{v}_t\)</span> (<span class="math inline">\(E\)</span>-fold state size); Log-Linear <span class="citation" data-cites="guo2025log"><a href="#ref-guo2025log" role="doc-biblioref">[29]</a></span> / Bilateral <span class="citation" data-cites="islam2026bilateral"><a href="#ref-islam2026bilateral" role="doc-biblioref">[30]</a></span> (<span class="math inline">\(O(\log T)\)</span> Fenwick hierarchies); HOLA <span class="citation" data-cites="cui2026hippocampus"><a href="#ref-cui2026hippocampus" role="doc-biblioref">[31]</a></span> (<span class="math inline">\(\mathbf{o}_t=\mathbf{q}_t^\top\mathbf{S}_t+\lambda_t g_{\text{attn},t}(\mathbf{q}_t)\)</span>); Delta N-gram <span class="citation" data-cites="wu2026delta"><a href="#ref-wu2026delta" role="doc-biblioref">[32]</a></span> (sparse hashed rows with a state-dependent gate; rows that every example writes drift, 176% layer-2 math drift over 35,000 writes).</li>
+<li><strong>SDG &amp; Memory Forensics (DM-4):</strong> SDG <span class="citation" data-cites="deng2026sdg"><a href="#ref-deng2026sdg" role="doc-biblioref">[33]</a></span> applies an element-wise boundary gate <span class="math inline">\(\mathbf{S}_{[n+1]}^+=\boldsymbol\Lambda_{[n]}\odot\mathbf{S}_{[n+1]}^-\)</span> computed from <span class="math inline">\(\Delta\mathbf{S}_{[n]}\)</span> (element-wise ridge proximal step, preserving intra-chunk parallelism); <em>How Linear Attention Remembers</em> <span class="citation" data-cites="lee2026linear"><a href="#ref-lee2026linear" role="doc-biblioref">[34]</a></span> tracks exact per-token survival, along a fixed forward trajectory, <span class="math inline">\(\mathbf{S}_t=\sum_{i=1}^t\mathbf{C}_i^{(t)}\)</span>.</li>
 </ul>
 </section>
 <section id="pc-1..pc-4-plasticity-capacity-consolidation" class="level2">
 <h2 data-anchor-id="pc-1..pc-4-plasticity-capacity-consolidation">PC-1..PC-4 — Plasticity, Capacity &amp; Consolidation</h2>
 <ul>
-<li><strong>Plasticity vs.&nbsp;forgetting (PC-1):</strong> retroactive stability <span class="math inline">\(P(1,t)\)</span> vs.&nbsp;proactive plasticity <span class="math inline">\(P(t,t)\)</span>; slow-weight correlates are norm growth, dormant units, and representation effective-rank collapse; uniform L2 hits a Pareto ceiling.</li>
-<li><strong>Utility-guided renewal &amp; spectral floors (PC-2):</strong> CBP replaces low-utility mature units (zero outgoing weights); <strong>UPGD-W</strong> scales updates + noise by <span class="math inline">\((1-\bar{U}_{ij})\)</span>; <strong>SWR</strong> uses entry-wise reinitialization and <strong>reparameterized LayerNorm</strong> <span class="math inline">\(y=\hat{x}(1+\gamma)+\beta\)</span> to prevent L2 <span class="math inline">\(\gamma\)</span>-shrinkage; <strong>L2-ER</strong> adds amortized activation <span class="math inline">\(\operatorname{erank}(H)\)</span> regularization.</li>
-<li><strong>LLMs &amp; fast weights (PC-3):</strong> pretraining-optimal <span class="math inline">\(\lambda\)</span> under-serves LLM plasticity (Bordt et al.); onset scales sublinearly <span class="math inline">\(T=1.3\times10^{-5}P^{0.8269}\)</span> even on stationary data (Hernandez-Garcia et al.); in linear <span class="math inline">\(\mathbf{S}_t\)</span>, isotropic noise hurts, while <strong>read-utility-selective decay</strong> breaks the uniform-<span class="math inline">\(\gamma\)</span> Pareto curve.</li>
-<li><strong>Sleep &amp; diagnostics (PC-4):</strong> interleaved CLS sleep preserves old tasks where recent-only replay destroys them; LM-Sleep runs <span class="math inline">\(N\)</span> depth-recurrent passes before KV eviction; <strong>MemTrace</strong> splits Reach (<span class="math inline">\(R=1\)</span>) vs.&nbsp;Use (<span class="math inline">\(U=1\)</span>) and Boundary abstention vs.&nbsp;Conflict resolution.</li>
+<li><strong>Plasticity vs.&nbsp;forgetting (PC-1):</strong> retroactive stability <span class="math inline">\(P(1,t)\)</span> vs.&nbsp;proactive plasticity <span class="math inline">\(P(t,t)\)</span>; the slow-weight correlates Dohare et al. <span class="citation" data-cites="dohare2024loss"><a href="#ref-dohare2024loss" role="doc-biblioref">[35]</a></span> report are norm growth, dormant units, and effective-rank collapse (PC-1’s 40-task toy shows only the norm growth). That uniform L2 decay has a ceiling is the course’s argument.</li>
+<li><strong>Utility-guided renewal &amp; spectral floors (PC-2):</strong> CBP <span class="citation" data-cites="dohare2024loss"><a href="#ref-dohare2024loss" role="doc-biblioref">[35]</a></span> replaces low-utility mature units (zero outgoing weights); <strong>UPGD-W</strong> <span class="citation" data-cites="elsayed2024addressing"><a href="#ref-elsayed2024addressing" role="doc-biblioref">[36]</a></span> scales updates + noise by <span class="math inline">\((1-\bar{U}_{ij})\)</span>; <strong>SWR</strong> <span class="citation" data-cites="hernandezgarcia2025reinitializing"><a href="#ref-hernandezgarcia2025reinitializing" role="doc-biblioref">[37]</a></span> uses entry-wise reinitialization and <strong>reparameterized LayerNorm</strong> <span class="math inline">\(y=\hat{x}(1+\gamma)+\beta\)</span>, since the authors suggest the L2 penalty may shrink <span class="math inline">\(\gamma\)</span>; <strong>L2-ER</strong> <span class="citation" data-cites="prakash2025spectral"><a href="#ref-prakash2025spectral" role="doc-biblioref">[38]</a></span> adds amortized activation <span class="math inline">\(\operatorname{erank}(H)\)</span> regularization.</li>
+<li><strong>LLMs &amp; fast weights (PC-3):</strong> the weight decay <span class="math inline">\(\lambda\)</span> that fine-tunes best is above the default 0.1 and at or above the pretraining-loss-optimal <span class="math inline">\(\lambda\)</span> (Han, Bordt, Zhang &amp; Kakade <span class="citation" data-cites="han2026weight"><a href="#ref-han2026weight" role="doc-biblioref">[39]</a></span>); on a non-stationary language stream, the onset of plasticity loss follows the fitted law <span class="math inline">\(T=1.3\times10^{-5}P^{0.8269}\)</span>, and plasticity loss under stationary training is a separate finding (Hernandez-Garcia et al. <span class="citation" data-cites="hernandezgarcia2026scale"><a href="#ref-hernandezgarcia2026scale" role="doc-biblioref">[40]</a></span>); in linear <span class="math inline">\(\mathbf{S}_t\)</span>, isotropic noise hurts, and in PC-3’s toy, where read and unread heads are separate by construction, <strong>read-utility-selective decay</strong> lands above the interpolated uniform-<span class="math inline">\(\gamma\)</span> curve (the course’s own construction).</li>
+<li><strong>Sleep &amp; diagnostics (PC-4):</strong> interleaved CLS sleep <span class="citation" data-cites="mcclelland1995why"><a href="#ref-mcclelland1995why" role="doc-biblioref">[41]</a></span> preserves old tasks better than recent-only replay (Mouchon <span class="citation" data-cites="mouchon2026surprise"><a href="#ref-mouchon2026surprise" role="doc-biblioref">[42]</a></span>: 41.2% windowed vs 67.0% no replay vs 83.7% full replay, DINOv2; PC-4’s toy shows a 2.5-point gap); LM-Sleep <span class="citation" data-cites="lee2026sleep"><a href="#ref-lee2026sleep" role="doc-biblioref">[43]</a></span> runs <span class="math inline">\(N\)</span> depth-recurrent passes before KV eviction; <strong>MemTrace</strong> <span class="citation" data-cites="long2026memtrace"><a href="#ref-long2026memtrace" role="doc-biblioref">[44]</a></span> splits Reach (<span class="math inline">\(R=1\)</span>) vs.&nbsp;Use (<span class="math inline">\(U=1\)</span>) and Boundary abstention vs.&nbsp;Conflict resolution.</li>
 </ul>
 <hr>
 </section>
 <section id="the-unifying-view" class="level2">
 <h2 data-anchor-id="the-unifying-view">The unifying view</h2>
-<p>Master recurrence — the load-bearing equation across the modern literature:</p>
+<p>The master recurrence, which the modern models in this course share:</p>
 <p><span class="math display">\[\mathbf{S}_t=\alpha_t\,\mathbf{S}_{t-1}+\beta_t\,(\text{write}_t)\,\phi(\mathbf{k}_t)^\top,\qquad \mathbf{o}_t\propto\mathbf{S}_t\,\phi(\mathbf{q}_t)\]</span></p>
-<p>Three dials — <strong>write rule</strong> (what goes in) · <strong>gate <span class="math inline">\(\alpha_t\)</span></strong> (what stays) · <strong>optimizer</strong> (how the write is applied). Almost every named model is a setting of them.</p>
+<p>Three dials: <strong>write rule</strong> (what goes in) · <strong>gate <span class="math inline">\(\alpha_t\)</span></strong> (what stays) · <strong>optimizer</strong> (how the write is applied). Most named models in the course are a setting of them.</p>
 <p><strong>Write-rule zoo</strong> (<span class="math inline">\(\text{write}_t\)</span> in the master recurrence):</p>
 <table class="caption-top table">
 <colgroup>
@@ -712,6 +741,143 @@ window.Quarto = {
 </tbody>
 </table>
 <p><a href="../../materials/continual-learning/foundations/m7-three-dials.html">M7</a> derives the recurrence from M3, states every foundations module as a dial setting, runs the dial board, and extends the zoo to models the course does not otherwise cover. This section is the one-line summary; M7 is where it is built.</p>
+</section>
+<section id="references" class="level2">
+<h2 data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-behrouz2025nested" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">A. Behrouz, M. Razaviyayn, P. Zhong, and V. Mirrokni, <span>“Nested learning: The illusion of deep learning architectures,”</span> <em>arXiv preprint arXiv:2512.24695</em>, 2025, Available: <a href="https://arxiv.org/abs/2512.24695">https://arxiv.org/abs/2512.24695</a></div>
+</div>
+<div id="ref-schlag2021linear" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">I. Schlag, K. Irie, and J. Schmidhuber, <span>“Linear transformers are secretly fast weight programmers,”</span> <em>arXiv preprint arXiv:2102.11174</em>, 2021, Available: <a href="https://arxiv.org/abs/2102.11174">https://arxiv.org/abs/2102.11174</a></div>
+</div>
+<div id="ref-katharopoulos2020transformers" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">A. Katharopoulos, A. Vyas, N. Pappas, and F. Fleuret, <span>“Transformers are <span>RNNs</span>: Fast autoregressive transformers with linear attention,”</span> in <em>International conference on machine learning (ICML)</em>, 2020. Available: <a href="https://arxiv.org/abs/2006.16236">https://arxiv.org/abs/2006.16236</a></div>
+</div>
+<div id="ref-hatamizadeh2026gdn2" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">A. Hatamizadeh, Y. Choi, and J. Kautz, <span>“Gated <span>DeltaNet-2</span>: Decoupling erase and write in linear attention,”</span> in <em>Advances in neural information processing systems (NeurIPS)</em>, 2026. Available: <a href="https://arxiv.org/abs/2605.22791">https://arxiv.org/abs/2605.22791</a></div>
+</div>
+<div id="ref-jordan2024muon" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">K. Jordan <em>et al.</em>, <span>“Muon: An optimizer for hidden layers in neural networks.”</span> Blog post, 2024. Available: <a href="https://kellerjordan.github.io/posts/muon/">https://kellerjordan.github.io/posts/muon/</a></div>
+</div>
+<div id="ref-sun2024learning" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">Y. Sun <em>et al.</em>, <span>“Learning to (learn at test time): <span>RNNs</span> with expressive hidden states,”</span> <em>arXiv preprint arXiv:2407.04620</em>, 2024, Available: <a href="https://arxiv.org/abs/2407.04620">https://arxiv.org/abs/2407.04620</a></div>
+</div>
+<div id="ref-behrouz2024titans" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[7] </div><div class="csl-right-inline">A. Behrouz, P. Zhong, and V. Mirrokni, <span>“Titans: Learning to memorize at test time,”</span> <em>arXiv preprint arXiv:2501.00663</em>, 2024, Available: <a href="https://arxiv.org/abs/2501.00663">https://arxiv.org/abs/2501.00663</a></div>
+</div>
+<div id="ref-behrouz2025miras" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[8] </div><div class="csl-right-inline">A. Behrouz, M. Razaviyayn, P. Zhong, and V. Mirrokni, <span>“It’s all connected: A journey through test-time memorization, attentional bias, retention, and online optimization,”</span> <em>arXiv preprint arXiv:2504.13173</em>, 2025, Available: <a href="https://arxiv.org/abs/2504.13173">https://arxiv.org/abs/2504.13173</a></div>
+</div>
+<div id="ref-behrouz2025atlas" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[9] </div><div class="csl-right-inline">A. Behrouz <em>et al.</em>, <span>“<span>ATLAS</span>: Learning to optimally memorize the context at test time,”</span> <em>arXiv preprint arXiv:2505.23735</em>, 2025, Available: <a href="https://arxiv.org/abs/2505.23735">https://arxiv.org/abs/2505.23735</a></div>
+</div>
+<div id="ref-tandon2025end" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[10] </div><div class="csl-right-inline">A. Tandon <em>et al.</em>, <span>“End-to-end test-time training for long context,”</span> <em>arXiv preprint arXiv:2512.23675</em>, 2025, Available: <a href="https://arxiv.org/abs/2512.23675">https://arxiv.org/abs/2512.23675</a></div>
+</div>
+<div id="ref-krause2017dynamic" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[11] </div><div class="csl-right-inline">B. Krause, E. Kahembwe, I. Murray, and S. Renals, <span>“Dynamic evaluation of neural sequence models,”</span> <em>arXiv preprint arXiv:1709.07432</em>, 2017, Available: <a href="https://arxiv.org/abs/1709.07432">https://arxiv.org/abs/1709.07432</a></div>
+</div>
+<div id="ref-clark2022meta" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[12] </div><div class="csl-right-inline">K. Clark, K. Guu, M.-W. Chang, P. Pasupat, G. Hinton, and M. Norouzi, <span>“Meta-learning fast weight language models,”</span> in <em>Conference on empirical methods in natural language processing (EMNLP)</em>, 2022. Available: <a href="https://arxiv.org/abs/2212.02475">https://arxiv.org/abs/2212.02475</a></div>
+</div>
+<div id="ref-gu2022parameterization" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[13] </div><div class="csl-right-inline">A. Gu, A. Gupta, K. Goel, and C. Ré, <span>“On the parameterization and initialization of diagonal state space models,”</span> <em>arXiv preprint arXiv:2206.11893</em>, 2022, Available: <a href="https://arxiv.org/abs/2206.11893">https://arxiv.org/abs/2206.11893</a></div>
+</div>
+<div id="ref-gu2022efficiently" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[14] </div><div class="csl-right-inline">A. Gu, K. Goel, and C. Ré, <span>“Efficiently modeling long sequences with structured state spaces,”</span> in <em>International conference on learning representations (ICLR)</em>, 2022. Available: <a href="https://arxiv.org/abs/2111.00396">https://arxiv.org/abs/2111.00396</a></div>
+</div>
+<div id="ref-gu2020hippo" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[15] </div><div class="csl-right-inline">A. Gu, T. Dao, S. Ermon, A. Rudra, and C. Re, <span>“<span>HiPPO</span>: Recurrent memory with optimal polynomial projections,”</span> <em>arXiv preprint arXiv:2008.07669</em>, 2020, Available: <a href="https://arxiv.org/abs/2008.07669">https://arxiv.org/abs/2008.07669</a></div>
+</div>
+<div id="ref-gu2023mamba" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[16] </div><div class="csl-right-inline">A. Gu and T. Dao, <span>“Mamba: Linear-time sequence modeling with selective state spaces,”</span> <em>arXiv preprint arXiv:2312.00752</em>, 2023, Available: <a href="https://arxiv.org/abs/2312.00752">https://arxiv.org/abs/2312.00752</a></div>
+</div>
+<div id="ref-dao2024transformers" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[17] </div><div class="csl-right-inline">T. Dao and A. Gu, <span>“Transformers are <span>SSMs</span>: Generalized models and efficient algorithms through structured state space duality,”</span> in <em>International conference on machine learning (ICML)</em>, 2024. Available: <a href="https://arxiv.org/abs/2405.21060">https://arxiv.org/abs/2405.21060</a></div>
+</div>
+<div id="ref-sun2023retentive" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[18] </div><div class="csl-right-inline">Y. Sun <em>et al.</em>, <span>“Retentive network: A successor to transformer for large language models,”</span> <em>arXiv preprint arXiv:2307.08621</em>, 2023, Available: <a href="https://arxiv.org/abs/2307.08621">https://arxiv.org/abs/2307.08621</a></div>
+</div>
+<div id="ref-yang2025gated" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[19] </div><div class="csl-right-inline">S. Yang, J. Kautz, and A. Hatamizadeh, <span>“Gated delta networks: Improving Mamba2 with delta rule,”</span> in <em>International conference on learning representations (ICLR)</em>, 2025. Available: <a href="https://arxiv.org/abs/2412.06464">https://arxiv.org/abs/2412.06464</a></div>
+</div>
+<div id="ref-yang2023gla" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[20] </div><div class="csl-right-inline">S. Yang, B. Wang, Y. Shen, R. Panda, and Y. Kim, <span>“Gated linear attention transformers with hardware-efficient training,”</span> <em>arXiv preprint arXiv:2312.06635</em>, 2023, Available: <a href="https://arxiv.org/abs/2312.06635">https://arxiv.org/abs/2312.06635</a></div>
+</div>
+<div id="ref-kimi2025linear" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[21] </div><div class="csl-right-inline">Kimi Team <em>et al.</em>, <span>“Kimi linear: An expressive, efficient attention architecture,”</span> <em>arXiv preprint arXiv:2510.26692</em>, 2025, Available: <a href="https://arxiv.org/abs/2510.26692">https://arxiv.org/abs/2510.26692</a></div>
+</div>
+<div id="ref-zhang2026kdaplus" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[22] </div><div class="csl-right-inline">X. Zhang <em>et al.</em>, <span>“<span>KDA</span>+: Understanding and mitigating recurrent state instability,”</span> <em>arXiv preprint arXiv:2611.34051</em>, 2026, Available: <a href="https://arxiv.org/abs/2611.34051">https://arxiv.org/abs/2611.34051</a></div>
+</div>
+<div id="ref-zou2026kaczmarz" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[23] </div><div class="csl-right-inline">J. Zou, R. Ren, and Y. Liu, <span>“Kaczmarz linear attention,”</span> <em>arXiv preprint arXiv:2605.08587</em>, 2026, Available: <a href="https://arxiv.org/abs/2605.08587">https://arxiv.org/abs/2605.08587</a></div>
+</div>
+<div id="ref-zhou2026osdn" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[24] </div><div class="csl-right-inline">C. Zhou, H. Li, Y. Liu, J. Lin, D. Ge, and Y. Ye, <span>“<span>OSDN</span>: Improving delta rule with provable online preconditioning in linear attention,”</span> <em>arXiv preprint arXiv:2605.13473</em>, 2026, Available: <a href="https://arxiv.org/abs/2605.13473">https://arxiv.org/abs/2605.13473</a></div>
+</div>
+<div id="ref-vonoswald2026mesanet" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[25] </div><div class="csl-right-inline">J. von Oswald <em>et al.</em>, <span>“<span>MesaNet</span>: Sequence modeling by locally optimal test-time training,”</span> in <em>International conference on learning representations (ICLR)</em>, 2026. Available: <a href="https://arxiv.org/abs/2506.05233">https://arxiv.org/abs/2506.05233</a></div>
+</div>
+<div id="ref-li2026eda" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[26] </div><div class="csl-right-inline">X. Li <em>et al.</em>, <span>“Erase-then-delta attention: Decoupling erase and write addresses in delta-rule linear attention,”</span> <em>arXiv preprint arXiv:2606.26560</em>, 2026, Available: <a href="https://arxiv.org/abs/2606.26560">https://arxiv.org/abs/2606.26560</a></div>
+</div>
+<div id="ref-li2026gsa2" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[27] </div><div class="csl-right-inline">R. Li <em>et al.</em>, <span>“Gated slot attention-2: Two-sided associative memory correction in linear attention,”</span> <em>arXiv preprint arXiv:2610.02816</em>, 2026, Available: <a href="https://arxiv.org/abs/2610.02816">https://arxiv.org/abs/2610.02816</a></div>
+</div>
+<div id="ref-sieberling2026triadic" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[28] </div><div class="csl-right-inline">O. Sieberling, B. Runwal, D. Jin, R. Chin, R. Panda, and Y. Kim, <span>“Triadic linear attention: Three-dimensional recurrent states for long-context sequence modeling,”</span> <em>arXiv preprint arXiv:2609.36529</em>, 2026, Available: <a href="https://arxiv.org/abs/2609.36529">https://arxiv.org/abs/2609.36529</a></div>
+</div>
+<div id="ref-guo2025log" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[29] </div><div class="csl-right-inline">H. Guo, S. Yang, T. Goel, E. P. Xing, T. Dao, and Y. Kim, <span>“Log-linear attention,”</span> <em>arXiv preprint arXiv:2506.04761</em>, 2025, Available: <a href="https://arxiv.org/abs/2506.04761">https://arxiv.org/abs/2506.04761</a></div>
+</div>
+<div id="ref-islam2026bilateral" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[30] </div><div class="csl-right-inline">K. A. Islam and G. Cong, <span>“Bilateral log-linear attention,”</span> <em>arXiv preprint arXiv:2611.18974</em>, 2026, Available: <a href="https://arxiv.org/abs/2611.18974">https://arxiv.org/abs/2611.18974</a></div>
+</div>
+<div id="ref-cui2026hippocampus" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[31] </div><div class="csl-right-inline">W. Cui, <span>“A hippocampus for linear attention: An exact memory for what the recurrent state forgets,”</span> <em>arXiv preprint arXiv:2607.02303</em>, 2026, Available: <a href="https://arxiv.org/abs/2607.02303">https://arxiv.org/abs/2607.02303</a></div>
+</div>
+<div id="ref-wu2026delta" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[32] </div><div class="csl-right-inline">H. Wu, <span>“Delta n-gram: Forward-only continual writing into a language model’s native n-gram memory,”</span> <em>arXiv preprint arXiv:2610.31125</em>, 2026, Available: <a href="https://arxiv.org/abs/2610.31125">https://arxiv.org/abs/2610.31125</a></div>
+</div>
+<div id="ref-deng2026sdg" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[33] </div><div class="csl-right-inline">R. Deng, Y. Liu, Y. He, X. Wang, and K. Yuan, <span>“<span>SDG</span>: State-dependent gating at chunk boundaries for linear attention,”</span> <em>arXiv preprint arXiv:2611.26637</em>, 2026, Available: <a href="https://arxiv.org/abs/2611.26637">https://arxiv.org/abs/2611.26637</a></div>
+</div>
+<div id="ref-lee2026linear" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[34] </div><div class="csl-right-inline">K. Lee, J. Park, S. Kim, and J. Ko, <span>“How linear attention remembers,”</span> <em>arXiv preprint arXiv:2609.33093</em>, 2026, Available: <a href="https://arxiv.org/abs/2609.33093">https://arxiv.org/abs/2609.33093</a></div>
+</div>
+<div id="ref-dohare2024loss" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[35] </div><div class="csl-right-inline">S. Dohare, J. F. Hernandez-Garcia, Q. Lan, P. Rahman, A. R. Mahmood, and R. S. Sutton, <span>“Loss of plasticity in deep continual learning,”</span> <em>Nature</em>, vol. 632, no. 8026, pp. 768–774, 2024, doi: <a href="https://doi.org/10.1038/s41586-024-07711-7">10.1038/s41586-024-07711-7</a>.</div>
+</div>
+<div id="ref-elsayed2024addressing" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[36] </div><div class="csl-right-inline">M. Elsayed and A. R. Mahmood, <span>“Addressing loss of plasticity and catastrophic forgetting in continual learning,”</span> in <em>International conference on learning representations (ICLR)</em>, 2024. Available: <a href="https://arxiv.org/abs/2404.00781">https://arxiv.org/abs/2404.00781</a></div>
+</div>
+<div id="ref-hernandezgarcia2025reinitializing" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[37] </div><div class="csl-right-inline">J. F. Hernandez-Garcia, S. Dohare, J. Luo, and R. S. Sutton, <span>“Reinitializing weights vs units for maintaining plasticity in neural networks,”</span> in <em>Conference on lifelong learning agents (CoLLAs)</em>, 2025. Available: <a href="https://arxiv.org/abs/2508.00212">https://arxiv.org/abs/2508.00212</a></div>
+</div>
+<div id="ref-prakash2025spectral" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[38] </div><div class="csl-right-inline">A. Prakash <em>et al.</em>, <span>“Spectral collapse drives loss of plasticity in deep continual learning,”</span> in <em>International conference on machine learning (ICML)</em>, 2026. Available: <a href="https://arxiv.org/abs/2509.22335">https://arxiv.org/abs/2509.22335</a></div>
+</div>
+<div id="ref-han2026weight" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[39] </div><div class="csl-right-inline">T. Han, S. Bordt, H. Zhang, and S. Kakade, <span>“Weight decay improves language model plasticity,”</span> in <em>International conference on machine learning (ICML)</em>, 2026. Available: <a href="https://arxiv.org/abs/2602.11137">https://arxiv.org/abs/2602.11137</a></div>
+</div>
+<div id="ref-hernandezgarcia2026scale" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[40] </div><div class="csl-right-inline">J. F. Hernandez-Garcia, T. Figliolia, and B. Millidge, <span>“Can scale save us from plasticity loss in large language models?”</span> <em>arXiv preprint arXiv:2606.24752</em>, 2026, Available: <a href="https://arxiv.org/abs/2606.24752">https://arxiv.org/abs/2606.24752</a></div>
+</div>
+<div id="ref-mcclelland1995why" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[41] </div><div class="csl-right-inline">J. L. McClelland, B. L. McNaughton, and R. C. O’Reilly, <span>“Why there are complementary learning systems in the hippocampus and neocortex: Insights from the successes and failures of connectionist models of learning and memory,”</span> <em>Psychological Review</em>, vol. 102, no. 3, pp. 419–457, 1995, doi: <a href="https://doi.org/10.1037/0033-295X.102.3.419">10.1037/0033-295X.102.3.419</a>.</div>
+</div>
+<div id="ref-mouchon2026surprise" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[42] </div><div class="csl-right-inline">L. Mouchon, <span>“Surprise as a signal for plasticity and metacognition,”</span> <em>arXiv preprint arXiv:2606.31495</em>, 2026, Available: <a href="https://arxiv.org/abs/2606.31495">https://arxiv.org/abs/2606.31495</a></div>
+</div>
+<div id="ref-lee2026sleep" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[43] </div><div class="csl-right-inline">S. Lee, S. McLeish, T. Goldstein, and G. Fanti, <span>“Do language models need sleep? Offline recurrence for improved online inference,”</span> in <em>Advances in neural information processing systems (NeurIPS)</em>, 2026. Available: <a href="https://arxiv.org/abs/2605.26099">https://arxiv.org/abs/2605.26099</a></div>
+</div>
+<div id="ref-long2026memtrace" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[44] </div><div class="csl-right-inline">X. Long, Z. Chen, S. Zeng, S. Wang, K. Guo, and J. Tang, <span>“<span>MemTrace</span>: Probing what final accuracy misses in long-term memory,”</span> <em>arXiv preprint arXiv:2606.17328</em>, 2026, Available: <a href="https://arxiv.org/abs/2606.17328">https://arxiv.org/abs/2606.17328</a></div>
+</div>
+</div>
 
 
 </section>
@@ -1137,6 +1303,7 @@ window.Quarto = {
     </div>
   </div>
 </footer>
+<style>main.content div#refs .csl-entry a { overflow-wrap: anywhere; }</style>
 
 
 

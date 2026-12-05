@@ -55,7 +55,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -72,9 +92,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../../site_libs/bootstrap/bootstrap-dark-fbb88e3de3605961310366f10073c04b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -162,7 +182,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -370,18 +390,22 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Contents</h2>
    
   <ul>
   <li><a href="#objective" id="toc-objective" class="nav-link active" data-scroll-target="#objective">Objective</a></li>
   <li><a href="#why-it-exists-the-limitation-it-opens-up" id="toc-why-it-exists-the-limitation-it-opens-up" class="nav-link" data-scroll-target="#why-it-exists-the-limitation-it-opens-up">Why it exists (the limitation it opens up)</a></li>
-  <li><a href="#reproducing-fast-weight-norm-growth-uniform-γ-knee-read-utility-decay" id="toc-reproducing-fast-weight-norm-growth-uniform-γ-knee-read-utility-decay" class="nav-link" data-scroll-target="#reproducing-fast-weight-norm-growth-uniform-γ-knee-read-utility-decay">1. Reproducing fast-weight norm growth, uniform-γ knee &amp; read-utility decay</a></li>
+  <li><a href="#read-utility-decay-beats-uniform-decay-on-a-toy-with-separable-heads" id="toc-read-utility-decay-beats-uniform-decay-on-a-toy-with-separable-heads" class="nav-link" data-scroll-target="#read-utility-decay-beats-uniform-decay-on-a-toy-with-separable-heads">1. Read-utility decay beats uniform decay on a toy with separable heads</a></li>
   <li><a href="#exit-check" id="toc-exit-check" class="nav-link" data-scroll-target="#exit-check">Exit check</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -408,130 +432,160 @@ window.Quarto = {
 
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="https://colab.research.google.com/github/bdsaglam/bdsaglam.github.io/blob/main/materials/continual-learning/tracks/plasticity-and-capacity/pc3-llms-and-fast-weight-plasticity.ipynb"><img src="https://colab.research.google.com/github/bdsaglam/bdsaglam.github.io/blob/main/materials/continual-learning/tracks/plasticity-and-capacity/pc3-llms-and-fast-weight-plasticity.ipynb" class="img-fluid figure-img"></a></p>
+<p><a href="https://colab.research.google.com/github/bdsaglam/bdsaglam.github.io/blob/main/materials/continual-learning/tracks/plasticity-and-capacity/pc3-llms-and-fast-weight-plasticity.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" class="img-fluid figure-img"></a></p>
 <figcaption>Open In Colab</figcaption>
 </figure>
 </div>
 <p><strong>The question:</strong> does scale save LLMs from plasticity loss, and which slow-weight remedies transfer (or break) inside a forward-pass fast-weight matrix <span class="math inline">\(\mathbf{S}_t\)</span>?</p>
-<p>Prerequisites: <a href="../../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a>, <a href="../../../../materials/continual-learning/tracks/plasticity-and-capacity/pc1-loss-of-plasticity.html">PC-1</a>, <a href="../../../../materials/continual-learning/tracks/plasticity-and-capacity/pc2-utility-and-spectral-remedies.html">PC-2</a> · Runtime: ~4 seconds on CPU.</p>
-<p>Until 2026, it was fair to wonder whether loss of plasticity was just a small-CNN/RL quirk that would vanish in large language models — or whether it even happens inside <strong>forward-pass fast-weight memories</strong> <span class="math inline">\(\mathbf{S}_t\)</span> like Gated DeltaNet and MemT-1.0.</p>
-<p>Two 2026 LLM papers settled the first question: - <strong>Bordt, Zhang &amp; Kakade</strong> (Feb 2026) showed on Llama-2 (0.5B–4B) and OLMo-2 (1B) that the weight decay <span class="math inline">\(\lambda\)</span> that minimizes pretraining validation loss (<span class="math inline">\(\lambda = 0.1\)</span>) is <em>too small</em> for downstream fine-tuning plasticity (<span class="math inline">\(\lambda = 1.0\)</span> wins even with worse pretraining loss!). - <strong>Hernandez-Garcia, Figliolia &amp; Millidge</strong> (Jun 2026) proved that scaling LLMs from 5M to 314M delays plasticity-loss onset only <strong>sublinearly</strong>, <span class="math inline">\(T = 1.3\times 10^{-5}\cdot P^{0.8269}\)</span>, and that plasticity loss strikes even on <strong>stationary</strong> multilingual data (with &gt;95% localized MLP dormancy).</p>
-<p>Now we bring the whole toolkit home to <strong>forward-pass fast-weight memory <span class="math inline">\(\mathbf{S}_t\)</span></strong>. We separate <strong>proactive plasticity</strong> <span class="math inline">\(P(t,t)\)</span> (zero-lag recall of the rule just written at step <span class="math inline">\(t\)</span>) from <strong>retroactive stability</strong> <span class="math inline">\(P(1,t)\)</span>, reproduce <strong>state-norm growth &amp; write-SNR collapse</strong> live on a delta-rule stream, hit the exact <strong>uniform-decay Pareto knee</strong>, and test <strong>read-utility-selective decay</strong> (the fast-weight analogue of CBP/UPGD)!</p>
+<p>Plasticity track, module 3 of 4 · runs in about 4 seconds on a laptop CPU. Prerequisites: <a href="../../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a>, <a href="../../../../materials/continual-learning/tracks/plasticity-and-capacity/pc1-loss-of-plasticity.html">PC-1</a>, and <a href="../../../../materials/continual-learning/tracks/plasticity-and-capacity/pc2-utility-and-spectral-remedies.html">PC-2</a>.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled" title="Takeaway">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Two 2026 papers find plasticity loss in language models: pretraining with a larger weight decay than the default gives models that fine-tune better, and the onset of plasticity loss grows only sublinearly with model size, <span class="math inline">\(T=1.3\times10^{-5}\cdot P^{0.8269}\)</span>. On a fast-weight memory toy, part of the slow-weight picture carries over: without decay the state norm grows and the newest write reads back at an average cosine of only 0.682, and uniform decay buys newest-write recall by giving up recall of older facts. Decaying each head according to how strongly queries read it lands above the uniform-decay curve in this toy, where the read and unread heads are separated by construction.</p>
+</div>
+</div>
+<p>Until 2026 it was fair to ask whether loss of plasticity was a quirk of small networks and reinforcement learning that large language models would not show, and whether it happens at all inside a <strong>forward-pass fast-weight memory</strong> <span class="math inline">\(\mathbf{S}_t\)</span>, such as Gated DeltaNet <span class="citation" data-cites="yang2025gated"><a href="#ref-yang2025gated" role="doc-biblioref">[1]</a></span> or MemT-1.0 <span class="citation" data-cites="li2026memt"><a href="#ref-li2026memt" role="doc-biblioref">[2]</a></span>, which builds its memory on Gated DeltaNet-2.</p>
+<p>Two 2026 papers took up the first question:</p>
+<ul>
+<li><strong>Han, Bordt, Zhang, and Kakade</strong> <span class="citation" data-cites="han2026weight"><a href="#ref-han2026weight" role="doc-biblioref">[3]</a></span> (Feb 2026) pretrain Llama-2 models with 0.5B, 1B, and 4B parameters and OLMo-2 models with 1B parameters at several weight decays <span class="math inline">\(\lambda\)</span>, then fine-tune them on reasoning, language-understanding, and safety tasks. The <span class="math inline">\(\lambda\)</span> that gives the best model after fine-tuning is larger than the default of 0.1, and larger than or equal to the <span class="math inline">\(\lambda\)</span> that minimizes pretraining validation loss. On the chain-of-thought tasks, the best pretraining <span class="math inline">\(\lambda\)</span> for downstream performance is 1.0 for the four models trained at 20 tokens per parameter and 0.3 for the OLMo-2 model trained at 140 tokens per parameter, while the loss-optimal values are 0.5 to 1.0 and 0.1. A model with slightly worse pretraining loss can therefore fine-tune better.</li>
+<li><strong>Hernandez-Garcia, Figliolia, and Millidge</strong> <span class="citation" data-cites="hernandezgarcia2026scale"><a href="#ref-hernandezgarcia2026scale" role="doc-biblioref">[4]</a></span> (Jun 2026) train language models with 5M to 314M non-embedding parameters on a stream of languages, where each task instance is 5 billion tokens of one language. They fit the onset of plasticity loss, measured in task instances <span class="math inline">\(T\)</span>, as a power law in the number of non-embedding parameters <span class="math inline">\(P\)</span>: <span class="math inline">\(T = 1.3\times 10^{-5}\cdot P^{0.8269}\)</span> (Eq. 2). The exponent is below 1, so in the authors’ words, “increasing model size to prevent plasticity loss has diminishing returns”. They also find plasticity loss when the 5M, 12M, and 27M models train on a stationary mixture of all eight languages, and dormant units concentrated in single layers of the continually trained models: more than 95% of the units in the eighth layer of the 53M model.</li>
+</ul>
+<p>This module takes up the second question. It separates <strong>proactive plasticity</strong> <span class="math inline">\(P(t,t)\)</span>, reading back the pair written at step <span class="math inline">\(t\)</span>, from <strong>retroactive stability</strong> <span class="math inline">\(P(1,t)\)</span>, reading back an older pair. It reproduces state-norm growth and the fall of write SNR on a delta-rule stream, traces how uniform decay trades the two, and tests <strong>read-utility-selective decay</strong>, a fast-weight analogue of CBP and UPGD that is the course’s own construction.</p>
 <blockquote class="blockquote">
-<p>Grounding: <a href="https://arxiv.org/abs/2602.11137">Weight Decay Improves LLM Plasticity</a> (Bordt, Zhang &amp; Kakade, Feb 2026); <a href="https://arxiv.org/abs/2606.24752">Can Scale Save Us From Plasticity Loss in LLMs?</a> (Hernandez-Garcia, Figliolia &amp; Millidge, Jun 2026); <a href="https://arxiv.org/abs/2412.06464">Gated DeltaNet</a> (Yang et al., 2024).</p>
+<p>Grounding: Han et al. <span class="citation" data-cites="han2026weight"><a href="#ref-han2026weight" role="doc-biblioref">[3]</a></span> §4; Hernandez-Garcia et al. <span class="citation" data-cites="hernandezgarcia2026scale"><a href="#ref-hernandezgarcia2026scale" role="doc-biblioref">[4]</a></span> §V (Eq. 2); Gated DeltaNet <span class="citation" data-cites="yang2025gated"><a href="#ref-yang2025gated" role="doc-biblioref">[1]</a></span>.</p>
 </blockquote>
 <section id="objective" class="level2">
 <h2 data-anchor-id="objective">Objective</h2>
 <p>After this module you should be able to:</p>
 <ul>
-<li>State the two 2026 LLM plasticity findings (Bordt’s pretraining-vs.-plasticity <span class="math inline">\(\lambda\)</span> split; Hernandez-Garcia’s <span class="math inline">\(P^{0.8269}\)</span> sublinear scaling law and stationary onset).</li>
-<li>Explain what <strong>transfers</strong> from slow-weight plasticity to a linear fast-weight matrix <span class="math inline">\(\mathbf{S}_t\)</span> (norm growth, write-SNR collapse, uniform-decay Pareto knee) and what <strong>breaks</strong> (linear <span class="math inline">\(\mathbf{S}_t\)</span> starts at zero with no dead-ReLU trap, so isotropic noise hurts recall).</li>
-<li>Measure <strong>proactive plasticity <span class="math inline">\(P(t,t)\)</span></strong>, <strong>retroactive stability (Lag-<span class="math inline">\(L\)</span>)</strong>, <strong>write SNR <span class="math inline">\(\|\Delta\mathbf{S}_t\|_F / \|\mathbf{S}_t\|_F\)</span></strong>, and <strong>effective rank</strong> on a sequential write stream.</li>
-<li>Implement <strong>read-utility-selective decay</strong> (tracking which heads/slots queries actually read) and show how it beats uniform scalar decay <span class="math inline">\(\gamma\)</span> on the joint (plasticity, stability) frontier.</li>
+<li>State the two 2026 language-model findings: Han et al.’s split between the weight decay that minimizes pretraining loss and the one that fine-tunes best, and Hernandez-Garcia et al.’s sublinear onset law <span class="math inline">\(T\propto P^{0.8269}\)</span>, together with their finding of plasticity loss on stationary data.</li>
+<li>Explain what <strong>transfers</strong> from slow-weight plasticity to a linear fast-weight matrix <span class="math inline">\(\mathbf{S}_t\)</span> (norm growth, falling write SNR, and the trade-off under uniform decay) and what <strong>breaks</strong> (<span class="math inline">\(\mathbf{S}_t\)</span> is linear and starts at zero, so there are no dead ReLUs to revive, and isotropic noise only adds crosstalk).</li>
+<li>Measure <strong>proactive plasticity <span class="math inline">\(P(t,t)\)</span></strong>, <strong>retroactive stability (Lag-16)</strong>, and <strong>write SNR <span class="math inline">\(\|\Delta\mathbf{S}_t\|_F / \|\mathbf{S}_t\|_F\)</span></strong> on a sequential write stream.</li>
+<li>Implement <strong>read-utility-selective decay</strong>, which tracks how strongly queries read each head, and compare it with uniform scalar decay <span class="math inline">\(\gamma\)</span> on the plasticity–stability plane.</li>
 </ul>
 </section>
 <section id="why-it-exists-the-limitation-it-opens-up" class="level2">
 <h2 data-anchor-id="why-it-exists-the-limitation-it-opens-up">Why it exists (the limitation it opens up)</h2>
-<p>In a linear fast-weight memory <span class="math inline">\(\mathbf{S}_t\)</span>, every token updates <span class="math inline">\(\mathbf{S}_t\)</span> in the forward pass with an input-only gate <span class="math inline">\(\alpha(\mathbf{x}_t)\)</span>. When you stream dozens or hundreds of episodes through <span class="math inline">\(\mathbf{S}_t\)</span> without resetting:</p>
+<p>In a linear fast-weight memory, every token updates <span class="math inline">\(\mathbf{S}_t\)</span> in the forward pass, and a gate <span class="math inline">\(\alpha(\mathbf{x}_t)\)</span> that depends only on the input decides how much of the old state to keep. Stream dozens or hundreds of episodes through <span class="math inline">\(\mathbf{S}_t\)</span> without a reset, and three things happen:</p>
 <ol type="1">
-<li><strong>State norm <span class="math inline">\(\|\mathbf{S}_t\|_F\)</span> grows</strong> because input-only gates cannot see how full <span class="math inline">\(\mathbf{S}_{t-1}\)</span> already is.</li>
-<li><strong>Write SNR collapses:</strong> each new write <span class="math inline">\(\Delta\mathbf{S}_t = \mathbf{S}_t - \mathbf{S}_{t-1}\)</span> has roughly fixed size, while the background state norm <span class="math inline">\(\|\mathbf{S}_t\|_F\)</span> grows:</li>
+<li><p><strong>The state norm <span class="math inline">\(\|\mathbf{S}_t\|_F\)</span> grows</strong>, because a gate that sees only the input cannot see how full <span class="math inline">\(\mathbf{S}_{t-1}\)</span> already is.</p></li>
+<li><p><strong>Write SNR falls.</strong> Each new write <span class="math inline">\(\Delta\mathbf{S}_t = \mathbf{S}_t - \mathbf{S}_{t-1}\)</span> has roughly fixed size while the background grows, so the ratio</p>
+<p><span class="math display">\[\text{Write SNR}(t) = \frac{\|\Delta\mathbf{S}_t\|_F}{\|\mathbf{S}_t\|_F}\]</span></p>
+<p>goes toward 0, and even the pair you just wrote reads out against a growing background. That is <strong>proactive plasticity loss</strong>, a drop in <span class="math inline">\(P(t,t)\)</span>.</p></li>
+<li><p><strong>Uniform decay between episodes, <span class="math inline">\(\mathbf{S} \leftarrow \gamma\mathbf{S}\)</span>,</strong> caps the norm and restores <span class="math inline">\(P(t,t)\)</span>, but a low <span class="math inline">\(\gamma\)</span> also erases older memories that queries still need, measured here as Lag-16 recall.</p></li>
 </ol>
-<p><span class="math display">\[\text{Write SNR}(t) = \frac{\|\Delta\mathbf{S}_t\|_F}{\|\mathbf{S}_t\|_F}, \qquad \gamma_h = \gamma_{\min} + (\gamma_{\max} - \gamma_{\min})\,\tilde{u}_h.\]</span></p>
-<p>Left: when <span class="math inline">\(\|\mathbf{S}_t\|_F\)</span> grows unchecked, <span class="math inline">\(\text{Write SNR}(t) \to 0\)</span> and even the fact you <em>just</em> wrote fails to read out cleanly over the accumulated background (<strong>proactive plasticity loss <span class="math inline">\(P(t,t)\)</span></strong>). Right: our <strong>read-utility-selective decay</strong> maps each head’s normalized query-read utility <span class="math inline">\(\tilde{u}_h \in [0, 1]\)</span> between aggressive clearing (<span class="math inline">\(\gamma_{\min} = 0.60\)</span> for unused clutter heads) and near-full protection (<span class="math inline">\(\gamma_{\max} = 0.98\)</span> for actively queried heads). 3. <strong>Uniform inter-episode decay <span class="math inline">\(\mathbf{S}_t \leftarrow \gamma\mathbf{S}_t\)</span></strong> caps norm and restores <span class="math inline">\(P(t,t)\)</span> — up to a knee! Push <span class="math inline">\(\gamma\)</span> too low and you crush effective rank and erase older active memories (Lag-16).</p>
-<p>What breaks compared to slow weights? In a ReLU MLP, adding small random noise (Shrink-and-Perturb) breaks symmetry and revives dead neurons. In a <strong>linear</strong> matrix <span class="math inline">\(\mathbf{S}_t\)</span>, there are no dead ReLUs — adding isotropic random noise to <span class="math inline">\(\mathbf{S}_t\)</span> just injects crosstalk! Instead, the right fast-weight analogue of CBP/UPGD is <strong>read-utility-selective decay</strong>: track how strongly queries actually read each memory head/slot, keep decay <span class="math inline">\(\gamma \approx 1.0\)</span> on actively read slots, and decay unused mature slots aggressively.</p>
+<p>Part of the slow-weight picture breaks. In a ReLU network, small random noise (Shrink-and-Perturb) breaks symmetry and revives dead units. A linear matrix <span class="math inline">\(\mathbf{S}_t\)</span> has no dead units, so isotropic noise added to it only adds crosstalk. The fast-weight analogue of CBP and UPGD that this module proposes is <strong>read-utility-selective decay</strong>: track how strongly queries read each head, keep <span class="math inline">\(\gamma\)</span> near 1 on heads that are read, and decay the others hard. Head <span class="math inline">\(h\)</span> gets</p>
+<p><span class="math display">\[\gamma_h = \gamma_{\min} + (\gamma_{\max} - \gamma_{\min})\,\tilde{u}_h,\]</span></p>
+<p>where <span class="math inline">\(\tilde{u}_h \in [0, 1]\)</span> is the head’s read utility divided by the largest one, <span class="math inline">\(\gamma_{\min} = 0.60\)</span> clears heads that nothing reads, and <span class="math inline">\(\gamma_{\max} = 0.98\)</span> nearly preserves the heads queries use.</p>
 </section>
-<section id="reproducing-fast-weight-norm-growth-uniform-γ-knee-read-utility-decay" class="level2">
-<h2 data-anchor-id="reproducing-fast-weight-norm-growth-uniform-γ-knee-read-utility-decay">1. Reproducing fast-weight norm growth, uniform-γ knee &amp; read-utility decay</h2>
-<p>Let’s simulate a multi-head fast-weight memory (8 heads, each <span class="math inline">\(12\times 12\)</span>) receiving <strong>48 sequential episodes</strong>. - <strong>2 “active” heads</strong> hold long-lived facts that queries keep reading periodically; - <strong>6 “clutter” heads</strong> accumulate stale episodes that are rarely queried again.</p>
-<p>We measure on every episode <span class="math inline">\(t\)</span>: - <strong>Proactive plasticity <span class="math inline">\(P(t,t)\)</span>:</strong> cosine similarity of reading the <em>brand-new</em> write immediately after writing it (under a realistic finite write step <span class="math inline">\(\beta = 0.35\)</span> plus readout noise scaled by background norm <span class="math inline">\(\|\mathbf{S}_t\|_F\)</span>). - <strong>Retroactive stability (Lag-16):</strong> cosine similarity of reading an active fact written 16 episodes ago. - <strong>Write SNR:</strong> <span class="math inline">\(\|\Delta\mathbf{S}_t\|_F / \|\mathbf{S}_t\|_F\)</span>.</p>
-<p>Watch uniform <span class="math inline">\(\gamma \in \{1.00, 0.85, 0.70, 0.50\}\)</span> trace out the exact <strong>Plasticity–Stability Pareto knee</strong>, and watch <strong>read-utility-selective decay</strong> jump <em>above</em> the uniform curve!</p>
-<div id="5ce4f8c6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T21:35:38.466693Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T21:35:38.466625Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T21:35:39.115884Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T21:35:39.115523Z&quot;}}" data-execution_count="1">
+<section id="read-utility-decay-beats-uniform-decay-on-a-toy-with-separable-heads" class="level2">
+<h2 data-anchor-id="read-utility-decay-beats-uniform-decay-on-a-toy-with-separable-heads">1. Read-utility decay beats uniform decay on a toy with separable heads</h2>
+<p>The toy is a memory with 8 heads, each a <span class="math inline">\(12\times 12\)</span> matrix, that receives 48 episodes in sequence. Each episode writes one random unit-norm key–value pair into every head with a partial delta write, <span class="math inline">\(\mathbf{S} \leftarrow \mathbf{S} + 0.35\,(\mathbf{v} - 0.5\,\mathbf{S}\mathbf{k})\,\mathbf{k}^\top\)</span>, which subtracts only half of the current prediction. Heads 0 and 1 are <strong>active</strong>: from episode 16 on, a query reads from each of them the fact written 16 episodes earlier. Heads 2–7 are <strong>clutter</strong>: nothing reads them again.</p>
+<p>From episode 16 on, the cell measures at every episode <span class="math inline">\(t\)</span>:</p>
+<ul>
+<li><strong>Proactive plasticity <span class="math inline">\(P(t,t)\)</span></strong>: the cosine between the read <span class="math inline">\(\mathbf{S}\mathbf{k}_t\)</span> and the value <span class="math inline">\(\mathbf{v}_t\)</span> just written, averaged over all 8 heads.</li>
+<li><strong>Retroactive stability (Lag-16)</strong>: the cosine between the read of the key written 16 episodes earlier and its value, averaged over the 2 active heads.</li>
+</ul>
+<p>It also reports the write SNR and <span class="math inline">\(\|\mathbf{S}\|_F\)</span> after the last write. It sweeps uniform <span class="math inline">\(\gamma \in \{1.00, 0.90, 0.80, 0.70, 0.50\}\)</span>, applied after every episode, and then runs read-utility-selective decay. There, an active head’s utility is a running average of the norm of its Lag-16 read, and a clutter head’s utility, which starts at 0, stays at 0.</p>
+<div id="5ce4f8c6" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:36:19.288386Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:36:19.288314Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:36:20.433645Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:36:20.433168Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn.functional <span class="im">as</span> F</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">0</span>)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>n_heads, d <span class="op">=</span> <span class="dv">8</span>, <span class="dv">12</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>T <span class="op">=</span> <span class="dv">48</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Pre-generate 48 episode key-value pairs per head</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>keys <span class="op">=</span> F.normalize(torch.randn(T, n_heads, d), dim<span class="op">=-</span><span class="dv">1</span>)</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>vals <span class="op">=</span> F.normalize(torch.randn(T, n_heads, d), dim<span class="op">=-</span><span class="dv">1</span>)</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> run_fast_weight(gamma<span class="op">=</span><span class="fl">1.0</span>, selective<span class="op">=</span><span class="va">False</span>):</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    S <span class="op">=</span> torch.zeros(n_heads, d, d)</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    read_util <span class="op">=</span> torch.zeros(n_heads)  <span class="co"># EMA of query-read contribution per head</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Heads 0, 1 are active long-lived heads (queried repeatedly); heads 2..7 are one-off clutter</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    active_heads <span class="op">=</span> [<span class="dv">0</span>, <span class="dv">1</span>]</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Course figure style: Okabe-Ito colors, transparent background (the page supplies the panel).</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>plt.rcParams.update({</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.prop_cycle"</span>: plt.cycler(color<span class="op">=</span>[<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>, <span class="st">"#009E73"</span>, <span class="st">"#7B3294"</span>, <span class="st">"#56B4E9"</span>, <span class="st">"#E69F00"</span>]),</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"figure.facecolor"</span>: <span class="st">"none"</span>, <span class="st">"axes.facecolor"</span>: <span class="st">"none"</span>, <span class="st">"savefig.transparent"</span>: <span class="va">True</span>,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.spines.top"</span>: <span class="va">False</span>, <span class="st">"axes.spines.right"</span>: <span class="va">False</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">0</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>n_heads, d <span class="op">=</span> <span class="dv">8</span>, <span class="dv">12</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>T <span class="op">=</span> <span class="dv">48</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Pre-generate 48 episode key-value pairs per head</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>keys <span class="op">=</span> F.normalize(torch.randn(T, n_heads, d), dim<span class="op">=-</span><span class="dv">1</span>)</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>vals <span class="op">=</span> F.normalize(torch.randn(T, n_heads, d), dim<span class="op">=-</span><span class="dv">1</span>)</span>
 <span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    ptt_late, lag16_active, snr_hist, norm_hist <span class="op">=</span> [], [], [], []</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(T):</span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>        <span class="co"># 1. Write episode t into every head (beta=0.35, realistic partial write)</span></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>        S_prev <span class="op">=</span> S.clone()</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> h <span class="kw">in</span> <span class="bu">range</span>(n_heads):</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>            k, v <span class="op">=</span> keys[t, h], vals[t, h]</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>            <span class="co"># Imperfect/non-orthogonal key drift simulated by additive + mild delta write</span></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>            S[h] <span class="op">=</span> S[h] <span class="op">+</span> <span class="fl">0.35</span> <span class="op">*</span> torch.outer(v <span class="op">-</span> <span class="fl">0.5</span> <span class="op">*</span> (S[h] <span class="op">@</span> k), k)</span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>        dS_norm <span class="op">=</span> (S <span class="op">-</span> S_prev).norm().item()</span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>        S_norm  <span class="op">=</span> S.norm().item() <span class="op">+</span> <span class="fl">1e-8</span></span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>        snr_hist.append(dS_norm <span class="op">/</span> S_norm)</span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>        norm_hist.append(S_norm)</span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>        <span class="co"># 2. Measure proactive plasticity P(t,t) on late episodes (t &gt;= 16):</span></span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Background interference scales with total accumulated state norm</span></span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> t <span class="op">&gt;=</span> <span class="dv">16</span>:</span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>            cos_now <span class="op">=</span> []</span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> h <span class="kw">in</span> <span class="bu">range</span>(n_heads):</span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>                read <span class="op">=</span> S[h] <span class="op">@</span> keys[t, h]</span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>                cos_now.append(F.cosine_similarity(read, vals[t, h], dim<span class="op">=</span><span class="dv">0</span>).item())</span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>            ptt_late.append(<span class="bu">sum</span>(cos_now) <span class="op">/</span> <span class="bu">len</span>(cos_now))</span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>        <span class="co"># 3. Query active heads on an older active fact (Lag-16) and update read utility!</span></span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> t <span class="op">&gt;=</span> <span class="dv">16</span>:</span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>            lag_cos <span class="op">=</span> []</span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> h <span class="kw">in</span> active_heads:</span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>                read_old <span class="op">=</span> S[h] <span class="op">@</span> keys[t <span class="op">-</span> <span class="dv">16</span>, h]</span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>                lag_cos.append(F.cosine_similarity(read_old, vals[t <span class="op">-</span> <span class="dv">16</span>, h], dim<span class="op">=</span><span class="dv">0</span>).item())</span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>                <span class="co"># Record that head h produced a strong, useful query read!</span></span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>                read_util[h] <span class="op">=</span> <span class="fl">0.85</span> <span class="op">*</span> read_util[h] <span class="op">+</span> <span class="fl">0.15</span> <span class="op">*</span> read_old.norm().item()</span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>            lag16_active.append(<span class="bu">sum</span>(lag_cos) <span class="op">/</span> <span class="bu">len</span>(lag_cos))</span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Decay read utility slightly for unqueried heads</span></span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> h <span class="kw">in</span> <span class="bu">range</span>(n_heads):</span>
-<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> h <span class="kw">not</span> <span class="kw">in</span> active_heads:</span>
-<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>                read_util[h] <span class="op">=</span> <span class="fl">0.85</span> <span class="op">*</span> read_util[h]</span>
-<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>        <span class="co"># 4. Inter-episode decay: uniform scalar gamma vs. read-utility-selective gamma_h</span></span>
-<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> selective:</span>
-<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>            u_norm <span class="op">=</span> read_util <span class="op">/</span> (read_util.<span class="bu">max</span>() <span class="op">+</span> <span class="fl">1e-6</span>)</span>
-<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>            <span class="co"># High read utility -&gt; gamma ~ 0.98 (protected); low read utility -&gt; gamma ~ 0.60 (cleared!)</span></span>
-<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>            gamma_h <span class="op">=</span> <span class="fl">0.60</span> <span class="op">+</span> <span class="fl">0.38</span> <span class="op">*</span> u_norm</span>
-<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>            S <span class="op">=</span> S <span class="op">*</span> gamma_h.view(n_heads, <span class="dv">1</span>, <span class="dv">1</span>)</span>
-<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
-<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>            S <span class="op">=</span> S <span class="op">*</span> gamma</span>
-<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (<span class="bu">sum</span>(ptt_late)<span class="op">/</span><span class="bu">len</span>(ptt_late), <span class="bu">sum</span>(lag16_active)<span class="op">/</span><span class="bu">len</span>(lag16_active),</span>
-<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>            snr_hist[<span class="op">-</span><span class="dv">1</span>], norm_hist[<span class="op">-</span><span class="dv">1</span>])</span>
-<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>gammas <span class="op">=</span> [<span class="fl">1.00</span>, <span class="fl">0.90</span>, <span class="fl">0.80</span>, <span class="fl">0.70</span>, <span class="fl">0.50</span>]</span>
-<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> [run_fast_weight(gamma<span class="op">=</span>g, selective<span class="op">=</span><span class="va">False</span>) <span class="cf">for</span> g <span class="kw">in</span> gammas]</span>
-<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>res_sel <span class="op">=</span> run_fast_weight(selective<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Arm                      | Late P(t,t) cos | Lag-16 Active cos | SNR(48) | ||S(48)||_F"</span>)</span>
-<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> g, r <span class="kw">in</span> <span class="bu">zip</span>(gammas, res):</span>
-<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  Uniform gamma = </span><span class="sc">{</span>g<span class="sc">:.2f}</span><span class="ss">   |     </span><span class="sc">{</span>r[<span class="dv">0</span>]<span class="sc">:.3f}</span><span class="ss">       |       </span><span class="sc">{</span>r[<span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">       |  </span><span class="sc">{</span>r[<span class="dv">2</span>]<span class="sc">:.3f}</span><span class="ss">  |   </span><span class="sc">{</span>r[<span class="dv">3</span>]<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
-<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Read-utility selective |     </span><span class="sc">{</span>res_sel[<span class="dv">0</span>]<span class="sc">:.3f}</span><span class="ss">       |       </span><span class="sc">{</span>res_sel[<span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">       |  </span><span class="sc">{</span>res_sel[<span class="dv">2</span>]<span class="sc">:.3f}</span><span class="ss">  |   </span><span class="sc">{</span>res_sel[<span class="dv">3</span>]<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
-<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="fl">6.8</span>, <span class="fl">3.3</span>))</span>
-<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a>plt.plot([r[<span class="dv">1</span>] <span class="cf">for</span> r <span class="kw">in</span> res], [r[<span class="dv">0</span>] <span class="cf">for</span> r <span class="kw">in</span> res], <span class="st">"o-"</span>, color<span class="op">=</span><span class="st">"#2563eb"</span>, lw<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="st">"Uniform scalar decay (gamma sweep)"</span>)</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> run_fast_weight(gamma<span class="op">=</span><span class="fl">1.0</span>, selective<span class="op">=</span><span class="va">False</span>):</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    S <span class="op">=</span> torch.zeros(n_heads, d, d)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    read_util <span class="op">=</span> torch.zeros(n_heads)  <span class="co"># EMA of query-read contribution per head</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Heads 0, 1 are active long-lived heads (queried repeatedly); heads 2..7 are one-off clutter</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    active_heads <span class="op">=</span> [<span class="dv">0</span>, <span class="dv">1</span>]</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    ptt_late, lag16_active, snr_hist, norm_hist <span class="op">=</span> [], [], [], []</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> t <span class="kw">in</span> <span class="bu">range</span>(T):</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>        <span class="co"># 1. Write episode t into every head (beta=0.35, realistic partial write)</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>        S_prev <span class="op">=</span> S.clone()</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> h <span class="kw">in</span> <span class="bu">range</span>(n_heads):</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>            k, v <span class="op">=</span> keys[t, h], vals[t, h]</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>            <span class="co"># Imperfect/non-orthogonal key drift simulated by additive + mild delta write</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>            S[h] <span class="op">=</span> S[h] <span class="op">+</span> <span class="fl">0.35</span> <span class="op">*</span> torch.outer(v <span class="op">-</span> <span class="fl">0.5</span> <span class="op">*</span> (S[h] <span class="op">@</span> k), k)</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>        dS_norm <span class="op">=</span> (S <span class="op">-</span> S_prev).norm().item()</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>        S_norm  <span class="op">=</span> S.norm().item() <span class="op">+</span> <span class="fl">1e-8</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>        snr_hist.append(dS_norm <span class="op">/</span> S_norm)</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>        norm_hist.append(S_norm)</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>        <span class="co"># 2. Measure proactive plasticity P(t,t) on late episodes (t &gt;= 16):</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Background interference scales with total accumulated state norm</span></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> t <span class="op">&gt;=</span> <span class="dv">16</span>:</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>            cos_now <span class="op">=</span> []</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> h <span class="kw">in</span> <span class="bu">range</span>(n_heads):</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>                read <span class="op">=</span> S[h] <span class="op">@</span> keys[t, h]</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>                cos_now.append(F.cosine_similarity(read, vals[t, h], dim<span class="op">=</span><span class="dv">0</span>).item())</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>            ptt_late.append(<span class="bu">sum</span>(cos_now) <span class="op">/</span> <span class="bu">len</span>(cos_now))</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>        <span class="co"># 3. Query active heads on an older active fact (Lag-16) and update read utility!</span></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> t <span class="op">&gt;=</span> <span class="dv">16</span>:</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>            lag_cos <span class="op">=</span> []</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> h <span class="kw">in</span> active_heads:</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>                read_old <span class="op">=</span> S[h] <span class="op">@</span> keys[t <span class="op">-</span> <span class="dv">16</span>, h]</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>                lag_cos.append(F.cosine_similarity(read_old, vals[t <span class="op">-</span> <span class="dv">16</span>, h], dim<span class="op">=</span><span class="dv">0</span>).item())</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>                <span class="co"># Record that head h produced a strong, useful query read!</span></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>                read_util[h] <span class="op">=</span> <span class="fl">0.85</span> <span class="op">*</span> read_util[h] <span class="op">+</span> <span class="fl">0.15</span> <span class="op">*</span> read_old.norm().item()</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>            lag16_active.append(<span class="bu">sum</span>(lag_cos) <span class="op">/</span> <span class="bu">len</span>(lag_cos))</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Decay read utility slightly for unqueried heads</span></span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> h <span class="kw">in</span> <span class="bu">range</span>(n_heads):</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> h <span class="kw">not</span> <span class="kw">in</span> active_heads:</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>                read_util[h] <span class="op">=</span> <span class="fl">0.85</span> <span class="op">*</span> read_util[h]</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>        <span class="co"># 4. Inter-episode decay: uniform scalar gamma vs. read-utility-selective gamma_h</span></span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> selective:</span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>            u_norm <span class="op">=</span> read_util <span class="op">/</span> (read_util.<span class="bu">max</span>() <span class="op">+</span> <span class="fl">1e-6</span>)</span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>            <span class="co"># High read utility -&gt; gamma ~ 0.98 (protected); low read utility -&gt; gamma ~ 0.60 (cleared!)</span></span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>            gamma_h <span class="op">=</span> <span class="fl">0.60</span> <span class="op">+</span> <span class="fl">0.38</span> <span class="op">*</span> u_norm</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>            S <span class="op">=</span> S <span class="op">*</span> gamma_h.view(n_heads, <span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>            S <span class="op">=</span> S <span class="op">*</span> gamma</span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (<span class="bu">sum</span>(ptt_late)<span class="op">/</span><span class="bu">len</span>(ptt_late), <span class="bu">sum</span>(lag16_active)<span class="op">/</span><span class="bu">len</span>(lag16_active),</span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>            snr_hist[<span class="op">-</span><span class="dv">1</span>], norm_hist[<span class="op">-</span><span class="dv">1</span>])</span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>gammas <span class="op">=</span> [<span class="fl">1.00</span>, <span class="fl">0.90</span>, <span class="fl">0.80</span>, <span class="fl">0.70</span>, <span class="fl">0.50</span>]</span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>res <span class="op">=</span> [run_fast_weight(gamma<span class="op">=</span>g, selective<span class="op">=</span><span class="va">False</span>) <span class="cf">for</span> g <span class="kw">in</span> gammas]</span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a>res_sel <span class="op">=</span> run_fast_weight(selective<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Arm                      | Late P(t,t) cos | Lag-16 Active cos | SNR(48) | ||S(48)||_F"</span>)</span>
 <span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> g, r <span class="kw">in</span> <span class="bu">zip</span>(gammas, res):</span>
-<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a>    plt.annotate(<span class="ss">f"γ=</span><span class="sc">{</span>g<span class="sc">:.2f}</span><span class="ss">"</span>, (r[<span class="dv">1</span>], r[<span class="dv">0</span>]), textcoords<span class="op">=</span><span class="st">"offset points"</span>, xytext<span class="op">=</span>(<span class="dv">6</span>, <span class="op">-</span><span class="dv">4</span>), fontsize<span class="op">=</span><span class="dv">8</span>)</span>
-<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a>plt.scatter([res_sel[<span class="dv">1</span>]], [res_sel[<span class="dv">0</span>]], s<span class="op">=</span><span class="dv">110</span>, color<span class="op">=</span><span class="st">"#1f6f66"</span>, zorder<span class="op">=</span><span class="dv">5</span>, label<span class="op">=</span><span class="st">"Read-utility selective decay"</span>)</span>
-<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Retroactive stability: Lag-16 active cosine (higher better)"</span>)</span>
-<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Proactive plasticity: Late P(t,t) cosine (higher better)"</span>)</span>
-<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Breaking the uniform-decay Pareto frontier in fast weights"</span>)</span>
-<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a>plt.legend(fontsize<span class="op">=</span><span class="fl">8.5</span>)<span class="op">;</span> plt.grid(alpha<span class="op">=</span><span class="fl">0.3</span>)<span class="op">;</span> plt.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f"  Uniform gamma = </span><span class="sc">{</span>g<span class="sc">:.2f}</span><span class="ss">   |     </span><span class="sc">{</span>r[<span class="dv">0</span>]<span class="sc">:.3f}</span><span class="ss">       |       </span><span class="sc">{</span>r[<span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">       |  </span><span class="sc">{</span>r[<span class="dv">2</span>]<span class="sc">:.3f}</span><span class="ss">  |   </span><span class="sc">{</span>r[<span class="dv">3</span>]<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Read-utility selective |     </span><span class="sc">{</span>res_sel[<span class="dv">0</span>]<span class="sc">:.3f}</span><span class="ss">       |       </span><span class="sc">{</span>res_sel[<span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss">       |  </span><span class="sc">{</span>res_sel[<span class="dv">2</span>]<span class="sc">:.3f}</span><span class="ss">  |   </span><span class="sc">{</span>res_sel[<span class="dv">3</span>]<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="fl">6.8</span>, <span class="fl">3.3</span>))</span>
+<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a>plt.plot([r[<span class="dv">1</span>] <span class="cf">for</span> r <span class="kw">in</span> res], [r[<span class="dv">0</span>] <span class="cf">for</span> r <span class="kw">in</span> res], <span class="st">"o-"</span>, color<span class="op">=</span><span class="st">"#009E73"</span>, lw<span class="op">=</span><span class="dv">2</span>, label<span class="op">=</span><span class="st">"Uniform scalar decay (gamma sweep)"</span>)</span>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> g, r <span class="kw">in</span> <span class="bu">zip</span>(gammas, res):</span>
+<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a>    plt.annotate(<span class="ss">f"γ=</span><span class="sc">{</span>g<span class="sc">:.2f}</span><span class="ss">"</span>, (r[<span class="dv">1</span>], r[<span class="dv">0</span>]), textcoords<span class="op">=</span><span class="st">"offset points"</span>, xytext<span class="op">=</span>(<span class="dv">6</span>, <span class="op">-</span><span class="dv">4</span>), fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>plt.scatter([res_sel[<span class="dv">1</span>]], [res_sel[<span class="dv">0</span>]], s<span class="op">=</span><span class="dv">110</span>, color<span class="op">=</span><span class="st">"#7B3294"</span>, zorder<span class="op">=</span><span class="dv">5</span>, label<span class="op">=</span><span class="st">"Read-utility selective decay"</span>)</span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Stability: lag-16 active cosine (higher is better on both axes)"</span>)</span>
+<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Plasticity: late P(t,t) cosine"</span>)</span>
+<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Read-utility decay against the uniform-decay sweep"</span>)</span>
+<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>plt.legend(fontsize<span class="op">=</span><span class="fl">8.5</span>)<span class="op">;</span> plt.grid(alpha<span class="op">=</span><span class="fl">0.3</span>)<span class="op">;</span> plt.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Arm                      | Late P(t,t) cos | Lag-16 Active cos | SNR(48) | ||S(48)||_F
   Uniform gamma = 1.00   |     0.682       |       0.545       |  0.191  |   5.15
@@ -549,18 +603,42 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>Look at that Pareto plot! - At <code>γ = 1.00</code> (unmodified release), <code>||S(48)||_F</code> grows unchecked, write SNR collapses, and <strong>proactive plasticity <code>P(t,t)</code> drops</strong> to the bottom of the chart. - Sweeping uniform <code>γ</code> downward from <code>1.00 → 0.70 → 0.50</code> lifts <code>P(t,t)</code> strongly, <em>but</em> drags Lag-16 active stability straight down — you cannot move both up and to the right with a single scalar. - <strong>Read-utility-selective decay</strong> sits cleanly <strong>above and to the right</strong> of the entire uniform Pareto curve: it protects the actively queried heads (<code>γ ≈ 0.98</code>) while aggressively sweeping the unused clutter heads (<code>γ ≈ 0.60</code>), keeping both write SNR and long-horizon active recall high.</p>
-<p><strong>Honest scope.</strong> Here active vs.&nbsp;clutter heads are cleanly separated so the Pareto break is unmistakable. On a real LLM fast-weight memory (like MemT-1.0-Nano), whether read-time utility is sparse enough across heads, MoS slots, or singular modes to break the uniform <code>γ = 0.70</code> frontier is an <strong>empirical question</strong> — one you can test with zero training by logging query-read magnitudes!</p>
+<div class="figure-caption">
+<p><strong>Figure 1. Uniform decay trades newest-write recall against old-fact recall, and read-utility decay lands above that trade-off.</strong> Each green point is one uniform <span class="math inline">\(\gamma\)</span>, from 1.00 at the bottom right to 0.50 at the top left; the purple point is read-utility-selective decay. The x-axis is Lag-16 recall on the 2 active heads and the y-axis is <span class="math inline">\(P(t,t)\)</span> over all 8 heads, both averaged over the last 32 of the 48 episodes (one run, seed 0). The purple point sits above the segment between <span class="math inline">\(\gamma = 0.90\)</span> and <span class="math inline">\(\gamma = 0.80\)</span>, and to the left of <span class="math inline">\(\gamma = 0.90\)</span> and <span class="math inline">\(1.00\)</span>.</p>
+</div>
+<p>Without decay (<span class="math inline">\(\gamma = 1.00\)</span>), <span class="math inline">\(\|\mathbf{S}\|_F\)</span> reaches 5.15 by episode 48, the write SNR is 0.191, and the newest write reads back at an average cosine of 0.682, the lowest in the table. Lowering <span class="math inline">\(\gamma\)</span> raises <span class="math inline">\(P(t,t)\)</span> at every step, to 0.914 at <span class="math inline">\(\gamma = 0.90\)</span> and 0.992 at <span class="math inline">\(\gamma = 0.50\)</span>, but it lowers Lag-16 recall faster, from 0.545 to 0.263 at <span class="math inline">\(\gamma = 0.90\)</span> and 0.036 at <span class="math inline">\(\gamma = 0.50\)</span>. No single <span class="math inline">\(\gamma\)</span> raises both. Read-utility-selective decay reaches <span class="math inline">\(P(t,t) = 0.964\)</span> with Lag-16 recall 0.189. A straight line between the uniform points at <span class="math inline">\(\gamma = 0.90\)</span> and <span class="math inline">\(\gamma = 0.80\)</span> gives about 0.93 at that stability, so the selective point is above the uniform curve there. It does not dominate every uniform setting: <span class="math inline">\(\gamma = 1.00\)</span> and <span class="math inline">\(\gamma = 0.90\)</span> keep old facts better.</p>
+<p><strong>Honest scope.</strong> The toy separates active from clutter heads by construction: 2 heads are read at every episode from episode 16 on and 6 are never read, so the read-utility signal finds them without error. Before episode 16 no head has been read, so selective decay applies <span class="math inline">\(\gamma = 0.60\)</span> to every head for the first 16 episodes. Whether read utility is this sparse in a trained fast-weight model, across heads, MemT-1.0’s Mixture-of-Storage slots, or singular directions of <span class="math inline">\(\mathbf{S}_t\)</span>, is an empirical question. Logging query-read magnitudes on a trained model would answer it without any training. The toy also does not test the claim that isotropic noise hurts a linear memory.</p>
 </section>
 <section id="exit-check" class="level2">
 <h2 data-anchor-id="exit-check">Exit check</h2>
+<p>You are ready for PC-4 when you can:</p>
 <ol type="1">
-<li>What did Bordt et al.&nbsp;(2026) find about the weight decay <span class="math inline">\(\lambda\)</span> that optimizes pretraining loss vs.&nbsp;downstream fine-tuning plasticity?</li>
-<li>Why does Hernandez-Garcia et al.’s (2026) scaling law <span class="math inline">\(T = 1.3\times 10^{-5}\cdot P^{0.8269}\)</span> rule out “just scale it up” as a cure for plasticity loss?</li>
-<li>Why does Shrink-and-Perturb’s random noise injection help a ReLU MLP but hurt a linear fast-weight matrix <span class="math inline">\(\mathbf{S}_t\)</span>?</li>
-<li>How does <strong>read-utility-selective decay</strong> differ from both uniform scalar decay <span class="math inline">\(\gamma\mathbf{S}_t\)</span> and SDG’s write-delta gate <span class="math inline">\(\boldsymbol\Lambda(\Delta\mathbf{S})\)</span>?</li>
+<li>Say what Han et al.&nbsp;(2026) found about the weight decay <span class="math inline">\(\lambda\)</span> that minimizes pretraining loss and the one that gives the best model after fine-tuning.</li>
+<li>Explain why Hernandez-Garcia et al.’s (2026) law <span class="math inline">\(T = 1.3\times 10^{-5}\cdot P^{0.8269}\)</span> makes “just scale it up” an expensive cure for plasticity loss.</li>
+<li>Explain why Shrink-and-Perturb’s noise helps a ReLU network but not a linear fast-weight matrix <span class="math inline">\(\mathbf{S}_t\)</span>.</li>
+<li>Explain how read-utility-selective decay differs from uniform scalar decay <span class="math inline">\(\gamma\mathbf{S}_t\)</span>, and from SDG <span class="citation" data-cites="deng2026sdg"><a href="#ref-deng2026sdg" role="doc-biblioref">[5]</a></span>, which computes element-wise gates from the change in memory over a chunk, <span class="math inline">\(\Delta\mathbf{S}\)</span>, and applies them at the chunk boundary.</li>
 </ol>
-<p><strong>Next →</strong> <a href="../../../../materials/continual-learning/tracks/plasticity-and-capacity/pc4-consolidation-and-diagnostics.html">PC-4 — Consolidation, sleep &amp; memory diagnostics</a></p>
+<p><strong>Next → <a href="../../../../materials/continual-learning/tracks/plasticity-and-capacity/pc4-consolidation-and-diagnostics.html">PC-4, consolidation, sleep, and memory diagnostics</a>.</strong> Decay decides what a bounded memory drops. PC-4 asks what to do when the memory is full anyway: consolidate it offline, and check whether the model uses what it stored.</p>
+</section>
+<section id="references" class="level2">
+<h2 data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-yang2025gated" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">S. Yang, J. Kautz, and A. Hatamizadeh, <span>“Gated delta networks: Improving Mamba2 with delta rule,”</span> in <em>International conference on learning representations (ICLR)</em>, 2025. Available: <a href="https://arxiv.org/abs/2412.06464">https://arxiv.org/abs/2412.06464</a></div>
+</div>
+<div id="ref-li2026memt" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">Z. Li, Z. Zhang, L. Liu, <em>et al.</em>, <span>“<span>MemT-1.0</span>: Towards memory-native evolution,”</span> <em>arXiv preprint arXiv:2610.26825</em>, 2026, Available: <a href="https://arxiv.org/abs/2610.26825">https://arxiv.org/abs/2610.26825</a></div>
+</div>
+<div id="ref-han2026weight" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">T. Han, S. Bordt, H. Zhang, and S. Kakade, <span>“Weight decay improves language model plasticity,”</span> in <em>International conference on machine learning (ICML)</em>, 2026. Available: <a href="https://arxiv.org/abs/2602.11137">https://arxiv.org/abs/2602.11137</a></div>
+</div>
+<div id="ref-hernandezgarcia2026scale" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">J. F. Hernandez-Garcia, T. Figliolia, and B. Millidge, <span>“Can scale save us from plasticity loss in large language models?”</span> <em>arXiv preprint arXiv:2606.24752</em>, 2026, Available: <a href="https://arxiv.org/abs/2606.24752">https://arxiv.org/abs/2606.24752</a></div>
+</div>
+<div id="ref-deng2026sdg" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">R. Deng, Y. Liu, Y. He, X. Wang, and K. Yuan, <span>“<span>SDG</span>: State-dependent gating at chunk boundaries for linear attention,”</span> <em>arXiv preprint arXiv:2611.26637</em>, 2026, Available: <a href="https://arxiv.org/abs/2611.26637">https://arxiv.org/abs/2611.26637</a></div>
+</div>
+</div>
 
 
 </section>
@@ -986,6 +1064,7 @@ window.Quarto = {
     </div>
   </div>
 </footer>
+<style>main.content div#refs .csl-entry a { overflow-wrap: anywhere; }</style>
 
 
 

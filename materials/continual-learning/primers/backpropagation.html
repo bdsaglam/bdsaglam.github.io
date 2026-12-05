@@ -55,7 +55,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -72,9 +92,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../site_libs/bootstrap/bootstrap-dark-fbb88e3de3605961310366f10073c04b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -162,7 +182,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -370,24 +390,46 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Contents</h2>
    
   <ul>
-  <li><a href="#the-chain-rule-concretely" id="toc-the-chain-rule-concretely" class="nav-link active" data-scroll-target="#the-chain-rule-concretely">1. The chain rule, concretely</a></li>
-  <li><a href="#a-single-neuron" id="toc-a-single-neuron" class="nav-link" data-scroll-target="#a-single-neuron">2. A single neuron</a></li>
-  <li><a href="#a-scalar-autograd-engine-micrograd-style" id="toc-a-scalar-autograd-engine-micrograd-style" class="nav-link" data-scroll-target="#a-scalar-autograd-engine-micrograd-style">3. A scalar autograd engine (micrograd-style)</a></li>
-  <li><a href="#train-a-tiny-net-with-the-scratch-engine" id="toc-train-a-tiny-net-with-the-scratch-engine" class="nav-link" data-scroll-target="#train-a-tiny-net-with-the-scratch-engine">4. Train a tiny net with the scratch engine</a></li>
-  <li><a href="#from-scalars-to-tensors-the-matrix-view" id="toc-from-scalars-to-tensors-the-matrix-view" class="nav-link" data-scroll-target="#from-scalars-to-tensors-the-matrix-view">5. From scalars to tensors — the matrix view</a></li>
-  <li><a href="#pytorch-autograd" id="toc-pytorch-autograd" class="nav-link" data-scroll-target="#pytorch-autograd">6. PyTorch autograd</a></li>
-  <li><a href="#torch-grad-tips-common-practice" id="toc-torch-grad-tips-common-practice" class="nav-link" data-scroll-target="#torch-grad-tips-common-practice">7. Torch grad tips &amp; common practice</a></li>
-  <li><a href="#higher-order-gradients" id="toc-higher-order-gradients" class="nav-link" data-scroll-target="#higher-order-gradients">8. Higher-order gradients</a></li>
+  <li><a href="#the-chain-rule-multiplies-local-derivatives-from-output-to-input" id="toc-the-chain-rule-multiplies-local-derivatives-from-output-to-input" class="nav-link active" data-scroll-target="#the-chain-rule-multiplies-local-derivatives-from-output-to-input">1. The chain rule multiplies local derivatives from output to input</a></li>
+  <li><a href="#a-single-neurons-weight-gradient-is-surprise-times-input" id="toc-a-single-neurons-weight-gradient-is-surprise-times-input" class="nav-link" data-scroll-target="#a-single-neurons-weight-gradient-is-surprise-times-input">2. A single neuron’s weight gradient is surprise times input</a></li>
+  <li><a href="#a-scalar-autograd-engine-records-the-graph-and-walks-it-backward" id="toc-a-scalar-autograd-engine-records-the-graph-and-walks-it-backward" class="nav-link" data-scroll-target="#a-scalar-autograd-engine-records-the-graph-and-walks-it-backward">3. A scalar autograd engine records the graph and walks it backward</a>
+  <ul class="collapse">
+  <li><a href="#a-node-used-three-times-tests-the-accumulation" id="toc-a-node-used-three-times-tests-the-accumulation" class="nav-link" data-scroll-target="#a-node-used-three-times-tests-the-accumulation">A node used three times tests the <code>+=</code> accumulation</a></li>
+  </ul></li>
+  <li><a href="#the-scratch-engine-trains-a-small-network" id="toc-the-scratch-engine-trains-a-small-network" class="nav-link" data-scroll-target="#the-scratch-engine-trains-a-small-network">4. The scratch engine trains a small network</a></li>
+  <li><a href="#the-matrix-view-a-linear-layers-gradient-is-an-outer-product" id="toc-the-matrix-view-a-linear-layers-gradient-is-an-outer-product" class="nav-link" data-scroll-target="#the-matrix-view-a-linear-layers-gradient-is-an-outer-product">5. The matrix view: a linear layer’s gradient is an outer product</a></li>
+  <li><a href="#pytorch-autograd-builds-the-same-graph-as-the-forward-pass-runs" id="toc-pytorch-autograd-builds-the-same-graph-as-the-forward-pass-runs" class="nav-link" data-scroll-target="#pytorch-autograd-builds-the-same-graph-as-the-forward-pass-runs">6. PyTorch autograd builds the same graph as the forward pass runs</a></li>
+  <li><a href="#eight-torch-habits-keep-gradients-correct-and-cheap" id="toc-eight-torch-habits-keep-gradients-correct-and-cheap" class="nav-link" data-scroll-target="#eight-torch-habits-keep-gradients-correct-and-cheap">7. Eight torch habits keep gradients correct and cheap</a>
+  <ul class="collapse">
+  <li><a href="#gradients-accumulate-so-clear-them-every-step" id="toc-gradients-accumulate-so-clear-them-every-step" class="nav-link" data-scroll-target="#gradients-accumulate-so-clear-them-every-step">7.1 Gradients accumulate, so clear them every step</a></li>
+  <li><a href="#no_grad-and-inference_mode-skip-the-graph" id="toc-no_grad-and-inference_mode-skip-the-graph" class="nav-link" data-scroll-target="#no_grad-and-inference_mode-skip-the-graph">7.2 <code>no_grad</code> and <code>inference_mode</code> skip the graph</a></li>
+  <li><a href="#detach-stops-the-gradient" id="toc-detach-stops-the-gradient" class="nav-link" data-scroll-target="#detach-stops-the-gradient">7.3 <code>.detach()</code> stops the gradient</a></li>
+  <li><a href="#retain_graph-and-create_graph-keep-the-backward-graph" id="toc-retain_graph-and-create_graph-keep-the-backward-graph" class="nav-link" data-scroll-target="#retain_graph-and-create_graph-keep-the-backward-graph">7.4 <code>retain_graph</code> and <code>create_graph</code> keep the backward graph</a></li>
+  <li><a href="#accumulating-micro-batch-gradients-equals-one-large-batch" id="toc-accumulating-micro-batch-gradients-equals-one-large-batch" class="nav-link" data-scroll-target="#accumulating-micro-batch-gradients-equals-one-large-batch">7.5 Accumulating micro-batch gradients equals one large batch</a></li>
+  <li><a href="#gradient-clipping-caps-the-size-of-a-step" id="toc-gradient-clipping-caps-the-size-of-a-step" class="nav-link" data-scroll-target="#gradient-clipping-caps-the-size-of-a-step">7.6 Gradient clipping caps the size of a step</a></li>
+  <li><a href="#gradcheck-compares-analytic-and-numerical-gradients" id="toc-gradcheck-compares-analytic-and-numerical-gradients" class="nav-link" data-scroll-target="#gradcheck-compares-analytic-and-numerical-gradients">7.7 <code>gradcheck</code> compares analytic and numerical gradients</a></li>
+  <li><a href="#four-common-gradient-bugs" id="toc-four-common-gradient-bugs" class="nav-link" data-scroll-target="#four-common-gradient-bugs">7.8 Four common gradient bugs</a></li>
+  </ul></li>
+  <li><a href="#differentiating-the-backward-pass-gives-higher-order-gradients" id="toc-differentiating-the-backward-pass-gives-higher-order-gradients" class="nav-link" data-scroll-target="#differentiating-the-backward-pass-gives-higher-order-gradients">8. Differentiating the backward pass gives higher-order gradients</a>
+  <ul class="collapse">
+  <li><a href="#the-double-backward-hessian-matches-the-analytic-one" id="toc-the-double-backward-hessian-matches-the-analytic-one" class="nav-link" data-scroll-target="#the-double-backward-hessian-matches-the-analytic-one">The double-backward Hessian matches the analytic one</a></li>
+  <li><a href="#the-hessianvector-product-needs-no-hessian" id="toc-the-hessianvector-product-needs-no-hessian" class="nav-link" data-scroll-target="#the-hessianvector-product-needs-no-hessian">The Hessian–vector product needs no Hessian</a></li>
+  <li><a href="#the-maml-meta-gradient-differs-from-first-order-by-1-alpha" id="toc-the-maml-meta-gradient-differs-from-first-order-by-1-alpha" class="nav-link" data-scroll-target="#the-maml-meta-gradient-differs-from-first-order-by-1-alpha">The MAML meta-gradient differs from first order by <span class="math inline">\((1-\alpha)\)</span></a></li>
+  </ul></li>
   <li><a href="#exit-check" id="toc-exit-check" class="nav-link" data-scroll-target="#exit-check">Exit check</a></li>
   <li><a href="#where-it-comes-back" id="toc-where-it-comes-back" class="nav-link" data-scroll-target="#where-it-comes-back">Where it comes back</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -418,20 +460,38 @@ window.Quarto = {
 <figcaption>Open In Colab</figcaption>
 </figure>
 </div>
-<p><em>The chain rule by hand, a scalar autograd engine built from scratch, the matrix view (<span class="math inline">\(\partial\mathcal L/\partial W=\boldsymbol\delta\hat{\mathbf x}^\top\)</span>), PyTorch’s autograd, and higher-order/meta-gradients — each with a runnable demo. Optional: read it when a foundations module points here.</em></p>
-<p><strong>Why build it from scratch here?</strong> The optimizer-as-memory argument only lands if backprop is <em>concrete</em> to you: one gradient step on a layer is an <strong>associative-memory write</strong> — for <span class="math inline">\(\mathbf y=W\hat{\mathbf x}\)</span>,</p>
+<p><em>Optional: read it when a module points here. It builds the chain rule by hand, a scalar autograd engine from scratch, the matrix view (<span class="math inline">\(\partial\mathcal L/\partial W=\boldsymbol\delta\hat{\mathbf x}^\top\)</span>), PyTorch’s autograd, and higher-order and meta-gradients, each with a runnable demo. It runs in seconds on a laptop CPU.</em></p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled" title="Takeaway">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Backpropagation applies the chain rule from the output back: each node multiplies the incoming gradient by its local derivative, and gradients add over every path. For a linear layer the result is an outer product, so one gradient step is an associative-memory write, and differentiating the backward pass itself gives the second-order gradients that meta-learning needs.</p>
+</div>
+</div>
+<p>The course’s optimizer-as-memory argument (M1 §5, M6 §1) needs backpropagation to be concrete. For a linear layer <span class="math inline">\(\mathbf y=W\hat{\mathbf x}\)</span>,</p>
 <p><span class="math display">\[\frac{\partial\mathcal L}{\partial W}=\boldsymbol\delta\,\hat{\mathbf x}^\top,\qquad \boldsymbol\delta=\frac{\partial\mathcal L}{\partial\mathbf y},\]</span></p>
-<p>an outer product with <strong>key = input <span class="math inline">\(\hat{\mathbf x}\)</span></strong> and <strong>value = <span class="math inline">\(-\boldsymbol\delta\)</span> (negative surprise)</strong>. You cannot feel that reframing while backprop is a black box.</p>
-<section id="the-chain-rule-concretely" class="level2">
-<h2 data-anchor-id="the-chain-rule-concretely">1. The chain rule, concretely</h2>
-<p>Backprop <em>is</em> the chain rule applied to a composed function, bookkept efficiently.</p>
-<p><strong>Who it came from: three names.</strong> The algorithm is <strong>reverse-mode automatic differentiation</strong>, published by Seppo Linnainmaa in his 1970 master’s thesis for arbitrary sparse computational graphs, with no mention of neural networks at all. Paul Werbos’s 1974 PhD thesis was the first to propose using it to train them. What made it stick was Rumelhart, Hinton &amp; Williams’s 1986 <em>Nature</em> paper “Learning representations by back-propagating errors” (323:533–536), which showed that the hidden layers learn useful internal representations — so backprop is popularly dated to 1986, though the algorithm it names is Linnainmaa’s from 1970. Both the engine you build in §3 and <code>torch.autograd</code> in §6 are that same method with better bookkeeping.</p>
-<p>Take a scalar composition</p>
+<p>an outer product. A gradient step adds <span class="math inline">\(-\eta\,\boldsymbol\delta\hat{\mathbf x}^\top\)</span> to <span class="math inline">\(W\)</span>, an associative-memory write with <strong>key</strong> <span class="math inline">\(\hat{\mathbf x}\)</span>, the layer’s input, and <strong>value</strong> <span class="math inline">\(-\eta\boldsymbol\delta\)</span>, the scaled negative surprise. That reading is hard to see while backpropagation is a black box, so this primer builds it from the chain rule up.</p>
+<section id="the-chain-rule-multiplies-local-derivatives-from-output-to-input" class="level2">
+<h2 data-anchor-id="the-chain-rule-multiplies-local-derivatives-from-output-to-input">1. The chain rule multiplies local derivatives from output to input</h2>
+<p>Backpropagation, the training method that Rumelhart, Hinton &amp; Williams <span class="citation" data-cites="rumelhart1986learning"><a href="#ref-rumelhart1986learning" role="doc-biblioref">[1]</a></span> made widely used in 1986, is the chain rule applied to a composed function, with the bookkeeping arranged so that each intermediate derivative is computed once. The algorithm is older than that paper; the history is in the note below.</p>
+<details>
+<summary>
+Who invented backpropagation
+</summary>
+<p>The algorithm is <strong>reverse-mode automatic differentiation</strong>, and it was found several times in several fields from the 1960s on <span class="citation" data-cites="griewank2012who"><a href="#ref-griewank2012who" role="doc-biblioref">[2]</a></span>. Seppo Linnainmaa described it in his 1970 master’s thesis on rounding errors, in a general form for networks of differentiable operations and with no mention of neural networks. Jürgen Schmidhuber’s <a href="https://people.idsia.ch/~juergen/who-invented-backpropagation.html">history of backpropagation</a> counts that thesis as the first publication of the modern method; Griewank also reports that Gerardi Ostrowski used the technique about five years earlier for process models in chemical engineering. Paul Werbos discussed applying it to neural networks in his 1974 PhD thesis and worked the application out in a 1982 paper <span class="citation" data-cites="werbos1982applications"><a href="#ref-werbos1982applications" role="doc-biblioref">[3]</a></span>. Accounts differ on how far the 1974 thesis went: Schmidhuber dates the first neural-network application to 1982. Rumelhart, Hinton &amp; Williams’s 1986 <em>Nature</em> paper, “Learning representations by back-propagating errors” (vol.&nbsp;323, pp.&nbsp;533–536), showed that the hidden units of a network trained this way come to represent important features of the task, and the method spread from there. The engine in §3 and <code>torch.autograd</code> in §6 both implement it.</p>
+</details>
+<p>Take the scalar composition</p>
 <p><span class="math display">\[L(x)=\sin(a),\quad a=b^2,\quad b=3x+1.\]</span></p>
-<p>By the chain rule the derivative is a <strong>product of local derivatives</strong>, read right-to-left (output back to input):</p>
+<p>By the chain rule, the derivative is a <strong>product of local derivatives</strong>, read from right to left, from the output back to the input:</p>
 <p><span class="math display">\[\frac{dL}{dx}=\underbrace{\cos(a)}_{\partial L/\partial a}\cdot\underbrace{2b}_{\partial a/\partial b}\cdot\underbrace{3}_{\partial b/\partial x}.\]</span></p>
-<p>That is the whole idea of backprop: each node knows only its <strong>local</strong> derivative w.r.t. its inputs; you multiply it by the <strong>upstream</strong> gradient flowing in from the output side, and pass the result further back. Below we compute <span class="math inline">\(dL/dx\)</span> by that hand formula and check it against a finite-difference estimate <span class="math inline">\(\big(L(x+h)-L(x-h)\big)/2h\)</span>.</p>
-<div id="60bd2cbb" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-07-12T05:36:52.041077Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-07-12T05:36:52.040999Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-07-12T05:36:52.072649Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-07-12T05:36:52.072322Z&quot;}}" data-execution_count="1">
+<p>Each node needs only its own <strong>local</strong> derivative with respect to its inputs. It multiplies that by the <strong>upstream</strong> gradient arriving from the output side and passes the product further back, and backpropagation repeats that step at every node. The cell computes <span class="math inline">\(dL/dx\)</span> at <span class="math inline">\(x=0.7\)</span> with this formula and checks it against the central finite difference <span class="math inline">\(\big(L(x+h)-L(x-h)\big)/2h\)</span> with <span class="math inline">\(h=10^{-6}\)</span>.</p>
+<div id="60bd2cbb" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:09:57.432966Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:09:57.432892Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:09:57.463924Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:09:57.463544Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> f(x):</span>
@@ -460,17 +520,18 @@ max abs diff  = 4.25e-10
 → chain rule = product of LOCAL derivatives, propagated backward; matches finite diff.</code></pre>
 </div>
 </div>
+<p>The chain-rule value, −18.2818541248, and the finite difference, −18.2818541252, differ by <span class="math inline">\(4.25\times10^{-10}\)</span>.</p>
 </section>
-<section id="a-single-neuron" class="level2">
-<h2 data-anchor-id="a-single-neuron">2. A single neuron</h2>
-<p>Now a learnable unit: forward is <span class="math inline">\(z=w\,x+b\)</span>, then a <span class="math inline">\(\tanh\)</span> activation <span class="math inline">\(\hat y=\tanh(z)\)</span>, scored by squared error <span class="math inline">\(L=\tfrac12(\hat y-t)^2\)</span>. The gradients w.r.t. the parameters come straight from the chain rule:</p>
+<section id="a-single-neurons-weight-gradient-is-surprise-times-input" class="level2">
+<h2 data-anchor-id="a-single-neurons-weight-gradient-is-surprise-times-input">2. A single neuron’s weight gradient is surprise times input</h2>
+<p>Now take a unit with parameters: <span class="math inline">\(z=w\,x+b\)</span>, then the activation <span class="math inline">\(\hat y=\tanh(z)\)</span>, scored by the squared error <span class="math inline">\(L=\tfrac12(\hat y-t)^2\)</span>. The chain rule gives the parameter gradients from three local derivatives:</p>
 <p><span class="math display">\[\frac{\partial L}{\partial \hat y}=(\hat y-t),\qquad
 \frac{\partial \hat y}{\partial z}=1-\tanh^2(z),\qquad
-\frac{\partial z}{\partial w}=x,\quad \frac{\partial z}{\partial b}=1,\]</span></p>
-<p>so, letting <span class="math inline">\(\delta=(\hat y-t)\,(1-\hat y^2)\)</span> (the “surprise at <span class="math inline">\(z\)</span>”),</p>
+\frac{\partial z}{\partial w}=x,\quad \frac{\partial z}{\partial b}=1.\]</span></p>
+<p>Write <span class="math inline">\(\delta=(\hat y-t)\,(1-\hat y^2)\)</span> for the gradient at <span class="math inline">\(z\)</span>, the neuron’s surprise. Then</p>
 <p><span class="math display">\[\frac{\partial L}{\partial w}=\delta\,x,\qquad \frac{\partial L}{\partial b}=\delta.\]</span></p>
-<p>Note the shape already: <span class="math inline">\(\partial L/\partial w = \delta\cdot x\)</span> is <em>surprise × input</em> — the scalar seed of the outer product <span class="math inline">\(\boldsymbol\delta\hat{\mathbf x}^\top\)</span> we’ll hit in §5. We verify both partials against finite differences.</p>
-<div id="2ebe9110" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-07-12T05:36:52.073751Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-07-12T05:36:52.073666Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-07-12T05:36:52.081732Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-07-12T05:36:52.081287Z&quot;}}" data-execution_count="2">
+<p>The weight gradient <span class="math inline">\(\delta\,x\)</span> is surprise times input, the scalar case of the outer product <span class="math inline">\(\boldsymbol\delta\hat{\mathbf x}^\top\)</span> in §5. The cell checks both partial derivatives against finite differences at <span class="math inline">\(w=0.8\)</span>, <span class="math inline">\(b=-0.3\)</span>, <span class="math inline">\(x=1.5\)</span>, <span class="math inline">\(t=0.2\)</span>.</p>
+<div id="2ebe9110" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:09:57.465089Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:09:57.464995Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:09:57.474402Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:09:57.474072Z&quot;}}" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>np.random.seed(<span class="dv">0</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -498,19 +559,20 @@ max abs diff  = 4.25e-10
 → ∂L/∂w = δ·x is 'surprise × input' — the scalar seed of the outer product δx̂ᵀ.</code></pre>
 </div>
 </div>
+<p>The hand-derived and numerical values agree to eight decimals: <span class="math inline">\(\partial L/\partial w=+0.37709159\)</span> and <span class="math inline">\(\partial L/\partial b=+0.25139440\)</span>, with differences of <span class="math inline">\(1.13\times10^{-11}\)</span> and <span class="math inline">\(2.60\times10^{-11}\)</span>. Their ratio is <span class="math inline">\(x=1.5\)</span>, as <span class="math inline">\(\partial L/\partial w=\delta x\)</span> predicts.</p>
 </section>
-<section id="a-scalar-autograd-engine-micrograd-style" class="level2">
-<h2 data-anchor-id="a-scalar-autograd-engine-micrograd-style">3. A scalar autograd engine (micrograd-style)</h2>
-<p>Doing the chain rule by hand does not scale. The fix (Karpathy’s <a href="https://github.com/karpathy/micrograd"><strong>micrograd</strong></a>) is to make each scalar a node that records <em>how it was computed</em> and knows its own <strong>local</strong> derivative. Then a single <code>.backward()</code> walks the graph once and fills in every gradient.</p>
-<p>Each <code>Value</code> holds:</p>
+<section id="a-scalar-autograd-engine-records-the-graph-and-walks-it-backward" class="level2">
+<h2 data-anchor-id="a-scalar-autograd-engine-records-the-graph-and-walks-it-backward">3. A scalar autograd engine records the graph and walks it backward</h2>
+<p>Doing the chain rule by hand does not scale. Andrej Karpathy’s <a href="https://github.com/karpathy/micrograd">micrograd</a> shows the fix: make each scalar a node that records how it was computed and knows its own local derivative. One call to <code>.backward()</code> then walks the graph once and fills in every gradient.</p>
+<p>Each <code>Value</code> holds four things:</p>
 <ul>
-<li><code>.data</code>: the forward value;</li>
-<li><code>.grad</code>: <span class="math inline">\(\partial L/\partial\text{this}\)</span>, accumulated during backward (starts at 0);</li>
-<li><code>_backward</code>: a closure that pushes this node’s gradient into its inputs’ <code>.grad</code> using the <strong>local</strong> derivative;</li>
-<li><code>_prev</code>: the child nodes it was built from (the edges of the DAG).</li>
+<li><code>.data</code>, the forward value;</li>
+<li><code>.grad</code>, <span class="math inline">\(\partial L/\partial(\text{this node})\)</span>, accumulated during the backward pass and starting at 0;</li>
+<li><code>_backward</code>, a closure that pushes this node’s gradient into its inputs’ <code>.grad</code> using the local derivative;</li>
+<li><code>_prev</code>, the nodes it was built from, which are the edges of the graph.</li>
 </ul>
-<p><code>.backward()</code> does a <strong>topological sort</strong> of the DAG (so every node is processed only after everything downstream of it), seeds the output’s grad to 1, then calls each <code>_backward</code> in reverse order. The one detail that makes it correct: gradients <strong>accumulate with <code>+=</code></strong>, so a value used in several places (e.g.&nbsp;<code>a*a</code>) sums the contributions from every path — get this wrong and repeated-use expressions silently break. We test exactly that case next.</p>
-<div id="eee73755" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-07-12T05:36:52.082772Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-07-12T05:36:52.082688Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-07-12T05:36:52.086917Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-07-12T05:36:52.086584Z&quot;}}" data-execution_count="3">
+<p><code>.backward()</code> sorts the graph topologically, so that each node is processed only after every node downstream of it. It then sets the output’s gradient to 1 and calls each <code>_backward</code> in reverse order. Gradients accumulate with <code>+=</code>, so a value used in several places, such as <code>a</code> in <code>a*a</code>, receives the sum of the contributions from every path. With <code>=</code> in place of <code>+=</code>, only the last path would count, and every expression that reuses a value would get a wrong gradient with no error raised. The cell after the engine tests exactly that case.</p>
+<div id="eee73755" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:09:57.475611Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:09:57.475525Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:09:57.480182Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:09:57.479783Z&quot;}}" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Value:</span>
@@ -600,8 +662,10 @@ max abs diff  = 4.25e-10
 <pre><code>Value engine defined.</code></pre>
 </div>
 </div>
-<p><strong>The classic bug test: multi-use nodes.</strong> Build <span class="math inline">\(L = a\cdot a + a\)</span> at <span class="math inline">\(a=3\)</span>. Analytically <span class="math inline">\(L=a^2+a\)</span>, so <span class="math inline">\(dL/da = 2a+1 = 7\)</span>. The value <code>a</code> feeds <em>three</em> edges (both factors of <code>a*a</code>, plus the lone <code>+a</code>); only <code>+=</code> accumulation gets this right. We verify the engine against <code>torch.autograd</code> on the <strong>identical</strong> expression.</p>
-<div id="76d43d90" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-07-12T05:36:52.087835Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-07-12T05:36:52.087781Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-07-12T05:36:52.564136Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-07-12T05:36:52.563706Z&quot;}}" data-execution_count="4">
+<section id="a-node-used-three-times-tests-the-accumulation" class="level3">
+<h3 data-anchor-id="a-node-used-three-times-tests-the-accumulation">A node used three times tests the <code>+=</code> accumulation</h3>
+<p>Build <span class="math inline">\(L=a\cdot a+a\)</span> at <span class="math inline">\(a=3\)</span>. Analytically <span class="math inline">\(L=a^2+a\)</span>, so <span class="math inline">\(dL/da=2a+1=7\)</span>. The value <code>a</code> feeds three edges, both factors of <code>a*a</code> and the lone <code>+a</code>, and only accumulation over all three gives 7. The cell compares the engine with <code>torch.autograd</code> on the same expression.</p>
+<div id="76d43d90" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:09:57.481414Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:09:57.481348Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:09:58.261948Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:09:58.261624Z&quot;}}" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="co"># --- scratch engine ---</span></span>
@@ -631,8 +695,9 @@ max abs diff (scratch vs torch) = 0.00e+00
 → multi-use node handled: grads accumulate over every path (the += is load-bearing).</code></pre>
 </div>
 </div>
-<p>Now a bigger, mixed expression touching every op (<code>+ * ** tanh relu exp</code> and division), with several reused leaves. We check <strong>every leaf’s</strong> gradient against torch and print the max absolute difference across all of them.</p>
-<div id="4cc92912" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-07-12T05:36:52.565290Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-07-12T05:36:52.565222Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-07-12T05:36:52.568488Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-07-12T05:36:52.568188Z&quot;}}" data-execution_count="5">
+<p>Both engines return <span class="math inline">\(L=12\)</span> and <span class="math inline">\(dL/da=7\)</span>, the analytic value, with zero difference between them.</p>
+<p>A larger expression exercises every operation the engine defines (<code>+</code>, <code>*</code>, <code>**</code>, <code>tanh</code>, <code>relu</code>, <code>exp</code>, and division), with each of the leaves <code>a</code>, <code>b</code>, <code>c</code> used several times. The cell checks every leaf’s gradient against torch and prints the largest absolute difference.</p>
+<div id="4cc92912" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:09:58.263269Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:09:58.263195Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:09:58.273440Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:09:58.273107Z&quot;}}" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> build_expr(engine, a, b, c):</span>
@@ -671,11 +736,13 @@ max abs grad diff (scratch vs torch, all leaves) = 5.36e-08
 → the from-scratch engine reproduces torch.autograd to ~machine precision.</code></pre>
 </div>
 </div>
+<p>The forward values agree to within <span class="math inline">\(6\times10^{-8}\)</span> (0.00070372 against 0.00070366), and the three leaf gradients differ by at most <span class="math inline">\(5.36\times10^{-8}\)</span>. The gap comes from torch computing in float32, while the scratch engine uses Python’s 64-bit floats.</p>
 </section>
-<section id="train-a-tiny-net-with-the-scratch-engine" class="level2">
-<h2 data-anchor-id="train-a-tiny-net-with-the-scratch-engine">4. Train a tiny net with the scratch engine</h2>
-<p>If the engine is real, it should <em>learn</em>. We build a minimal MLP entirely out of <code>Value</code>s (one hidden layer of <code>tanh</code> units, a linear output) and fit a 1-D nonlinear target <span class="math inline">\(g(x)=\sin(\pi x)\)</span> on a handful of points. The training loop is hand-rolled SGD: forward → <code>backward()</code> → nudge every parameter by <span class="math inline">\(-\eta\,\text{param.grad}\)</span> → zero the grads. If loss falls toward zero, the scratch autograd is genuinely driving learning.</p>
-<div id="1c619d4e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-07-12T05:36:52.569737Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-07-12T05:36:52.569680Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-07-12T05:36:56.825528Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-07-12T05:36:56.825153Z&quot;}}" data-execution_count="6">
+</section>
+<section id="the-scratch-engine-trains-a-small-network" class="level2">
+<h2 data-anchor-id="the-scratch-engine-trains-a-small-network">4. The scratch engine trains a small network</h2>
+<p>A correct engine should also learn. The cell builds a small MLP out of <code>Value</code>s, one hidden layer of 16 <code>tanh</code> units and a linear output, and fits <span class="math inline">\(g(x)=\sin(\pi x)\)</span> at 13 evenly spaced points in <span class="math inline">\([-1,1]\)</span>. The training loop is hand-written gradient descent on the full batch with step size <span class="math inline">\(\eta=0.1\)</span>: a forward pass, <code>backward()</code>, then <span class="math inline">\(-\eta\cdot\)</span><code>param.grad</code> added to every parameter. The loop needs no separate zeroing step, because this engine’s <code>backward()</code> resets every gradient in the graph before it runs. If the loss falls toward zero, the scratch engine’s gradients are doing the learning.</p>
+<div id="1c619d4e" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:09:58.274642Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:09:58.274555Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:10:02.791978Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:10:02.791623Z&quot;}}" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math, random</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>random.seed(<span class="dv">0</span>)</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -734,20 +801,26 @@ final   MSE = 0.001701   (after 2000 steps)
 → the from-scratch engine learns: MSE 0.335 → 0.0017.</code></pre>
 </div>
 </div>
-<div id="361f9f07" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-07-12T05:36:56.826952Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-07-12T05:36:56.826882Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-07-12T05:36:57.185500Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-07-12T05:36:57.185074Z&quot;}}" data-execution_count="7">
+<div id="361f9f07" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:10:02.793120Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:10:02.793059Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:10:03.158970Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:10:03.158481Z&quot;}}" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">3.4</span>))</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].plot(losses)<span class="op">;</span> ax[<span class="dv">0</span>].set_yscale(<span class="st">'log'</span>)</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].set_title(<span class="st">"training loss (scratch engine)"</span>)<span class="op">;</span> ax[<span class="dv">0</span>].set_xlabel(<span class="st">"step"</span>)<span class="op">;</span> ax[<span class="dv">0</span>].set_ylabel(<span class="st">"MSE"</span>)</span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>grid <span class="op">=</span> [i<span class="op">/</span><span class="dv">50</span> <span class="op">-</span> <span class="dv">1</span> <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">101</span>)]</span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>pred <span class="op">=</span> [net([Value(x)]).data <span class="cf">for</span> x <span class="kw">in</span> grid]</span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].plot(grid, [np.sin(np.pi<span class="op">*</span>x) <span class="cf">for</span> x <span class="kw">in</span> grid], <span class="st">'k--'</span>, lw<span class="op">=</span><span class="dv">1</span>, label<span class="op">=</span><span class="st">"target sin(πx)"</span>)</span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].plot(grid, pred, <span class="st">'C3'</span>, lw<span class="op">=</span><span class="fl">1.5</span>, label<span class="op">=</span><span class="st">"scratch MLP"</span>)</span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].scatter(xs, ys, s<span class="op">=</span><span class="dv">18</span>, color<span class="op">=</span><span class="st">'C0'</span>, zorder<span class="op">=</span><span class="dv">3</span>)</span>
-<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].set_title(<span class="st">"fit"</span>)<span class="op">;</span> ax[<span class="dv">1</span>].legend(fontsize<span class="op">=</span><span class="dv">8</span>)</span>
-<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Course figure style: Okabe-Ito colors, transparent background (the page supplies the panel).</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>plt.rcParams.update({</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.prop_cycle"</span>: plt.cycler(color<span class="op">=</span>[<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>, <span class="st">"#009E73"</span>, <span class="st">"#7B3294"</span>, <span class="st">"#56B4E9"</span>, <span class="st">"#E69F00"</span>]),</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="st">"figure.facecolor"</span>: <span class="st">"none"</span>, <span class="st">"axes.facecolor"</span>: <span class="st">"none"</span>, <span class="st">"savefig.transparent"</span>: <span class="va">True</span>,</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.spines.top"</span>: <span class="va">False</span>, <span class="st">"axes.spines.right"</span>: <span class="va">False</span>,</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="fl">3.4</span>))</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].plot(losses)<span class="op">;</span> ax[<span class="dv">0</span>].set_yscale(<span class="st">'log'</span>)</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">0</span>].set_title(<span class="st">"training loss (scratch engine)"</span>)<span class="op">;</span> ax[<span class="dv">0</span>].set_xlabel(<span class="st">"step"</span>)<span class="op">;</span> ax[<span class="dv">0</span>].set_ylabel(<span class="st">"MSE"</span>)</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>grid <span class="op">=</span> [i<span class="op">/</span><span class="dv">50</span> <span class="op">-</span> <span class="dv">1</span> <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">101</span>)]</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>pred <span class="op">=</span> [net([Value(x)]).data <span class="cf">for</span> x <span class="kw">in</span> grid]</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].plot(grid, [np.sin(np.pi<span class="op">*</span>x) <span class="cf">for</span> x <span class="kw">in</span> grid], ls<span class="op">=</span><span class="st">'--'</span>, color<span class="op">=</span><span class="st">"#6C757D"</span>, lw<span class="op">=</span><span class="dv">1</span>, label<span class="op">=</span><span class="st">"target sin(πx)"</span>)</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].plot(grid, pred, <span class="st">'C3'</span>, lw<span class="op">=</span><span class="fl">1.5</span>, label<span class="op">=</span><span class="st">"scratch MLP"</span>)</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].scatter(xs, ys, s<span class="op">=</span><span class="dv">18</span>, color<span class="op">=</span><span class="st">'C0'</span>, zorder<span class="op">=</span><span class="dv">3</span>)</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>ax[<span class="dv">1</span>].set_title(<span class="st">"fit"</span>)<span class="op">;</span> ax[<span class="dv">1</span>].legend(fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -756,14 +829,17 @@ final   MSE = 0.001701   (after 2000 steps)
 </div>
 </div>
 </div>
+<div class="figure-caption">
+<p><strong>Figure 1. Gradients from the scratch engine fit <span class="math inline">\(\sin(\pi x)\)</span>.</strong> Left: mean squared error over 2,000 full-batch gradient steps on a log scale, from 0.3347 at the start to 0.001701 at the end. Most of the drop happens between about step 150 and step 500, and the loss then falls slowly. Right: the trained network (purple) against the target <span class="math inline">\(\sin(\pi x)\)</span> (dashed gray) and the 13 training points (blue).</p>
+</div>
 </section>
-<section id="from-scalars-to-tensors-the-matrix-view" class="level2">
-<h2 data-anchor-id="from-scalars-to-tensors-the-matrix-view">5. From scalars to tensors — the matrix view</h2>
-<p>The scratch engine is correct but <strong>slow</strong>: one node <em>per scalar</em>. A layer with a <span class="math inline">\(1000\times1000\)</span> weight is a million nodes, before you even count activations. Real autograd groups scalars into <strong>tensors</strong> and computes gradients at the tensor level with the <strong>vector–Jacobian product (VJP)</strong>: given the upstream gradient <span class="math inline">\(\boldsymbol\delta=\partial\mathcal L/\partial\mathbf y\)</span>, each op returns <span class="math inline">\(\partial\mathcal L/\partial(\text{its inputs})\)</span> directly, never materializing the full Jacobian.</p>
-<p>For the linear layer <span class="math inline">\(\mathbf y = W\hat{\mathbf x}\)</span> the VJP w.r.t. <span class="math inline">\(W\)</span> is an <strong>outer product</strong>:</p>
-<p><span class="math display">\[\frac{\partial\mathcal L}{\partial W}=\boldsymbol\delta\,\hat{\mathbf x}^\top,\qquad \boldsymbol\delta=\frac{\partial\mathcal L}{\partial\mathbf y}\]</span></p>
-<p>because <span class="math inline">\(\partial\mathcal L/\partial W_{ij}=\delta_i\,\hat x_j\)</span> — <em>“how wrong output <span class="math inline">\(i\)</span> was” × “input <span class="math inline">\(j\)</span>.”</em> This is the exact identity M6 builds on: <strong>a gradient step writes the outer product <span class="math inline">\(\boldsymbol\delta\hat{\mathbf x}^\top\)</span> into the weights</strong>, with key = input <span class="math inline">\(\hat{\mathbf x}\)</span>, value = <span class="math inline">\(-\boldsymbol\delta\)</span> (negative surprise), i.e.&nbsp;one backprop step <em>is</em> an associative-memory write. It’s the same Hebbian write <span class="math inline">\(\mathcal M \mathrel{+}= \mathbf v\mathbf k^\top\)</span> from <a href="../../../materials/continual-learning/foundations/m1-associative-memory.html">M1 — Associative memory</a>, seen from the optimizer’s side. We verify <span class="math inline">\(\partial\mathcal L/\partial W=\boldsymbol\delta\hat{\mathbf x}^\top\)</span> against torch.</p>
-<div id="345a6ed8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-07-12T05:36:57.186701Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-07-12T05:36:57.186592Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-07-12T05:36:57.190563Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-07-12T05:36:57.190186Z&quot;}}" data-execution_count="8">
+<section id="the-matrix-view-a-linear-layers-gradient-is-an-outer-product" class="level2">
+<h2 data-anchor-id="the-matrix-view-a-linear-layers-gradient-is-an-outer-product">5. The matrix view: a linear layer’s gradient is an outer product</h2>
+<p>The scratch engine is correct but slow, because it creates one node per scalar. A layer with a <span class="math inline">\(1000\times1000\)</span> weight matrix is a million nodes before counting activations. Real autograd groups scalars into <strong>tensors</strong> and computes gradients one operation at a time with the <strong>vector–Jacobian product (VJP)</strong>: given the upstream gradient <span class="math inline">\(\boldsymbol\delta=\partial\mathcal L/\partial\mathbf y\)</span>, each operation returns <span class="math inline">\(\partial\mathcal L/\partial(\text{its inputs})\)</span> directly and never builds the full Jacobian.</p>
+<p>For the linear layer <span class="math inline">\(\mathbf y = W\hat{\mathbf x}\)</span>, the VJP with respect to <span class="math inline">\(W\)</span> is an <strong>outer product</strong>,</p>
+<p><span class="math display">\[\frac{\partial\mathcal L}{\partial W}=\boldsymbol\delta\,\hat{\mathbf x}^\top,\qquad \boldsymbol\delta=\frac{\partial\mathcal L}{\partial\mathbf y},\]</span></p>
+<p>because <span class="math inline">\(\partial\mathcal L/\partial W_{ij}=\delta_i\,\hat x_j\)</span>: how wrong output <span class="math inline">\(i\)</span> was, times input <span class="math inline">\(j\)</span>. M1 §5 and M6 §1 build on this identity. A gradient step adds <span class="math inline">\(-\eta\,\boldsymbol\delta\hat{\mathbf x}^\top\)</span> to the weights, which is the Hebbian write <span class="math inline">\(\mathcal M \mathrel{+}= \mathbf v\mathbf k^\top\)</span> of <a href="../../../materials/continual-learning/foundations/m1-associative-memory.html">M1, Associative memory</a> with key <span class="math inline">\(\hat{\mathbf x}\)</span> and value <span class="math inline">\(-\eta\boldsymbol\delta\)</span>. One backpropagation step is an associative-memory write, seen from the optimizer’s side. The cell checks <span class="math inline">\(\partial\mathcal L/\partial W=\boldsymbol\delta\hat{\mathbf x}^\top\)</span> against torch for a <span class="math inline">\(3\times5\)</span> layer with a squared-error loss.</p>
+<div id="345a6ed8" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:10:03.160169Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:10:03.160062Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:10:03.174517Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:10:03.174117Z&quot;}}" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">0</span>)</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -789,17 +865,18 @@ key   = x̂ (layer input),  value = -δ (negative surprise)
 → one backprop step writes the outer product δx̂ᵀ into W — an associative-memory write (M6).</code></pre>
 </div>
 </div>
+<p>Torch’s <code>W.grad</code> equals <code>torch.outer(delta, x)</code> exactly: the largest difference is 0.00e+00.</p>
 </section>
-<section id="pytorch-autograd" class="level2">
-<h2 data-anchor-id="pytorch-autograd">6. PyTorch autograd</h2>
-<p>PyTorch builds the same DAG we hand-rolled — but <strong>dynamically</strong>, as the forward runs (define-by-run), grouped into tensors. The moving parts:</p>
+<section id="pytorch-autograd-builds-the-same-graph-as-the-forward-pass-runs" class="level2">
+<h2 data-anchor-id="pytorch-autograd-builds-the-same-graph-as-the-forward-pass-runs">6. PyTorch autograd builds the same graph as the forward pass runs</h2>
+<p>PyTorch builds the same graph we built by hand, over tensors instead of scalars, and it builds it while the forward pass runs (define-by-run). Three parts matter here.</p>
 <ul>
-<li><strong><code>requires_grad=True</code></strong> marks a tensor as something to differentiate w.r.t.; ops on it record a graph.</li>
-<li><strong>leaf vs non-leaf.</strong> <em>Leaves</em> are tensors you created directly with <code>requires_grad=True</code> (parameters, inputs). <em>Non-leaves</em> are results of ops. After <code>.backward()</code>, only <strong>leaves</strong> keep a populated <code>.grad</code>; intermediate <code>.grad</code> is freed to save memory — call <strong><code>.retain_grad()</code></strong> on a non-leaf to keep it.</li>
-<li><strong><code>.backward()</code></strong> seeds the scalar output’s grad to 1 and runs the VJPs backward, accumulating into every leaf’s <code>.grad</code>.</li>
+<li><code>requires_grad=True</code> marks a tensor as something to differentiate with respect to. Operations on it record the graph.</li>
+<li><strong>Leaf and non-leaf tensors.</strong> A leaf is a tensor you created directly with <code>requires_grad=True</code>, such as a parameter. A non-leaf is the result of an operation. After <code>.backward()</code>, only leaves have a populated <code>.grad</code>. To save memory, torch does not keep gradients for non-leaf tensors unless you call <code>.retain_grad()</code> on them before the backward pass.</li>
+<li><code>.backward()</code> sets the scalar output’s gradient to 1, runs the VJPs backward, and accumulates the results into every leaf’s <code>.grad</code>.</li>
 </ul>
-<p>Below we redo §5’s linear layer, confirm the leaf gradient equals the hand-derived <span class="math inline">\(\boldsymbol\delta\hat{\mathbf x}^\top\)</span>, and inspect a <strong>non-leaf</strong> gradient via <code>retain_grad()</code>.</p>
-<div id="d4c7e7e4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-07-12T05:36:57.191537Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-07-12T05:36:57.191472Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-07-12T05:36:57.194895Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-07-12T05:36:57.194484Z&quot;}}" data-execution_count="9">
+<p>The cell repeats §5’s linear layer, checks that the leaf gradient equals <span class="math inline">\(\boldsymbol\delta\hat{\mathbf x}^\top\)</span>, and reads a non-leaf gradient through <code>retain_grad()</code>.</p>
+<div id="d4c7e7e4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:10:03.175561Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:10:03.175499Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:10:03.179162Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:10:03.178789Z&quot;}}" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">0</span>)</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -828,13 +905,15 @@ W.grad == δ x̂ᵀ (hand-derived)?              True
 → torch reproduces the §5 identity; non-leaf grads need retain_grad() to be visible.</code></pre>
 </div>
 </div>
+<p><code>W</code> is a leaf and has a gradient. <code>y</code> is not a leaf and has one only because of <code>retain_grad()</code>. Its gradient equals <span class="math inline">\(\mathbf y-\text{target}\)</span>, which is <span class="math inline">\(\boldsymbol\delta\)</span> for this loss, and <code>W.grad</code> equals <span class="math inline">\(\boldsymbol\delta\hat{\mathbf x}^\top\)</span>.</p>
 </section>
-<section id="torch-grad-tips-common-practice" class="level2">
-<h2 data-anchor-id="torch-grad-tips-common-practice">7. Torch grad tips &amp; common practice</h2>
-<p>The rest is the practical vocabulary you’ll use throughout the course.</p>
-<p><strong>7.1 Gradients ACCUMULATE, which is why you call <code>zero_grad()</code>.</strong> <code>.backward()</code> <strong>adds</strong> into <code>.grad</code> rather than overwriting it (this is what let §3’s <code>a*a</code> sum over paths). If you call <code>.backward()</code> twice without clearing, gradients <strong>double</strong>; training loops must call <code>optimizer.zero_grad()</code> (or <code>p.grad = None</code>) each step.</p>
-<p><strong>7.2 <code>no_grad</code> / <code>inference_mode</code>: don’t build a graph.</strong> At eval time you don’t need gradients; tracking them wastes memory and time. <code>torch.no_grad()</code> stops the graph from being recorded; <code>torch.inference_mode()</code> is a stronger, faster version. Under either, results have <code>requires_grad=False</code>.</p>
-<div id="c2506070" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-07-12T05:36:57.195880Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-07-12T05:36:57.195819Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-07-12T05:36:57.198709Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-07-12T05:36:57.198351Z&quot;}}" data-execution_count="10">
+<section id="eight-torch-habits-keep-gradients-correct-and-cheap" class="level2">
+<h2 data-anchor-id="eight-torch-habits-keep-gradients-correct-and-cheap">7. Eight torch habits keep gradients correct and cheap</h2>
+<p>The course’s code relies on these habits.</p>
+<section id="gradients-accumulate-so-clear-them-every-step" class="level3">
+<h3 data-anchor-id="gradients-accumulate-so-clear-them-every-step">7.1 Gradients accumulate, so clear them every step</h3>
+<p><code>.backward()</code> adds into <code>.grad</code> instead of overwriting it; that is what let §3’s <code>a*a</code> sum over paths. Two calls to <code>.backward()</code> without clearing give twice the gradient, so a training loop calls <code>optimizer.zero_grad()</code> (or sets <code>p.grad = None</code>) every step. The cell calls <code>.backward()</code> twice on <span class="math inline">\(L=\sum_i w_i^2\)</span>, whose gradient is <span class="math inline">\(2\mathbf w=[2,4]\)</span>.</p>
+<div id="c2506070" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:10:03.180108Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:10:03.180048Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:10:03.183035Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:10:03.182763Z&quot;}}" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">0</span>)</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>w <span class="op">=</span> torch.tensor([<span class="fl">1.0</span>, <span class="fl">2.0</span>], requires_grad<span class="op">=</span><span class="va">True</span>)</span>
@@ -856,7 +935,12 @@ after zeroing + backward: [2.0, 4.0]   (back to correct)
 → grads add up; clear them every step or old gradients contaminate the new ones.</code></pre>
 </div>
 </div>
-<div id="696d736c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-07-12T05:36:57.199666Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-07-12T05:36:57.199606Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-07-12T05:36:57.201781Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-07-12T05:36:57.201513Z&quot;}}" data-execution_count="11">
+<p>The second call doubles the gradient from [2, 4] to [4, 8], and setting <code>w.grad = None</code> before the next call restores [2, 4].</p>
+</section>
+<section id="no_grad-and-inference_mode-skip-the-graph" class="level3">
+<h3 data-anchor-id="no_grad-and-inference_mode-skip-the-graph">7.2 <code>no_grad</code> and <code>inference_mode</code> skip the graph</h3>
+<p>At evaluation time you need no gradients, and recording the graph costs memory and time. <code>torch.no_grad()</code> stops torch from recording the graph. <code>torch.inference_mode()</code> also turns off view tracking and version-counter updates, which removes more overhead; the PyTorch documentation suggests benchmarking to see whether that pays off. Results computed under either have <code>requires_grad=False</code>.</p>
+<div id="696d736c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:10:03.183996Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:10:03.183934Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:10:03.185972Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:10:03.185699Z&quot;}}" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>w <span class="op">=</span> torch.tensor([<span class="fl">1.0</span>, <span class="fl">2.0</span>], requires_grad<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -877,9 +961,12 @@ under inference   : requires_grad = False
 → wrap eval/inference in no_grad / inference_mode: no graph, less memory, faster.</code></pre>
 </div>
 </div>
-<p><strong>7.3 <code>.detach()</code>: stop-gradient.</strong> <code>.detach()</code> returns a tensor that <strong>shares data but is cut out of the graph</strong>: gradients do not flow back through it. Used constantly — targets that shouldn’t be trained through, the “surprise” <span class="math inline">\(\boldsymbol\delta\)</span> treated as a constant when forming a write, or freezing part of a network.</p>
-<p><strong>7.4 <code>retain_graph</code> / <code>create_graph</code>: double-backward.</strong> By default the graph is freed after <code>.backward()</code>. <code>retain_graph=True</code> keeps it (so you can back-prop the <em>same</em> graph twice); <code>create_graph=True</code> goes further — it makes the <strong>backward pass itself differentiable</strong>, so you can take gradients <em>of gradients</em>. That is the whole subject of §8 below (higher-order / meta-gradients — the Hessian, the HVP, and the MAML meta-gradient), so we don’t demo <code>create_graph</code> here. Here we just show the simpler <code>detach</code> / <code>retain_graph</code> behaviour.</p>
-<div id="2fd0ce22" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-07-12T05:36:57.202791Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-07-12T05:36:57.202740Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-07-12T05:36:57.204754Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-07-12T05:36:57.204502Z&quot;}}" data-execution_count="12">
+<p>Only the expression computed outside both contexts has <code>requires_grad=True</code> and a <code>grad_fn</code>.</p>
+</section>
+<section id="detach-stops-the-gradient" class="level3">
+<h3 data-anchor-id="detach-stops-the-gradient">7.3 <code>.detach()</code> stops the gradient</h3>
+<p><code>.detach()</code> returns a tensor that shares data with the original but sits outside the graph, so no gradient flows back through it. Code uses it for targets that should not be trained through, for the surprise <span class="math inline">\(\boldsymbol\delta\)</span> held constant while forming a write, and for freezing part of a network. In the cell, <span class="math inline">\(z=x\cdot\text{detach}(x)\)</span> treats the second factor as the constant 3.</p>
+<div id="2fd0ce22" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:10:03.186918Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:10:03.186864Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:10:03.189039Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:10:03.188729Z&quot;}}" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> torch.tensor(<span class="fl">3.0</span>, requires_grad<span class="op">=</span><span class="va">True</span>)</span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -897,9 +984,16 @@ d(x*detach(x))/dx  = 3.0  (= x, second factor frozen at 3)
 → detach() cuts the graph: the detached operand acts as a constant (stop-gradient).</code></pre>
 </div>
 </div>
-<p><strong>7.5 Gradient accumulation over micro-batches.</strong> Summing gradients across several small forward/backward passes before one optimizer step is <strong>equivalent to one big batch</strong> — the trick for a large effective batch in limited memory. Because grads accumulate (7.1), you just don’t zero between micro-batches: accumulating over 4 micro-batches gives the same gradient as one full-batch pass.</p>
-<p><strong>7.6 Gradient clipping.</strong> Rescaling the gradient when its norm exceeds a threshold keeps a single huge gradient from blowing up a step — standard for RNNs / long-context training. The norm-clipping rule is <a href="https://arxiv.org/abs/1211.5063">Pascanu, Mikolov &amp; Bengio (2013)</a>, proposed together with the analysis of <em>why</em> recurrent nets explode in the first place. <code>clip_grad_norm_</code> scales the whole gradient vector in place so its norm equals the cap.</p>
-<div id="825b958b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-07-12T05:36:57.205601Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-07-12T05:36:57.205556Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-07-12T05:36:57.208693Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-07-12T05:36:57.208427Z&quot;}}" data-execution_count="13">
+<p>The gradient of <span class="math inline">\(x\cdot x\)</span> is <span class="math inline">\(6=2x\)</span>, because it flows through both factors. The gradient of <span class="math inline">\(x\cdot\text{detach}(x)\)</span> is <span class="math inline">\(3=x\)</span>, because the detached factor is a constant.</p>
+</section>
+<section id="retain_graph-and-create_graph-keep-the-backward-graph" class="level3">
+<h3 data-anchor-id="retain_graph-and-create_graph-keep-the-backward-graph">7.4 <code>retain_graph</code> and <code>create_graph</code> keep the backward graph</h3>
+<p>By default, torch frees the graph after <code>.backward()</code>. <code>retain_graph=True</code> keeps it, so you can run backward through the same graph a second time; the cell above passes it on the first call. <code>create_graph=True</code> goes further and records the backward pass itself as a graph, so you can take gradients of gradients. §8 covers that case (the Hessian, the Hessian–vector product, and the MAML meta-gradient), so this section has no demo of it.</p>
+</section>
+<section id="accumulating-micro-batch-gradients-equals-one-large-batch" class="level3">
+<h3 data-anchor-id="accumulating-micro-batch-gradients-equals-one-large-batch">7.5 Accumulating micro-batch gradients equals one large batch</h3>
+<p>Summing gradients over several small forward and backward passes before one optimizer step gives the gradient of one large batch, which allows a large effective batch in limited memory. Because gradients accumulate (7.1), you skip the zeroing between micro-batches. The cell splits a batch of 4 samples into 4 micro-batches of one sample, scales each loss by 1/4 to match the mean, and compares the result with the full-batch gradient.</p>
+<div id="825b958b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:10:03.190131Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:10:03.190078Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:10:03.198583Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:10:03.198058Z&quot;}}" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">0</span>)</span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> torch.randn(<span class="dv">4</span>, <span class="dv">3</span>)                       <span class="co"># 4 samples</span></span>
@@ -928,7 +1022,12 @@ max abs diff    : 5.96e-08
 → accumulating micro-batch grads (no zero between) == one larger batch.</code></pre>
 </div>
 </div>
-<div id="f392c4bf" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-07-12T05:36:57.209804Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-07-12T05:36:57.209742Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-07-12T05:36:57.212536Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-07-12T05:36:57.212175Z&quot;}}" data-execution_count="14">
+<p>Both give [0.588, 0.9566, −0.56], with a largest difference of <span class="math inline">\(5.96\times10^{-8}\)</span> from float32 rounding.</p>
+</section>
+<section id="gradient-clipping-caps-the-size-of-a-step" class="level3">
+<h3 data-anchor-id="gradient-clipping-caps-the-size-of-a-step">7.6 Gradient clipping caps the size of a step</h3>
+<p>Clipping rescales the gradient when its norm exceeds a threshold, so one very large gradient cannot blow up a step. It is common in training recurrent networks and long-context models. Pascanu, Mikolov &amp; Bengio <span class="citation" data-cites="pascanu2012difficulty"><a href="#ref-pascanu2012difficulty" role="doc-biblioref">[4]</a></span> proposed the norm-clipping rule, building on Mikolov’s element-wise clipping, together with an analysis of why gradients in recurrent networks explode; the preprint appeared in 2012 and the paper at ICML in 2013. <code>clip_grad_norm_</code> scales the whole gradient vector in place so that its norm equals the cap whenever it exceeds it. The cell clips a gradient of norm about 7,000 to norm 1.</p>
+<div id="f392c4bf" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:10:03.199735Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:10:03.199669Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:10:03.206096Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:10:03.205695Z&quot;}}" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">0</span>)</span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>w <span class="op">=</span> torch.randn(<span class="dv">10</span>, requires_grad<span class="op">=</span><span class="va">True</span>)</span>
@@ -946,8 +1045,12 @@ grad norm after  clip = 1.0000  (capped at max_norm=1.0)
 → clip_grad_norm_ rescales the gradient to the cap; direction preserved, magnitude bounded.</code></pre>
 </div>
 </div>
-<p><strong>7.7 <code>torch.autograd.gradcheck</code> is the principled finite-diff check.</strong> Everything above we verified by hand-rolled finite differences. <code>gradcheck</code> is the library’s version: it compares analytic gradients to numerical ones. It needs <strong><code>float64</code> inputs with <code>requires_grad=True</code></strong> (float32 is too coarse for its tight tolerance) and returns <code>True</code> when they agree.</p>
-<div id="ea78e0d3" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-07-12T05:36:57.213467Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-07-12T05:36:57.213409Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-07-12T05:36:57.315525Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-07-12T05:36:57.315246Z&quot;}}" data-execution_count="15">
+<p>The gradient norm drops from 6988.06 to 1.0000, and the direction stays the same.</p>
+</section>
+<section id="gradcheck-compares-analytic-and-numerical-gradients" class="level3">
+<h3 data-anchor-id="gradcheck-compares-analytic-and-numerical-gradients">7.7 <code>gradcheck</code> compares analytic and numerical gradients</h3>
+<p>Every check so far used hand-written finite differences. <code>torch.autograd.gradcheck</code> is the library’s version: it compares analytic gradients with numerical ones and returns <code>True</code> when they agree. It needs <code>float64</code> inputs with <code>requires_grad=True</code>, because float32 is too coarse for its tolerances.</p>
+<div id="ea78e0d3" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:10:03.207389Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:10:03.207323Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:10:03.421212Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:10:03.420867Z&quot;}}" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> fn(a, b):</span>
@@ -963,14 +1066,18 @@ grad norm after  clip = 1.0000  (capped at max_norm=1.0)
 → gradcheck = the principled finite-diff test; float64 + requires_grad required.</code></pre>
 </div>
 </div>
-<p><strong>7.8 Common pitfalls (each one printed).</strong> The bugs that actually bite in practice:</p>
+<p><code>gradcheck</code> returns <code>True</code> for <span class="math inline">\(\sum_i\big(a_i\tanh b_i+a_i^2\big)\)</span>.</p>
+</section>
+<section id="four-common-gradient-bugs" class="level3">
+<h3 data-anchor-id="four-common-gradient-bugs">7.8 Four common gradient bugs</h3>
 <ol type="1">
-<li><strong>Forgetting <code>zero_grad</code></strong> — old grads contaminate the step (7.1).</li>
-<li><strong>In-place ops on a graph tensor</strong> — overwriting a value needed for backward raises a runtime error.</li>
-<li><strong>Non-leaf <code>.grad</code> is <code>None</code></strong> without <code>retain_grad()</code> — you read a gradient that was freed (§6).</li>
-<li><strong>Mixing python floats / <code>.item()</code> into the graph</strong> — pulling a scalar out with <code>.item()</code> detaches it; further math on it is <em>not</em> tracked.</li>
+<li><strong>Forgetting to clear gradients.</strong> Old gradients add into the new step (7.1).</li>
+<li><strong>In-place operations on a tensor the backward pass needs.</strong> Torch raises a <code>RuntimeError</code> when the backward pass needs a value that was overwritten in place. Whether it needs the value depends on the operation. The cell’s <code>y = x * 2; y += 1</code> raises nothing, because the gradient of <code>x * 2</code> does not use <code>y</code>; <code>y = x.exp(); y += 1</code> fails, because the gradient of <code>exp</code> reuses its output.</li>
+<li><strong>Reading <code>.grad</code> on a non-leaf tensor.</strong> It returns <code>None</code> unless you called <code>retain_grad()</code> (§6), and torch prints a warning.</li>
+<li><strong>Leaving the graph through <code>.item()</code> or <code>float()</code>.</strong> A Python number pulled out with <code>.item()</code> is not tracked, so later math on it gets no gradient.</li>
 </ol>
-<div id="53ba3900" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-07-12T05:36:57.316862Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-07-12T05:36:57.316762Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-07-12T05:36:57.319604Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-07-12T05:36:57.319326Z&quot;}}" data-execution_count="16">
+<p>The cell runs bugs 2 to 4.</p>
+<div id="53ba3900" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:10:03.422465Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:10:03.422382Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:10:03.425278Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:10:03.424986Z&quot;}}" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="co"># (2) in-place op breaks the graph</span></span>
@@ -1003,27 +1110,31 @@ grad norm after  clip = 1.0000  (capped at max_norm=1.0)
 → keep math on tensors; .item()/float() silently leave the graph.</code></pre>
 </div>
 <div class="cell-output cell-output-stderr">
-<pre><code>/var/folders/qb/pm8qgjfj4y9cwq9m5bqx5klw0000gp/T/ipykernel_94548/1694067503.py:18: UserWarning: The .grad attribute of a Tensor that is not a leaf Tensor is being accessed. Its .grad attribute won't be populated during autograd.backward(). If you indeed want the .grad field to be populated for a non-leaf Tensor, use .retain_grad() on the non-leaf Tensor. If you access the non-leaf Tensor by mistake, make sure you access the leaf Tensor instead. See github.com/pytorch/pytorch/pull/30531 for more information. (Triggered internally at /Users/runner/work/pytorch/pytorch/build/aten/src/ATen/core/TensorBody.h:499.)
+<pre><code>/var/folders/qb/pm8qgjfj4y9cwq9m5bqx5klw0000gp/T/ipykernel_9694/1694067503.py:18: UserWarning: The .grad attribute of a Tensor that is not a leaf Tensor is being accessed. Its .grad attribute won't be populated during autograd.backward(). If you indeed want the .grad field to be populated for a non-leaf Tensor, use .retain_grad() on the non-leaf Tensor. If you access the non-leaf Tensor by mistake, make sure you access the leaf Tensor instead. See github.com/pytorch/pytorch/pull/30531 for more information. (Triggered internally at /Users/runner/work/pytorch/pytorch/build/aten/src/ATen/core/TensorBody.h:498.)
   print("(3) non-leaf h.grad without retain_grad:", h.grad, "(freed → None)")</code></pre>
 </div>
 </div>
+<p>For bug 2 the cell prints “no error (unexpected)”: the in-place add is safe here, for the reason given in item 2. For bug 3 it prints <code>None</code>, together with torch’s warning about reading <code>.grad</code> on a non-leaf tensor. For bug 4, <code>x.item() * 2</code> is a plain Python <code>float</code>, while <code>x * 2</code> is a tensor that still has <code>requires_grad=True</code>.</p>
 </section>
-<section id="higher-order-gradients" class="level2">
-<h2 data-anchor-id="higher-order-gradients">8. Higher-order gradients</h2>
-<p>Everything so far took <strong>one</strong> gradient. But the backward pass is <em>itself</em> an ordinary, differentiable computation (a composition of the same ops), so we can <strong>backprop through the backward pass</strong> and get the gradient of a gradient. In torch this is exactly what <code>create_graph=True</code> turns on: instead of freeing the backward graph, it keeps it, so the gradient tensor is still a node you can differentiate again.</p>
-<p><strong>The Hessian.</strong> For a scalar <span class="math inline">\(f:\mathbb R^n\to\mathbb R\)</span>, the gradient <span class="math inline">\(\nabla f\)</span> is a vector field, and its Jacobian is the <strong>Hessian</strong></p>
+</section>
+<section id="differentiating-the-backward-pass-gives-higher-order-gradients" class="level2">
+<h2 data-anchor-id="differentiating-the-backward-pass-gives-higher-order-gradients">8. Differentiating the backward pass gives higher-order gradients</h2>
+<p>Everything so far took one gradient. The backward pass is itself an ordinary differentiable computation, built from the same operations, so we can backpropagate through it and get the gradient of a gradient. In torch, <code>create_graph=True</code> does this: it keeps the backward graph instead of freeing it, so the gradient tensor is still a node you can differentiate again.</p>
+<p><strong>The Hessian.</strong> For a scalar function <span class="math inline">\(f:\mathbb R^n\to\mathbb R\)</span>, the gradient <span class="math inline">\(\nabla f\)</span> is a vector field, and its Jacobian is the <strong>Hessian</strong></p>
 <p><span class="math display">\[H = \nabla^2 f,\qquad H_{ij}=\frac{\partial^2 f}{\partial x_i\,\partial x_j}.\]</span></p>
-<p>You get column <span class="math inline">\(j\)</span> of <span class="math inline">\(H\)</span> by differentiating the scalar <span class="math inline">\((\nabla f)_j\)</span> w.r.t. <span class="math inline">\(\mathbf x\)</span> — i.e.&nbsp;one extra backward pass per component.</p>
-<p><strong>The Hessian–vector product (HVP).</strong> Usually you never want <span class="math inline">\(H\)</span> itself (<span class="math inline">\(n^2\)</span> entries); you want its action on a vector, <span class="math inline">\(H\mathbf v\)</span>. The trick: <span class="math inline">\(H\mathbf v = \nabla_{\mathbf x}\big(\nabla f\cdot\mathbf v\big)\)</span> — take the gradient, dot it with a <strong>constant</strong> <span class="math inline">\(\mathbf v\)</span>, and differentiate that scalar once more. One double-backward, cost of ~two gradients, and <strong><span class="math inline">\(H\)</span> is never materialized</strong>. That you can have <span class="math inline">\(H\mathbf v\)</span> exactly, at about the price of one gradient, is Pearlmutter’s (<em>Fast Exact Multiplication by the Hessian</em>, Neural Computation 6(1):147–160, 1994). Before it, second-order methods paid for the whole matrix.</p>
-<p><strong>Why the course cares.</strong> Meta-learning and self-modification differentiate <em>through an inner optimization step</em>. In <strong>MAML</strong> (<a href="https://arxiv.org/abs/1703.03400">Finn, Abbeel &amp; Levine 2017</a>) the outer loss is evaluated <strong>after</strong> an inner gradient step</p>
+<p>Row <span class="math inline">\(i\)</span> of <span class="math inline">\(H\)</span> is the gradient of the scalar <span class="math inline">\((\nabla f)_i\)</span> with respect to <span class="math inline">\(\mathbf x\)</span>, so building <span class="math inline">\(H\)</span> takes one extra backward pass per component.</p>
+<p><strong>The Hessian–vector product (HVP).</strong> Usually you want the product <span class="math inline">\(H\mathbf v\)</span> for some vector <span class="math inline">\(\mathbf v\)</span>, not <span class="math inline">\(H\)</span> itself with its <span class="math inline">\(n^2\)</span> entries. Take the gradient, dot it with a constant <span class="math inline">\(\mathbf v\)</span>, and differentiate that scalar once more: <span class="math inline">\(H\mathbf v=\nabla_{\mathbf x}\big(\nabla f\cdot\mathbf v\big)\)</span>. This takes one double-backward and never forms <span class="math inline">\(H\)</span>. Pearlmutter <span class="citation" data-cites="pearlmutter1994fast"><a href="#ref-pearlmutter1994fast" role="doc-biblioref">[5]</a></span> showed that <span class="math inline">\(H\mathbf v\)</span> can be computed exactly with about as much computation as one gradient evaluation, and used it to compute properties of <span class="math inline">\(H\)</span> without ever forming the full matrix.</p>
+<p><strong>Why the course needs it.</strong> Meta-learning and self-modification differentiate through an inner optimization step. In MAML <span class="citation" data-cites="finn2017model"><a href="#ref-finn2017model" role="doc-biblioref">[6]</a></span>, the outer loss is evaluated after an inner gradient step</p>
 <p><span class="math display">\[\theta' = \theta - \alpha\,\nabla_\theta \mathcal L_{\text{inner}}(\theta),\]</span></p>
-<p>and updating the meta-parameters needs <span class="math inline">\(\dfrac{d\mathcal L_{\text{outer}}(\theta')}{d\theta}\)</span>. By the chain rule that derivative runs through <span class="math inline">\(\theta'\)</span>, whose own definition already contains a gradient — so the meta-gradient carries a <strong>second-order term</strong> (<span class="math inline">\(\nabla^2\mathcal L_{\text{inner}}\)</span>, a gradient <em>through</em> a gradient). That is precisely the machinery behind <strong>M5</strong> (meta-learning / MAML). One level up, it is how Titans and HOPE meta-learn their memory’s initial state and self-modifying update (<strong>NL-1 / NL-3</strong>).</p>
-<p><strong>Toy / analytic check.</strong> Take <span class="math inline">\(f(x,y)=x^2 y + y^3\)</span>. By hand:</p>
+<p>and updating the meta-parameters needs <span class="math inline">\(d\mathcal L_{\text{outer}}(\theta')/d\theta\)</span>. By the chain rule this derivative passes through <span class="math inline">\(\theta'\)</span>, whose definition already contains a gradient, so the meta-gradient carries a <strong>second-order term</strong>, <span class="math inline">\(\nabla^2\mathcal L_{\text{inner}}\)</span>. M5 trains MAML this way. HOPE meta-learns the initial states of its memories in an outer loop of the same kind (NL-3 §3).</p>
+<section id="the-double-backward-hessian-matches-the-analytic-one" class="level3">
+<h3 data-anchor-id="the-double-backward-hessian-matches-the-analytic-one">The double-backward Hessian matches the analytic one</h3>
+<p>Take <span class="math inline">\(f(x,y)=x^2 y + y^3\)</span>. By hand,</p>
 <p><span class="math display">\[\nabla f=\begin{pmatrix}2xy\\ x^2+3y^2\end{pmatrix},\qquad
 H=\nabla^2 f=\begin{pmatrix}\partial_{xx}f &amp; \partial_{xy}f\\[2pt]\partial_{yx}f &amp; \partial_{yy}f\end{pmatrix}
 =\begin{pmatrix}2y &amp; 2x\\ 2x &amp; 6y\end{pmatrix}.\]</span></p>
-<p>We compute <span class="math inline">\(\nabla f\)</span> with <code>create_graph=True</code>, then differentiate <strong>each gradient component</strong> again to build <span class="math inline">\(H\)</span> column by column, and compare to the analytic <span class="math inline">\(\begin{pmatrix}2y&amp;2x\\2x&amp;6y\end{pmatrix}\)</span>.</p>
-<div id="08d9ce2c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-07-12T05:36:57.320753Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-07-12T05:36:57.320695Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-07-12T05:36:57.324759Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-07-12T05:36:57.324363Z&quot;}}" data-execution_count="17">
+<p>The cell computes <span class="math inline">\(\nabla f\)</span> with <code>create_graph=True</code>, differentiates each gradient component again to build <span class="math inline">\(H\)</span> one row at a time, and compares the result with the analytic <span class="math inline">\(H\)</span> at <span class="math inline">\((x,y)=(1.3,-0.7)\)</span>.</p>
+<div id="08d9ce2c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:10:03.426260Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:10:03.426206Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:10:03.435840Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:10:03.435419Z&quot;}}" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">0</span>)</span>
 <span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1062,8 +1173,12 @@ max abs diff = 0.00e+00
 → the Hessian is just the Jacobian of the gradient: one extra backward per component.</code></pre>
 </div>
 </div>
-<p><strong>HVP without forming <span class="math inline">\(H\)</span>.</strong> Now pick a vector <span class="math inline">\(\mathbf v\)</span> and get <span class="math inline">\(H\mathbf v\)</span> by double-backward: take <span class="math inline">\(\nabla f\)</span>, dot it with the <strong>constant</strong> <span class="math inline">\(\mathbf v\)</span> (detached so no gradient flows into it), and differentiate that scalar once more. We compare to <code>H @ v</code> (forming <span class="math inline">\(H\)</span> <em>only</em> to check) and confirm they match.</p>
-<div id="b472bff9" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-07-12T05:36:57.325729Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-07-12T05:36:57.325669Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-07-12T05:36:57.328155Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-07-12T05:36:57.327812Z&quot;}}" data-execution_count="18">
+<p>Both give <span class="math inline">\(\begin{pmatrix}-1.4&amp;2.6\\2.6&amp;-4.2\end{pmatrix}\)</span>, with a largest difference of 0.</p>
+</section>
+<section id="the-hessianvector-product-needs-no-hessian" class="level3">
+<h3 data-anchor-id="the-hessianvector-product-needs-no-hessian">The Hessian–vector product needs no Hessian</h3>
+<p>Now take <span class="math inline">\(\mathbf v=(2,-1)\)</span> and compute <span class="math inline">\(H\mathbf v\)</span> by double-backward: take <span class="math inline">\(\nabla f\)</span>, dot it with the constant <span class="math inline">\(\mathbf v\)</span>, and differentiate the scalar once more. The cell compares the result with <code>H @ v</code>, forming <span class="math inline">\(H\)</span> only for the check.</p>
+<div id="b472bff9" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:10:03.436817Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:10:03.436754Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:10:03.439115Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:10:03.438847Z&quot;}}" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
 <span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>v <span class="op">=</span> torch.tensor([<span class="fl">1.3</span>, <span class="op">-</span><span class="fl">0.7</span>], requires_grad<span class="op">=</span><span class="va">True</span>)</span>
@@ -1085,8 +1200,9 @@ max abs diff = 0.00e+00
 → Hv = ∇(∇f · v): cost of ~two gradients, and H is never materialized.</code></pre>
 </div>
 </div>
-<p><strong>Torch’s built-in higher-order helpers.</strong> <code>torch.autograd.functional.hessian</code> and <code>torch.autograd.functional.hvp</code> do the double-backward for you. We confirm they match our hand-rolled Hessian and HVP.</p>
-<div id="48a30fec" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-07-12T05:36:57.329292Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-07-12T05:36:57.329221Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-07-12T05:36:57.332218Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-07-12T05:36:57.331806Z&quot;}}" data-execution_count="19">
+<p>Both give <span class="math inline">\((-5.4,\,9.4)\)</span>, printed in float32 as −5.399999618530273 and 9.399999618530273, with a largest difference of 0.</p>
+<p>Torch also has helpers that do the double-backward for you, <code>torch.autograd.functional.hessian</code> and <code>torch.autograd.functional.hvp</code>. The cell checks them against the hand-built Hessian and HVP.</p>
+<div id="48a30fec" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:10:03.440237Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:10:03.440177Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:10:03.444108Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:10:03.443755Z&quot;}}" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.autograd.functional <span class="im">as</span> AF</span>
 <span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1109,14 +1225,18 @@ functional.hvp     : [-5.399999618530273, 9.399999618530273]
 matches double-backward HVP? max abs diff = 0.00e+00</code></pre>
 </div>
 </div>
-<p><strong>The payoff: a MAML-style meta-gradient.</strong> This is where higher-order grads earn their keep. One tiny meta-parameter <span class="math inline">\(\theta\)</span>, a quadratic inner loss <span class="math inline">\(\mathcal L_{\text{inner}}(\theta)=\tfrac12(\theta-a)^2\)</span>, and an outer loss <span class="math inline">\(\mathcal L_{\text{outer}}(\theta')=\tfrac12(\theta'-b)^2\)</span> evaluated <strong>after one inner GD step</strong></p>
+<p>Both helpers match, with a largest difference of 0.</p>
+</section>
+<section id="the-maml-meta-gradient-differs-from-first-order-by-1-alpha" class="level3">
+<h3 data-anchor-id="the-maml-meta-gradient-differs-from-first-order-by-1-alpha">The MAML meta-gradient differs from first order by <span class="math inline">\((1-\alpha)\)</span></h3>
+<p>Take one meta-parameter <span class="math inline">\(\theta\)</span>, the inner loss <span class="math inline">\(\mathcal L_{\text{inner}}(\theta)=\tfrac12(\theta-a)^2\)</span>, and the outer loss <span class="math inline">\(\mathcal L_{\text{outer}}(\theta')=\tfrac12(\theta'-b)^2\)</span>, evaluated after one inner gradient step</p>
 <p><span class="math display">\[\theta' = \theta - \alpha\,\nabla_\theta\mathcal L_{\text{inner}}(\theta) = \theta-\alpha(\theta-a).\]</span></p>
-<p>If the inner step is done <strong>with <code>create_graph=True</code></strong>, the meta-gradient <span class="math inline">\(d\mathcal L_{\text{outer}}/d\theta\)</span> flows through <span class="math inline">\(\theta'\)</span> <strong>and</strong> through the inner gradient inside it — the <strong>second-order</strong> signal, which depends on <span class="math inline">\(\alpha\)</span>. If instead the inner step is <strong>detached</strong> (<code>no_grad</code>), <span class="math inline">\(\theta'\)</span> is treated as a constant of <span class="math inline">\(\theta\)</span> up to the identity and you get the <strong>first-order</strong> approximation (FOMAML), which the MAML paper itself evaluates (§5.2) and finds nearly as accurate, on the grounds that ReLU nets are locally almost linear, so the second derivatives are close to zero anyway. Here everything is closed-form, so we can also check by hand:</p>
+<p>If the inner step keeps its graph (<code>create_graph=True</code>), the meta-gradient <span class="math inline">\(d\mathcal L_{\text{outer}}/d\theta\)</span> flows through <span class="math inline">\(\theta'\)</span> and through the inner gradient inside it. That second path carries the <strong>second-order</strong> term, which depends on <span class="math inline">\(\alpha\)</span>. If the inner step is detached, <span class="math inline">\(\theta'\)</span> becomes a constant, and the gradient with respect to <span class="math inline">\(\theta'\)</span> stands in for the meta-gradient. That is the <strong>first-order approximation</strong> (FOMAML). The MAML paper <span class="citation" data-cites="finn2017model"><a href="#ref-finn2017model" role="doc-biblioref">[6]</a></span> §5.2 tests it on MiniImagenet and finds it nearly as accurate as full MAML, 48.07% against 48.70% on 5-way 1-shot and 63.15% against 63.11% on 5-shot, with about a 33% speed-up in network computation. The authors partly explain this with the observation that ReLU networks are locally almost linear, so second derivatives may be close to zero in most cases. In this toy everything is closed form:</p>
 <p><span class="math display">\[\theta'=(1-\alpha)\theta+\alpha a,\quad
 \frac{d\mathcal L_{\text{outer}}}{d\theta}\Big|_{\text{full}}=(\theta'-b)(1-\alpha),\quad
 \frac{d\mathcal L_{\text{outer}}}{d\theta}\Big|_{\text{1st-order}}=(\theta'-b).\]</span></p>
-<p>The two differ by exactly the factor <span class="math inline">\((1-\alpha)\)</span> — that gap <strong>is</strong> the higher-order term. We print both and their difference.</p>
-<div id="42a7fd94" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-07-12T05:36:57.333256Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-07-12T05:36:57.333169Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-07-12T05:36:57.336314Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-07-12T05:36:57.335873Z&quot;}}" data-execution_count="20">
+<p>The full meta-gradient is the first-order one times <span class="math inline">\((1-\alpha)\)</span>, and the difference between them is the higher-order term. The cell computes both with <span class="math inline">\(a=1\)</span>, <span class="math inline">\(b=0\)</span>, <span class="math inline">\(\alpha=0.4\)</span>, and <span class="math inline">\(\theta=0.5\)</span>.</p>
+<div id="42a7fd94" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:10:03.445210Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:10:03.445148Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:10:03.448107Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:10:03.447771Z&quot;}}" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>a, b, alpha <span class="op">=</span> <span class="fl">1.0</span>, <span class="fl">0.0</span>, <span class="fl">0.4</span>          <span class="co"># inner target, outer target, inner LR</span></span>
@@ -1160,23 +1280,73 @@ difference (higher-order term) = -0.280000   (= factor (1-alpha) = 0.6)
   the MAML/M5 signal, and the mechanism behind HOPE self-modification (NL-3).</code></pre>
 </div>
 </div>
+<p>With <span class="math inline">\(\theta'=0.7\)</span>, the first-order meta-gradient is <span class="math inline">\(+0.7\)</span> and the full one is <span class="math inline">\(+0.42=0.7\times0.6\)</span>; both match the closed form. The ratio is <span class="math inline">\(1-\alpha=0.6\)</span>, and the difference, <span class="math inline">\(-0.28=-\alpha(\theta'-b)\)</span>, is the higher-order term. The printout puts the factor 0.6 on the line with the difference; it is the ratio of the two gradients.</p>
+</section>
 </section>
 <section id="exit-check" class="level2">
 <h2 data-anchor-id="exit-check">Exit check</h2>
-<p><strong>Q1. Why must a training loop call <code>zero_grad()</code> (or <code>p.grad = None</code>) every step?</strong> Because <code>.backward()</code> <strong>accumulates</strong> into <code>.grad</code> (adds, not overwrites). Without clearing, each step’s gradient is contaminated by all previous steps’ gradients — e.g.&nbsp;two backwards double the grad (§7.1). Accumulation is a feature (it’s what makes multi-use nodes and micro-batch accumulation work), but it means you must reset between independent optimizer steps.</p>
-<p><strong>Q2. For a linear layer <span class="math inline">\(\mathbf y=W\hat{\mathbf x}\)</span> with loss <span class="math inline">\(\mathcal L\)</span>, what is <span class="math inline">\(\partial\mathcal L/\partial W\)</span>, and why does M6 call one gradient step an “associative-memory write”?</strong> <span class="math inline">\(\partial\mathcal L/\partial W=\boldsymbol\delta\,\hat{\mathbf x}^\top\)</span> where <span class="math inline">\(\boldsymbol\delta=\partial\mathcal L/\partial\mathbf y\)</span> — an <strong>outer product</strong>. So an SGD step <span class="math inline">\(W\leftarrow W-\eta\,\boldsymbol\delta\hat{\mathbf x}^\top\)</span> writes the association <em>key = input <span class="math inline">\(\hat{\mathbf x}\)</span> → value = <span class="math inline">\(-\boldsymbol\delta\)</span> (negative surprise)</em> into <span class="math inline">\(W\)</span>, which is exactly M1’s Hebbian write <span class="math inline">\(\mathcal M \mathrel{+}= \mathbf v\mathbf k^\top\)</span>, so training is the memory filling up.</p>
-<p><strong>Q3. You read <code>y.grad</code> for an intermediate tensor <code>y</code> and get <code>None</code>, even though the loss depended on <code>y</code>. What happened, and how do you get higher-order gradients?</strong> <code>y</code> is a <strong>non-leaf</strong> (a result of an op); torch frees intermediate <code>.grad</code> after backward to save memory. Call <code>y.retain_grad()</code> before <code>.backward()</code> to keep it. Separately, to differentiate <em>through</em> a gradient (second-order, for meta-learning), pass <code>create_graph=True</code> so the backward pass is itself part of a differentiable graph (§7.4, §8), then take a gradient of the gradient.</p>
-<p><strong>Q4. Why does MAML need second-order gradients, and what does <code>create_graph=True</code> do?</strong> MAML’s outer loss is evaluated <em>after</em> an inner gradient step <span class="math inline">\(\theta'=\theta-\alpha\nabla_\theta\mathcal L_{\text{inner}}(\theta)\)</span>, and the meta-update needs <span class="math inline">\(d\mathcal L_{\text{outer}}(\theta')/d\theta\)</span>. By the chain rule that derivative flows through <span class="math inline">\(\theta'\)</span>, whose definition <strong>already contains a gradient</strong> — so the meta-gradient carries a <strong>second-order term</strong> <span class="math inline">\(\nabla^2\mathcal L_{\text{inner}}\)</span> (a gradient through a gradient). Getting it requires the inner-step backward to remain differentiable: <code>create_graph=True</code> keeps the backward graph instead of freeing it, so the gradient tensor is still a graph node you can back-prop through again. Detaching the inner step drops the second-order term and gives the <strong>first-order</strong> approximation (FOMAML) — §8 prints the two side by side and their difference is exactly that higher-order term. This is the M5 (MAML) / NL-3 (HOPE self-modification) mechanism.</p>
+<p><strong>Q1. Why must a training loop call <code>zero_grad()</code> (or set <code>p.grad = None</code>) every step?</strong></p>
+<details>
+<summary>
+Answer
+</summary>
+<p><code>.backward()</code> adds into <code>.grad</code> instead of overwriting it. Without clearing, each step’s gradient includes the gradients of all previous steps; two backward calls double it (§7.1). Accumulation is what makes multi-use nodes and micro-batch accumulation work, so it stays, and you reset between independent optimizer steps.</p>
+</details>
+<p><strong>Q2. For a linear layer <span class="math inline">\(\mathbf y=W\hat{\mathbf x}\)</span> with loss <span class="math inline">\(\mathcal L\)</span>, what is <span class="math inline">\(\partial\mathcal L/\partial W\)</span>, and why does M6 call one gradient step an associative-memory write?</strong></p>
+<details>
+<summary>
+Answer
+</summary>
+<p><span class="math inline">\(\partial\mathcal L/\partial W=\boldsymbol\delta\,\hat{\mathbf x}^\top\)</span> with <span class="math inline">\(\boldsymbol\delta=\partial\mathcal L/\partial\mathbf y\)</span>, an outer product (§5). The SGD step <span class="math inline">\(W\leftarrow W-\eta\,\boldsymbol\delta\hat{\mathbf x}^\top\)</span> therefore writes the pair with key <span class="math inline">\(\hat{\mathbf x}\)</span> and value <span class="math inline">\(-\eta\boldsymbol\delta\)</span> into <span class="math inline">\(W\)</span>. That is M1’s Hebbian write <span class="math inline">\(\mathcal M \mathrel{+}= \mathbf v\mathbf k^\top\)</span>, so training fills <span class="math inline">\(W\)</span> the way writes fill a memory.</p>
+</details>
+<p><strong>Q3. You read <code>y.grad</code> for an intermediate tensor <code>y</code> and get <code>None</code>, although the loss depends on <code>y</code>. What happened, and how do you get higher-order gradients?</strong></p>
+<details>
+<summary>
+Answer
+</summary>
+<p><code>y</code> is a non-leaf tensor, the result of an operation, and torch does not keep gradients for non-leaf tensors. Call <code>y.retain_grad()</code> before <code>.backward()</code> to keep it (§6). Higher-order gradients are a separate matter: pass <code>create_graph=True</code> so that the backward pass is itself recorded as a graph, then take a gradient of the gradient (§7.4, §8).</p>
+</details>
+<p><strong>Q4. Why does MAML need second-order gradients, and what does <code>create_graph=True</code> do?</strong></p>
+<details>
+<summary>
+Answer
+</summary>
+<p>MAML evaluates its outer loss after an inner gradient step <span class="math inline">\(\theta'=\theta-\alpha\nabla_\theta\mathcal L_{\text{inner}}(\theta)\)</span>, and the meta-update needs <span class="math inline">\(d\mathcal L_{\text{outer}}(\theta')/d\theta\)</span>. By the chain rule that derivative flows through <span class="math inline">\(\theta'\)</span>, whose definition already contains a gradient, so it carries the second-order term <span class="math inline">\(\nabla^2\mathcal L_{\text{inner}}\)</span>. Computing it requires the inner step’s backward pass to stay differentiable. <code>create_graph=True</code> keeps the backward graph instead of freeing it, so the gradient tensor is still a node you can backpropagate through. Detaching the inner step drops the second-order term and gives the first-order approximation (FOMAML); §8 prints both, and they differ by exactly that term. M5 (MAML) and NL-3 (HOPE’s meta-learned memories) rely on this.</p>
+</details>
 </section>
 <section id="where-it-comes-back" class="level2">
 <h2 data-anchor-id="where-it-comes-back">Where it comes back</h2>
 <ul>
-<li><strong><a href="../../../materials/continual-learning/primers/linear-algebra.html">Primer — linear algebra</a></strong> is the sibling primer. The outer product <span class="math inline">\(\boldsymbol\delta\hat{\mathbf x}^\top\)</span> here is the same <span class="math inline">\(\mathbf v\mathbf k^\top\)</span> whose capacity that primer analyzes (effective rank).</li>
-<li><strong><a href="../../../materials/continual-learning/foundations/m1-associative-memory.html">M1 — Associative memory &amp; the Hebbian write</a></strong> — the Hebbian write <span class="math inline">\(\mathcal M \mathrel{+}= \mathbf v\mathbf k^\top\)</span>; §5 shows a gradient step <em>is</em> one, with key = input, value = <span class="math inline">\(-\boldsymbol\delta\)</span>.</li>
-<li><strong><a href="../../../materials/continual-learning/foundations/m5-meta-learning-self-reference.html">M5 — Meta-learning &amp; self-reference</a></strong> — higher-order gradients (<code>create_graph=True</code>, §8): the MAML meta-gradient <span class="math inline">\(d\mathcal L_{\text{outer}}(\theta')/d\theta\)</span> carries a second-order term (<span class="math inline">\(\nabla^2\mathcal L_{\text{inner}}\)</span>); differentiating <em>through</em> an inner update this way is how meta-learning is trained. §8 builds the Hessian, the HVP, and the meta-gradient that make this concrete.</li>
-<li><strong><a href="../../../materials/continual-learning/foundations/m6-optimizers-as-memory.html">M6 — Optimizers as associative memories</a></strong> — the payoff: backprop reframed as an associative memory, <span class="math inline">\(\partial\mathcal L/\partial W=\boldsymbol\delta\hat{\mathbf x}^\top\)</span>, and momentum/Adam/Muon as memories one level down. This primer is the substrate that makes that reframing concrete.</li>
-<li><strong><a href="../../../materials/continual-learning/tracks/nested-learning/nl3-hope.html">Nested Learning · HOPE</a></strong> applies the same double-backward machinery one level up: differentiating through an inner update is how HOPE’s self-modifying memory is trained.</li>
+<li><a href="../../../materials/continual-learning/primers/linear-algebra.html">Primer, linear algebra</a> is the sibling primer. The outer product <span class="math inline">\(\boldsymbol\delta\hat{\mathbf x}^\top\)</span> here is the same <span class="math inline">\(\mathbf v\mathbf k^\top\)</span> whose capacity that primer measures with effective rank.</li>
+<li><a href="../../../materials/continual-learning/foundations/m1-associative-memory.html">M1, Associative memory &amp; the Hebbian write</a> §5 shows that a gradient step is a Hebbian write <span class="math inline">\(\mathcal M \mathrel{+}= \mathbf v\mathbf k^\top\)</span>, with key = input and value = <span class="math inline">\(-\eta\boldsymbol\delta\)</span> (this primer’s §3 and §5).</li>
+<li><a href="../../../materials/continual-learning/foundations/m5-meta-learning-self-reference.html">M5, Meta-learning &amp; self-reference</a> §1 and §2 train MAML through an inner update with <code>create_graph=True</code>; its meta-gradient <span class="math inline">\(d\mathcal L_{\text{outer}}(\theta')/d\theta\)</span> carries the second-order term <span class="math inline">\(\nabla^2\mathcal L_{\text{inner}}\)</span> (§6, §8).</li>
+<li><a href="../../../materials/continual-learning/foundations/m6-optimizers-as-memory.html">M6, Optimizers as associative memories</a> §1 reads backpropagation as an associative memory through <span class="math inline">\(\partial\mathcal L/\partial W=\boldsymbol\delta\hat{\mathbf x}^\top\)</span>, and then treats momentum, Adam, and Muon as memories one level down (§5).</li>
+<li><a href="../../../materials/continual-learning/tracks/nested-learning/nl3-hope.html">NL-3, HOPE</a> §3 meta-learns its memories’ initial states and value-generating functions in an outer loop, which differentiates through the memories’ inner updates as §8 does.</li>
+<li><a href="../../../materials/continual-learning/tracks/nested-learning/nl4-end-to-end-ttt.html">NL-4, End-to-end test-time training</a> trains its weights for two jobs, good immediate predictions and useful weights after test-time SGD steps; that meta-learning step uses the machinery of §8.</li>
 </ul>
+</section>
+<section id="references" class="level2">
+<h2 data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-rumelhart1986learning" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">D. E. Rumelhart, G. E. Hinton, and R. J. Williams, <span>“Learning representations by back-propagating errors,”</span> <em>Nature</em>, vol. 323, no. 6088, pp. 533–536, 1986, doi: <a href="https://doi.org/10.1038/323533a0">10.1038/323533a0</a>.</div>
+</div>
+<div id="ref-griewank2012who" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">A. Griewank, <span>“Who invented the reverse mode of differentiation?”</span> in <em>Optimization stories</em>, in Documenta mathematica series., EMS Press, 2012, pp. 389–400. doi: <a href="https://doi.org/10.4171/dms/6/38">10.4171/dms/6/38</a>.</div>
+</div>
+<div id="ref-werbos1982applications" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">P. J. Werbos, <span>“Applications of advances in nonlinear sensitivity analysis,”</span> in <em>System modeling and optimization</em>, in Lecture notes in control and information sciences., Springer, 1982, pp. 762–770. doi: <a href="https://doi.org/10.1007/BFb0006203">10.1007/BFb0006203</a>.</div>
+</div>
+<div id="ref-pascanu2012difficulty" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">R. Pascanu, T. Mikolov, and Y. Bengio, <span>“On the difficulty of training recurrent neural networks,”</span> <em>arXiv preprint arXiv:1211.5063</em>, 2012, Available: <a href="https://arxiv.org/abs/1211.5063">https://arxiv.org/abs/1211.5063</a></div>
+</div>
+<div id="ref-pearlmutter1994fast" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">B. A. Pearlmutter, <span>“Fast exact multiplication by the hessian,”</span> <em>Neural Computation</em>, vol. 6, no. 1, pp. 147–160, 1994, doi: <a href="https://doi.org/10.1162/neco.1994.6.1.147">10.1162/neco.1994.6.1.147</a>.</div>
+</div>
+<div id="ref-finn2017model" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[6] </div><div class="csl-right-inline">C. Finn, P. Abbeel, and S. Levine, <span>“Model-agnostic meta-learning for fast adaptation of deep networks,”</span> in <em>International conference on machine learning (ICML)</em>, 2017. Available: <a href="https://arxiv.org/abs/1703.03400">https://arxiv.org/abs/1703.03400</a></div>
+</div>
+</div>
 
 
 </section>
@@ -1602,6 +1772,7 @@ difference (higher-order term) = -0.280000   (= factor (1-alpha) = 0.6)
     </div>
   </div>
 </footer>
+<style>main.content div#refs .csl-entry a { overflow-wrap: anywhere; }</style>
 
 
 

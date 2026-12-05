@@ -55,7 +55,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -72,9 +92,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../../site_libs/bootstrap/bootstrap-dark-fbb88e3de3605961310366f10073c04b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -162,7 +182,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -370,9 +390,8 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Contents</h2>
    
   <ul>
@@ -381,10 +400,18 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#reading" id="toc-reading" class="nav-link" data-scroll-target="#reading">Reading</a></li>
   </ul></li>
-  <li><a href="#watching-a-relu-mlp-lose-plasticity-on-a-shifting-stream" id="toc-watching-a-relu-mlp-lose-plasticity-on-a-shifting-stream" class="nav-link" data-scroll-target="#watching-a-relu-mlp-lose-plasticity-on-a-shifting-stream">1. Watching a ReLU MLP lose plasticity on a shifting stream</a></li>
+  <li><a href="#on-a-40-task-stream-only-weight-norm-growth-shows-up" id="toc-on-a-40-task-stream-only-weight-norm-growth-shows-up" class="nav-link" data-scroll-target="#on-a-40-task-stream-only-weight-norm-growth-shows-up">1. On a 40-task stream, only weight-norm growth shows up</a>
+  <ul class="collapse">
+  <li><a href="#why-uniform-l2-decay-has-a-ceiling" id="toc-why-uniform-l2-decay-has-a-ceiling" class="nav-link" data-scroll-target="#why-uniform-l2-decay-has-a-ceiling">Why uniform L2 decay has a ceiling</a></li>
+  </ul></li>
   <li><a href="#exit-check" id="toc-exit-check" class="nav-link" data-scroll-target="#exit-check">Exit check</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -411,114 +438,143 @@ window.Quarto = {
 
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="https://colab.research.google.com/github/bdsaglam/bdsaglam.github.io/blob/main/materials/continual-learning/tracks/plasticity-and-capacity/pc1-loss-of-plasticity.ipynb"><img src="https://colab.research.google.com/github/bdsaglam/bdsaglam.github.io/blob/main/materials/continual-learning/tracks/plasticity-and-capacity/pc1-loss-of-plasticity.ipynb" class="img-fluid figure-img"></a></p>
+<p><a href="https://colab.research.google.com/github/bdsaglam/bdsaglam.github.io/blob/main/materials/continual-learning/tracks/plasticity-and-capacity/pc1-loss-of-plasticity.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" class="img-fluid figure-img"></a></p>
 <figcaption>Open In Colab</figcaption>
 </figure>
 </div>
 <p><strong>The question:</strong> why does a standard neural network stop learning <em>new</em> tasks over a long stream, and why does uniform L2 decay hit a ceiling?</p>
-<p>Prerequisites: <a href="../../../../materials/continual-learning/foundations/m6-optimizers-as-memory.html">M6</a>, <a href="../../../../materials/continual-learning/foundations/m7-three-dials.html">M7</a> · Runtime: ~5 seconds on CPU.</p>
-<p>When people say “continual learning is hard,” they almost always mean <strong>catastrophic forgetting</strong>: learning task 10 erases task 1. In 2024, Dohare, Hernandez-Garcia, Lan, Rahman, Mahmood, and Sutton (<em>Nature</em>) put an equally fundamental failure on the map: <strong>loss of plasticity</strong>. Train a standard ReLU network with SGD or Adam on a sequence of changing tasks — even if you <em>only</em> score it on the <strong>current</strong> task — and its performance slowly degrades until it learns worse than a freshly initialized network.</p>
-<p>This module reproduces loss of plasticity on a tiny CPU regression stream in seconds, measures the three internal symptoms Dohare et al.&nbsp;track (<strong>growing weight norms</strong>, <strong>dormant units</strong>, and <strong>collapsing effective rank</strong>), and shows why the obvious fix — uniform L2 weight decay — helps at first and then hits a hard ceiling.</p>
-<blockquote class="blockquote">
-<p>Grounding: <a href="https://arxiv.org/abs/2306.13812">Maintaining Plasticity in Deep Continual Learning</a> (Dohare et al., <em>Nature</em> 2024) Figs. 1–4; <a href="https://arxiv.org/abs/1910.08475">Shrink and Perturb</a> (Ash &amp; Adams, NeurIPS 2020).</p>
-</blockquote>
+<p>Plasticity track, module 1 of 4 · runs in about 5 seconds on a laptop CPU. Prerequisites: <a href="../../../../materials/continual-learning/foundations/m6-optimizers-as-memory.html">M6</a> and <a href="../../../../materials/continual-learning/foundations/m7-three-dials.html">M7</a>.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled" title="Takeaway">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A network trained on a long stream of tasks can lose <strong>plasticity</strong>, its ability to fit each new task, even when no old task is ever tested again. Dohare et al.&nbsp;tie the loss to three drifts inside the network: growing weights, dormant units, and a shrinking effective rank of the hidden features. On this module’s 40-task toy only the first drift appears: plain SGD’s weight norm triples, from 8.2 to 24.7, while L2 decay and Shrink-and-Perturb keep it below 12. The new-task error swings from task to task by more than any trend, because the drop in learning ability that the paper reports takes hundreds to thousands of tasks.</p>
+</div>
+</div>
+<p>When people say continual learning is hard, they usually mean <strong>catastrophic forgetting</strong>: learning task 10 erases task 1. Dohare, Hernandez-Garcia, Lan, Rahman, Mahmood, and Sutton <span class="citation" data-cites="dohare2024loss"><a href="#ref-dohare2024loss" role="doc-biblioref">[1]</a></span> documented the other failure systematically in <em>Nature</em>. Train a standard network with backpropagation on a sequence of tasks, score it only on the current task, and over thousands of tasks it comes to learn no better than a shallow network. They call this <strong>loss of plasticity</strong>.</p>
+<p>This module builds a small regression stream, measures the three internal quantities Dohare et al.&nbsp;track (weight magnitude, dormant units, and effective rank), and compares plain SGD with uniform L2 weight decay and with Shrink-and-Perturb.</p>
 <section id="objective" class="level2">
 <h2 data-anchor-id="objective">Objective</h2>
 <p>After this module you should be able to:</p>
 <ul>
-<li>Distinguish <strong>retroactive forgetting</strong> (remembering task 1 at step <span class="math inline">\(t\)</span>) from <strong>proactive loss of plasticity</strong> (learning task <span class="math inline">\(t\)</span> cleanly at step <span class="math inline">\(t\)</span>).</li>
-<li>Measure the three internal correlates of plasticity loss: weight norm <span class="math inline">\(\|W\|_F\)</span>, fraction of <strong>dormant ReLU units</strong>, and <strong>effective rank</strong> <span class="math inline">\(\operatorname{erank}(H)\)</span> of hidden representations.</li>
-<li>Show concretely on a continual stream how plain SGD loses plasticity, how <strong>L2 weight decay</strong> partially rescues it, and how <strong>Shrink-and-Perturb</strong> goes further by re-injecting fresh directions.</li>
+<li>Distinguish <strong>retroactive forgetting</strong>, losing task 1 by step <span class="math inline">\(t\)</span>, from <strong>proactive loss of plasticity</strong>, failing to learn task <span class="math inline">\(t\)</span> at step <span class="math inline">\(t\)</span>.</li>
+<li>Measure the three internal correlates of plasticity loss: the weight norm, the fraction of <strong>dormant ReLU units</strong>, and the <strong>effective rank</strong> <span class="math inline">\(\operatorname{erank}(H)\)</span> of the hidden representation.</li>
+<li>Run plain SGD, SGD with <strong>L2 weight decay</strong>, and <strong>Shrink-and-Perturb</strong> on one task stream, and say which correlates each method controls and what a 40-task toy can and cannot show.</li>
 </ul>
 </section>
 <section id="why-it-exists-the-role-it-plays" class="level2">
 <h2 data-anchor-id="why-it-exists-the-role-it-plays">Why it exists (the role it plays)</h2>
-<p>Standard deep learning assumes a <strong>one-shot</strong> lifecycle: start from a clean random initialization <span class="math inline">\(W_0\)</span> (small weights, full-rank features, half the ReLUs active), train once on a stationary dataset, and stop. Backprop was never asked to keep <span class="math inline">\(W_t\)</span> as easy to optimize at step <span class="math inline">\(t = 100{,}000\)</span> as <span class="math inline">\(W_0\)</span> was at step <span class="math inline">\(0\)</span>.</p>
-<p>When the data distribution keeps shifting, three slow drifts accumulate inside the weights: 1. <strong>Weight norms grow:</strong> gradients push weights further from zero, making pre-activations large and pushing nonlinearities into flat/saturated regions. 2. <strong>Units go dormant:</strong> ReLU neurons whose pre-activation stays negative on all inputs output zero and receive zero gradient forever — shrinking the network’s usable width. 3. <strong>Effective rank collapses:</strong> surviving hidden features align onto a low-dimensional subspace, leaving few independent directions to fit a new target function. Formally, for a centered hidden-activation matrix <span class="math inline">\(H\)</span> with singular values <span class="math inline">\(\sigma_1, \dots, \sigma_r\)</span>:</p>
+<p>PC-1 opens the track, so there is no earlier module for it to repair. It builds the failure that the rest of the track works on. Standard deep learning trains once: it starts from a random initialization <span class="math inline">\(W_0\)</span> with small weights, full-rank features, and about half of the ReLUs active, fits one stationary dataset, and stops. Nothing in backpropagation keeps <span class="math inline">\(W_t\)</span> at step 100,000 as easy to train as <span class="math inline">\(W_0\)</span> was at step 0.</p>
+<p>When the data keep shifting, three slow drifts build up in the weights:</p>
+<ol type="1">
+<li><strong>Weight norms grow.</strong> Gradients push weights away from zero, pre-activations grow, and nonlinearities move into flat or saturated regions.</li>
+<li><strong>Units go dormant.</strong> A ReLU unit whose pre-activation is negative on every input outputs zero and receives zero gradient, so it does not recover, and the network’s usable width shrinks.</li>
+<li><strong>Effective rank collapses.</strong> The surviving hidden features line up in a low-dimensional subspace, which leaves few independent directions to fit the next target.</li>
+</ol>
+<p>The effective rank of a centered hidden-activation matrix <span class="math inline">\(H\)</span> with singular values <span class="math inline">\(\sigma_1,\dots,\sigma_r\)</span> is</p>
 <p><span class="math display">\[p_k = \frac{\sigma_k}{\sum_j \sigma_j}, \qquad \operatorname{erank}(H) = \exp\!\left(-\sum_{k=1}^r p_k \log p_k\right).\]</span></p>
-<p>Here <span class="math inline">\(p_k\)</span> turns the singular values into a probability distribution over orthogonal feature directions, <span class="math inline">\(-\sum p_k \log p_k\)</span> is its Shannon entropy, and taking <span class="math inline">\(\exp(\cdot)\)</span> converts that entropy into an <strong>effective number of active dimensions</strong> (equal to <span class="math inline">\(r\)</span> when all singular values are equal, and <span class="math inline">\(1\)</span> when a single direction dominates).</p>
+<p>The <span class="math inline">\(p_k\)</span> turn the singular values into a probability distribution over orthogonal feature directions, <span class="math inline">\(-\sum_k p_k\log p_k\)</span> is the Shannon entropy of that distribution, and the exponential turns the entropy into an effective number of dimensions: <span class="math inline">\(r\)</span> when all singular values are equal, and 1 when a single direction dominates. Dohare et al.&nbsp;use the same definition (Methods, Eq. 2).</p>
 <section id="reading" class="level3">
 <h3 data-anchor-id="reading">Reading</h3>
 <ul>
-<li><a href="https://arxiv.org/abs/2306.13812">Maintaining Plasticity in Deep Continual Learning</a> (Dohare et al., <em>Nature</em> 2024): demonstrates plasticity loss across Continual ImageNet, Permuted MNIST, and continual PPO, and compares L2, Shrink-and-Perturb, and Continual Backpropagation (CBP).</li>
+<li>Dohare et al. <span class="citation" data-cites="dohare2024loss"><a href="#ref-dohare2024loss" role="doc-biblioref">[1]</a></span> show loss of plasticity on Continual ImageNet (Fig. 1), class-incremental CIFAR-100 (Fig. 2), and simulated ant locomotion trained with PPO (Figs. 3 and 4). The Methods section (“Understanding loss of plasticity”) tracks dead units, weight magnitude, and effective rank together on Online Permuted MNIST (Extended Data Fig. 3). The paper compares L2 regularization, Shrink and Perturb, and its own continual backpropagation (CBP), which PC-2 covers.</li>
+<li>Shrink and Perturb comes from Ash and Adams <span class="citation" data-cites="ash2020warm"><a href="#ref-ash2020warm" role="doc-biblioref">[2]</a></span> §4, as a fix for warm-starting: when new data arrive, shrink the trained weights toward zero and add a small amount of noise.</li>
 </ul>
 </section>
 </section>
-<section id="watching-a-relu-mlp-lose-plasticity-on-a-shifting-stream" class="level2">
-<h2 data-anchor-id="watching-a-relu-mlp-lose-plasticity-on-a-shifting-stream">1. Watching a ReLU MLP lose plasticity on a shifting stream</h2>
-<p>Let’s build the cleanest possible continual-learning toy: a 2-layer ReLU MLP (<code>d_in=16 → hidden=32 → d_out=1</code>) trained with SGD on a sequence of <strong>40 tasks</strong>. Every task generates a fresh random nonlinear teacher target over the same input distribution and gives the student 60 gradient steps to fit it. We <em>never</em> test old tasks — we only measure the <strong>final MSE on each new task</strong> (pure online plasticity!).</p>
-<p>We compare three optimizers on the exact same task sequence: 1. <strong>Plain SGD</strong> (no decay, no noise) 2. <strong>SGD + L2 weight decay</strong> (shrinks weights every step) 3. <strong>SGD + Shrink-and-Perturb</strong> (shrinks weights <em>and</em> adds tiny Gaussian noise each task)</p>
-<div id="2cc7888b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T21:35:31.044470Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T21:35:31.044395Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T21:35:35.383008Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T21:35:35.382598Z&quot;}}" data-execution_count="1">
+<section id="on-a-40-task-stream-only-weight-norm-growth-shows-up" class="level2">
+<h2 data-anchor-id="on-a-40-task-stream-only-weight-norm-growth-shows-up">1. On a 40-task stream, only weight-norm growth shows up</h2>
+<p>The toy is a two-layer ReLU network (16 inputs, 32 hidden units, 1 output) trained with SGD on a sequence of 40 regression tasks. Each task draws a fresh random teacher, <span class="math inline">\(y=\tanh(XW_1)\,W_2\)</span>, over the same input distribution, and the student gets 60 gradient steps on 96 samples to fit it. No old task is ever tested again. The score is the final training MSE on each new task, so it measures plasticity and nothing else.</p>
+<p>Three runs share the same task sequence and seed:</p>
+<ol type="1">
+<li><strong>Plain SGD</strong>, learning rate 0.08, with no decay and no noise.</li>
+<li><strong>SGD with L2 weight decay</strong> 0.03, which shrinks every weight a little at every step.</li>
+<li><strong>Shrink-and-Perturb</strong>: weight decay 0.01 at every step, and at the start of every task after the first, each parameter is multiplied by 0.85 and receives Gaussian noise with standard deviation 0.08.</li>
+</ol>
+<p>After each task the cell also measures, on 128 fixed probe inputs, the fraction of hidden units that output zero on every probe (dormant units) and the effective rank of the hidden activations. The weight norm it reports is the sum of the norms of all parameter tensors.</p>
+<div id="2cc7888b" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:12:18.215317Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:12:18.215250Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:12:20.186288Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:12:20.185792Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> eff_rank(H):</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Effective rank of representation matrix H (N x h): exp(entropy of normalized singular values)</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    s <span class="op">=</span> torch.linalg.svdvals(H <span class="op">-</span> H.mean(<span class="dv">0</span>, keepdim<span class="op">=</span><span class="va">True</span>))</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> s <span class="op">/</span> (s.<span class="bu">sum</span>() <span class="op">+</span> <span class="fl">1e-12</span>)</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> p[p <span class="op">&gt;</span> <span class="fl">1e-12</span>]</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> torch.exp(<span class="op">-</span>(p <span class="op">*</span> p.log()).<span class="bu">sum</span>()).item()</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> run_stream(mode<span class="op">=</span><span class="st">"plain"</span>, n_tasks<span class="op">=</span><span class="dv">40</span>, steps_per_task<span class="op">=</span><span class="dv">60</span>, wd<span class="op">=</span><span class="fl">0.0</span>, perturb<span class="op">=</span><span class="fl">0.0</span>):</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    torch.manual_seed(<span class="dv">0</span>)</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    d_in, h <span class="op">=</span> <span class="dv">16</span>, <span class="dv">32</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    net <span class="op">=</span> nn.Sequential(nn.Linear(d_in, h), nn.ReLU(), nn.Linear(h, <span class="dv">1</span>))</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    opt <span class="op">=</span> torch.optim.SGD(net.parameters(), lr<span class="op">=</span><span class="fl">0.08</span>, weight_decay<span class="op">=</span>wd)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Course figure style: Okabe-Ito colors, transparent background (the page supplies the panel).</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>plt.rcParams.update({</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.prop_cycle"</span>: plt.cycler(color<span class="op">=</span>[<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>, <span class="st">"#009E73"</span>, <span class="st">"#7B3294"</span>, <span class="st">"#56B4E9"</span>, <span class="st">"#E69F00"</span>]),</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"figure.facecolor"</span>: <span class="st">"none"</span>, <span class="st">"axes.facecolor"</span>: <span class="st">"none"</span>, <span class="st">"savefig.transparent"</span>: <span class="va">True</span>,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.spines.top"</span>: <span class="va">False</span>, <span class="st">"axes.spines.right"</span>: <span class="va">False</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> eff_rank(H):</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Effective rank of representation matrix H (N x h): exp(entropy of normalized singular values)</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    s <span class="op">=</span> torch.linalg.svdvals(H <span class="op">-</span> H.mean(<span class="dv">0</span>, keepdim<span class="op">=</span><span class="va">True</span>))</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> s <span class="op">/</span> (s.<span class="bu">sum</span>() <span class="op">+</span> <span class="fl">1e-12</span>)</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    p <span class="op">=</span> p[p <span class="op">&gt;</span> <span class="fl">1e-12</span>]</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> torch.exp(<span class="op">-</span>(p <span class="op">*</span> p.log()).<span class="bu">sum</span>()).item()</span>
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Fixed probe inputs to measure dormant units &amp; representation effective rank</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    X_probe <span class="op">=</span> torch.randn(<span class="dv">128</span>, d_in)</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    task_mse, w_norms, dead_fracs, eranks <span class="op">=</span> [], [], [], []</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> task <span class="kw">in</span> <span class="bu">range</span>(n_tasks):</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Fresh random teacher target for this task</span></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>        X <span class="op">=</span> torch.randn(<span class="dv">96</span>, d_in)</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>        w_t1 <span class="op">=</span> torch.randn(d_in, <span class="dv">8</span>) <span class="op">*</span> <span class="fl">1.2</span></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>        w_t2 <span class="op">=</span> torch.randn(<span class="dv">8</span>, <span class="dv">1</span>) <span class="op">*</span> <span class="fl">1.5</span></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>        y <span class="op">=</span> torch.tanh(X <span class="op">@</span> w_t1) <span class="op">@</span> w_t2</span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> perturb <span class="op">&gt;</span> <span class="fl">0.0</span> <span class="kw">and</span> task <span class="op">&gt;</span> <span class="dv">0</span>:</span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>            <span class="cf">with</span> torch.no_grad():</span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>                <span class="cf">for</span> p <span class="kw">in</span> net.parameters():</span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>                    p.mul_(<span class="fl">0.85</span>).add_(torch.randn_like(p) <span class="op">*</span> perturb)</span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(steps_per_task):</span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>            pred <span class="op">=</span> net(X)</span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>            loss <span class="op">=</span> ((pred <span class="op">-</span> y) <span class="op">**</span> <span class="dv">2</span>).mean()</span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>            opt.zero_grad()<span class="op">;</span> loss.backward()<span class="op">;</span> opt.step()</span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>        <span class="cf">with</span> torch.no_grad():</span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>            final_mse <span class="op">=</span> ((net(X) <span class="op">-</span> y) <span class="op">**</span> <span class="dv">2</span>).mean().item()</span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>            H <span class="op">=</span> net[<span class="dv">1</span>](net[<span class="dv">0</span>](X_probe))</span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>            dead <span class="op">=</span> (H.<span class="bu">abs</span>().<span class="bu">max</span>(dim<span class="op">=</span><span class="dv">0</span>).values <span class="op">&lt;</span> <span class="fl">1e-5</span>).<span class="bu">float</span>().mean().item()</span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>            er <span class="op">=</span> eff_rank(H)</span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>            wn <span class="op">=</span> <span class="bu">sum</span>(p.norm().item() <span class="cf">for</span> p <span class="kw">in</span> net.parameters())</span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>        task_mse.append(final_mse)<span class="op">;</span> w_norms.append(wn)</span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>        dead_fracs.append(dead)<span class="op">;</span> eranks.append(er)</span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> task_mse, w_norms, dead_fracs, eranks</span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>mse_p, wn_p, dead_p, er_p <span class="op">=</span> run_stream(<span class="st">"plain"</span>, wd<span class="op">=</span><span class="fl">0.0</span>)</span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>mse_l2, wn_l2, dead_l2, er_l2 <span class="op">=</span> run_stream(<span class="st">"l2"</span>, wd<span class="op">=</span><span class="fl">0.03</span>)</span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>mse_sp, wn_sp, dead_sp, er_sp <span class="op">=</span> run_stream(<span class="st">"sp"</span>, wd<span class="op">=</span><span class="fl">0.01</span>, perturb<span class="op">=</span><span class="fl">0.08</span>)</span>
-<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Metric at Task 1 -&gt; Task 40:"</span>)</span>
-<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Plain SGD          | MSE: </span><span class="sc">{</span>mse_p[<span class="dv">0</span>]<span class="sc">:.3f}</span><span class="ss"> -&gt; </span><span class="sc">{</span>mse_p[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss"> | norm: </span><span class="sc">{</span>wn_p[<span class="dv">0</span>]<span class="sc">:.1f}</span><span class="ss">-&gt;</span><span class="sc">{</span>wn_p[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.1f}</span><span class="ss"> | dead: </span><span class="sc">{</span>dead_p[<span class="op">-</span><span class="dv">1</span>]<span class="op">*</span><span class="dv">100</span><span class="sc">:.0f}</span><span class="ss">% | erank: </span><span class="sc">{</span>er_p[<span class="dv">0</span>]<span class="sc">:.1f}</span><span class="ss">-&gt;</span><span class="sc">{</span>er_p[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.1f}</span><span class="ss">"</span>)</span>
-<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  SGD + L2 (0.03)    | MSE: </span><span class="sc">{</span>mse_l2[<span class="dv">0</span>]<span class="sc">:.3f}</span><span class="ss"> -&gt; </span><span class="sc">{</span>mse_l2[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss"> | norm: </span><span class="sc">{</span>wn_l2[<span class="dv">0</span>]<span class="sc">:.1f}</span><span class="ss">-&gt;</span><span class="sc">{</span>wn_l2[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.1f}</span><span class="ss"> | dead: </span><span class="sc">{</span>dead_l2[<span class="op">-</span><span class="dv">1</span>]<span class="op">*</span><span class="dv">100</span><span class="sc">:.0f}</span><span class="ss">% | erank: </span><span class="sc">{</span>er_l2[<span class="dv">0</span>]<span class="sc">:.1f}</span><span class="ss">-&gt;</span><span class="sc">{</span>er_l2[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.1f}</span><span class="ss">"</span>)</span>
-<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Shrink &amp; Perturb   | MSE: </span><span class="sc">{</span>mse_sp[<span class="dv">0</span>]<span class="sc">:.3f}</span><span class="ss"> -&gt; </span><span class="sc">{</span>mse_sp[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss"> | norm: </span><span class="sc">{</span>wn_sp[<span class="dv">0</span>]<span class="sc">:.1f}</span><span class="ss">-&gt;</span><span class="sc">{</span>wn_sp[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.1f}</span><span class="ss"> | dead: </span><span class="sc">{</span>dead_sp[<span class="op">-</span><span class="dv">1</span>]<span class="op">*</span><span class="dv">100</span><span class="sc">:.0f}</span><span class="ss">% | erank: </span><span class="sc">{</span>er_sp[<span class="dv">0</span>]<span class="sc">:.1f}</span><span class="ss">-&gt;</span><span class="sc">{</span>er_sp[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.1f}</span><span class="ss">"</span>)</span>
-<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="fl">10.5</span>, <span class="fl">2.9</span>))</span>
-<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].plot(mse_p, label<span class="op">=</span><span class="st">"Plain SGD"</span>, color<span class="op">=</span><span class="st">"#c85a53"</span>)</span>
-<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].plot(mse_l2, label<span class="op">=</span><span class="st">"SGD + L2"</span>, color<span class="op">=</span><span class="st">"#2563eb"</span>)</span>
-<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].plot(mse_sp, label<span class="op">=</span><span class="st">"Shrink &amp; Perturb"</span>, color<span class="op">=</span><span class="st">"#1f6f66"</span>, lw<span class="op">=</span><span class="dv">2</span>)</span>
-<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_title(<span class="st">"New-task MSE (lower = more plastic)"</span>)<span class="op">;</span> axes[<span class="dv">0</span>].set_xlabel(<span class="st">"task"</span>)<span class="op">;</span> axes[<span class="dv">0</span>].legend(fontsize<span class="op">=</span><span class="fl">7.5</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> run_stream(mode<span class="op">=</span><span class="st">"plain"</span>, n_tasks<span class="op">=</span><span class="dv">40</span>, steps_per_task<span class="op">=</span><span class="dv">60</span>, wd<span class="op">=</span><span class="fl">0.0</span>, perturb<span class="op">=</span><span class="fl">0.0</span>):</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    torch.manual_seed(<span class="dv">0</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    d_in, h <span class="op">=</span> <span class="dv">16</span>, <span class="dv">32</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    net <span class="op">=</span> nn.Sequential(nn.Linear(d_in, h), nn.ReLU(), nn.Linear(h, <span class="dv">1</span>))</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    opt <span class="op">=</span> torch.optim.SGD(net.parameters(), lr<span class="op">=</span><span class="fl">0.08</span>, weight_decay<span class="op">=</span>wd)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Fixed probe inputs to measure dormant units &amp; representation effective rank</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    X_probe <span class="op">=</span> torch.randn(<span class="dv">128</span>, d_in)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    task_mse, w_norms, dead_fracs, eranks <span class="op">=</span> [], [], [], []</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> task <span class="kw">in</span> <span class="bu">range</span>(n_tasks):</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Fresh random teacher target for this task</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>        X <span class="op">=</span> torch.randn(<span class="dv">96</span>, d_in)</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>        w_t1 <span class="op">=</span> torch.randn(d_in, <span class="dv">8</span>) <span class="op">*</span> <span class="fl">1.2</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>        w_t2 <span class="op">=</span> torch.randn(<span class="dv">8</span>, <span class="dv">1</span>) <span class="op">*</span> <span class="fl">1.5</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>        y <span class="op">=</span> torch.tanh(X <span class="op">@</span> w_t1) <span class="op">@</span> w_t2</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> perturb <span class="op">&gt;</span> <span class="fl">0.0</span> <span class="kw">and</span> task <span class="op">&gt;</span> <span class="dv">0</span>:</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>            <span class="cf">with</span> torch.no_grad():</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>                <span class="cf">for</span> p <span class="kw">in</span> net.parameters():</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>                    p.mul_(<span class="fl">0.85</span>).add_(torch.randn_like(p) <span class="op">*</span> perturb)</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(steps_per_task):</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>            pred <span class="op">=</span> net(X)</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>            loss <span class="op">=</span> ((pred <span class="op">-</span> y) <span class="op">**</span> <span class="dv">2</span>).mean()</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>            opt.zero_grad()<span class="op">;</span> loss.backward()<span class="op">;</span> opt.step()</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>        <span class="cf">with</span> torch.no_grad():</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>            final_mse <span class="op">=</span> ((net(X) <span class="op">-</span> y) <span class="op">**</span> <span class="dv">2</span>).mean().item()</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>            H <span class="op">=</span> net[<span class="dv">1</span>](net[<span class="dv">0</span>](X_probe))</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>            dead <span class="op">=</span> (H.<span class="bu">abs</span>().<span class="bu">max</span>(dim<span class="op">=</span><span class="dv">0</span>).values <span class="op">&lt;</span> <span class="fl">1e-5</span>).<span class="bu">float</span>().mean().item()</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>            er <span class="op">=</span> eff_rank(H)</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>            wn <span class="op">=</span> <span class="bu">sum</span>(p.norm().item() <span class="cf">for</span> p <span class="kw">in</span> net.parameters())</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>        task_mse.append(final_mse)<span class="op">;</span> w_norms.append(wn)</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>        dead_fracs.append(dead)<span class="op">;</span> eranks.append(er)</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> task_mse, w_norms, dead_fracs, eranks</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>mse_p, wn_p, dead_p, er_p <span class="op">=</span> run_stream(<span class="st">"plain"</span>, wd<span class="op">=</span><span class="fl">0.0</span>)</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>mse_l2, wn_l2, dead_l2, er_l2 <span class="op">=</span> run_stream(<span class="st">"l2"</span>, wd<span class="op">=</span><span class="fl">0.03</span>)</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>mse_sp, wn_sp, dead_sp, er_sp <span class="op">=</span> run_stream(<span class="st">"sp"</span>, wd<span class="op">=</span><span class="fl">0.01</span>, perturb<span class="op">=</span><span class="fl">0.08</span>)</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Metric at Task 1 -&gt; Task 40:"</span>)</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Plain SGD          | MSE: </span><span class="sc">{</span>mse_p[<span class="dv">0</span>]<span class="sc">:.3f}</span><span class="ss"> -&gt; </span><span class="sc">{</span>mse_p[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss"> | norm: </span><span class="sc">{</span>wn_p[<span class="dv">0</span>]<span class="sc">:.1f}</span><span class="ss">-&gt;</span><span class="sc">{</span>wn_p[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.1f}</span><span class="ss"> | dead: </span><span class="sc">{</span>dead_p[<span class="op">-</span><span class="dv">1</span>]<span class="op">*</span><span class="dv">100</span><span class="sc">:.0f}</span><span class="ss">% | erank: </span><span class="sc">{</span>er_p[<span class="dv">0</span>]<span class="sc">:.1f}</span><span class="ss">-&gt;</span><span class="sc">{</span>er_p[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.1f}</span><span class="ss">"</span>)</span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  SGD + L2 (0.03)    | MSE: </span><span class="sc">{</span>mse_l2[<span class="dv">0</span>]<span class="sc">:.3f}</span><span class="ss"> -&gt; </span><span class="sc">{</span>mse_l2[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss"> | norm: </span><span class="sc">{</span>wn_l2[<span class="dv">0</span>]<span class="sc">:.1f}</span><span class="ss">-&gt;</span><span class="sc">{</span>wn_l2[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.1f}</span><span class="ss"> | dead: </span><span class="sc">{</span>dead_l2[<span class="op">-</span><span class="dv">1</span>]<span class="op">*</span><span class="dv">100</span><span class="sc">:.0f}</span><span class="ss">% | erank: </span><span class="sc">{</span>er_l2[<span class="dv">0</span>]<span class="sc">:.1f}</span><span class="ss">-&gt;</span><span class="sc">{</span>er_l2[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.1f}</span><span class="ss">"</span>)</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Shrink &amp; Perturb   | MSE: </span><span class="sc">{</span>mse_sp[<span class="dv">0</span>]<span class="sc">:.3f}</span><span class="ss"> -&gt; </span><span class="sc">{</span>mse_sp[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.3f}</span><span class="ss"> | norm: </span><span class="sc">{</span>wn_sp[<span class="dv">0</span>]<span class="sc">:.1f}</span><span class="ss">-&gt;</span><span class="sc">{</span>wn_sp[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.1f}</span><span class="ss"> | dead: </span><span class="sc">{</span>dead_sp[<span class="op">-</span><span class="dv">1</span>]<span class="op">*</span><span class="dv">100</span><span class="sc">:.0f}</span><span class="ss">% | erank: </span><span class="sc">{</span>er_sp[<span class="dv">0</span>]<span class="sc">:.1f}</span><span class="ss">-&gt;</span><span class="sc">{</span>er_sp[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.1f}</span><span class="ss">"</span>)</span>
 <span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].plot(wn_p, color<span class="op">=</span><span class="st">"#c85a53"</span>)<span class="op">;</span> axes[<span class="dv">1</span>].plot(wn_l2, color<span class="op">=</span><span class="st">"#2563eb"</span>)<span class="op">;</span> axes[<span class="dv">1</span>].plot(wn_sp, color<span class="op">=</span><span class="st">"#1f6f66"</span>, lw<span class="op">=</span><span class="dv">2</span>)</span>
-<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_title(<span class="st">"Weight norm ||W||_F"</span>)<span class="op">;</span> axes[<span class="dv">1</span>].set_xlabel(<span class="st">"task"</span>)</span>
-<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">2</span>].plot(er_p, color<span class="op">=</span><span class="st">"#c85a53"</span>)<span class="op">;</span> axes[<span class="dv">2</span>].plot(er_l2, color<span class="op">=</span><span class="st">"#2563eb"</span>)<span class="op">;</span> axes[<span class="dv">2</span>].plot(er_sp, color<span class="op">=</span><span class="st">"#1f6f66"</span>, lw<span class="op">=</span><span class="dv">2</span>)</span>
-<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">2</span>].set_title(<span class="st">"Hidden effective rank"</span>)<span class="op">;</span> axes[<span class="dv">2</span>].set_xlabel(<span class="st">"task"</span>)</span>
-<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">3</span>, figsize<span class="op">=</span>(<span class="fl">10.5</span>, <span class="fl">2.9</span>))</span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].plot(mse_p, label<span class="op">=</span><span class="st">"Plain SGD"</span>, color<span class="op">=</span><span class="st">"#6C757D"</span>)</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].plot(mse_l2, label<span class="op">=</span><span class="st">"SGD + L2"</span>, color<span class="op">=</span><span class="st">"#009E73"</span>)</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].plot(mse_sp, label<span class="op">=</span><span class="st">"Shrink &amp; Perturb"</span>, color<span class="op">=</span><span class="st">"#7B3294"</span>, lw<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">0</span>].set_title(<span class="st">"New-task MSE (lower = more plastic)"</span>)<span class="op">;</span> axes[<span class="dv">0</span>].set_xlabel(<span class="st">"task"</span>)<span class="op">;</span> axes[<span class="dv">0</span>].legend(fontsize<span class="op">=</span><span class="fl">7.5</span>)</span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].plot(wn_p, color<span class="op">=</span><span class="st">"#6C757D"</span>)<span class="op">;</span> axes[<span class="dv">1</span>].plot(wn_l2, color<span class="op">=</span><span class="st">"#009E73"</span>)<span class="op">;</span> axes[<span class="dv">1</span>].plot(wn_sp, color<span class="op">=</span><span class="st">"#7B3294"</span>, lw<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">1</span>].set_title(<span class="st">"Weight norm ||W||_F"</span>)<span class="op">;</span> axes[<span class="dv">1</span>].set_xlabel(<span class="st">"task"</span>)</span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">2</span>].plot(er_p, color<span class="op">=</span><span class="st">"#6C757D"</span>)<span class="op">;</span> axes[<span class="dv">2</span>].plot(er_l2, color<span class="op">=</span><span class="st">"#009E73"</span>)<span class="op">;</span> axes[<span class="dv">2</span>].plot(er_sp, color<span class="op">=</span><span class="st">"#7B3294"</span>, lw<span class="op">=</span><span class="dv">2</span>)</span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>axes[<span class="dv">2</span>].set_title(<span class="st">"Hidden effective rank"</span>)<span class="op">;</span> axes[<span class="dv">2</span>].set_xlabel(<span class="st">"task"</span>)</span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Metric at Task 1 -&gt; Task 40:
   Plain SGD          | MSE: 0.427 -&gt; 1.435 | norm: 8.2-&gt;24.7 | dead: 0% | erank: 25.6-&gt;26.9
@@ -533,9 +589,15 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>Look at the three panels together: - <strong>Plain SGD</strong> climbs in weight norm, loses hidden effective rank, accumulates dormant ReLU units, and its new-task error drifts steadily upward — <em>even though every task is drawn from the exact same difficulty distribution</em>. - <strong>L2 weight decay</strong> caps the weight norm, which helps noticeably, yet notice what happens if you crank L2 too high: uniform shrinkage pulls <em>every</em> weight toward zero (shrinking effective rank and underfitting the current task) without reviving dead ReLUs. - <strong>Shrink-and-Perturb</strong> caps norm <em>and</em> injects tiny fresh directions, keeping effective rank high and MSE low across all 40 tasks.</p>
+<div class="figure-caption">
+<p><strong>Figure 1. Over 40 tasks, plain SGD’s weight norm triples, but its new-task error shows no upward trend.</strong> Left: final MSE on each new task. Middle: the summed parameter norm. Right: effective rank of the hidden activations on the 128 probe inputs. One run per method, seed 0. The task-to-task swings in the left panel, with spikes up to about 3, are larger than any gap between the methods. L2 decay (green) and Shrink-and-Perturb (purple) keep the norm between about 8 and 13, and all three effective ranks stay between 23 and 28.</p>
+</div>
+<p>Plain SGD’s weight norm grows from 8.2 to 24.7 over the stream, while L2 decay ends at 11.9 and Shrink-and-Perturb at 9.3. The other two correlates do not move the way they do in Dohare et al.&nbsp;No run has a dormant unit at task 40 (0% in every row), and plain SGD’s effective rank rises slightly, from 25.6 to 26.9, instead of collapsing. The final-task MSEs (1.435 for plain SGD, 0.980 with L2, and 0.231 with Shrink-and-Perturb) look like a ranking, but Figure 1 shows that each is a single draw from a noisy series.</p>
+<section id="why-uniform-l2-decay-has-a-ceiling" class="level3">
+<h3 data-anchor-id="why-uniform-l2-decay-has-a-ceiling">Why uniform L2 decay has a ceiling</h3>
+<p>L2 decay shrinks every weight at the same rate, whether the weight is useful or not. It caps the norm, as the middle panel shows. Our reading of why it has a ceiling, which this toy does not reach, has two parts. First, a dormant ReLU unit receives zero gradient, and decay only pulls its incoming weights toward zero, which cannot make its pre-activation positive again. Second, a strong decay also pulls the weights the current task needs toward zero, so the network underfits that task. The mild version of the second effect is visible here: with decay 0.03, the effective rank ends at 25.5, below plain SGD’s 26.9. Dohare et al.&nbsp;report that L2 regularization “reduced loss of plasticity in many cases”, and that Shrink and Perturb, which adds small random changes on top of L2, also reduced dormancy and increased the diversity of the representation. The noise is the part L2 lacks.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -544,22 +606,38 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Because isotropic noise perturbs <em>every</em> weight indiscriminately — including the weights holding useful knowledge from previous tasks! If you only care about plasticity on the new task, Shrink-and-Perturb looks great; if you also need to remember earlier tasks (stability), uniform shrinkage + uniform noise erases them. That is the exact dilemma PC-2’s utility-guided methods (CBP, UPGD, SWR) solve.</p>
+<p>Its shrinkage and noise hit every weight equally, including the weights that hold earlier tasks. If only plasticity on the new task matters, that does no harm. If the network must also keep earlier tasks (stability), uniform shrinkage and uniform noise erode them. UPGD’s authors make the same argument about an update that perturbs weights without protecting the useful ones: it “can only help against loss of plasticity, not catastrophic forgetting” <span class="citation" data-cites="elsayed2024addressing"><a href="#ref-elsayed2024addressing" role="doc-biblioref">[3]</a></span> §3.2. PC-2’s methods (CBP, UPGD, and SWR) measure which weights or units are useful and renew only the rest.</p>
 </div>
 </div>
 </div>
-<p><strong>Honest scope.</strong> A 40-task, 32-unit MLP shows the mechanics in 5 seconds; Dohare et al.&nbsp;run thousands of tasks on Continual ImageNet, Permuted MNIST, and PPO to show that the same three correlates (norm growth, dormancy, rank collapse) drive severe plasticity loss at scale.</p>
+<p><strong>Honest scope.</strong> A 32-unit network over 40 tasks shows how the three correlates are measured, and it reproduces one of them, weight growth. It does not reproduce the loss of plasticity itself. In Dohare et al.&nbsp;the loss takes far longer to appear: on Continual ImageNet, networks that reached up to 88% test accuracy on the early tasks had lost much of their plasticity by the 2,000th task, and on Online Permuted MNIST up to 25% of units died over 800 tasks at step size 0.01. Raise <code>n_tasks</code> and watch whether the plain-SGD error starts to climb and whether dormant units appear.</p>
+</section>
 </section>
 <section id="exit-check" class="level2">
 <h2 data-anchor-id="exit-check">Exit check</h2>
+<p>You are ready for PC-2 when you can:</p>
 <ol type="1">
-<li>What is the difference between catastrophic forgetting and loss of plasticity?</li>
-<li>Name the three internal network diagnostics that track loss of plasticity.</li>
-<li>Why does uniform L2 weight decay help at first, yet fail to fully restore plasticity (or hurt stability when cranked too high)?</li>
+<li>Explain the difference between catastrophic forgetting and loss of plasticity, and say which of the two this module’s score measures.</li>
+<li>Name the three internal correlates of plasticity loss, and say which of them the 40-task toy reproduced.</li>
+<li>Explain why uniform L2 decay controls weight growth but cannot tell useful weights from useless ones, and what Shrink-and-Perturb adds to it.</li>
 </ol>
-<p><strong>Next →</strong> <a href="../../../../materials/continual-learning/tracks/plasticity-and-capacity/pc2-utility-and-spectral-remedies.html">PC-2 — Utility-guided renewal &amp; spectral remedies</a></p>
+<p><strong>Next → <a href="../../../../materials/continual-learning/tracks/plasticity-and-capacity/pc2-utility-and-spectral-remedies.html">PC-2, utility-guided renewal and spectral remedies</a>.</strong> Shrink-and-Perturb renews every weight at the same rate. PC-2 measures which weights and units are useful and renews only the rest.</p>
+</section>
+<section id="references" class="level2">
+<h2 data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-dohare2024loss" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">S. Dohare, J. F. Hernandez-Garcia, Q. Lan, P. Rahman, A. R. Mahmood, and R. S. Sutton, <span>“Loss of plasticity in deep continual learning,”</span> <em>Nature</em>, vol. 632, no. 8026, pp. 768–774, 2024, doi: <a href="https://doi.org/10.1038/s41586-024-07711-7">10.1038/s41586-024-07711-7</a>.</div>
+</div>
+<div id="ref-ash2020warm" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">J. T. Ash and R. P. Adams, <span>“On warm-starting neural network training,”</span> in <em>Advances in neural information processing systems (NeurIPS)</em>, 2020. Available: <a href="https://arxiv.org/abs/1910.08475">https://arxiv.org/abs/1910.08475</a></div>
+</div>
+<div id="ref-elsayed2024addressing" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">M. Elsayed and A. R. Mahmood, <span>“Addressing loss of plasticity and catastrophic forgetting in continual learning,”</span> in <em>International conference on learning representations (ICLR)</em>, 2024. Available: <a href="https://arxiv.org/abs/2404.00781">https://arxiv.org/abs/2404.00781</a></div>
+</div>
+</div>
 
 
 </section>
@@ -985,6 +1063,7 @@ window.Quarto = {
     </div>
   </div>
 </footer>
+<style>main.content div#refs .csl-entry a { overflow-wrap: anywhere; }</style>
 
 
 

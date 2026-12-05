@@ -55,7 +55,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -72,9 +92,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../../site_libs/bootstrap/bootstrap-dark-fbb88e3de3605961310366f10073c04b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -162,7 +182,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="floating nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -370,9 +390,8 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Contents</h2>
    
   <ul>
@@ -381,11 +400,16 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#reading" id="toc-reading" class="nav-link" data-scroll-target="#reading">Reading</a></li>
   </ul></li>
-  <li><a href="#upgd-vs.-plain-sgd-when-you-need-both-stability-and-plasticity" id="toc-upgd-vs.-plain-sgd-when-you-need-both-stability-and-plasticity" class="nav-link" data-scroll-target="#upgd-vs.-plain-sgd-when-you-need-both-stability-and-plasticity">1. UPGD vs.&nbsp;Plain SGD when you need BOTH stability and plasticity</a></li>
-  <li><a href="#the-hidden-layernorm-gamma-shrinkage-bug-swr-collas-2025" id="toc-the-hidden-layernorm-gamma-shrinkage-bug-swr-collas-2025" class="nav-link" data-scroll-target="#the-hidden-layernorm-gamma-shrinkage-bug-swr-collas-2025">2. The hidden LayerNorm <span class="math inline">\(\gamma\)</span>-shrinkage bug (SWR, CoLLAs 2025)</a></li>
+  <li><a href="#a-utility-gate-protects-an-old-task-better-than-shrink-and-perturb" id="toc-a-utility-gate-protects-an-old-task-better-than-shrink-and-perturb" class="nav-link" data-scroll-target="#a-utility-gate-protects-an-old-task-better-than-shrink-and-perturb">1. A utility gate protects an old task better than Shrink-and-Perturb</a></li>
+  <li><a href="#a-layernorm-scale-written-as-1-γ-survives-weight-decay" id="toc-a-layernorm-scale-written-as-1-γ-survives-weight-decay" class="nav-link" data-scroll-target="#a-layernorm-scale-written-as-1-γ-survives-weight-decay">2. A LayerNorm scale written as 1 + γ survives weight decay</a></li>
   <li><a href="#exit-check" id="toc-exit-check" class="nav-link" data-scroll-target="#exit-check">Exit check</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -412,142 +436,173 @@ window.Quarto = {
 
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="https://colab.research.google.com/github/bdsaglam/bdsaglam.github.io/blob/main/materials/continual-learning/tracks/plasticity-and-capacity/pc2-utility-and-spectral-remedies.ipynb"><img src="https://colab.research.google.com/github/bdsaglam/bdsaglam.github.io/blob/main/materials/continual-learning/tracks/plasticity-and-capacity/pc2-utility-and-spectral-remedies.ipynb" class="img-fluid figure-img"></a></p>
+<p><a href="https://colab.research.google.com/github/bdsaglam/bdsaglam.github.io/blob/main/materials/continual-learning/tracks/plasticity-and-capacity/pc2-utility-and-spectral-remedies.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" class="img-fluid figure-img"></a></p>
 <figcaption>Open In Colab</figcaption>
 </figure>
 </div>
-<p><strong>The question:</strong> how do CBP, UPGD, SWR (+ reparameterized LayerNorm), and L2-ER keep plasticity alive without wiping useful knowledge?</p>
-<p>Prerequisites: <a href="../../../../materials/continual-learning/tracks/plasticity-and-capacity/pc1-loss-of-plasticity.html">PC-1</a> · Runtime: ~5 seconds on CPU.</p>
-<p><a href="../../../../materials/continual-learning/tracks/plasticity-and-capacity/pc1-loss-of-plasticity.html">PC-1</a> showed why uniform L2 decay and uniform Shrink-and-Perturb are blunt instruments: they shrink and shake <em>active, useful</em> weights at the same rate as dead clutter. Between 2024 and 2026, four papers turned plasticity maintenance into a surgical operation:</p>
+<p><strong>The question:</strong> how do CBP, UPGD, SWR (with reparameterized LayerNorm), and L2-ER keep plasticity alive without wiping useful knowledge?</p>
+<p>Plasticity track, module 2 of 4 · runs in about 5 seconds on a laptop CPU. Prerequisite: <a href="../../../../materials/continual-learning/tracks/plasticity-and-capacity/pc1-loss-of-plasticity.html">PC-1</a>.</p>
+<div class="callout callout-style-default callout-tip no-icon callout-titled" title="Takeaway">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Four methods replace PC-1’s uniform shrinkage with a measurement of what each weight or unit contributes: CBP and SWR reinitialize the least useful units or weights, UPGD scales each weight’s gradient step and noise by one minus its utility, and L2-ER adds an effective-rank bonus to the loss. This module’s UPGD toy shows the protection only against Shrink-and-Perturb: after 25 tasks the old task’s error is 0.49 with the utility gate, 0.76 with Shrink-and-Perturb, and 0.36 with plain SGD. Its second demo shows that weight decay drives a LayerNorm scale toward zero, and that writing the scale as <span class="math inline">\(1+\gamma\)</span> keeps it near 1.</p>
+</div>
+</div>
+<p><a href="../../../../materials/continual-learning/tracks/plasticity-and-capacity/pc1-loss-of-plasticity.html">PC-1</a> showed that uniform L2 decay and Shrink-and-Perturb treat every weight alike: they shrink and shake the weights the network uses at the same rate as dead ones. Between 2024 and 2026, four papers made plasticity maintenance selective:</p>
 <ol type="1">
-<li><strong>Continual Backpropagation / CBP</strong> (Dohare et al., <em>Nature</em> 2024): track each hidden <strong>unit’s contribution utility</strong>, protect young units via a maturity threshold <span class="math inline">\(m\)</span>, and selectively reinitialize the lowest-utility mature units with <strong>zero outgoing weights</strong> (so the network’s current output does not jump!).</li>
-<li><strong>UPGD</strong> (Elsayed &amp; Mahmood, ICLR 2024): scale both the gradient step and Gaussian perturbation by <span class="math inline">\((1 - \bar{U}_{ij})\)</span> — <strong>protecting</strong> high-utility weights from forgetting while <strong>rejuvenating</strong> low-utility weights to maintain plasticity simultaneously.</li>
-<li><strong>Selective Weight Reinitialization / SWR + Reparameterized LayerNorm</strong> (Hernandez-Garcia et al., CoLLAs 2025): show that unit-level CBP struggles in narrow networks and under LayerNorm, where <strong>entry-wise weight reinitialization</strong> wins — and uncover a hidden LayerNorm bug where L2 shrinks <span class="math inline">\(\gamma \to 0\)</span> (fixed by writing <span class="math inline">\(1 + \gamma\)</span>).</li>
-<li><strong>Spectral Collapse / L2-ER</strong> (Prakash et al., ICML 2026): unify dead units, large norms, and rank collapse as <strong>Hessian spectral collapse</strong>, and maintain curvature directly via L2 + amortized activation effective-rank regularization.</li>
+<li><strong>Continual backpropagation (CBP)</strong>, from Dohare et al. <span class="citation" data-cites="dohare2024loss"><a href="#ref-dohare2024loss" role="doc-biblioref">[1]</a></span>, tracks each hidden unit’s <strong>contribution utility</strong>, protects each new unit for a <strong>maturity threshold</strong> of <span class="math inline">\(m\)</span> updates, and reinitializes a small fraction of the lowest-utility mature units. A reinitialized unit gets <strong>zero outgoing weights</strong>, so the network’s current output does not change.</li>
+<li><strong>UPGD</strong>, from Elsayed and Mahmood <span class="citation" data-cites="elsayed2024addressing"><a href="#ref-elsayed2024addressing" role="doc-biblioref">[2]</a></span>, scales both the gradient step and a Gaussian perturbation of each weight by <span class="math inline">\((1-\bar U_{ij})\)</span>. The factor protects high-utility weights from forgetting and keeps low-utility weights plastic.</li>
+<li><strong>Selective weight reinitialization (SWR)</strong>, from Hernandez-Garcia, Dohare, Luo, and Sutton <span class="citation" data-cites="hernandezgarcia2025reinitializing"><a href="#ref-hernandezgarcia2025reinitializing" role="doc-biblioref">[3]</a></span> (CoLLAs 2025), reinitializes individual weights in place of whole units. That maintains plasticity in more settings than unit replacement, in particular in small networks and in networks with layer normalization. Training a vision transformer, the authors also found that the layer-norm scale <span class="math inline">\(\gamma\)</span> shrank over the stream, and fixed it with a <strong>reparameterized layer norm</strong> that multiplies by <span class="math inline">\(1+\gamma\)</span>.</li>
+<li><strong>Spectral collapse and L2-ER</strong>, from Prakash et al. <span class="citation" data-cites="prakash2025spectral"><a href="#ref-prakash2025spectral" role="doc-biblioref">[4]</a></span> (ICML 2026), treat dead units, large norms, and rank collapse as facets of one event: the collapse of the Hessian spectrum at the start of a new task. They counter it with L2 decay plus an effective-rank bonus on layer activations.</li>
 </ol>
-<blockquote class="blockquote">
-<p>Grounding: <a href="https://arxiv.org/abs/2306.13812">CBP</a> (Dohare et al., 2024); <a href="https://arxiv.org/abs/2404.00781">UPGD</a> (Elsayed &amp; Mahmood, ICLR 2024) §3–4; <a href="https://arxiv.org/abs/2508.00212">SWR</a> (Hernandez-Garcia et al., CoLLAs 2025) §3–5; <a href="https://arxiv.org/abs/2509.22335">Spectral Collapse / L2-ER</a> (Prakash et al., ICML 2026) §4–5.</p>
-</blockquote>
 <section id="objective" class="level2">
 <h2 data-anchor-id="objective">Objective</h2>
 <p>After this module you should be able to:</p>
 <ul>
-<li>Explain why <strong>CBP</strong> initializes a replaced unit’s outgoing weights to zero and protects newly born units with a maturity threshold <span class="math inline">\(m\)</span>.</li>
-<li>Write <strong>UPGD-W</strong>’s update rule <span class="math inline">\(w_{ij} \leftarrow \rho w_{ij} - \alpha(g_{ij} + \xi)(1 - \bar{U}_{ij})\)</span> and explain how one scalar <span class="math inline">\((1 - \bar{U}_{ij})\)</span> handles both forgetting and plasticity.</li>
-<li>Reproduce the <strong>LayerNorm <span class="math inline">\(\gamma\)</span>-shrinkage</strong> bug under L2 decay and its one-line fix <span class="math inline">\(y = \hat{x}\cdot(1 + \gamma) + \beta\)</span> (SWR, CoLLAs 2025).</li>
-<li>State <strong>L2-ER</strong>’s objective (L2 decay + amortized activation effective-rank bonus) and why amortizing SVD every <span class="math inline">\(U\)</span> steps makes it cheap.</li>
+<li>Explain why <strong>CBP</strong> sets a replaced unit’s outgoing weights to zero and protects new units for <span class="math inline">\(m\)</span> updates.</li>
+<li>Write the <strong>UPGD-W</strong> update <span class="math inline">\(w_{ij} \leftarrow \rho w_{ij} - \alpha(g_{ij} + \xi)(1 - \bar{U}_{ij})\)</span>, and explain how one factor, <span class="math inline">\((1 - \bar{U}_{ij})\)</span>, acts on both forgetting and plasticity.</li>
+<li>Reproduce the shrinking of a <strong>LayerNorm scale</strong> <span class="math inline">\(\gamma\)</span> under weight decay, and the fix <span class="math inline">\(y = \hat{x}\,(1 + \gamma) + \beta\)</span> from the SWR paper.</li>
+<li>State <strong>L2-ER</strong>’s objective (L2 decay plus an activation effective-rank bonus), and say why computing its SVD only every <span class="math inline">\(U\)</span> steps keeps it affordable.</li>
 </ul>
 </section>
 <section id="why-it-exists-the-limitation-it-fixes" class="level2">
 <h2 data-anchor-id="why-it-exists-the-limitation-it-fixes">Why it exists (the limitation it fixes)</h2>
-<p>Uniform L2 + noise (Shrink-and-Perturb) treats a critical feature detector and a dead neuron identically. Every paper in this module replaces uniformity with <strong>measurement</strong>: - <strong>CBP &amp; SWR</strong> measure <em>contribution / gradient utility</em> and <strong>reinitialize</strong> only the useless units or weights. - <strong>UPGD-W</strong> uses normalized weight utility <span class="math inline">\(\bar{U}_{ij} \in [0, 1]\)</span> as a continuous brake on both the gradient and the rejuvenation noise:</p>
+<p>Shrink-and-Perturb treats a feature detector the network relies on and a dead unit the same way. Each paper in this module replaces that uniform treatment with a measurement.</p>
+<ul>
+<li><p><strong>CBP and SWR</strong> measure the utility of each unit or weight and <strong>reinitialize</strong> only the least useful ones.</p></li>
+<li><p><strong>UPGD-W</strong> uses a scaled weight utility <span class="math inline">\(\bar{U}_{ij} \in [0, 1]\)</span> as a continuous brake on both the gradient and the noise:</p>
 <p><span class="math display">\[w_{ij} \leftarrow \rho\,w_{ij} - \alpha\,(g_{ij} + \xi)\,(1 - \bar{U}_{ij}), \qquad \rho = 1 - \lambda\alpha, \quad \xi \sim \mathcal{N}(0, \sigma^2).\]</span></p>
-<p>Reading each piece: <span class="math inline">\(\rho = 1 - \lambda\alpha\)</span> is gentle weight decay; <span class="math inline">\(g_{ij}\)</span> is the task gradient; <span class="math inline">\(\xi\)</span> is Gaussian perturbation noise; and <span class="math inline">\((1 - \bar{U}_{ij})\)</span> is the <strong>plasticity gate</strong> — when utility <span class="math inline">\(\bar{U}_{ij} \to 1\)</span> (important weight), <span class="math inline">\((1 - \bar{U}_{ij}) \to 0\)</span> freezes the weight to prevent forgetting; when <span class="math inline">\(\bar{U}_{ij} \to 0\)</span> (unused weight), <span class="math inline">\((1 - \bar{U}_{ij}) \to 1\)</span> gives full gradient plus noise to keep it plastic. - <strong>L2-ER</strong> (Prakash et al., ICML 2026) prevents Hessian spectral collapse directly by adding an amortized effective-rank bonus to the loss:</p>
-<p><span class="math display">\[\min_\theta \;\mathcal{L}_\tau(\theta) + \lambda\|\theta\|_2^2 - \beta_{\text{erank}} \sum_{l} \operatorname{erank}\!\big(\mathbb{E}[a^{[l]} a^{[l]\top}]\big).\]</span></p>
-<p>Here <span class="math inline">\(\mathcal{L}_\tau\)</span> is the current task loss, <span class="math inline">\(\lambda\|\theta\|_2^2\)</span> caps weight norm, and <span class="math inline">\(-\beta_{\text{erank}}\operatorname{erank}(\cdot)\)</span> rewards a flat, full-rank activation covariance <span class="math inline">\(\mathbb{E}[a^{[l]} a^{[l]\top}]\)</span> (evaluated every <span class="math inline">\(U\)</span> steps to amortize the SVD cost).</p>
+<p>Here <span class="math inline">\(\rho = 1 - \lambda\alpha\)</span> is weight decay with factor <span class="math inline">\(\lambda\)</span>, <span class="math inline">\(g_{ij}\)</span> is the task gradient, <span class="math inline">\(\xi\)</span> is Gaussian perturbation noise, and <span class="math inline">\((1 - \bar{U}_{ij})\)</span> is the gate. For an important weight, <span class="math inline">\(\bar{U}_{ij} \to 1\)</span>, the gate goes to 0, and the weight stops changing, which prevents forgetting. For an unused weight, <span class="math inline">\(\bar{U}_{ij} \to 0\)</span>, the gate goes to 1, and the weight gets the full gradient plus noise, which keeps it plastic. The utility <span class="math inline">\(U_{ij}\)</span> estimates how much the loss would rise if <span class="math inline">\(w_{ij}\)</span> were set to zero. Its first-order approximation is <span class="math inline">\(-g_{ij}w_{ij}\)</span> (Eq. 2), and the paper scales it into <span class="math inline">\([0,1]\)</span> with a sigmoid of <span class="math inline">\(U_{ij}\)</span> divided by the largest utility in the network.</p></li>
+<li><p><strong>L2-ER</strong> counters Hessian spectral collapse directly by adding an effective-rank bonus to the loss (§6):</p>
+<p><span class="math display">\[\min_\theta \;\mathcal{L}_\tau(\theta) + \lambda\|\theta\|_2^2 - \beta_{\text{erank}} \sum_{l} \operatorname{erank}\!\big(\mathbb{E}[a^{[l-1]} a^{[l-1]\top}]\big).\]</span></p>
+<p><span class="math inline">\(\mathcal{L}_\tau\)</span> is the current task’s loss, <span class="math inline">\(\lambda\|\theta\|_2^2\)</span> caps the weight norm, and the last term rewards a layer-input covariance <span class="math inline">\(\mathbb{E}[a^{[l-1]} a^{[l-1]\top}]\)</span> with a flat, full-rank spectrum. The bonus needs an SVD, which the paper computes only every <span class="math inline">\(U\)</span> steps to spread its cost.</p></li>
+</ul>
 <section id="reading" class="level3">
 <h3 data-anchor-id="reading">Reading</h3>
 <ul>
-<li><a href="https://arxiv.org/abs/2404.00781">UPGD</a> (Elsayed &amp; Mahmood, ICLR 2024): proves over 1M streaming steps (vision + PPO) that <em>both</em> utility protection and low-utility perturbation are needed to beat forgetting and plasticity loss together.</li>
-<li><a href="https://arxiv.org/abs/2508.00212">SWR</a> (Hernandez-Garcia et al., CoLLAs 2025): entry-wise SWR beats CBP/ReDo in small widths and Vision Transformers with LayerNorm; reparameterized LayerNorm cuts ViT CIFAR-100 last-task plasticity gap from ~10% to 4%.</li>
-<li><a href="https://arxiv.org/abs/2509.22335">Spectral Collapse</a> (Prakash et al., ICML 2026): proves loss-weighted Gram equivalence to the Generalized Gauss-Newton Hessian and shows L2-ER is the only method holding plasticity across all 4 vision/RL benchmarks.</li>
+<li>CBP: Dohare et al. <span class="citation" data-cites="dohare2024loss"><a href="#ref-dohare2024loss" role="doc-biblioref">[1]</a></span>, Methods (“Specifics of continual backpropagation”; Eq. 1 defines the contribution utility).</li>
+<li>UPGD: Elsayed and Mahmood <span class="citation" data-cites="elsayed2024addressing"><a href="#ref-elsayed2024addressing" role="doc-biblioref">[2]</a></span> §3 (the utility in Eq. 2, the update in Eq. 3, and UPGD-W) and §4. The experiments stream 1 million samples, one per step, on image-classification problems, and add a reinforcement-learning test with PPO (§4.5). A non-protecting variant that perturbs low-utility weights but does not gate their gradients serves as the control: the authors include it to show that gating both the perturbation and the gradient is necessary against catastrophic forgetting.</li>
+<li>SWR: Hernandez-Garcia et al. <span class="citation" data-cites="hernandezgarcia2025reinitializing"><a href="#ref-hernandezgarcia2025reinitializing" role="doc-biblioref">[3]</a></span> §3–5. On permuted MNIST with fully connected networks, reinitializing weights maintains plasticity better than reinitializing units (CBP and ReDo <span class="citation" data-cites="sokar2023dormant"><a href="#ref-sokar2023dormant" role="doc-biblioref">[5]</a></span>) when the network is small or uses layer norm (§4). On class-incremental CIFAR-100 with a vision transformer, the reparameterized layer norm cut the last-task accuracy gap between incremental training and training from scratch from close to ten percent to four percent (§5, Fig. 3b). With it, SWR was the most successful method at maintaining plasticity, though it did not fully close the gap.</li>
+<li>Spectral collapse: Prakash et al. <span class="citation" data-cites="prakash2025spectral"><a href="#ref-prakash2025spectral" role="doc-biblioref">[4]</a></span> §4 and §6. They prove that the loss-weighted Gram matrix is spectrally equivalent to the generalized Gauss–Newton approximation of the Hessian. On four benchmarks (Permuted MNIST, Continual ImageNet, Incremental CIFAR, and Slippery Ant), L2-ER is the only one of the compared methods that maintains plasticity on all four (§7, Fig. 4).</li>
 </ul>
 </section>
 </section>
-<section id="upgd-vs.-plain-sgd-when-you-need-both-stability-and-plasticity" class="level2">
-<h2 data-anchor-id="upgd-vs.-plain-sgd-when-you-need-both-stability-and-plasticity">1. UPGD vs.&nbsp;Plain SGD when you need BOTH stability and plasticity</h2>
-<p>Let’s construct a clean two-part continual toy where <strong>stability and plasticity compete directly</strong>: - <strong>Protected anchor task (Task 0):</strong> uses input features <code>0..7</code> (taught first, and re-evaluated after every future task to measure <strong>forgetting</strong>). - <strong>Shifting distractor tasks (Tasks 1..25):</strong> use input features <code>8..15</code> with fresh random targets every task (measuring <strong>plasticity</strong> on new tasks).</p>
-<p>Compare: 1. <strong>Plain SGD</strong>: drifts on new tasks and forgets Task 0. 2. <strong>Shrink-and-Perturb</strong>: stays plastic on new tasks, but wipes out Task 0! 3. <strong>UPGD-style utility-gated update</strong>: estimates first-order weight utility <span class="math inline">\(U_{ij} \approx -g_{ij} w_{ij}\)</span> (how much removing <span class="math inline">\(w_{ij}\)</span> increases loss), normalizes to <span class="math inline">\(\bar{U}_{ij} \in [0, 1]\)</span>, and updates <span class="math inline">\(w_{ij} \leftarrow w_{ij} - \alpha(g_{ij} + \xi)(1 - \bar{U}_{ij})\)</span> — freezing high-utility Task-0 weights while keeping unused weights plastic!</p>
-<div id="4158a611" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T21:35:36.296152Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T21:35:36.296093Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T21:35:37.623789Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T21:35:37.623408Z&quot;}}" data-execution_count="1">
+<section id="a-utility-gate-protects-an-old-task-better-than-shrink-and-perturb" class="level2">
+<h2 data-anchor-id="a-utility-gate-protects-an-old-task-better-than-shrink-and-perturb">1. A utility gate protects an old task better than Shrink-and-Perturb</h2>
+<p>The toy makes stability and plasticity compete directly:</p>
+<ul>
+<li><strong>The anchor task (task 0)</strong> uses input features 0–7. The network learns it first, for 150 steps, and is tested on it again after every later task. Its error measures <strong>forgetting</strong>.</li>
+<li><strong>The stream tasks (tasks 1–25)</strong> use input features 8–15, with a fresh random target and 50 steps per task. Their error measures <strong>plasticity</strong>.</li>
+</ul>
+<p>Three update rules run on the same stream:</p>
+<ol type="1">
+<li><strong>Plain SGD</strong>, learning rate 0.08.</li>
+<li><strong>Shrink-and-Perturb</strong>: at the start of each stream task, every parameter is multiplied by 0.85 and receives Gaussian noise with standard deviation 0.08.</li>
+<li><strong>A UPGD-style gated update</strong>, <span class="math inline">\(w_{ij}\leftarrow w_{ij}-\alpha\,(g_{ij}+\xi)(1-\bar U_{ij})\)</span>, with noise standard deviation 0.03 and no weight decay (<span class="math inline">\(\rho=1\)</span>). The toy simplifies UPGD in three ways. It uses the magnitude <span class="math inline">\(|g_{ij}w_{ij}|\)</span> as the utility. It seeds the utility from the anchor task once, before the stream starts, and then updates it as a slow running average. And it scales the utility by <span class="math inline">\(4/\max U\)</span> and clips it to <span class="math inline">\([0, 0.98]\)</span>, in place of the paper’s sigmoid.</li>
+</ol>
+<div id="4158a611" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:12:22.289250Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:12:22.289047Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:12:23.821045Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:12:23.820672Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch.nn <span class="im">as</span> nn</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">0</span>)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>d_in, h <span class="op">=</span> <span class="dv">16</span>, <span class="dv">32</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Anchor task 0 depends ONLY on inputs 0..7</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>X0 <span class="op">=</span> torch.zeros(<span class="dv">128</span>, d_in)<span class="op">;</span> X0[:, :<span class="dv">8</span>] <span class="op">=</span> torch.randn(<span class="dv">128</span>, <span class="dv">8</span>)</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>w0_true <span class="op">=</span> torch.randn(<span class="dv">8</span>, <span class="dv">1</span>) <span class="op">*</span> <span class="fl">1.5</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>y0 <span class="op">=</span> torch.tanh(X0[:, :<span class="dv">8</span>] <span class="op">@</span> w0_true)</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> eval_anchor(net):</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> torch.no_grad():</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> ((net(X0) <span class="op">-</span> y0) <span class="op">**</span> <span class="dv">2</span>).mean().item()</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> run_both(mode<span class="op">=</span><span class="st">"plain"</span>, n_tasks<span class="op">=</span><span class="dv">25</span>):</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    torch.manual_seed(<span class="dv">0</span>)</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    net <span class="op">=</span> nn.Sequential(nn.Linear(d_in, h), nn.ReLU(), nn.Linear(h, <span class="dv">1</span>))</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Phase 0: learn anchor task 0 cleanly</span></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    opt0 <span class="op">=</span> torch.optim.SGD(net.parameters(), lr<span class="op">=</span><span class="fl">0.08</span>)</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">150</span>):</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>        loss <span class="op">=</span> ((net(X0) <span class="op">-</span> y0) <span class="op">**</span> <span class="dv">2</span>).mean()</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>        opt0.zero_grad()<span class="op">;</span> loss.backward()<span class="op">;</span> opt0.step()</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Track running utility EMA U_bar per parameter (UPGD first-order proxy |w * grad| on anchor + stream)</span></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    util <span class="op">=</span> [torch.zeros_like(p) <span class="cf">for</span> p <span class="kw">in</span> net.parameters()]</span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> mode <span class="op">==</span> <span class="st">"upgd"</span>:</span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Measure Task-0 utility before stream begins (in streaming UPGD this is updated online)</span></span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>        loss <span class="op">=</span> ((net(X0) <span class="op">-</span> y0) <span class="op">**</span> <span class="dv">2</span>).mean()</span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>        net.zero_grad()<span class="op">;</span> loss.backward()</span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>        <span class="cf">with</span> torch.no_grad():</span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> u, p <span class="kw">in</span> <span class="bu">zip</span>(util, net.parameters()):</span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>                u.copy_((p.grad <span class="op">*</span> p).<span class="bu">abs</span>())</span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>    anchor_err, new_err <span class="op">=</span> [eval_anchor(net)], []</span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>    lr <span class="op">=</span> <span class="fl">0.08</span></span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> task <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, n_tasks <span class="op">+</span> <span class="dv">1</span>):</span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>        X <span class="op">=</span> torch.zeros(<span class="dv">96</span>, d_in)<span class="op">;</span> X[:, <span class="dv">8</span>:] <span class="op">=</span> torch.randn(<span class="dv">96</span>, <span class="dv">8</span>)</span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>        wt <span class="op">=</span> torch.randn(<span class="dv">8</span>, <span class="dv">1</span>) <span class="op">*</span> <span class="fl">1.5</span></span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>        y <span class="op">=</span> torch.tanh(X[:, <span class="dv">8</span>:] <span class="op">@</span> wt)</span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> mode <span class="op">==</span> <span class="st">"sp"</span>:</span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>            <span class="cf">with</span> torch.no_grad():</span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>                <span class="cf">for</span> p <span class="kw">in</span> net.parameters():</span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>                    p.mul_(<span class="fl">0.85</span>).add_(torch.randn_like(p) <span class="op">*</span> <span class="fl">0.08</span>)</span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">50</span>):</span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>            loss <span class="op">=</span> ((net(X) <span class="op">-</span> y) <span class="op">**</span> <span class="dv">2</span>).mean()</span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>            net.zero_grad()<span class="op">;</span> loss.backward()</span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>            <span class="cf">with</span> torch.no_grad():</span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> mode <span class="op">==</span> <span class="st">"upgd"</span>:</span>
-<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>                    <span class="co"># Normalize utilities globally into [0, 1) via sigmoid / max scaling</span></span>
-<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>                    max_u <span class="op">=</span> <span class="bu">max</span>(u.<span class="bu">max</span>().item() <span class="cf">for</span> u <span class="kw">in</span> util) <span class="op">+</span> <span class="fl">1e-8</span></span>
-<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">for</span> u, p <span class="kw">in</span> <span class="bu">zip</span>(util, net.parameters()):</span>
-<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>                        u_bar <span class="op">=</span> torch.clamp(u <span class="op">/</span> max_u <span class="op">*</span> <span class="fl">4.0</span>, <span class="fl">0.0</span>, <span class="fl">0.98</span>)</span>
-<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>                        noise <span class="op">=</span> torch.randn_like(p) <span class="op">*</span> <span class="fl">0.03</span></span>
-<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>                        p.sub_(lr <span class="op">*</span> (p.grad <span class="op">+</span> noise) <span class="op">*</span> (<span class="fl">1.0</span> <span class="op">-</span> u_bar))</span>
-<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>                        <span class="co"># Slow EMA update of utility</span></span>
-<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>                        u.mul_(<span class="fl">0.995</span>).add_(<span class="fl">0.005</span> <span class="op">*</span> (p.grad <span class="op">*</span> p).<span class="bu">abs</span>())</span>
-<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>                <span class="cf">else</span>:</span>
-<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">for</span> p <span class="kw">in</span> net.parameters():</span>
-<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>                        p.sub_(lr <span class="op">*</span> p.grad)</span>
-<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>        <span class="cf">with</span> torch.no_grad():</span>
-<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>            new_err.append(((net(X) <span class="op">-</span> y) <span class="op">**</span> <span class="dv">2</span>).mean().item())</span>
-<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>        anchor_err.append(eval_anchor(net))</span>
-<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> anchor_err, new_err</span>
-<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>a_plain, n_plain <span class="op">=</span> run_both(<span class="st">"plain"</span>)</span>
-<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>a_sp,    n_sp    <span class="op">=</span> run_both(<span class="st">"sp"</span>)</span>
-<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>a_upgd,  n_upgd  <span class="op">=</span> run_both(<span class="st">"upgd"</span>)</span>
-<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"After 25 shifting tasks | Anchor Task-0 MSE (stability) | Mean New-Task MSE (plasticity)"</span>)</span>
-<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Plain SGD            :  </span><span class="sc">{</span>a_plain[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.4f}</span><span class="ss">                        |  </span><span class="sc">{</span><span class="bu">sum</span>(n_plain)<span class="op">/</span><span class="bu">len</span>(n_plain)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
-<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Shrink &amp; Perturb     :  </span><span class="sc">{</span>a_sp[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.4f}</span><span class="ss"> (wipes Task 0!)         |  </span><span class="sc">{</span><span class="bu">sum</span>(n_sp)<span class="op">/</span><span class="bu">len</span>(n_sp)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
-<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  UPGD (utility-gated) :  </span><span class="sc">{</span>a_upgd[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.4f}</span><span class="ss"> (protected!)            |  </span><span class="sc">{</span><span class="bu">sum</span>(n_upgd)<span class="op">/</span><span class="bu">len</span>(n_upgd)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
-<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a>fig, (ax1, ax2) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="fl">8.8</span>, <span class="fl">3.0</span>))</span>
-<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a>ax1.plot(a_plain, label<span class="op">=</span><span class="st">"Plain SGD"</span>, color<span class="op">=</span><span class="st">"#c85a53"</span>)</span>
-<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a>ax1.plot(a_sp,    label<span class="op">=</span><span class="st">"Shrink &amp; Perturb"</span>, color<span class="op">=</span><span class="st">"#2563eb"</span>)</span>
-<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a>ax1.plot(a_upgd,  label<span class="op">=</span><span class="st">"UPGD (utility-gated)"</span>, color<span class="op">=</span><span class="st">"#1f6f66"</span>, lw<span class="op">=</span><span class="fl">2.2</span>)</span>
-<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a>ax1.set_title(<span class="st">"Stability: Anchor Task-0 MSE (lower better)"</span>)<span class="op">;</span> ax1.set_xlabel(<span class="st">"task"</span>)<span class="op">;</span> ax1.legend(fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Course figure style: Okabe-Ito colors, transparent background (the page supplies the panel).</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>plt.rcParams.update({</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.prop_cycle"</span>: plt.cycler(color<span class="op">=</span>[<span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>, <span class="st">"#009E73"</span>, <span class="st">"#7B3294"</span>, <span class="st">"#56B4E9"</span>, <span class="st">"#E69F00"</span>]),</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="st">"figure.facecolor"</span>: <span class="st">"none"</span>, <span class="st">"axes.facecolor"</span>: <span class="st">"none"</span>, <span class="st">"savefig.transparent"</span>: <span class="va">True</span>,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="st">"axes.spines.top"</span>: <span class="va">False</span>, <span class="st">"axes.spines.right"</span>: <span class="va">False</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>torch.manual_seed(<span class="dv">0</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>d_in, h <span class="op">=</span> <span class="dv">16</span>, <span class="dv">32</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Anchor task 0 depends ONLY on inputs 0..7</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>X0 <span class="op">=</span> torch.zeros(<span class="dv">128</span>, d_in)<span class="op">;</span> X0[:, :<span class="dv">8</span>] <span class="op">=</span> torch.randn(<span class="dv">128</span>, <span class="dv">8</span>)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>w0_true <span class="op">=</span> torch.randn(<span class="dv">8</span>, <span class="dv">1</span>) <span class="op">*</span> <span class="fl">1.5</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>y0 <span class="op">=</span> torch.tanh(X0[:, :<span class="dv">8</span>] <span class="op">@</span> w0_true)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> eval_anchor(net):</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> torch.no_grad():</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> ((net(X0) <span class="op">-</span> y0) <span class="op">**</span> <span class="dv">2</span>).mean().item()</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> run_both(mode<span class="op">=</span><span class="st">"plain"</span>, n_tasks<span class="op">=</span><span class="dv">25</span>):</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    torch.manual_seed(<span class="dv">0</span>)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    net <span class="op">=</span> nn.Sequential(nn.Linear(d_in, h), nn.ReLU(), nn.Linear(h, <span class="dv">1</span>))</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Phase 0: learn anchor task 0 cleanly</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    opt0 <span class="op">=</span> torch.optim.SGD(net.parameters(), lr<span class="op">=</span><span class="fl">0.08</span>)</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">150</span>):</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>        loss <span class="op">=</span> ((net(X0) <span class="op">-</span> y0) <span class="op">**</span> <span class="dv">2</span>).mean()</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>        opt0.zero_grad()<span class="op">;</span> loss.backward()<span class="op">;</span> opt0.step()</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Track running utility EMA U_bar per parameter (UPGD first-order proxy |w * grad| on anchor + stream)</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    util <span class="op">=</span> [torch.zeros_like(p) <span class="cf">for</span> p <span class="kw">in</span> net.parameters()]</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> mode <span class="op">==</span> <span class="st">"upgd"</span>:</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>        <span class="co"># Measure Task-0 utility before stream begins (in streaming UPGD this is updated online)</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>        loss <span class="op">=</span> ((net(X0) <span class="op">-</span> y0) <span class="op">**</span> <span class="dv">2</span>).mean()</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>        net.zero_grad()<span class="op">;</span> loss.backward()</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>        <span class="cf">with</span> torch.no_grad():</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>            <span class="cf">for</span> u, p <span class="kw">in</span> <span class="bu">zip</span>(util, net.parameters()):</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>                u.copy_((p.grad <span class="op">*</span> p).<span class="bu">abs</span>())</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>    anchor_err, new_err <span class="op">=</span> [eval_anchor(net)], []</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>    lr <span class="op">=</span> <span class="fl">0.08</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> task <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, n_tasks <span class="op">+</span> <span class="dv">1</span>):</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>        X <span class="op">=</span> torch.zeros(<span class="dv">96</span>, d_in)<span class="op">;</span> X[:, <span class="dv">8</span>:] <span class="op">=</span> torch.randn(<span class="dv">96</span>, <span class="dv">8</span>)</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>        wt <span class="op">=</span> torch.randn(<span class="dv">8</span>, <span class="dv">1</span>) <span class="op">*</span> <span class="fl">1.5</span></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>        y <span class="op">=</span> torch.tanh(X[:, <span class="dv">8</span>:] <span class="op">@</span> wt)</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> mode <span class="op">==</span> <span class="st">"sp"</span>:</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>            <span class="cf">with</span> torch.no_grad():</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>                <span class="cf">for</span> p <span class="kw">in</span> net.parameters():</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>                    p.mul_(<span class="fl">0.85</span>).add_(torch.randn_like(p) <span class="op">*</span> <span class="fl">0.08</span>)</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">50</span>):</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>            loss <span class="op">=</span> ((net(X) <span class="op">-</span> y) <span class="op">**</span> <span class="dv">2</span>).mean()</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>            net.zero_grad()<span class="op">;</span> loss.backward()</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>            <span class="cf">with</span> torch.no_grad():</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> mode <span class="op">==</span> <span class="st">"upgd"</span>:</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>                    <span class="co"># Normalize utilities globally into [0, 1) via sigmoid / max scaling</span></span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>                    max_u <span class="op">=</span> <span class="bu">max</span>(u.<span class="bu">max</span>().item() <span class="cf">for</span> u <span class="kw">in</span> util) <span class="op">+</span> <span class="fl">1e-8</span></span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">for</span> u, p <span class="kw">in</span> <span class="bu">zip</span>(util, net.parameters()):</span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>                        u_bar <span class="op">=</span> torch.clamp(u <span class="op">/</span> max_u <span class="op">*</span> <span class="fl">4.0</span>, <span class="fl">0.0</span>, <span class="fl">0.98</span>)</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>                        noise <span class="op">=</span> torch.randn_like(p) <span class="op">*</span> <span class="fl">0.03</span></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>                        p.sub_(lr <span class="op">*</span> (p.grad <span class="op">+</span> noise) <span class="op">*</span> (<span class="fl">1.0</span> <span class="op">-</span> u_bar))</span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>                        <span class="co"># Slow EMA update of utility</span></span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>                        u.mul_(<span class="fl">0.995</span>).add_(<span class="fl">0.005</span> <span class="op">*</span> (p.grad <span class="op">*</span> p).<span class="bu">abs</span>())</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>                <span class="cf">else</span>:</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>                    <span class="cf">for</span> p <span class="kw">in</span> net.parameters():</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>                        p.sub_(lr <span class="op">*</span> p.grad)</span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>        <span class="cf">with</span> torch.no_grad():</span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>            new_err.append(((net(X) <span class="op">-</span> y) <span class="op">**</span> <span class="dv">2</span>).mean().item())</span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>        anchor_err.append(eval_anchor(net))</span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> anchor_err, new_err</span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a>a_plain, n_plain <span class="op">=</span> run_both(<span class="st">"plain"</span>)</span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>a_sp,    n_sp    <span class="op">=</span> run_both(<span class="st">"sp"</span>)</span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a>a_upgd,  n_upgd  <span class="op">=</span> run_both(<span class="st">"upgd"</span>)</span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"After 25 shifting tasks | Anchor Task-0 MSE (stability) | Mean New-Task MSE (plasticity)"</span>)</span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Plain SGD            :  </span><span class="sc">{</span>a_plain[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.4f}</span><span class="ss">                        |  </span><span class="sc">{</span><span class="bu">sum</span>(n_plain)<span class="op">/</span><span class="bu">len</span>(n_plain)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  Shrink &amp; Perturb     :  </span><span class="sc">{</span>a_sp[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.4f}</span><span class="ss"> (wipes Task 0!)         |  </span><span class="sc">{</span><span class="bu">sum</span>(n_sp)<span class="op">/</span><span class="bu">len</span>(n_sp)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
+<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"  UPGD (utility-gated) :  </span><span class="sc">{</span>a_upgd[<span class="op">-</span><span class="dv">1</span>]<span class="sc">:.4f}</span><span class="ss"> (protected!)            |  </span><span class="sc">{</span><span class="bu">sum</span>(n_upgd)<span class="op">/</span><span class="bu">len</span>(n_upgd)<span class="sc">:.4f}</span><span class="ss">"</span>)</span>
 <span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a>ax2.plot(n_plain, label<span class="op">=</span><span class="st">"Plain SGD"</span>, color<span class="op">=</span><span class="st">"#c85a53"</span>)</span>
-<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a>ax2.plot(n_sp,    label<span class="op">=</span><span class="st">"Shrink &amp; Perturb"</span>, color<span class="op">=</span><span class="st">"#2563eb"</span>)</span>
-<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>ax2.plot(n_upgd,  label<span class="op">=</span><span class="st">"UPGD (utility-gated)"</span>, color<span class="op">=</span><span class="st">"#1f6f66"</span>, lw<span class="op">=</span><span class="fl">2.2</span>)</span>
-<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a>ax2.set_title(<span class="st">"Plasticity: New-Task MSE (lower better)"</span>)<span class="op">;</span> ax2.set_xlabel(<span class="st">"task"</span>)<span class="op">;</span> ax2.legend(fontsize<span class="op">=</span><span class="dv">8</span>)</span>
-<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a>fig, (ax1, ax2) <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="fl">8.8</span>, <span class="fl">3.0</span>))</span>
+<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a>ax1.plot(a_plain, label<span class="op">=</span><span class="st">"Plain SGD"</span>, color<span class="op">=</span><span class="st">"#6C757D"</span>)</span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>ax1.plot(a_sp,    label<span class="op">=</span><span class="st">"Shrink &amp; Perturb"</span>, color<span class="op">=</span><span class="st">"#7B3294"</span>)</span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a>ax1.plot(a_upgd,  label<span class="op">=</span><span class="st">"UPGD (utility-gated)"</span>, color<span class="op">=</span><span class="st">"#009E73"</span>, lw<span class="op">=</span><span class="fl">2.2</span>)</span>
+<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a>ax1.set_title(<span class="st">"Stability: Anchor Task-0 MSE (lower better)"</span>)<span class="op">;</span> ax1.set_xlabel(<span class="st">"task"</span>)<span class="op">;</span> ax1.legend(fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>ax2.plot(n_plain, label<span class="op">=</span><span class="st">"Plain SGD"</span>, color<span class="op">=</span><span class="st">"#6C757D"</span>)</span>
+<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a>ax2.plot(n_sp,    label<span class="op">=</span><span class="st">"Shrink &amp; Perturb"</span>, color<span class="op">=</span><span class="st">"#7B3294"</span>)</span>
+<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a>ax2.plot(n_upgd,  label<span class="op">=</span><span class="st">"UPGD (utility-gated)"</span>, color<span class="op">=</span><span class="st">"#009E73"</span>, lw<span class="op">=</span><span class="fl">2.2</span>)</span>
+<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a>ax2.set_title(<span class="st">"Plasticity: New-Task MSE (lower better)"</span>)<span class="op">;</span> ax2.set_xlabel(<span class="st">"task"</span>)<span class="op">;</span> ax2.legend(fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()<span class="op">;</span> plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>After 25 shifting tasks | Anchor Task-0 MSE (stability) | Mean New-Task MSE (plasticity)
   Plain SGD            :  0.3585                        |  0.1126
@@ -562,16 +617,19 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>Look at the trade-off broken right in front of you: Shrink-and-Perturb keeps new-task plasticity sharp but destroys the Anchor task; UPGD’s <span class="math inline">\((1 - \bar{U}_{ij})\)</span> mask protects the high-utility Task-0 weights while still perturbing and updating the low-utility weights for new tasks!</p>
+<div class="figure-caption">
+<p><strong>Figure 1. The utility gate keeps the anchor task far better than Shrink-and-Perturb, but ends above plain SGD.</strong> Left: MSE on the anchor task (task 0) after each stream task; lower means less forgetting. Right: final MSE on each new stream task. One run per method, seed 0. Shrink-and-Perturb (purple) loses the anchor task within ten tasks. The gate (green) tracks plain SGD (gray) until about task 15 and then rises to 0.49. The three new-task curves overlap, between about 0.05 and 0.21.</p>
+</div>
+<p>After 25 stream tasks, the anchor-task error is 0.7610 with Shrink-and-Perturb, 0.4902 with the utility gate, and 0.3585 with plain SGD. The gate keeps the anchor task far better than Shrink-and-Perturb, but it does not beat plain SGD, and its mean new-task error, 0.1339, is the highest of the three (plain SGD 0.1126, Shrink-and-Perturb 0.1227). The printout’s labels, “wipes Task 0!” and “protected!”, overstate the result.</p>
+<p>Plain SGD does well here for a reason specific to the toy. The stream tasks set input features 0–7 to zero, so plain SGD’s gradients never change the first-layer weights that read the anchor features. The gate’s noise does reach those weights, scaled by at least 0.02 because the utility is clipped at 0.98, and the gate’s slow rise after task 15 in Figure 1 is consistent with that noise building up. A stream that shared input features between the anchor and the new tasks would test the gate harder.</p>
 </section>
-<section id="the-hidden-layernorm-gamma-shrinkage-bug-swr-collas-2025" class="level2">
-<h2 data-anchor-id="the-hidden-layernorm-gamma-shrinkage-bug-swr-collas-2025">2. The hidden LayerNorm <span class="math inline">\(\gamma\)</span>-shrinkage bug (SWR, CoLLAs 2025)</h2>
-<p>Modern transformers and fast-weight memory blocks put <strong>LayerNorm</strong> or <strong>RMSNorm</strong> everywhere. Hernandez-Garcia et al.&nbsp;(CoLLAs 2025) caught a subtle bug that breaks L2-based continual learning in normalized networks:</p>
-<p>Standard LayerNorm computes <span class="math inline">\(y = \hat{x} \cdot \gamma + \beta\)</span>, initialized at <span class="math inline">\(\gamma = 1\)</span>. When you apply L2 weight decay to all parameters over a long continual stream, <span class="math inline">\(\gamma\)</span> is pulled steadily toward <strong><span class="math inline">\(0\)</span></strong> — silently crushing the block’s output scale and killing gradient flow!</p>
-<p>Their fix is one line (<strong>reparameterized LayerNorm</strong>): initialize <span class="math inline">\(\gamma = 0\)</span> and compute</p>
-<p><span class="math display">\[y = \hat{x} \cdot (1 + \gamma) + \beta.\]</span></p>
-<p>Now L2 weight decay pulls <span class="math inline">\(\gamma \to 0\)</span>, which pulls the effective scale <span class="math inline">\((1 + \gamma) \to 1\)</span> (its healthy identity initialization) instead of <span class="math inline">\(0\)</span>! Let’s verify that in 15 lines.</p>
-<div id="4540b8a4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-11-30T21:35:37.624825Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-11-30T21:35:37.624725Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-11-30T21:35:37.630892Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-11-30T21:35:37.630622Z&quot;}}" data-execution_count="2">
+<section id="a-layernorm-scale-written-as-1-γ-survives-weight-decay" class="level2">
+<h2 data-anchor-id="a-layernorm-scale-written-as-1-γ-survives-weight-decay">2. A LayerNorm scale written as 1 + γ survives weight decay</h2>
+<p>Transformers and fast-weight memory blocks use LayerNorm or RMSNorm in nearly every layer. Standard LayerNorm computes <span class="math inline">\(y = \hat{x} \cdot \gamma + \beta\)</span>, with <span class="math inline">\(\gamma\)</span> initialized at 1. Hernandez-Garcia et al.&nbsp;found that in a vision transformer trained incrementally, the magnitude of <span class="math inline">\(\gamma\)</span> “drastically decreased”, which shrinks the gradients that flow back through the layer (§5, Fig. 3a). They suggest that the cause may be the L2 penalty they applied to every parameter (Appendix D). Weight decay pulls every parameter toward 0, and for <span class="math inline">\(\gamma\)</span>, 0 is the value that switches the layer’s output off.</p>
+<p>Their fix is a <strong>reparameterized layer norm</strong>,</p>
+<p><span class="math display">\[y = \hat{x} \cdot (1 + \gamma) + \beta,\]</span></p>
+<p>with <span class="math inline">\(\gamma\)</span> starting at 0. Weight decay still pulls <span class="math inline">\(\gamma\)</span> toward 0, but that now pulls the effective scale <span class="math inline">\(1 + \gamma\)</span> toward 1, the identity scale the layer starts from. The cell below checks this with 500 steps of a simplified update: each step multiplies both scales by 0.995, the weight-decay shrink, and subtracts 0.05 times a small zero-mean random gradient.</p>
+<div id="4540b8a4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:12:23.822377Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:12:23.822272Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:12:23.830682Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:12:23.830298Z&quot;}}" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Standard LayerNorm (gamma init = 1.0) vs. Reparameterized LayerNorm (1 + gamma, gamma init = 0.0)</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># under 500 steps of AdamW/SGD weight decay (wd = 0.01, lr = 0.05)</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>gamma_std   <span class="op">=</span> torch.ones(<span class="dv">16</span>)</span>
@@ -592,18 +650,40 @@ window.Quarto = {
   Reparameterized LN scale   |1 + gamma|    : 1.001  (anchored near 1.0!)</code></pre>
 </div>
 </div>
-<p>One line — <code>1 + gamma</code> instead of <code>gamma</code> — stops weight decay from collapsing normalized blocks during continual updates. (And in any plastic memory layer you design with RMSNorm or LayerNorm, either exempt norm scales from decay or use the <code>1 + gamma</code> parameterization!)</p>
-<p><strong>Honest scope.</strong> Our UPGD toy seeded Task-0 utility directly before the stream so the protection effect is crisp in 5 seconds; full UPGD estimates utility continuously without task boundaries using HesScale diagonal Hessians, and full L2-ER (Prakash et al., ICML 2026) adds an explicit amortized <code>-beta * erank(H)</code> term to the loss every <span class="math inline">\(U\)</span> steps. Both establish the same core design lesson: <strong>protect high-utility capacity, renew low-utility capacity, and keep the representation spectrum full-rank</strong>.</p>
+<p>After 500 steps the standard scale has fallen to 0.082, which is <span class="math inline">\(0.995^{500} \approx e^{-2.5}\)</span>: the random gradients average out, and the decay alone sets the result. The reparameterized scale stays at 1.001. In a plastic memory layer with RMSNorm or LayerNorm, either exempt the norm scales from decay or use the <span class="math inline">\(1 + \gamma\)</span> form. The SWR paper found that exempting the scale from decay also stopped it from shrinking (Appendix D, Fig. 15b).</p>
+<p><strong>Honest scope.</strong> The UPGD toy seeds the anchor task’s utility once before the stream, uses a first-order magnitude in place of the paper’s utility, and clips in place of the sigmoid. Full UPGD estimates utility online with no task boundaries, and its second-order utility uses a scalable approximation of the Hessian diagonal <span class="citation" data-cites="elsayed2024addressing"><a href="#ref-elsayed2024addressing" role="doc-biblioref">[2]</a></span> §3.1. Even with the seeded utility, the toy does not show UPGD beating plain SGD, because plain SGD loses little on a stream whose inputs never touch the anchor features. The module runs neither CBP nor L2-ER: CBP’s unit replacement appears only in prose, and full L2-ER adds the <span class="math inline">\(-\beta_{\text{erank}}\operatorname{erank}\)</span> term to the loss and recomputes it every <span class="math inline">\(U\)</span> steps. Our reading of what the four papers share: protect the weights that carry useful function, renew the ones that do not, and keep the spectrum of the representation from collapsing.</p>
 </section>
 <section id="exit-check" class="level2">
 <h2 data-anchor-id="exit-check">Exit check</h2>
+<p>You are ready for PC-3 when you can:</p>
 <ol type="1">
-<li>Why does CBP set a newly reinitialized unit’s <em>outgoing</em> weights to zero?</li>
-<li>How does UPGD’s single factor <span class="math inline">\((1 - \bar{U}_{ij})\)</span> simultaneously resist forgetting and maintain plasticity?</li>
-<li>Why does standard LayerNorm degrade under L2 weight decay in continual learning, and how does SWR’s <code>(1 + gamma)</code> fix it?</li>
-<li>How does L2-ER keep activation effective-rank regularization affordable during training?</li>
+<li>Explain why CBP sets a reinitialized unit’s <em>outgoing</em> weights to zero, and why that choice needs a maturity threshold.</li>
+<li>Explain how UPGD’s single factor <span class="math inline">\((1 - \bar{U}_{ij})\)</span> resists forgetting and maintains plasticity at the same time.</li>
+<li>Explain why plain SGD keeps the anchor task as well as it does in this module’s toy.</li>
+<li>Explain why a standard LayerNorm scale shrinks under L2 weight decay, and how the <span class="math inline">\(1 + \gamma\)</span> form fixes it.</li>
+<li>Say how L2-ER keeps its effective-rank term affordable during training.</li>
 </ol>
-<p><strong>Next →</strong> <a href="../../../../materials/continual-learning/tracks/plasticity-and-capacity/pc3-llms-and-fast-weight-plasticity.html">PC-3 — From LLMs to fast-weight plasticity</a></p>
+<p><strong>Next → <a href="../../../../materials/continual-learning/tracks/plasticity-and-capacity/pc3-llms-and-fast-weight-plasticity.html">PC-3, from LLMs to fast-weight plasticity</a>.</strong> PC-3 asks whether these slow-weight findings hold in large language models, and which remedies carry over to a fast-weight matrix <span class="math inline">\(\mathbf{S}_t\)</span> written in the forward pass.</p>
+</section>
+<section id="references" class="level2">
+<h2 data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-dohare2024loss" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">S. Dohare, J. F. Hernandez-Garcia, Q. Lan, P. Rahman, A. R. Mahmood, and R. S. Sutton, <span>“Loss of plasticity in deep continual learning,”</span> <em>Nature</em>, vol. 632, no. 8026, pp. 768–774, 2024, doi: <a href="https://doi.org/10.1038/s41586-024-07711-7">10.1038/s41586-024-07711-7</a>.</div>
+</div>
+<div id="ref-elsayed2024addressing" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">M. Elsayed and A. R. Mahmood, <span>“Addressing loss of plasticity and catastrophic forgetting in continual learning,”</span> in <em>International conference on learning representations (ICLR)</em>, 2024. Available: <a href="https://arxiv.org/abs/2404.00781">https://arxiv.org/abs/2404.00781</a></div>
+</div>
+<div id="ref-hernandezgarcia2025reinitializing" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">J. F. Hernandez-Garcia, S. Dohare, J. Luo, and R. S. Sutton, <span>“Reinitializing weights vs units for maintaining plasticity in neural networks,”</span> in <em>Conference on lifelong learning agents (CoLLAs)</em>, 2025. Available: <a href="https://arxiv.org/abs/2508.00212">https://arxiv.org/abs/2508.00212</a></div>
+</div>
+<div id="ref-prakash2025spectral" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">A. Prakash <em>et al.</em>, <span>“Spectral collapse drives loss of plasticity in deep continual learning,”</span> in <em>International conference on machine learning (ICML)</em>, 2026. Available: <a href="https://arxiv.org/abs/2509.22335">https://arxiv.org/abs/2509.22335</a></div>
+</div>
+<div id="ref-sokar2023dormant" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[5] </div><div class="csl-right-inline">G. Sokar, R. Agarwal, P. S. Castro, and U. Evci, <span>“The dormant neuron phenomenon in deep reinforcement learning,”</span> in <em>International conference on machine learning (ICML)</em>, 2023. Available: <a href="https://arxiv.org/abs/2302.12902">https://arxiv.org/abs/2302.12902</a></div>
+</div>
+</div>
 
 
 </section>
@@ -1029,6 +1109,7 @@ window.Quarto = {
     </div>
   </div>
 </footer>
+<style>main.content div#refs .csl-entry a { overflow-wrap: anywhere; }</style>
 
 
 

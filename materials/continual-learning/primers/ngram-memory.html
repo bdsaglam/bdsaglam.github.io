@@ -55,7 +55,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -72,9 +92,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-81115b10849cc383db20211d86d38207.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../site_libs/bootstrap/bootstrap-dark-fbb88e3de3605961310366f10073c04b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../site_libs/bootstrap/bootstrap-4ca5d6dc3389ace7c3155fc3ad145e5c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-4c49fe32bf28f996f3255b06f3703c55.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-b6226c8dea8be07bf148c7c88b99fe38.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "language": {
     "search-no-results-text": "No results",
@@ -162,7 +182,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+<body class="floating nav-fixed slimcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
     const toggleBodyColorMode = (bsSheetEl) => {
       const mode = bsSheetEl.getAttribute("data-mode");
       const bodyEl = window.document.querySelector("body");
@@ -370,21 +390,25 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-<!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <nav id="TOC" role="doc-toc" class="toc-active">
     <h2 id="toc-title">Contents</h2>
    
   <ul>
-  <li><a href="#what-is-an-n-gram" id="toc-what-is-an-n-gram" class="nav-link active" data-scroll-target="#what-is-an-n-gram">1. What is an N-gram?</a></li>
-  <li><a href="#the-hashing-trick-fitting-vn-n-grams-into-r-rows" id="toc-the-hashing-trick-fitting-vn-n-grams-into-r-rows" class="nav-link" data-scroll-target="#the-hashing-trick-fitting-vn-n-grams-into-r-rows">2. The hashing trick: fitting <span class="math inline">\(V^N\)</span> N-grams into <span class="math inline">\(R\)</span> rows</a></li>
-  <li><a href="#sparse-n-gram-tables-vs.-dense-fast-weight-matrices" id="toc-sparse-n-gram-tables-vs.-dense-fast-weight-matrices" class="nav-link" data-scroll-target="#sparse-n-gram-tables-vs.-dense-fast-weight-matrices">3. Sparse N-gram tables vs.&nbsp;dense fast-weight matrices</a></li>
-  <li><a href="#where-these-come-back" id="toc-where-these-come-back" class="nav-link" data-scroll-target="#where-these-come-back">Where these come back</a></li>
+  <li><a href="#an-n-gram-is-a-window-of-n-consecutive-tokens" id="toc-an-n-gram-is-a-window-of-n-consecutive-tokens" class="nav-link active" data-scroll-target="#an-n-gram-is-a-window-of-n-consecutive-tokens">1. An N-gram is a window of N consecutive tokens</a></li>
+  <li><a href="#the-hashing-trick-fits-vn-possible-n-grams-into-r-rows" id="toc-the-hashing-trick-fits-vn-possible-n-grams-into-r-rows" class="nav-link" data-scroll-target="#the-hashing-trick-fits-vn-possible-n-grams-into-r-rows">2. The hashing trick fits <span class="math inline">\(V^N\)</span> possible N-grams into <span class="math inline">\(R\)</span> rows</a></li>
+  <li><a href="#a-hashed-table-scales-capacity-but-matches-only-exact-n-grams" id="toc-a-hashed-table-scales-capacity-but-matches-only-exact-n-grams" class="nav-link" data-scroll-target="#a-hashed-table-scales-capacity-but-matches-only-exact-n-grams">3. A hashed table scales capacity but matches only exact N-grams</a></li>
+  <li><a href="#where-it-comes-back" id="toc-where-it-comes-back" class="nav-link" data-scroll-target="#where-it-comes-back">Where it comes back</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content page-columns page-full" id="quarto-document-content">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -408,21 +432,34 @@ window.Quarto = {
 
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="https://colab.research.google.com/github/bdsaglam/bdsaglam.github.io/blob/main/materials/continual-learning/primers/ngram-memory.ipynb"><img src="https://colab.research.google.com/github/bdsaglam/bdsaglam.github.io/blob/main/materials/continual-learning/primers/ngram-memory.ipynb" class="img-fluid figure-img"></a></p>
+<p><a href="https://colab.research.google.com/github/bdsaglam/bdsaglam.github.io/blob/main/materials/continual-learning/primers/ngram-memory.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" class="img-fluid figure-img"></a></p>
 <figcaption>Open In Colab</figcaption>
 </figure>
 </div>
-<p><em>What an N-gram is, how multi-head hashing compresses trillions of token combinations into a fixed lookup table, and why <abbr title="Following Zipf's law: a steep power-law frequency distribution where the r-th most common item appears ~1/r as often as the #1 item — so a tiny handful of frequent tokens/bigrams account for a huge share of all occurrences, while most others are rare.">Zipfian</abbr> word frequencies create hot-row collisions — each with a runnable demo. Optional: read it when a module points here.</em></p>
-<section id="what-is-an-n-gram" class="level2">
-<h2 data-anchor-id="what-is-an-n-gram">1. What is an N-gram?</h2>
-<p>An <strong>N-gram</strong> is simply a contiguous window of <span class="math inline">\(N\)</span> consecutive tokens (words or subword pieces) in a sequence:</p>
+<p><em>Optional: read it when a module points here. It covers what an N-gram is, how multi-head hashing fits the <span class="math inline">\(10^{10}\)</span> possible bigrams of a large vocabulary into a fixed table, and why Zipfian word frequencies<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> pile writes onto a few hot rows, each with a runnable demo. It runs in seconds on a laptop CPU.</em></p>
+<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;Zipf’s law: the <span class="math inline">\(r\)</span>-th most frequent item occurs about <span class="math inline">\(1/r\)</span> times as often as the most frequent one. A few frequent tokens and bigrams account for a large share of all occurrences, and most others are rare.</p></div></div><div class="callout callout-style-default callout-tip no-icon callout-titled" title="Takeaway">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon no-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Takeaway
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A hashed N-gram table addresses a few rows of a fixed table with the last two or three tokens, so a write changes only those rows and capacity grows with the number of rows. The same exact-match addressing limits it: a rephrased query reads different rows from the ones a write changed, and frequent N-grams pile every write onto the same few rows.</p>
+</div>
+</div>
+<section id="an-n-gram-is-a-window-of-n-consecutive-tokens" class="level2">
+<h2 data-anchor-id="an-n-gram-is-a-window-of-n-consecutive-tokens">1. An N-gram is a window of N consecutive tokens</h2>
+<p>An <strong>N-gram</strong> is a contiguous window of <span class="math inline">\(N\)</span> consecutive tokens (words or subword pieces) in a sequence:</p>
 <ul>
-<li><strong>1-gram (unigram):</strong> a single token — <code>"cat"</code></li>
-<li><strong>2-gram (bigram):</strong> a pair of adjacent tokens — <code>("the", "cat")</code>, <code>("cat", "sat")</code></li>
-<li><strong>3-gram (trigram):</strong> three adjacent tokens — <code>("the", "cat", "sat")</code></li>
+<li>a <strong>1-gram (unigram)</strong> is one token, <code>"cat"</code>;</li>
+<li>a <strong>2-gram (bigram)</strong> is two adjacent tokens, <code>("the", "cat")</code> or <code>("cat", "sat")</code>;</li>
+<li>a <strong>3-gram (trigram)</strong> is three adjacent tokens, <code>("the", "cat", "sat")</code>.</li>
 </ul>
-<p>Before neural networks, language models worked by counting how often each N-gram appeared in a corpus and predicting the next word from the last <span class="math inline">\(N-1\)</span> words. Modern LLMs don’t replace Transformers with N-grams — instead, some recent architectures attach a <strong>learned N-gram embedding table</strong> alongside the Transformer’s early layers. Why? Because a single token like <code>"bank"</code> is ambiguous, whereas the bigram <code>("river", "bank")</code> or <code>("central", "bank")</code> disambiguates it <em>immediately</em> via a cheap table lookup before attention even runs.</p>
-<div id="9c50861d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-01T17:52:52.605957Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T17:52:52.605899Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T17:52:52.608923Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T17:52:52.608625Z&quot;}}" data-execution_count="1">
+<p>Before neural networks, language models counted how often each N-gram appeared in a corpus and predicted the next word from the last <span class="math inline">\(N-1\)</span> words. Some recent language models add a learned N-gram embedding table to the Transformer rather than replace it. Qwen3.8-Flash-Next, the model Delta N-gram writes into, reads such a table with the last two or three tokens and injects the result into the residual stream before the attention of layer 2 <span class="citation" data-cites="wu2026delta"><a href="#ref-wu2026delta" role="doc-biblioref">[1]</a></span> §3.1. The table helps because a single token is often ambiguous. <code>"bank"</code> alone could belong to a river or to finance, while the bigrams <code>("river", "bank")</code> and <code>("central", "bank")</code> settle it with one table lookup, before attention runs. The cell lists the N-grams of a seven-token sentence.</p>
+<div id="9c50861d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:10:05.434059Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:10:05.433992Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:10:05.436913Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:10:05.436568Z&quot;}}" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>tokens <span class="op">=</span> [<span class="st">"the"</span>, <span class="st">"river"</span>, <span class="st">"bank"</span>, <span class="st">"flooded"</span>, <span class="st">"after"</span>, <span class="st">"the"</span>, <span class="st">"storm"</span>]</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>unigrams <span class="op">=</span> tokens</span>
@@ -438,14 +475,15 @@ Bigrams  (2-grams): [('the', 'river'), ('river', 'bank'), ('bank', 'flooded'), (
 Trigrams (3-grams): [('the', 'river', 'bank'), ('river', 'bank', 'flooded'), ('bank', 'flooded', 'after'), ('flooded', 'after', 'the'), ('after', 'the', 'storm')]</code></pre>
 </div>
 </div>
+<p>The seven tokens give 7 unigrams, 6 bigrams, and 5 trigrams. In general, a sequence of <span class="math inline">\(T\)</span> tokens has <span class="math inline">\(T-N+1\)</span> N-grams.</p>
 </section>
-<section id="the-hashing-trick-fitting-vn-n-grams-into-r-rows" class="level2">
-<h2 data-anchor-id="the-hashing-trick-fitting-vn-n-grams-into-r-rows">2. The hashing trick: fitting <span class="math inline">\(V^N\)</span> N-grams into <span class="math inline">\(R\)</span> rows</h2>
-<p>A modern LLM vocabulary has <span class="math inline">\(V \approx 100{,}000\)</span> tokens. Giving every possible bigram its own embedding row would require <span class="math inline">\(V^2 = 10^{10}\)</span> rows; for trigrams, <span class="math inline">\(V^3 = 10^{15}\)</span> rows — completely impossible in memory.</p>
-<p>The fix is <strong>hashing</strong>. Pick a manageable table size <span class="math inline">\(R\)</span> (say <span class="math inline">\(R = 100{,}000\)</span> rows) and map any N-gram tuple to a row index <span class="math inline">\(j \in \{0, \dots, R-1\}\)</span> with a deterministic hash function:</p>
+<section id="the-hashing-trick-fits-vn-possible-n-grams-into-r-rows" class="level2">
+<h2 data-anchor-id="the-hashing-trick-fits-vn-possible-n-grams-into-r-rows">2. The hashing trick fits <span class="math inline">\(V^N\)</span> possible N-grams into <span class="math inline">\(R\)</span> rows</h2>
+<p>A language-model vocabulary has around <span class="math inline">\(V\approx100{,}000\)</span> tokens. One embedding row per possible bigram would need <span class="math inline">\(V^2=10^{10}\)</span> rows, and one row per trigram <span class="math inline">\(V^3=10^{15}\)</span>, far more than fits in memory.</p>
+<p><strong>Hashing</strong> solves this. Pick a table size <span class="math inline">\(R\)</span>, say 100,000 rows, and map each N-gram to a row index <span class="math inline">\(j\in\{0,\dots,R-1\}\)</span> with a deterministic hash function:</p>
 <p><span class="math display">\[j = h(x_{t-1}, x_t) \bmod R.\]</span></p>
-<p>Because <span class="math inline">\(V^2 \gg R\)</span>, two unrelated N-grams will occasionally land on the same row (<strong>hash collision</strong>). To make collisions harmless, real N-gram memory layers use <strong><span class="math inline">\(H\)</span> independent hash heads</strong> (e.g.&nbsp;<span class="math inline">\(H = 16\)</span>): each head <span class="math inline">\(m \in \{1, \dots, H\}\)</span> hashes the N-gram with a different salt into its own row <span class="math inline">\(j_m\)</span>, and the layer concatenates or sums all <span class="math inline">\(H\)</span> retrieved vectors. Even if two N-grams collide in head 1, the probability they collide in <em>all</em> <span class="math inline">\(H\)</span> heads at once is <span class="math inline">\((1/R)^H \approx 0\)</span>.</p>
-<div id="08226840" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-01T17:52:52.609799Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T17:52:52.609746Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T17:52:53.362594Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T17:52:53.362166Z&quot;}}" data-execution_count="2">
+<p>Because <span class="math inline">\(V^2\gg R\)</span>, unrelated N-grams sometimes land on the same row, a <strong>hash collision</strong>. N-gram memory layers reduce the damage with <span class="math inline">\(H\)</span> <strong>hash heads</strong>. Each head <span class="math inline">\(m\in\{1,\dots,H\}\)</span> hashes the N-gram with its own salt into its own row <span class="math inline">\(j_m\)</span>, and the layer combines the <span class="math inline">\(H\)</span> rows it reads. Qwen3.8-Flash-Next uses <span class="math inline">\(H=16\)</span>, eight heads for bigrams and eight for trigrams, and concatenates the 16 rows <span class="citation" data-cites="wu2026delta"><a href="#ref-wu2026delta" role="doc-biblioref">[1]</a></span> §3.1. If the heads hash independently and uniformly, two given N-grams share a row in one head with probability <span class="math inline">\(1/R\)</span> and in all <span class="math inline">\(H\)</span> heads with probability <span class="math inline">\((1/R)^H\)</span>. The cell hashes 2,000 random bigrams into a 500-row table and counts the bigrams whose full address, the tuple of their <span class="math inline">\(H\)</span> rows, repeats an earlier bigram’s address, for <span class="math inline">\(H\)</span> = 1, 2, 4, and 8.</p>
+<div id="08226840" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:10:05.437828Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:10:05.437774Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:10:06.087287Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:10:06.086846Z&quot;}}" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> torch</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> hash_ngram(ngram_ids, head_id, num_rows):</span>
@@ -473,11 +511,17 @@ H = 4 hash head(s) | unique addresses: 2000 / 2000 | exact collisions:    0
 H = 8 hash head(s) | unique addresses: 2000 / 2000 | exact collisions:    0</code></pre>
 </div>
 </div>
-<p>Look at the drop: with <span class="math inline">\(H = 1\)</span> head in a small 500-row table, 1,509 of 2,000 bigrams collide. With <span class="math inline">\(H = 2\)</span> independent heads, exact collisions drop to <strong>37</strong>, and by <span class="math inline">\(H = 4\)</span> they hit <strong>0</strong> — every bigram gets a unique multi-head fingerprint while the table stays tiny!</p>
+<p>With one head, the 2,000 bigrams occupy 491 of the 500 rows, and 1,509 of them share a row with an earlier bigram, as they must when bigrams outnumber rows four to one. Two heads leave 37 collisions, and four or eight heads leave none: each bigram gets its own combination of rows while the table stays at 500 rows.</p>
+<details>
+<summary>
+Why two heads leave 37 collisions instead of about 8
+</summary>
+<p>With two independent, uniform heads, each of the roughly 2.0 million pairs among 2,000 bigrams would collide in both heads with probability <span class="math inline">\(1/500^2\)</span>, and about 8 bigrams would lose a unique address. The demo’s simple hash leaves 37 because its heads are not independent. Among the 3,964 pairs that collide in head 0, 37 also collide in head 1, a rate of 0.0093 against the 0.002 that an independent head would give. We measured these counts with a separate script that reuses the cell’s hash and seed. The trend with <span class="math inline">\(H\)</span> is the same either way.</p>
+</details>
 </section>
-<section id="sparse-n-gram-tables-vs.-dense-fast-weight-matrices" class="level2">
-<h2 data-anchor-id="sparse-n-gram-tables-vs.-dense-fast-weight-matrices">3. Sparse N-gram tables vs.&nbsp;dense fast-weight matrices</h2>
-<p>Now compare a <strong>dense fast-weight matrix</strong> <span class="math inline">\(\mathbf{S} \in \mathbb{R}^{d \times d}\)</span> (from <a href="../../../materials/continual-learning/foundations/m1-associative-memory.html">M1</a>–<a href="../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a>) with a <strong>hashed N-gram memory table</strong> <span class="math inline">\(\mathbf{T} \in \mathbb{R}^{R \times d}\)</span>:</p>
+<section id="a-hashed-table-scales-capacity-but-matches-only-exact-n-grams" class="level2">
+<h2 data-anchor-id="a-hashed-table-scales-capacity-but-matches-only-exact-n-grams">3. A hashed table scales capacity but matches only exact N-grams</h2>
+<p>Compare the <strong>dense fast-weight matrix</strong> <span class="math inline">\(\mathbf{S}\in\mathbb{R}^{d\times d}\)</span> of <a href="../../../materials/continual-learning/foundations/m1-associative-memory.html">M1</a>–<a href="../../../materials/continual-learning/foundations/m4-delta-rule.html">M4</a> with a <strong>hashed N-gram table</strong> <span class="math inline">\(\mathbf{T}\in\mathbb{R}^{R\times d}\)</span>:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -493,29 +537,33 @@ H = 8 hash head(s) | unique addresses: 2000 / 2000 | exact collisions:    0</cod
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Addressing</strong></td>
-<td>Continuous dot product <span class="math inline">\(\mathbf{S}\mathbf{q}_t\)</span> (semantic similarity)</td>
-<td>Discrete hash lookup <span class="math inline">\(\mathbf{T}[h(x_{t-1}, x_t)]\)</span> (exact local token match)</td>
+<td>Addressing</td>
+<td>Continuous dot product <span class="math inline">\(\mathbf{S}\mathbf{q}_t\)</span>: similar vectors retrieve similar values</td>
+<td>Discrete hash lookup <span class="math inline">\(\mathbf{T}[h(x_{t-1}, x_t)]\)</span>: only the exact local tokens match</td>
 </tr>
 <tr class="even">
-<td><strong>Write footprint</strong></td>
-<td>Dense rank-1 outer product touches <em>all</em> entries of <span class="math inline">\(\mathbf{S}\)</span></td>
-<td>Sparse write touches <em>only</em> the <span class="math inline">\(H\)</span> hashed rows</td>
+<td>Write footprint</td>
+<td>A rank-one outer product changes every entry of <span class="math inline">\(\mathbf{S}\)</span></td>
+<td>A write changes only the <span class="math inline">\(H\)</span> hashed rows</td>
 </tr>
 <tr class="odd">
-<td><strong>Capacity wall</strong></td>
-<td>Saturates around rank <span class="math inline">\(d\)</span> (linear superposition)</td>
-<td>Scales with table rows <span class="math inline">\(R \gg d\)</span> (far less cross-key interference)</td>
+<td>Capacity</td>
+<td>Saturates near <span class="math inline">\(d\)</span> pairs, because stored pairs superpose</td>
+<td>Grows with the number of rows <span class="math inline">\(R\gg d\)</span>; two N-grams interfere only where they share a row</td>
 </tr>
 <tr class="even">
-<td><strong>Generalization</strong></td>
-<td>Similar query vectors <span class="math inline">\(\mathbf{q} \approx \mathbf{k}\)</span> still retrieve</td>
-<td><strong>Zero</strong> fuzzy match: a different phrasing hashes to totally different rows!</td>
+<td>Generalization</td>
+<td>A query close to a stored key still retrieves its value</td>
+<td>None: a rephrased context hashes to different rows</td>
 </tr>
 </tbody>
 </table>
-<p>That last row is the whole story of <strong>Delta N-gram</strong> (<a href="https://arxiv.org/abs/2610.31125">Wu, Oct 2026</a>): - Writing into a sparse patch <span class="math inline">\(\mathbf{T} = \mathbf{T}^0 + \Delta\)</span> avoids the dense <span class="math inline">\(d\times d\)</span> rank ceiling cleanly and lets you retrofit a frozen LLM with a tiny 4.1M-parameter writer. - <strong>Two structural catches</strong> follow directly from discrete token hashing: 1. <strong><abbr title="Following Zipf's law: a steep power-law frequency distribution where the r-th most common item appears ~1/r as often as the #1 item — so a tiny handful of frequent tokens/bigrams account for a huge share of all occurrences, while most others are rare.">Zipfian</abbr> hot rows:</strong> frequent structural bigrams like <code>(":", "\n")</code> or <code>("of", "the")</code> appear thousands of times across every document. Every write touching them piles onto the <em>exact same</em> rows, causing massive relative drift (<code>4.4–11.7× ||T^0||</code>) on general prompts. 2. <strong>Exact-match addressing mismatch:</strong> if you write <em>“Alice moved to Paris”</em> and later ask <em>“Where does Alice live?”</em>, the question contains different local bigrams than the stored sentence — so the N-gram lookup never hits the updated rows!</p>
-<div id="23307e17" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-01T17:52:53.363886Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-01T17:52:53.363783Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-01T17:52:53.366014Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-01T17:52:53.365647Z&quot;}}" data-execution_count="3">
+<p>Delta N-gram <span class="citation" data-cites="wu2026delta"><a href="#ref-wu2026delta" role="doc-biblioref">[1]</a></span>, posted to arXiv in October 2026, writes into such a table. It keeps the pretrained table <span class="math inline">\(\mathbf{T}^0\)</span> fixed and writes into a sparse patch, so the model reads <span class="math inline">\(\mathbf{T}=\mathbf{T}^0+\Delta\)</span>. A writer network with 4.1M parameters, trained offline, emits a target and a gate for every (position, hash head) pair, and a delta rule moves each addressed row toward the gated targets. Writing takes forward passes only, and clearing <span class="math inline">\(\Delta\)</span> restores the original model. In our reading, the sparse patch avoids the rank ceiling of a dense <span class="math inline">\(d\times d\)</span> memory. The last two rows of the table predict two weaknesses, and the paper measures both:</p>
+<ol type="1">
+<li><strong>Hot rows.</strong> Under Zipf’s law a few N-grams, such as <code>("of", "the")</code> in English text, occur in almost every document, so every write that touches them lands on the same rows. The paper finds this with a format bigram: the eight rows for <code>(":", "\n")</code>, which every training example writes through its <code>Input:</code> line, grow patches 4.4 to 11.7 times the norm of their pretrained rows. Zeroing those eight rows removes over 98% of the layer-2 drift on math inputs <span class="citation" data-cites="wu2026delta"><a href="#ref-wu2026delta" role="doc-biblioref">[1]</a></span> §8. The Zipf framing is ours; the paper reports the rows directly.</li>
+<li><strong>Exact-match addressing.</strong> If you write <em>“Alice moved to Paris”</em> and later ask <em>“Where does Alice live?”</em>, the question contains different bigrams from the stored sentence, so the lookup never reads the rows the write changed. The cell below checks this on the two sentences.</li>
+</ol>
+<div id="23307e17" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-05T07:10:06.088652Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-05T07:10:06.088553Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-05T07:10:06.090630Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-05T07:10:06.090364Z&quot;}}" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Mini demonstration of the two catches: exact-match addressing &amp; Zipfian hot rows</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>doc_tokens   <span class="op">=</span> [<span class="st">"alice"</span>, <span class="st">"moved"</span>, <span class="st">"to"</span>, <span class="st">"paris"</span>, <span class="st">"."</span>]</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>query_tokens <span class="op">=</span> [<span class="st">"where"</span>, <span class="st">"does"</span>, <span class="st">"alice"</span>, <span class="st">"live"</span>, <span class="st">"?"</span>]</span>
@@ -533,16 +581,34 @@ Query bigrams      : [('alice', 'live'), ('does', 'alice'), ('live', '?'), ('whe
 Shared bigrams     : set()  -&gt; 0 exact hits! The query never reads the written rows.</code></pre>
 </div>
 </div>
-<p>That single print line explains why Delta N-gram improves <strong>exact continuation perplexity</strong> (where the same local N-grams recur) yet scores <code>0.44</code> F1 on zero-shot <strong>LoCoMo QA</strong> (where questions rephrase stored facts with different bigrams). Sparse discrete tables solve dense rank saturation, but trade away semantic fuzzy matching.</p>
+<p>The stored sentence and the question share no bigram, so the question reads none of the written rows. The paper’s results follow the same split. On 64 held-out news events, the plain writer’s memory lowers the continuation loss by 0.068 nats per token against an empty memory; in our reading, the gain comes where the continuation reuses the document’s local N-grams. On LoCoMo dialogue questions, which rephrase the stored facts, the model answers every question with the same refusal whether its memory holds the right dialogue, nothing, or another dialogue, and scores an F1 of 0.44 on a 0–100 scale. With the whole dialogue in context, the same backbone reaches 56.79 <span class="citation" data-cites="wu2026delta"><a href="#ref-wu2026delta" role="doc-biblioref">[1]</a></span> §7.5. A small prototype trained to answer questions keeps 16 of 16 facts after a second write, but with a paraphrased question it falls to the empty-memory level (§6.1). The paper names the gap itself: <em>“Using written content at a different position from where it was written is the main capability the method lacks.”</em> A sparse table escapes the saturation of a dense matrix and gives up fuzzy matching in exchange.</p>
 </section>
-<section id="where-these-come-back" class="level2">
-<h2 data-anchor-id="where-these-come-back">Where these come back</h2>
+<section id="where-it-comes-back" class="level2">
+<h2 data-anchor-id="where-it-comes-back">Where it comes back</h2>
 <ul>
-<li><strong><a href="../../../materials/continual-learning/tracks/delta-memory/dm3-beyond-2d-matrices.html">Modern Delta Memory · DM-3 — Breaking the 2D matrix ceiling</a></strong> — §2 uses hashed N-gram tables, convex row updates, and <abbr title="Following Zipf's law: a steep power-law frequency distribution where the r-th most common item appears ~1/r as often as the #1 item — so a tiny handful of frequent tokens/bigrams account for a huge share of all occurrences, while most others are rare.">Zipfian</abbr> hot-row collisions to unpack <strong>Delta N-gram</strong> (<a href="https://arxiv.org/abs/2610.31125">Wu, 2026</a>) alongside Triadic 3D states, Log-Linear Attention, and HOLA.</li>
+<li><a href="../../../materials/continual-learning/tracks/delta-memory/dm3-beyond-2d-matrices.html">DM-3, Breaking the 2D matrix ceiling</a> §2 uses hashed N-gram tables, convex row updates, and hot-row collisions to explain Delta N-gram <span class="citation" data-cites="wu2026delta"><a href="#ref-wu2026delta" role="doc-biblioref">[1]</a></span>. The rest of DM-3 sets it beside Triadic Linear Attention <span class="citation" data-cites="sieberling2026triadic"><a href="#ref-sieberling2026triadic" role="doc-biblioref">[2]</a></span>, Log-Linear Attention <span class="citation" data-cites="guo2025log"><a href="#ref-guo2025log" role="doc-biblioref">[3]</a></span>, and HOLA <span class="citation" data-cites="cui2026hippocampus"><a href="#ref-cui2026hippocampus" role="doc-biblioref">[4]</a></span>.</li>
 </ul>
+</section>
+<section id="references" class="level2">
+<h2 data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="0" role="list">
+<div id="ref-wu2026delta" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[1] </div><div class="csl-right-inline">H. Wu, <span>“Delta n-gram: Forward-only continual writing into a language model’s native n-gram memory,”</span> <em>arXiv preprint arXiv:2610.31125</em>, 2026, Available: <a href="https://arxiv.org/abs/2610.31125">https://arxiv.org/abs/2610.31125</a></div>
+</div>
+<div id="ref-sieberling2026triadic" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[2] </div><div class="csl-right-inline">O. Sieberling, B. Runwal, D. Jin, R. Chin, R. Panda, and Y. Kim, <span>“Triadic linear attention: Three-dimensional recurrent states for long-context sequence modeling,”</span> <em>arXiv preprint arXiv:2609.36529</em>, 2026, Available: <a href="https://arxiv.org/abs/2609.36529">https://arxiv.org/abs/2609.36529</a></div>
+</div>
+<div id="ref-guo2025log" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[3] </div><div class="csl-right-inline">H. Guo, S. Yang, T. Goel, E. P. Xing, T. Dao, and Y. Kim, <span>“Log-linear attention,”</span> <em>arXiv preprint arXiv:2506.04761</em>, 2025, Available: <a href="https://arxiv.org/abs/2506.04761">https://arxiv.org/abs/2506.04761</a></div>
+</div>
+<div id="ref-cui2026hippocampus" class="csl-entry" role="listitem">
+<div class="csl-left-margin">[4] </div><div class="csl-right-inline">W. Cui, <span>“A hippocampus for linear attention: An exact memory for what the recurrent state forgets,”</span> <em>arXiv preprint arXiv:2607.02303</em>, 2026, Available: <a href="https://arxiv.org/abs/2607.02303">https://arxiv.org/abs/2607.02303</a></div>
+</div>
+</div>
 
 
 </section>
+
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
@@ -965,6 +1031,7 @@ Shared bigrams     : set()  -&gt; 0 exact hits! The query never reads the writte
     </div>
   </div>
 </footer>
+<style>main.content div#refs .csl-entry a { overflow-wrap: anywhere; }</style>
 
 
 
