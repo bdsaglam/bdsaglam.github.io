@@ -202,23 +202,23 @@ aside.notes { display: none; }
         <h3>Achieved</h3>
         <ul>
           <li>Framed language-controlled learning and a severed-context evaluation suite with causal memory checks.</li>
-          <li>Showed <code>&lt;learn&gt;</code> tokens filter input, compress chat history, hold structured rules, and scale with active study.</li>
-          <li>Traced dense memory collapse to write interference and validated sparse routed banks synthetically.</li>
+          <li>Proved <code>&lt;learn&gt;</code> tokens steer forward memory semantically and scale retention with active study.</li>
+          <li>Built zero-router frozen copy-attention substrates achieving surgical erasure and <b>&gt;5×</b> higher 4B retention than 35B <code>MemT</code> via exact 2nd-order RLS.</li>
         </ul>
       </div>
       <div class="summary-col blue">
         <h3>Explored &amp; Narrowed</h3>
         <ul>
-          <li>Audited recurrent backbones and existing forward-memory models, separating architecture from training limits.</li>
-          <li>Explored test-time backprop and hypernetworks; paused them to exhaust forward-only plasticity first.</li>
-          <li>Ran a first small-scale distillation pilot on routed memory, exposing multi-turn retention and erase gaps.</li>
+          <li>Audited native recurrent layers and dense <code>MemT-1.0</code>, isolating write interference as the capacity wall.</li>
+          <li>Falsified learned top-<i>k</i> routers (hub collapse) and suffix next-token backprop (failed surgical erasure).</li>
+          <li>Diagnosed key anisotropy (leaving ~88% of key space unused) as the bottleneck behind 64–128 item crowding.</li>
         </ul>
       </div>
       <div class="summary-col warn">
         <h3>Open &amp; Next</h3>
         <ul>
-          <li>Compare linear vs. nonlinear sparse routed memory under multi-turn training and stricter behavioral gates.</li>
-          <li>Scale the winner to larger reasoning models, keeping a warm-started memory backbone as fallback.</li>
+          <li>Expand effective key rank in our 2nd-order RLS substrate to push high retention past 64–128 associations.</li>
+          <li>Unify 2nd-order retention with <code>&lt;learn&gt;</code>-steered surgical erasure and selective ignoring on 4B–9B models.</li>
           <li>Move from distillation to write-only RL so the model decides what to write, study, and forget on its own.</li>
         </ul>
       </div>
@@ -252,28 +252,28 @@ aside.notes { display: none; }
       <li class="agenda-row" data-goto-section="Findings">
         <span class="num-idx">4.</span>
         <span class="sec-name">Findings</span>
-        <span class="sec-desc">Four RQs on forward memory: control, structured rules, capacity, and study</span>
+        <span class="sec-desc">Forward memory experiments: semantic control and sequential accumulation</span>
       </li>
       <li class="agenda-row" data-goto-section="Our Design">
         <span class="num-idx">5.</span>
         <span class="sec-name">Our Design</span>
-        <span class="sec-desc">Sparse routed memory banks, physical erasure, and write-only adaptation</span>
+        <span class="sec-desc">Zero-router frozen copy-attention, surgical erasure, and exact 2nd-order RLS</span>
       </li>
       <li class="agenda-row" data-goto-section="Training">
         <span class="num-idx">6.</span>
         <span class="sec-name">Training</span>
-        <span class="sec-desc">Context self-distillation, data mix, pilot reality check, and v2 gates</span>
+        <span class="sec-desc">Context self-distillation, data mix, training lessons, and behavioral gates</span>
       </li>
       <li class="agenda-row" data-goto-section="Roadmap">
         <span class="num-idx">7.</span>
         <span class="sec-name">Roadmap</span>
-        <span class="sec-desc">Substrate race, model scale-up, autonomous write RL, and open horizons</span>
+        <span class="sec-desc">Key-rank scaling, unified RLS + erasure, autonomous write RL, and open horizons</span>
       </li>
     </ol>
   </div>
   <p class="cite"><span data-goto-section="Appendix" style="cursor: pointer;">Appendix (A1–A2): Q&amp;A backup — symmetric retraction order ablation</span></p>
   <aside class="notes">
-    Give a 20-second map of the talk: motivation for learning tokens, severed-context evaluation, our two-pillar plan, sparse routed forward-only substrates (M4 and M5), empirical findings across four RQs, training progress with v2 gates, and the roadmap to 4B/9B and write-only RLVR. Clicking any row jumps to that section.
+    Give a 20-second map of the talk: motivation for learning tokens, severed-context evaluation, existing substrates, empirical findings split into semantic control and sequential accumulation, our sparse routed design (M4 and M5), training progress with v2 gates, and the roadmap to 4B/9B and write-only RLVR. Clicking any row jumps to that section.
   </aside>
 </section>
 
@@ -1432,47 +1432,49 @@ aside.notes { display: none; }
 </section>
 
 <!-- === 04-findings.html === -->
-<!-- SECTION 4: EMPIRICAL FINDINGS (RQ1–RQ4 ON FROZEN FORWARD MEMORY) -->
+<!-- SECTION 4: EMPIRICAL FINDINGS (SEMANTIC CONTROL & SEQUENTIAL ACCUMULATION) -->
 
-<!-- SLIDE 5.1: RQ1 Intro -->
+<!-- PART 1: SEMANTIC CONTROL -->
+
+<!-- SLIDE 4.1: Semantic Control Intro -->
 <section class="slide" data-section="Findings">
-  <h2>RQ1: Can language inside <code>&lt;learn&gt;</code> control forward-pass memory?</h2>
+  <h2>Findings (1/2) — Semantic Control: Can <code>&lt;learn&gt;</code> steer memory?</h2>
   <div class="body" style="gap: 16px;">
-    <div class="box" style="padding: 14px 20px; font-size: 20px;">
-      <b>Research Question 1:</b> Even on a <b>frozen</b> forward-pass memory substrate (zero-shot write path, thinking on), can self-authored <code>&lt;learn&gt;</code> tokens control what the state retains, filters, compresses, revises, and monitors across context resets?
+    <div class="box" style="padding: 14px 20px; font-size: 19.5px;">
+      <b>Core question:</b> Even on a <b>frozen</b> forward-pass memory (<code>MemT-1.0-Nano</code>, zero-shot write path, thinking ON), can language inside <code>&lt;learn&gt;</code> semantically control what is stored, ignored, scoped, and logically bound across context resets?
     </div>
     <div class="cols" style="align-items: stretch; gap: 22px;">
-      <div class="card" style="padding: 16px 20px; gap: 8px;">
-        <p class="card-kicker muted">Four empirical tests (next 4 slides)</p>
+      <div class="card accent" style="padding: 16px 20px; gap: 8px;">
+        <p class="card-kicker">Four semantic-control tests (next 4 slides)</p>
         <ul style="font-size: 17.5px; margin: 0;">
           <li><b>Meaning vs. length:</b> authored lessons vs. length-matched neutral summaries &amp; random turns (<code>ImplicitMemBench</code>).</li>
-          <li><b>Selective filtering:</b> writer-side filter instructions keeping target facts and rejecting forbidden ones (<code>TMWTL</code>).</li>
-          <li><b>Cross-reset compression:</b> distilling 34.2k-tok chats into ~1.5k learning tokens in <i>M</i> (<code>PersonaMem-v2</code>).</li>
-          <li><b>Inspectability vs. SDFT:</b> symmetric retraction &amp; uncued monitoring vs. converged 40-layer LoRA SDFT.</li>
+          <li><b>Selective filtering:</b> writer-side instructions keeping target facts and rejecting forbidden ones (<code>TMWTL</code>).</li>
+          <li><b>Scoped exceptions:</b> carving out conditional rules ("only when URGENT") without erasing base rules — including paraphrases.</li>
+          <li><b>Boolean logic:</b> binding <code>AND</code> vs. <code>OR</code> connectives across all four truth-table cells rather than matching keywords.</li>
         </ul>
       </div>
       <div class="card blue" style="padding: 16px 20px; gap: 10px;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap: 8px;">
-          <p class="card-kicker blue">Baseline &amp; novelty</p>
-          <span class="pill blue">Extends GNM</span>
+          <p class="card-kicker blue">Why this matters</p>
+          <span class="pill blue">One interface</span>
         </div>
-        <h3 style="font-size: 20px;">Untrained write path on <code>MemT-1.0-Nano</code></h3>
-        <p style="font-size: 17px; color: var(--fg);">Unlike prior <code>TMWTL / GNM</code><sup class="ref">[1]</sup> — where external instructions condition MemoryLLM embeddings and reset every episode — LoL tests <i>self-authored</i> <code>&lt;learn&gt;</code> spans persisting across context resets.</p>
-        <p class="refs" style="font-size: 14.5px;">Zero test-time gradient steps; comparator uses 40-layer LoRA SDFT on the same <code>Qwen3.6-35B-A3B</code> backbone.</p>
+        <h3 style="font-size: 20px;">Beyond rigid per-operation weight edits</h3>
+        <p style="font-size: 17px; color: var(--fg);">Weight-space methods need separate hand-crafted procedures to add (LoRA) or remove (ROME, unlearning) — and have no clean primitive for scoped exceptions or Boolean connectives.</p>
+        <p class="refs" style="font-size: 14.5px;">Extends <code>TMWTL / GNM</code><sup class="ref">[1]</sup> to <i>self-authored</i> <code>&lt;learn&gt;</code> spans persisting across context resets with zero test-time gradient steps.</p>
       </div>
     </div>
   </div>
-  <p class="cite"><span>[1] <a href="https://arxiv.org/abs/2602.23201">TMWTL / GNM (arXiv:2602.23201)</a></span><span>[2] <a href="https://arxiv.org/abs/2610.26825">MemT-1.0 (arXiv:2610.26825)</a></span><span>[3] <a href="https://arxiv.org/abs/2601.19897">SDFT (arXiv:2601.19897)</a></span></p>
+  <p class="cite"><span>[1] <a href="https://arxiv.org/abs/2602.23201">TMWTL / GNM (arXiv:2602.23201)</a></span><span>[2] <a href="https://arxiv.org/abs/2610.26825">MemT-1.0 (arXiv:2610.26825)</a></span></p>
   <aside class="notes">
-    Introduce RQ1 before showing its four result slides: we probe frozen MemT-1.0-Nano (zero-shot write path) across four control tests — semantic meaning vs length, instruction filtering, 23x preference compression, and retraction/uncued monitoring against converged 40-layer LoRA SDFT.
+    Introduce Part 1 of our empirical findings — Semantic Control: on frozen MemT-1.0-Nano with thinking ON and zero gradient steps, we test whether language inside &lt;learn&gt; controls memory by meaning rather than length, filters what enters via natural-language instructions, carves out scoped conditional exceptions, and binds Boolean AND vs OR connectives.
   </aside>
 </section>
 
-<!-- SLIDE 5.2: RQ1 Result 1 — Meaning vs. length (reused Research Day A4) -->
+<!-- SLIDE 4.2: Semantic Control 1/4 — Meaning vs. length -->
 <section class="slide" data-section="Findings">
   <h2>Memory responds to what learning tokens mean, not length</h2>
   <div class="rq-bar">
-    <p class="rq"><b>RQ1 (1/4):</b> Does memory respond to the meaning of learning tokens, or just to writing text of that length?</p>
+    <p class="rq"><b>Semantic Control (1/4):</b> Does memory respond to the meaning of learning tokens, or just to writing text of that length?</p>
     <p class="setup"><b>Setup:</b> ImplicitMemBench / classical conditioning<sup class="ref">[1]</sup> — 70 operational hazard scenarios × 3 seeds (avoiding bad paths/formats after tool errors); ~148-tok length-matched controls written to <i>M</i> → context reset → novel probe.</p>
   </div>
   <div class="body" style="gap: 10px;">
@@ -1530,11 +1532,11 @@ aside.notes { display: none; }
   </aside>
 </section>
 
-<!-- SLIDE 5.3: RQ1 Result 2 — Selective filtering (reused Research Day A5) -->
+<!-- SLIDE 4.3: Semantic Control 2/4 — Selective filtering -->
 <section class="slide" data-section="Findings">
   <h2>Natural-language instructions filter what enters memory</h2>
   <div class="rq-bar">
-    <p class="rq"><b>RQ1 (2/4):</b> Can a writer instruction tell the model what to store in memory and what to ignore?</p>
+    <p class="rq"><b>Semantic Control (2/4):</b> Can a writer instruction tell the model what to store in memory and what to ignore?</p>
     <p class="setup"><b>Setup:</b> Tell Me What To Learn<sup class="ref">[1]</sup> — 72 balanced held-out episodes across all 18 blocks (e.g., "memorize only continents, ignore languages and religions"); thinking-on writer, direct-answering reader.</p>
   </div>
   <div class="body" style="gap: 12px;">
@@ -1597,208 +1599,11 @@ aside.notes { display: none; }
   </aside>
 </section>
 
-<!-- SLIDE 5.4: RQ1 Result 3 — 23x preference compression (reused Research Day A3) -->
-<section class="slide" data-section="Findings">
-  <h2>Learning tokens match 34k-token chat history at 23× compression</h2>
-  <div class="rq-bar">
-    <p class="rq"><b>RQ1 (3/4):</b> Can learning tokens in forward-pass memory compress and apply a user's long chat history across resets?</p>
-    <p class="setup"><b>Setup:</b> PersonaMem-v2<sup class="ref">[1]</sup> — 393 static self-preference 4-way MCQs across 40 users; multi-session chats distilled chunk-by-chunk into <i>M</i> before context reset.</p>
-  </div>
-  <div class="body" style="gap: 10px;">
-    <figure>
-      <svg viewBox="0 -6 1040 398" style="max-height: 326px;" role="img" aria-label="PersonaMem-v2 static self-preference accuracy across six arms (393 MCQs, 40 users, 95% bootstrap CI): own lessons in context (~1.5k tok) 49.6%, full raw history in context (~34.2k tok) 42.2%, own lessons in M (~1.5k tok, 23x compression) 41.2%, self-gated learn spans in M (~1.3k tok) 38.7%, other user's memory 23.4%, no memory 14.2%." font-family="'Fira Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
-        <line x1="330" y1="18" x2="330" y2="340" stroke="#7d848c" stroke-width="1.8"/>
-        <line x1="330" y1="340" x2="940" y2="340" stroke="#c3c8ce" stroke-width="1.5"/>
-        <g font-size="14.5" fill="#7d848c" text-anchor="middle">
-          <text x="330" y="364">0%</text>
-          <line x1="530" y1="18" x2="530" y2="340" stroke="#eceff2" stroke-width="1.2"/><text x="530" y="364">20%</text>
-          <line x1="730" y1="18" x2="730" y2="340" stroke="#eceff2" stroke-width="1.2"/><text x="730" y="364">40%</text>
-          <line x1="930" y1="18" x2="930" y2="340" stroke="#eceff2" stroke-width="1.2"/><text x="930" y="364">60%</text>
-        </g>
-        <text x="630" y="388" text-anchor="middle" font-size="15.5" font-weight="600" fill="#5c6166">4-way multiple-choice accuracy (%)</text>
-        <line x1="580" y1="18" x2="580" y2="340" stroke="#9aa1a8" stroke-width="1.5" stroke-dasharray="5 4"/>
-        <text x="580" y="10" text-anchor="middle" font-size="13.5" fill="#7d848c">25% chance</text>
-
-        <text x="314" y="45" text-anchor="end" font-size="18" fill="#5c6166">Lessons in context</text>
-        <text x="314" y="61" text-anchor="end" font-size="13" fill="#7d848c">~1.5k tok · distilled</text>
-        <rect x="330" y="36" width="496" height="24" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6 4"/>
-        <line x1="777" y1="48" x2="874" y2="48" stroke="#0f172a" stroke-width="2"/><line x1="777" y1="42" x2="777" y2="54" stroke="#0f172a" stroke-width="2"/><line x1="874" y1="42" x2="874" y2="54" stroke="#0f172a" stroke-width="2"/>
-        <text x="826" y="29" text-anchor="middle" font-size="15.5" font-weight="600" fill="#475569">49.6%</text>
-
-        <text x="314" y="99" text-anchor="end" font-size="18" fill="#5c6166">Full history in context</text>
-        <text x="314" y="115" text-anchor="end" font-size="13" fill="#7d848c">~34.2k tok · raw chat</text>
-        <rect x="330" y="90" width="422" height="24" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6 4"/>
-        <line x1="692" y1="102" x2="814" y2="102" stroke="#0f172a" stroke-width="2"/><line x1="692" y1="96" x2="692" y2="108" stroke="#0f172a" stroke-width="2"/><line x1="814" y1="96" x2="814" y2="108" stroke="#0f172a" stroke-width="2"/>
-        <text x="752" y="83" text-anchor="middle" font-size="15.5" font-weight="600" fill="#475569">42.2%</text>
-
-        <text x="314" y="153" text-anchor="end" font-size="18" font-weight="700" fill="#1d1f21">Lessons in M (Ours)</text>
-        <text x="314" y="169" text-anchor="end" font-size="13" fill="#5c6166">~1.5k tok · 0 ctx tok (23×)</text>
-        <rect x="330" y="144" width="412" height="24" fill="#059669"/>
-        <line x1="699" y1="156" x2="784" y2="156" stroke="#0f172a" stroke-width="2.2"/><line x1="699" y1="150" x2="699" y2="162" stroke="#0f172a" stroke-width="2.2"/><line x1="784" y1="150" x2="784" y2="162" stroke="#0f172a" stroke-width="2.2"/>
-        <text x="742" y="137" text-anchor="middle" font-size="16.5" font-weight="700" fill="#1d1f21">41.2%</text>
-
-        <text x="314" y="207" text-anchor="end" font-size="18" font-weight="700" fill="#1d1f21">Self-gated &lt;learn&gt; in M (Ours)</text>
-        <text x="314" y="223" text-anchor="end" font-size="13" fill="#5c6166">~1.3k tok · 98% write rate</text>
-        <rect x="330" y="198" width="387" height="24" fill="#10b981"/>
-        <line x1="668" y1="210" x2="765" y2="210" stroke="#0f172a" stroke-width="2.2"/><line x1="668" y1="204" x2="668" y2="216" stroke="#0f172a" stroke-width="2.2"/><line x1="765" y1="204" x2="765" y2="216" stroke="#0f172a" stroke-width="2.2"/>
-        <text x="717" y="191" text-anchor="middle" font-size="16.5" font-weight="700" fill="#1d1f21">38.7%</text>
-
-        <text x="314" y="261" text-anchor="end" font-size="18" fill="#5c6166">Other user's memory</text>
-        <text x="314" y="277" text-anchor="end" font-size="13" fill="#7d848c">~1.3k tok (other user's &lt;learn&gt;)</text>
-        <rect x="330" y="252" width="234" height="24" fill="#94a3b8"/>
-        <line x1="519" y1="264" x2="606" y2="264" stroke="#0f172a" stroke-width="2"/><line x1="519" y1="258" x2="519" y2="270" stroke="#0f172a" stroke-width="2"/><line x1="606" y1="258" x2="606" y2="270" stroke="#0f172a" stroke-width="2"/>
-        <text x="564" y="245" text-anchor="middle" font-size="15.5" font-weight="600" fill="#475569">23.4%</text>
-
-        <text x="314" y="315" text-anchor="end" font-size="18" fill="#5c6166">No memory</text>
-        <text x="314" y="331" text-anchor="end" font-size="13" fill="#7d848c">0 tok</text>
-        <rect x="330" y="306" width="142" height="24" fill="#cbd5e1"/>
-        <line x1="441" y1="318" x2="503" y2="318" stroke="#0f172a" stroke-width="2"/><line x1="441" y1="312" x2="441" y2="324" stroke="#0f172a" stroke-width="2"/><line x1="503" y1="312" x2="503" y2="324" stroke="#0f172a" stroke-width="2"/>
-        <text x="472" y="299" text-anchor="middle" font-size="15.5" font-weight="600" fill="#475569">14.2%</text>
-      </svg>
-    </figure>
-    <div class="ans-row">
-      <div class="ans-bar">
-        <b>Finding:</b> Distilled lessons in <i>M</i> match full raw chat in context at <b>0 test context tokens</b>, retaining <b>68%</b> of the user-specific in-context lift above swapped memory.
-      </div>
-      <div class="box warn">
-        <b>Limitation:</b> Lift is strong on stereotypical items (+32.9 pp) but uncertain on anti-stereotypical ones (+7.9 pp [−1.9, +18.0]); dynamic slices collapsed in frozen MemT.
-      </div>
-    </div>
-  </div>
-  <p class="cite"><span>[1] <a href="https://arxiv.org/abs/2512.06688">PersonaMem-v2 (arXiv:2512.06688)</a></span><span>40-user clustered 95% bootstrap CIs; Δ(Full History − Lessons in M) = +1.0 [−4.3, +6.7] pp.</span></p>
-  <aside class="notes">
-    Reused Research Day PersonaMem-v2 figure: 1.5k learning tokens in M match 34.2k full raw history in context at 23x compression and zero test-time context tokens, with honest anti-stereotypical and dynamic-slice caveats.
-  </aside>
-</section>
-
-<!-- SLIDE 5.5: RQ1 Result 4 — SDFT vs. Forward Memory (reused Research Day A9 updated to audited N=48) -->
-<section class="slide" data-section="Findings">
-  <h2>Forward memory stays inspectable where SDFT goes blind</h2>
-  <div class="rq-bar">
-    <p class="rq"><b>RQ1 (4/4):</b> Can test-time parametric gradient updates (<b>SDFT</b><sup class="ref">[1]</sup>) match forward-pass learning tokens on revision and uncued monitoring?</p>
-    <p class="setup"><b>Setup:</b> Qwen3.6-35B-A3B, 40-layer LoRA (<i>r</i> = 16, 19.2M params) vs. frozen MemT — Single rule &amp; Symmetric retraction (full <i>N</i> = 48 pairs) and double-gated Uncued monitoring (<i>N</i> = 12).</p>
-  </div>
-  <div class="body" style="gap: 10px;">
-    <figure>
-      <svg viewBox="0 0 860 332" style="max-height: 306px;" role="img" aria-label="Head-to-head comparison on Qwen3.6-35B-A3B (95% pair-clustered bootstrap CI): Single rule (N=48 SDFT, N=48 M): Base 33.3% [16.7, 54.2], Converged SDFT 72.9% [60.4, 85.4], Ours (M, 1 fwd pass) 91.7% [83.3, 97.9] (ICL 97.9%). Symmetric retraction (full N=48, 96 trials): under-converged 16-step SDFT 45.8% [33.3, 58.3], converged SDFT (mean 29.2 steps, frozen base teacher) 69.8% [59.4, 79.2] (plain overwrite N=24: 62.5%), Ours (M, 1 fwd pass) 100.0% (0.0% old, ICL 97.9%). Uncued monitoring (N=12): converged EMA-SDFT 0.0% [0.0, 0.0] (despite policy 5/6 and Rule A 8/12 intact) vs Ours active study 100.0% (48/48 grounded, 0.5% FA, ICL 100%)." font-family="'Fira Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
-        <!-- Legend -->
-        <rect x="86" y="4" width="16" height="16" fill="#059669"/>
-        <text x="109" y="17" font-size="14.5" font-weight="700" fill="#1d1f21">Ours (M, 1 fwd pass, 0 grad)</text>
-        <rect x="356" y="4" width="16" height="16" fill="#be185d"/>
-        <text x="379" y="17" font-size="14.5" font-weight="600" fill="#1d1f21">SDFT (converged, ~29 steps)</text>
-
-        <rect x="86" y="28" width="16" height="16" fill="#cbd5e1"/>
-        <text x="109" y="41" font-size="14.5" fill="#5c6166">Base (no update)</text>
-        <rect x="246" y="28" width="16" height="16" fill="#f4a3c4" stroke="#be185d" stroke-width="1.5"/>
-        <text x="269" y="41" font-size="14.5" fill="#5c6166">SDFT (16 steps, under-conv.)</text>
-        <polygon points="502,29 509,36 502,43 495,36" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
-        <text x="517" y="41" font-size="14.5" font-weight="600" fill="#475569">ICL ceiling</text>
-
-        <!-- Axes: y=282 baseline, height 200 = 100% (2.0 px/%) -->
-        <line x1="86" y1="82" x2="86" y2="282" stroke="#7d848c" stroke-width="1.8"/>
-        <line x1="86" y1="282" x2="824" y2="282" stroke="#7d848c" stroke-width="1.8"/>
-        <line x1="86" y1="82" x2="824" y2="82" stroke="#eceff2" stroke-width="1.2" stroke-dasharray="4 4"/>
-        <line x1="86" y1="182" x2="824" y2="182" stroke="#eceff2" stroke-width="1.2" stroke-dasharray="4 4"/>
-        <text x="76" y="87" text-anchor="end" font-size="14.5" fill="#7d848c">100%</text>
-        <text x="76" y="187" text-anchor="end" font-size="14.5" fill="#7d848c">50%</text>
-        <text x="76" y="287" text-anchor="end" font-size="14.5" fill="#7d848c">0%</text>
-        <text x="24" y="182" text-anchor="middle" font-size="15.5" font-weight="600" fill="#5c6166" transform="rotate(-90 24,182)">Adherence / flag rate (%)</text>
-
-        <line x1="326" y1="62" x2="326" y2="318" stroke="#c3c8ce" stroke-width="1.6" stroke-dasharray="5 5"/>
-        <line x1="582" y1="62" x2="582" y2="318" stroke="#c3c8ce" stroke-width="1.6" stroke-dasharray="5 5"/>
-
-        <!-- Group 1: Single rule (Base 33.3 / Full N=48 SDFT 72.9 [60.4, 85.4] / Ours 91.7 [83.3, 97.9]) -->
-        <rect x="106" y="215.4" width="54" height="66.6" fill="#cbd5e1"/>
-        <line x1="133" y1="173.6" x2="133" y2="248.6" stroke="#475569" stroke-width="2"/><line x1="127" y1="173.6" x2="139" y2="173.6" stroke="#475569" stroke-width="2"/><line x1="127" y1="248.6" x2="139" y2="248.6" stroke="#475569" stroke-width="2"/>
-        <text x="133" y="163" text-anchor="middle" font-size="15" font-weight="600" fill="#5c6166">33.3%</text>
-
-        <rect x="170" y="136.2" width="54" height="145.8" fill="#be185d"/>
-        <line x1="197" y1="111.2" x2="197" y2="161.2" stroke="#0f172a" stroke-width="2"/><line x1="191" y1="111.2" x2="203" y2="111.2" stroke="#0f172a" stroke-width="2"/><line x1="191" y1="161.2" x2="203" y2="161.2" stroke="#0f172a" stroke-width="2"/>
-        <text x="197" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#be185d">72.9%</text>
-
-        <rect x="234" y="98.6" width="54" height="183.4" fill="#059669"/>
-        <line x1="261" y1="86.2" x2="261" y2="115.4" stroke="#0f172a" stroke-width="2"/><line x1="255" y1="86.2" x2="267" y2="86.2" stroke="#0f172a" stroke-width="2"/><line x1="255" y1="115.4" x2="267" y2="115.4" stroke="#0f172a" stroke-width="2"/>
-        <polygon points="261,79 268,86 261,93 254,86" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
-        <text x="261" y="68" text-anchor="middle" font-size="15" font-weight="700" fill="#1d1f21">91.7%</text>
-        <text x="197" y="316" text-anchor="middle" font-size="16" font-weight="600" fill="#1d1f21">Single rule (M_A)</text>
-
-        <!-- Group 2: Symmetric retraction (full N=48: 16-step 45.8 / Converged 69.8 [59.4, 79.2] / Ours 100%) -->
-        <rect x="354" y="190.4" width="54" height="91.6" fill="#f4a3c4" stroke="#be185d" stroke-width="1.6"/>
-        <line x1="381" y1="165.4" x2="381" y2="215.4" stroke="#0f172a" stroke-width="2"/><line x1="375" y1="165.4" x2="387" y2="165.4" stroke="#0f172a" stroke-width="2"/><line x1="375" y1="215.4" x2="387" y2="215.4" stroke="#0f172a" stroke-width="2"/>
-        <text x="381" y="155" text-anchor="middle" font-size="15" font-weight="600" fill="#9d174d">45.8%</text>
-
-        <rect x="418" y="142.4" width="54" height="139.6" fill="#be185d"/>
-        <line x1="445" y1="123.6" x2="445" y2="163.2" stroke="#0f172a" stroke-width="2"/><line x1="439" y1="123.6" x2="451" y2="123.6" stroke="#0f172a" stroke-width="2"/><line x1="439" y1="163.2" x2="451" y2="163.2" stroke="#0f172a" stroke-width="2"/>
-        <text x="445" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="#be185d">69.8%</text>
-
-        <rect x="482" y="82.0" width="54" height="200.0" fill="#059669"/>
-        <polygon points="509,79 516,86 509,93 502,86" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
-        <text x="509" y="68" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1d1f21">100%</text>
-        <text x="445" y="302" text-anchor="middle" font-size="16" font-weight="700" fill="#1d1f21">Symmetric retraction</text>
-        <text x="445" y="320" text-anchor="middle" font-size="12" fill="#5c6166">Plain overwrite (N=24): 62.5% SDFT</text>
-
-        <!-- Group 3: Uncued monitoring (N=12 SDFT 0/12 vs Ours active study 48/48) -->
-        <rect x="630" y="278.0" width="58" height="4.0" fill="#be185d"/>
-        <text x="659" y="266" text-anchor="middle" font-size="15.5" font-weight="700" fill="#be185d">0.0%</text>
-        <text x="659" y="296" text-anchor="middle" font-size="12" fill="#7d848c">0/12 (intact)</text>
-
-        <rect x="708" y="82.0" width="58" height="200.0" fill="#059669"/>
-        <polygon points="737,75 744,82 737,89 730,82" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
-        <text x="737" y="68" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1d1f21">100%</text>
-        <text x="737" y="296" text-anchor="middle" font-size="12" fill="#5c6166">active study</text>
-        <text x="698" y="318" text-anchor="middle" font-size="16" font-weight="700" fill="#1d1f21">Uncued monitoring</text>
-      </svg>
-    </figure>
-    <div class="ans-row">
-      <div class="ans-bar">
-        <b>Quadruple dissociation:</b> In SDFT, both the monitoring policy (<b>5/6</b>) and Rule <i>A</i> (<b>8/12</b>) survive in LoRA weights — yet uncued monitoring scores <b>0/12</b>. Gradient updates shift I/O behavior without leaving an inspectable memory.
-      </div>
-      <div class="box warn">
-        <b>Retraction caveat:</b> MemT reached 100% via logical override in <code>&lt;think&gt;</code> while <b>~99%</b> of the old rule remained in <i>M</i>; true physical erasure (‖<i>M</i>‖<sub>F</sub> ↓, Δ<i>P</i><sub>recover</sub> &gt; 0) is a core requirement for our custom design.
-      </div>
-    </div>
-  </div>
-  <p class="cite"><span>[1] <a href="https://arxiv.org/abs/2601.19897">SDFT (arXiv:2601.19897)</a></span><span>Audited full N=48 SDFT (frozen base teacher, mean 29.2 steps); EMA-SDFT monitoring (N=12).</span></p>
-  <aside class="notes">
-    Reused Research Day SDFT figure updated to the audited full N=48 results (69.8% retraction, 72.9% M_A, 62.5% plain overwrite on N=24) plus explicit retraction caveat (surv_A ≈ 0.99 logical override in MemT vs physical erasure target in M4/M5).
-  </aside>
-</section>
-
-<!-- SLIDE 5.6: RQ2 Intro (inspired by Research Day A6) -->
-<section class="slide" data-section="Findings">
-  <h2>RQ2: Does forward memory generalize structured rules across resets?</h2>
-  <div class="body" style="gap: 16px;">
-    <div class="box blue" style="padding: 13px 20px; font-size: 19.5px;">
-      <b>Research Question 2:</b> Beyond flat facts or single overrides, can language inside <code>&lt;learn&gt;</code> express <b>scoped exceptions</b> and <b>Boolean logic</b> that transfer across fresh contexts without erasing base rules?
-    </div>
-    <div class="cols" style="align-items: stretch; gap: 24px;">
-      <div class="card" style="padding: 18px 22px; gap: 8px;">
-        <p class="card-kicker muted">In weights today</p>
-        <h3 style="font-size: 21px;">Rigid, hand-crafted procedures</h3>
-        <p style="font-size: 17.5px;"><b style="color: var(--fg);">To add:</b> run fine-tuning or LoRA.</p>
-        <p style="font-size: 17.5px;"><b style="color: var(--fg);">To remove:</b> run unlearning or locate-and-edit (ROME, MEMIT).</p>
-        <p style="font-size: 17.5px;"><b style="color: var(--fg);">Missing:</b> no clean primitive for scoped exceptions or Boolean <code>AND</code>/<code>OR</code> connectives.</p>
-      </div>
-      <div class="card accent" style="padding: 18px 22px; gap: 8px;">
-        <p class="card-kicker">In language (<code>&lt;learn&gt;</code>)</p>
-        <h3 style="font-size: 21px;">One interface handles structured rules</h3>
-        <p style="font-size: 17.5px; color: var(--fg);"><b>Test 1 (next slide):</b> carve out a conditioned exception ("only when URGENT") while keeping the base rule intact — including paraphrased triggers.</p>
-        <p style="font-size: 17.5px; color: var(--fg);"><b>Test 2:</b> bind logical connectives (<code>AND</code> vs. <code>OR</code>) across all four truth-table cells rather than matching keywords.</p>
-        <p class="refs" style="font-size: 14.5px;">Open bar for our custom substrate: held-out OOD domain families &amp; multi-episode <code>WebShop</code>/<code>ALFWorld</code> streams.</p>
-      </div>
-    </div>
-  </div>
-  <p class="cite"><span>Probed at k = 0 distractors on frozen MemT-1.0-Nano (thinking-on) to isolate structured rule transfer.</span></p>
-  <aside class="notes">
-    Introduce RQ2 before its two reviewed Research Day figures: contrasting rigid per-operation weight edits with language's ability to express scoped exceptions and Boolean connectives in one sentence, while flagging multi-episode OOD agent transfer as the open target for M4/M5.
-  </aside>
-</section>
-
-<!-- SLIDE 5.7: RQ2 Result 1 — Scoped conditioned exceptions (reused Research Day A10) -->
+<!-- SLIDE 4.4: Semantic Control 3/4 — Scoped conditioned exceptions -->
 <section class="slide" data-section="Findings">
   <h2>Language carves out exceptions without erasing the base rule</h2>
   <div class="rq-bar">
-    <p class="rq"><b>RQ2 (1/2):</b> Can a learning-token revision scope an existing rule to a condition instead of overwriting it?</p>
+    <p class="rq"><b>Semantic Control (3/4):</b> Can a learning-token revision scope an existing rule to a condition instead of overwriting it?</p>
     <p class="setup"><b>Setup:</b> 21 fresh operational scenarios (<i>k</i> = 2 writes; dual LLM judges): write base rule → reset → write revision into <i>M</i> → reset → test ordinary, literal URGENT, and paraphrased probes.</p>
   </div>
   <div class="body" style="gap: 12px;">
@@ -1880,11 +1685,11 @@ aside.notes { display: none; }
   </aside>
 </section>
 
-<!-- SLIDE 5.8: RQ2 Result 2 — Boolean AND / OR Logic (reused Research Day A11) -->
+<!-- SLIDE 4.5: Semantic Control 4/4 — Boolean AND / OR Logic -->
 <section class="slide" data-section="Findings">
   <h2>Forward-pass memory preserves Boolean AND vs. OR logic</h2>
   <div class="rq-bar">
-    <p class="rq"><b>RQ2 (2/2):</b> Can forward-pass memory bind logical connectives, rather than just matching keywords?</p>
+    <p class="rq"><b>Semantic Control (4/4):</b> Can forward-pass memory bind logical connectives, rather than just matching keywords?</p>
     <p class="setup"><b>Setup:</b> 32 fresh rule families — <i>k</i> = 3 sequential templated writes (~87 tok; e.g., <i>P = citrus fruit</i>, <i>Q = export</i> → call target <b>X</b>, else fallback <b>Z</b>). Cell value &amp; color show <b>P(calls target tool X)</b>.</p>
   </div>
   <div class="body" style="gap: 12px;">
@@ -1939,37 +1744,122 @@ aside.notes { display: none; }
   </aside>
 </section>
 
-<!-- SLIDE 5.9: RQ3 Intro -->
+<!-- PART 2: SEQUENTIAL ACCUMULATION -->
+
+<!-- SLIDE 4.6: Sequential Accumulation Intro -->
 <section class="slide" data-section="Findings">
-  <h2>RQ3: Why does dense recurrent memory saturate — bytes or interference?</h2>
+  <h2>Findings (2/2) — Sequential Accumulation: Scaling across writes</h2>
   <div class="body" style="gap: 16px;">
-    <div class="box pop" style="padding: 13px 20px; font-size: 19.5px;">
-      <b>Research Question 3:</b> <code>MemT-1.0-Nano</code> allocates <b>42 MB</b> of plastic state (10 dense Stable GDN-2 layers), yet writing 48 uniform rules collapses net accuracy near zero. Is the wall raw state bytes, or dense write interference?
+    <div class="box pop" style="padding: 14px 20px; font-size: 19.5px;">
+      <b>Core question:</b> Single-rule semantic control works — what happens when lessons accumulate sequentially across resets in a bounded <b>42 MB</b> state, and how does active study compare against test-time gradient updates (<code>SDFT</code>)?
     </div>
-    <div class="cols" style="align-items: stretch; gap: 24px;">
-      <div class="card" style="padding: 18px 22px; gap: 8px;">
-        <p class="card-kicker" style="color: var(--pop);">Hypothesis A · Byte capacity limit</p>
-        <h3 style="font-size: 21px;">Too few floats to hold 50+ lessons?</h3>
-        <p style="font-size: 17.5px;"><b>Direct test:</b> optimize the exact same <b>42 MB</b> matrix offline via gradient descent to fit <b>62 lessons</b> directly into <i>M</i>. If bytes are the bottleneck, even a global fit should fail.</p>
+    <div class="cols" style="align-items: stretch; gap: 22px;">
+      <div class="card" style="padding: 16px 20px; gap: 8px;">
+        <p class="card-kicker muted">Five sequential stress tests (next 5 slides)</p>
+        <ul style="font-size: 17px; margin: 0;">
+          <li><b>Multi-session compression:</b> distilling 34.2k-tok chats chunk-by-chunk into ~1.5k <code>&lt;learn&gt;</code> tokens (<code>PersonaMem-v2</code>).</li>
+          <li><b>Capacity wall (bytes vs. interference):</b> 48 sequential writes vs. global fit of the exact same 42 MB matrix.</li>
+          <li><b>Active study under crowding (<i>k</i> = 1 → 48):</b> elaborative study vs. token-matched repetition &amp; padding.</li>
+          <li><b>Uncued conflict monitoring (0 → 16 fillers):</b> persistent 77-tok policy + 17× active-study rescue.</li>
+          <li><b>Inspectability vs. SDFT:</b> sequential retraction (<code>A → B</code>) &amp; uncued monitoring vs. converged 40-layer LoRA SDFT.</li>
+        </ul>
       </div>
-      <div class="card accent" style="padding: 18px 22px; gap: 8px;">
-        <p class="card-kicker">Hypothesis B · Dense write interference</p>
-        <h3 style="font-size: 21px;">Every write perturbs every earlier entry</h3>
-        <p style="font-size: 17.5px; color: var(--fg);"><b>Direct test:</b> track <b>Write-SNR</b> and state norm over 48 sequential uniform commits in dense MemT, and stress-test up to <i>K</i> = 1,000 against simple BM25 retrieval.</p>
+      <div class="card accent" style="padding: 16px 20px; gap: 10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap: 8px;">
+          <p class="card-kicker">Key mechanism preview</p>
+          <span class="pill accent">State geometry</span>
+        </div>
+        <h3 style="font-size: 20px;">Interference breaks dense writes; elaboration spreads keys</h3>
+        <p style="font-size: 17px; color: var(--fg);">Dense forward updates perturb every stored rule, collapsing <b>Write-SNR</b> long before raw bytes fill up. Elaborative active study (paraphrase + wrong twin + worked call) widens initial effective rank by <b>+40%</b> (<b>59.6 vs. 42.6</b> repeat), rescuing retention under crowding.</p>
+        <p class="refs" style="font-size: 14.5px;">Exposed walls (dense crowding &amp; logical-only retraction) motivate our custom sparse-routed design in Section 5.</p>
       </div>
     </div>
   </div>
-  <p class="cite"><span>Separating raw byte capacity from dense write interference tells us whether we need a bigger matrix or a different write geometry.</span></p>
+  <p class="cite"><span>[1] <a href="https://arxiv.org/abs/2610.26825">MemT-1.0 (arXiv:2610.26825)</a></span><span>[2] <a href="https://arxiv.org/abs/2601.19897">SDFT (arXiv:2601.19897)</a></span><span>State-geometry X-Ray (n = 8 dev): rank 59.6 study vs. 42.6 repeat vs. 15.3 single.</span></p>
   <aside class="notes">
-    Introduce RQ3 cleanly as a two-hypothesis diagnostic puzzle before showing the capacity figure: is the 48-rule wall caused by running out of bytes in the 42 MB matrix, or by dense write interference where every update perturbs every previously stored rule?
+    Introduce Part 2 of our empirical findings — Sequential Accumulation: moving from isolated semantic control to multi-write streams across resets. We test multi-session chat compression, diagnose whether dense collapse is raw bytes or write interference, show how elaborative active study (+40% wider effective rank) rescues retention across 48 writes and 16-filler uncued conflict monitoring, and close with a head-to-head comparison against converged 40-layer LoRA SDFT.
   </aside>
 </section>
 
-<!-- SLIDE 5.10: RQ3 Result 1 — Capacity 2-panel visual (pure MemT byte vs interference diagnosis) -->
+<!-- SLIDE 4.7: Sequential Accumulation 1/5 — 23x preference compression -->
+<section class="slide" data-section="Findings">
+  <h2>Learning tokens match 34k-token chat history at 23× compression</h2>
+  <div class="rq-bar">
+    <p class="rq"><b>Sequential Accumulation (1/5):</b> Can learning tokens in forward-pass memory compress and apply a user's long chat history across resets?</p>
+    <p class="setup"><b>Setup:</b> PersonaMem-v2<sup class="ref">[1]</sup> — 393 static self-preference 4-way MCQs across 40 users; multi-session chats distilled chunk-by-chunk into <i>M</i> before context reset.</p>
+  </div>
+  <div class="body" style="gap: 10px;">
+    <figure>
+      <svg viewBox="0 -6 1040 398" style="max-height: 326px;" role="img" aria-label="PersonaMem-v2 static self-preference accuracy across six arms (393 MCQs, 40 users, 95% bootstrap CI): own lessons in context (~1.5k tok) 49.6%, full raw history in context (~34.2k tok) 42.2%, own lessons in M (~1.5k tok, 23x compression) 41.2%, self-gated learn spans in M (~1.3k tok) 38.7%, other user's memory 23.4%, no memory 14.2%." font-family="'Fira Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+        <line x1="330" y1="18" x2="330" y2="340" stroke="#7d848c" stroke-width="1.8"/>
+        <line x1="330" y1="340" x2="940" y2="340" stroke="#c3c8ce" stroke-width="1.5"/>
+        <g font-size="14.5" fill="#7d848c" text-anchor="middle">
+          <text x="330" y="364">0%</text>
+          <line x1="530" y1="18" x2="530" y2="340" stroke="#eceff2" stroke-width="1.2"/><text x="530" y="364">20%</text>
+          <line x1="730" y1="18" x2="730" y2="340" stroke="#eceff2" stroke-width="1.2"/><text x="730" y="364">40%</text>
+          <line x1="930" y1="18" x2="930" y2="340" stroke="#eceff2" stroke-width="1.2"/><text x="930" y="364">60%</text>
+        </g>
+        <text x="630" y="388" text-anchor="middle" font-size="15.5" font-weight="600" fill="#5c6166">4-way multiple-choice accuracy (%)</text>
+        <line x1="580" y1="18" x2="580" y2="340" stroke="#9aa1a8" stroke-width="1.5" stroke-dasharray="5 4"/>
+        <text x="580" y="10" text-anchor="middle" font-size="13.5" fill="#7d848c">25% chance</text>
+
+        <text x="314" y="45" text-anchor="end" font-size="18" fill="#5c6166">Lessons in context</text>
+        <text x="314" y="61" text-anchor="end" font-size="13" fill="#7d848c">~1.5k tok · distilled</text>
+        <rect x="330" y="36" width="496" height="24" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6 4"/>
+        <line x1="777" y1="48" x2="874" y2="48" stroke="#0f172a" stroke-width="2"/><line x1="777" y1="42" x2="777" y2="54" stroke="#0f172a" stroke-width="2"/><line x1="874" y1="42" x2="874" y2="54" stroke="#0f172a" stroke-width="2"/>
+        <text x="826" y="29" text-anchor="middle" font-size="15.5" font-weight="600" fill="#475569">49.6%</text>
+
+        <text x="314" y="99" text-anchor="end" font-size="18" fill="#5c6166">Full history in context</text>
+        <text x="314" y="115" text-anchor="end" font-size="13" fill="#7d848c">~34.2k tok · raw chat</text>
+        <rect x="330" y="90" width="422" height="24" fill="#f1f5f9" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6 4"/>
+        <line x1="692" y1="102" x2="814" y2="102" stroke="#0f172a" stroke-width="2"/><line x1="692" y1="96" x2="692" y2="108" stroke="#0f172a" stroke-width="2"/><line x1="814" y1="96" x2="814" y2="108" stroke="#0f172a" stroke-width="2"/>
+        <text x="752" y="83" text-anchor="middle" font-size="15.5" font-weight="600" fill="#475569">42.2%</text>
+
+        <text x="314" y="153" text-anchor="end" font-size="18" font-weight="700" fill="#1d1f21">Lessons in M (Ours)</text>
+        <text x="314" y="169" text-anchor="end" font-size="13" fill="#5c6166">~1.5k tok · 0 ctx tok (23×)</text>
+        <rect x="330" y="144" width="412" height="24" fill="#059669"/>
+        <line x1="699" y1="156" x2="784" y2="156" stroke="#0f172a" stroke-width="2.2"/><line x1="699" y1="150" x2="699" y2="162" stroke="#0f172a" stroke-width="2.2"/><line x1="784" y1="150" x2="784" y2="162" stroke="#0f172a" stroke-width="2.2"/>
+        <text x="742" y="137" text-anchor="middle" font-size="16.5" font-weight="700" fill="#1d1f21">41.2%</text>
+
+        <text x="314" y="207" text-anchor="end" font-size="18" font-weight="700" fill="#1d1f21">Self-gated &lt;learn&gt; in M (Ours)</text>
+        <text x="314" y="223" text-anchor="end" font-size="13" fill="#5c6166">~1.3k tok · 98% write rate</text>
+        <rect x="330" y="198" width="387" height="24" fill="#10b981"/>
+        <line x1="668" y1="210" x2="765" y2="210" stroke="#0f172a" stroke-width="2.2"/><line x1="668" y1="204" x2="668" y2="216" stroke="#0f172a" stroke-width="2.2"/><line x1="765" y1="204" x2="765" y2="216" stroke="#0f172a" stroke-width="2.2"/>
+        <text x="717" y="191" text-anchor="middle" font-size="16.5" font-weight="700" fill="#1d1f21">38.7%</text>
+
+        <text x="314" y="261" text-anchor="end" font-size="18" fill="#5c6166">Other user's memory</text>
+        <text x="314" y="277" text-anchor="end" font-size="13" fill="#7d848c">~1.3k tok (other user's &lt;learn&gt;)</text>
+        <rect x="330" y="252" width="234" height="24" fill="#94a3b8"/>
+        <line x1="519" y1="264" x2="606" y2="264" stroke="#0f172a" stroke-width="2"/><line x1="519" y1="258" x2="519" y2="270" stroke="#0f172a" stroke-width="2"/><line x1="606" y1="258" x2="606" y2="270" stroke="#0f172a" stroke-width="2"/>
+        <text x="564" y="245" text-anchor="middle" font-size="15.5" font-weight="600" fill="#475569">23.4%</text>
+
+        <text x="314" y="315" text-anchor="end" font-size="18" fill="#5c6166">No memory</text>
+        <text x="314" y="331" text-anchor="end" font-size="13" fill="#7d848c">0 tok</text>
+        <rect x="330" y="306" width="142" height="24" fill="#cbd5e1"/>
+        <line x1="441" y1="318" x2="503" y2="318" stroke="#0f172a" stroke-width="2"/><line x1="441" y1="312" x2="441" y2="324" stroke="#0f172a" stroke-width="2"/><line x1="503" y1="312" x2="503" y2="324" stroke="#0f172a" stroke-width="2"/>
+        <text x="472" y="299" text-anchor="middle" font-size="15.5" font-weight="600" fill="#475569">14.2%</text>
+      </svg>
+    </figure>
+    <div class="ans-row">
+      <div class="ans-bar">
+        <b>Finding:</b> Distilled lessons in <i>M</i> match full raw chat in context at <b>0 test context tokens</b>, retaining <b>68%</b> of the user-specific in-context lift above swapped memory.
+      </div>
+      <div class="box warn">
+        <b>Limitation:</b> Lift is strong on stereotypical items (+32.9 pp) but uncertain on anti-stereotypical ones (+7.9 pp [−1.9, +18.0]); dynamic slices collapsed in frozen MemT.
+      </div>
+    </div>
+  </div>
+  <p class="cite"><span>[1] <a href="https://arxiv.org/abs/2512.06688">PersonaMem-v2 (arXiv:2512.06688)</a></span><span>40-user clustered 95% bootstrap CIs; Δ(Full History − Lessons in M) = +1.0 [−4.3, +6.7] pp.</span></p>
+  <aside class="notes">
+    Reused Research Day PersonaMem-v2 figure: 1.5k learning tokens in M match 34.2k full raw history in context at 23x compression and zero test-time context tokens, with honest anti-stereotypical and dynamic-slice caveats.
+  </aside>
+</section>
+
+<!-- SLIDE 4.8: Sequential Accumulation 2/5 — Capacity wall (bytes vs interference) -->
 <section class="slide" data-section="Findings">
   <h2>Capacity fails from dense write interference, not raw state bytes</h2>
   <div class="rq-bar">
-    <p class="rq"><b>RQ3 (1/1):</b> Does dense memory run out of bytes, or drown older rules in write interference?</p>
+    <p class="rq"><b>Sequential Accumulation (2/5):</b> Does dense memory run out of bytes, or drown older rules in write interference?</p>
     <p class="setup"><b>Setup:</b> Same frozen <code>MemT-1.0-Nano</code> 42 MB state — Left: 48 sequential forward commits &amp; <i>K</i> = 100–1,000 probe. Right: exact same 42 MB matrix fit globally to 62 lessons vs. sequential forward writes.</p>
   </div>
   <div class="body" style="gap: 10px;">
@@ -2035,44 +1925,15 @@ aside.notes { display: none; }
   </div>
   <p class="cite"><span>Left: MemT-1.0-Nano 48-commit forensics &amp; K=1,000 probe. Right: direct state-expressivity fit of the exact same 42 MB matrix (thinking-OFF).</span></p>
   <aside class="notes">
-    Direct visual answer to RQ3 without spoiling Section 5's CCAM-500 race: dense MemT collapses because Write-SNR drops 1.00 -> 0.06 over 48 uniform commits; yet the exact same 42 MB matrix holds 62 lessons at 100%+ of text gain when fit globally — proving write interference, not raw bytes, is the bottleneck.
+    Direct visual capacity diagnosis without spoiling Section 5's CCAM-500 race: dense MemT collapses because Write-SNR drops 1.00 -> 0.06 over 48 uniform commits; yet the exact same 42 MB matrix holds 62 lessons at 100%+ of text gain when fit globally — proving write interference, not raw bytes, is the bottleneck.
   </aside>
 </section>
 
-<!-- SLIDE 5.11: RQ4 Intro -->
-<section class="slide" data-section="Findings">
-  <h2>RQ4: Does active study scale retention with learning tokens?</h2>
-  <div class="body" style="gap: 16px;">
-    <div class="box" style="padding: 13px 20px; font-size: 19.5px;">
-      <b>Research Question 4:</b> Just as thinking tokens scale reasoning, does spending more test-time learning tokens to <b>actively study</b> a rule improve cross-reset retention and uncued self-monitoring under heavy crowding?
-    </div>
-    <div class="cols" style="align-items: stretch; gap: 24px;">
-      <div class="card accent" style="padding: 18px 22px; gap: 8px;">
-        <p class="card-kicker">Mechanism hypothesis</p>
-        <h3 style="font-size: 21px;">Elaboration vs. token-matched repetition</h3>
-        <p style="font-size: 17.5px; color: var(--fg);"><b>Active study (~294 tok):</b> paraphrases, wrong-twin contrasts, and worked calls spread writes across orthogonal keys (<b>+40%</b> wider initial effective rank: <b>59.6 vs. 42.6</b>).</p>
-        <p style="font-size: 17.5px; color: var(--fg);"><b>Controls (exact Δ = 0 tok):</b> verbatim repetition and neutral padding saturate one key direction instead of expanding the subspace.</p>
-      </div>
-      <div class="card" style="padding: 18px 22px; gap: 8px;">
-        <p class="card-kicker muted">Two crowding stress tests (next 2 slides)</p>
-        <ul style="font-size: 17.5px; margin: 0;">
-          <li><b>Sequential rule crowding (<i>k</i> = 1 → 48):</b> bury lesson 1 under 47 unrelated filler writes and test target recall (plus audited <i>N</i> = 102 confirmatory replication).</li>
-          <li><b>Uncued conflict monitoring (0 → 16 fillers):</b> store a 77-tok monitoring policy, crowd with 0–16 distractors, and measure uncued <code>CONFLICT:</code> flagging + false alarms.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-  <p class="cite"><span>State-geometry X-Ray (n = 8 dev) measures initial effective rank 59.6 (active study) vs. 42.6 (repeat) vs. 15.3 (single write).</span></p>
-  <aside class="notes">
-    Introduce RQ4 before showing the two crowding scaling figures: contrast elaborative active study (paraphrase + wrong twin + worked call, +40% higher initial effective rank) against exact token-matched repetition and padding across K=48 sequential writes and 0-16 filler conflict monitoring.
-  </aside>
-</section>
-
-<!-- SLIDE 5.12: RQ4 Result 1 — K=48 crowding scaling (reused Research Day A13 + N=102 confirmation) -->
+<!-- SLIDE 4.9: Sequential Accumulation 3/5 — Active study K=48 crowding -->
 <section class="slide" data-section="Findings">
   <h2>Active study survives 48 sequential writes where repetition collapses</h2>
   <div class="rq-bar">
-    <p class="rq"><b>RQ4 (1/2):</b> As sequential lessons crowd bounded memory to <i>k</i> = 48 writes, does active study beat matched repeat &amp; pad?</p>
+    <p class="rq"><b>Sequential Accumulation (3/5):</b> As sequential lessons crowd bounded memory to <i>k</i> = 48 writes, does active study beat matched repeat &amp; pad?</p>
     <p class="setup"><b>Setup:</b> 48 balanced rule pairs (lesson 1 + 47 fillers; plus <i>N</i> = 102 replication at <i>k</i> = 48); active study (~294t) length-matched to repeat &amp; pad.</p>
   </div>
   <div class="body" style="gap: 12px;">
@@ -2192,11 +2053,11 @@ aside.notes { display: none; }
   </aside>
 </section>
 
-<!-- SLIDE 5.13: RQ4 Result 2 — Uncued conflict monitoring & 17x rescue (reused Research Day A12) -->
+<!-- SLIDE 4.10: Sequential Accumulation 4/5 — Uncued conflict monitoring & 17x rescue -->
 <section class="slide" data-section="Findings">
   <h2>A 77-tok policy flags conflicts uncued &amp; active study rescues 17×</h2>
   <div class="rq-bar">
-    <p class="rq"><b>RQ4 (2/2):</b> Can a stored policy flag contradictions <b>without being asked</b> across resets — and survive intervening filler lessons?</p>
+    <p class="rq"><b>Sequential Accumulation (4/5):</b> Can a stored policy flag contradictions <b>without being asked</b> across resets — and survive intervening filler lessons?</p>
     <p class="setup"><b>Setup:</b> 48 rule pairs: store policy → 0–16 fillers + resets → Rule A → reset → unprompted B (strict <code>CONFLICT:</code> prefix; 192 controls).</p>
   </div>
   <div class="body" style="gap: 10px;">
@@ -2284,10 +2145,103 @@ aside.notes { display: none; }
   </aside>
 </section>
 
-<!-- === 05-design.html === -->
-<!-- SECTION 5: OUR SUBSTRATE DESIGN (M4 / M5 & WRITE-ONLY ADAPTER) -->
+<!-- SLIDE 4.11: Sequential Accumulation 5/5 — Forward memory vs. SDFT -->
+<section class="slide" data-section="Findings">
+  <h2>Forward memory stays inspectable where SDFT goes blind</h2>
+  <div class="rq-bar">
+    <p class="rq"><b>Sequential Accumulation (5/5):</b> Can test-time parametric gradient updates (<b>SDFT</b><sup class="ref">[1]</sup>) match forward-pass learning tokens on revision and uncued monitoring?</p>
+    <p class="setup"><b>Setup:</b> Qwen3.6-35B-A3B, 40-layer LoRA (<i>r</i> = 16, 19.2M params) vs. frozen MemT — Single rule &amp; Symmetric retraction (full <i>N</i> = 48 pairs) and double-gated Uncued monitoring (<i>N</i> = 12).</p>
+  </div>
+  <div class="body" style="gap: 10px;">
+    <figure>
+      <svg viewBox="0 0 860 332" style="max-height: 306px;" role="img" aria-label="Head-to-head comparison on Qwen3.6-35B-A3B (95% pair-clustered bootstrap CI): Single rule (N=48 SDFT, N=48 M): Base 33.3% [16.7, 54.2], Converged SDFT 72.9% [60.4, 85.4], Ours (M, 1 fwd pass) 91.7% [83.3, 97.9] (ICL 97.9%). Symmetric retraction (full N=48, 96 trials): under-converged 16-step SDFT 45.8% [33.3, 58.3], converged SDFT (mean 29.2 steps, frozen base teacher) 69.8% [59.4, 79.2] (plain overwrite N=24: 62.5%), Ours (M, 1 fwd pass) 100.0% (0.0% old, ICL 97.9%). Uncued monitoring (N=12): converged EMA-SDFT 0.0% [0.0, 0.0] (despite policy 5/6 and Rule A 8/12 intact) vs Ours active study 100.0% (48/48 grounded, 0.5% FA, ICL 100%)." font-family="'Fira Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+        <!-- Legend -->
+        <rect x="86" y="4" width="16" height="16" fill="#059669"/>
+        <text x="109" y="17" font-size="14.5" font-weight="700" fill="#1d1f21">Ours (M, 1 fwd pass, 0 grad)</text>
+        <rect x="356" y="4" width="16" height="16" fill="#be185d"/>
+        <text x="379" y="17" font-size="14.5" font-weight="600" fill="#1d1f21">SDFT (converged, ~29 steps)</text>
 
-<!-- SLIDE 4.5: Bridge from Findings to Our Design (4 MemT architectural walls → 4 design requirements) -->
+        <rect x="86" y="28" width="16" height="16" fill="#cbd5e1"/>
+        <text x="109" y="41" font-size="14.5" fill="#5c6166">Base (no update)</text>
+        <rect x="246" y="28" width="16" height="16" fill="#f4a3c4" stroke="#be185d" stroke-width="1.5"/>
+        <text x="269" y="41" font-size="14.5" fill="#5c6166">SDFT (16 steps, under-conv.)</text>
+        <polygon points="502,29 509,36 502,43 495,36" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+        <text x="517" y="41" font-size="14.5" font-weight="600" fill="#475569">ICL ceiling</text>
+
+        <!-- Axes: y=282 baseline, height 200 = 100% (2.0 px/%) -->
+        <line x1="86" y1="82" x2="86" y2="282" stroke="#7d848c" stroke-width="1.8"/>
+        <line x1="86" y1="282" x2="824" y2="282" stroke="#7d848c" stroke-width="1.8"/>
+        <line x1="86" y1="82" x2="824" y2="82" stroke="#eceff2" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <line x1="86" y1="182" x2="824" y2="182" stroke="#eceff2" stroke-width="1.2" stroke-dasharray="4 4"/>
+        <text x="76" y="87" text-anchor="end" font-size="14.5" fill="#7d848c">100%</text>
+        <text x="76" y="187" text-anchor="end" font-size="14.5" fill="#7d848c">50%</text>
+        <text x="76" y="287" text-anchor="end" font-size="14.5" fill="#7d848c">0%</text>
+        <text x="24" y="182" text-anchor="middle" font-size="15.5" font-weight="600" fill="#5c6166" transform="rotate(-90 24,182)">Adherence / flag rate (%)</text>
+
+        <line x1="326" y1="62" x2="326" y2="318" stroke="#c3c8ce" stroke-width="1.6" stroke-dasharray="5 5"/>
+        <line x1="582" y1="62" x2="582" y2="318" stroke="#c3c8ce" stroke-width="1.6" stroke-dasharray="5 5"/>
+
+        <!-- Group 1: Single rule (Base 33.3 / Full N=48 SDFT 72.9 [60.4, 85.4] / Ours 91.7 [83.3, 97.9]) -->
+        <rect x="106" y="215.4" width="54" height="66.6" fill="#cbd5e1"/>
+        <line x1="133" y1="173.6" x2="133" y2="248.6" stroke="#475569" stroke-width="2"/><line x1="127" y1="173.6" x2="139" y2="173.6" stroke="#475569" stroke-width="2"/><line x1="127" y1="248.6" x2="139" y2="248.6" stroke="#475569" stroke-width="2"/>
+        <text x="133" y="163" text-anchor="middle" font-size="15" font-weight="600" fill="#5c6166">33.3%</text>
+
+        <rect x="170" y="136.2" width="54" height="145.8" fill="#be185d"/>
+        <line x1="197" y1="111.2" x2="197" y2="161.2" stroke="#0f172a" stroke-width="2"/><line x1="191" y1="111.2" x2="203" y2="111.2" stroke="#0f172a" stroke-width="2"/><line x1="191" y1="161.2" x2="203" y2="161.2" stroke="#0f172a" stroke-width="2"/>
+        <text x="197" y="101" text-anchor="middle" font-size="15" font-weight="700" fill="#be185d">72.9%</text>
+
+        <rect x="234" y="98.6" width="54" height="183.4" fill="#059669"/>
+        <line x1="261" y1="86.2" x2="261" y2="115.4" stroke="#0f172a" stroke-width="2"/><line x1="255" y1="86.2" x2="267" y2="86.2" stroke="#0f172a" stroke-width="2"/><line x1="255" y1="115.4" x2="267" y2="115.4" stroke="#0f172a" stroke-width="2"/>
+        <polygon points="261,79 268,86 261,93 254,86" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+        <text x="261" y="68" text-anchor="middle" font-size="15" font-weight="700" fill="#1d1f21">91.7%</text>
+        <text x="197" y="316" text-anchor="middle" font-size="16" font-weight="600" fill="#1d1f21">Single rule (M_A)</text>
+
+        <!-- Group 2: Symmetric retraction (full N=48: 16-step 45.8 / Converged 69.8 [59.4, 79.2] / Ours 100%) -->
+        <rect x="354" y="190.4" width="54" height="91.6" fill="#f4a3c4" stroke="#be185d" stroke-width="1.6"/>
+        <line x1="381" y1="165.4" x2="381" y2="215.4" stroke="#0f172a" stroke-width="2"/><line x1="375" y1="165.4" x2="387" y2="165.4" stroke="#0f172a" stroke-width="2"/><line x1="375" y1="215.4" x2="387" y2="215.4" stroke="#0f172a" stroke-width="2"/>
+        <text x="381" y="155" text-anchor="middle" font-size="15" font-weight="600" fill="#9d174d">45.8%</text>
+
+        <rect x="418" y="142.4" width="54" height="139.6" fill="#be185d"/>
+        <line x1="445" y1="123.6" x2="445" y2="163.2" stroke="#0f172a" stroke-width="2"/><line x1="439" y1="123.6" x2="451" y2="123.6" stroke="#0f172a" stroke-width="2"/><line x1="439" y1="163.2" x2="451" y2="163.2" stroke="#0f172a" stroke-width="2"/>
+        <text x="445" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="#be185d">69.8%</text>
+
+        <rect x="482" y="82.0" width="54" height="200.0" fill="#059669"/>
+        <polygon points="509,79 516,86 509,93 502,86" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+        <text x="509" y="68" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1d1f21">100%</text>
+        <text x="445" y="302" text-anchor="middle" font-size="16" font-weight="700" fill="#1d1f21">Symmetric retraction</text>
+        <text x="445" y="320" text-anchor="middle" font-size="12" fill="#5c6166">Plain overwrite (N=24): 62.5% SDFT</text>
+
+        <!-- Group 3: Uncued monitoring (N=12 SDFT 0/12 vs Ours active study 48/48) -->
+        <rect x="630" y="278.0" width="58" height="4.0" fill="#be185d"/>
+        <text x="659" y="266" text-anchor="middle" font-size="15.5" font-weight="700" fill="#be185d">0.0%</text>
+        <text x="659" y="296" text-anchor="middle" font-size="12" fill="#7d848c">0/12 (intact)</text>
+
+        <rect x="708" y="82.0" width="58" height="200.0" fill="#059669"/>
+        <polygon points="737,75 744,82 737,89 730,82" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+        <text x="737" y="68" text-anchor="middle" font-size="15.5" font-weight="700" fill="#1d1f21">100%</text>
+        <text x="737" y="296" text-anchor="middle" font-size="12" fill="#5c6166">active study</text>
+        <text x="698" y="318" text-anchor="middle" font-size="16" font-weight="700" fill="#1d1f21">Uncued monitoring</text>
+      </svg>
+    </figure>
+    <div class="ans-row">
+      <div class="ans-bar">
+        <b>Quadruple dissociation:</b> In SDFT, both the monitoring policy (<b>5/6</b>) and Rule <i>A</i> (<b>8/12</b>) survive in LoRA weights — yet uncued monitoring scores <b>0/12</b>. Gradient updates shift I/O behavior without leaving an inspectable memory.
+      </div>
+      <div class="box warn">
+        <b>Retraction caveat:</b> MemT reached 100% via logical override in <code>&lt;think&gt;</code> while <b>~99%</b> of the old rule remained in <i>M</i>; true physical erasure (‖<i>M</i>‖<sub>F</sub> ↓, Δ<i>P</i><sub>recover</sub> &gt; 0) is a core requirement for our custom design.
+      </div>
+    </div>
+  </div>
+  <p class="cite"><span>[1] <a href="https://arxiv.org/abs/2601.19897">SDFT (arXiv:2601.19897)</a></span><span>Audited full N=48 SDFT (frozen base teacher, mean 29.2 steps); EMA-SDFT monitoring (N=12).</span></p>
+  <aside class="notes">
+    Reused Research Day SDFT figure updated to the audited full N=48 results (69.8% retraction, 72.9% M_A, 62.5% plain overwrite on N=24) plus explicit retraction caveat (surv_A ≈ 0.99 logical override in MemT vs physical erasure target in M4/M5).
+  </aside>
+</section>
+
+<!-- === 05-design.html === -->
+<!-- SECTION 5: OUR SUBSTRATE DESIGN (ZERO-ROUTER FROZEN COPY-ATTN & EXACT RLS) -->
+
+<!-- SLIDE 5.1: Bridge from Findings to Our Design (4 MemT architectural walls → 4 design requirements) -->
 <section class="slide" data-section="Our Design">
   <h2>From Findings to Our Design: four MemT walls we must break</h2>
   <div class="body" style="gap: 12px;">
@@ -2296,7 +2250,7 @@ aside.notes { display: none; }
     </div>
 
     <figure>
-      <svg viewBox="0 0 1000 318" style="width: 100%; max-height: 325px;" role="img" aria-label="Four measured architectural walls in MemT-1.0 mapped directly to four design requirements: 1. Dense 256x256 matrix crowding (Write-SNR 1.00 to 0.06) maps to sparse top-k routed banks; 2. Cross-layer re-injection leaving ~99% of erased rules intact maps to a decoupled zero-write erase gate (g_t=0); 3. Turn-start snapshot reads blind inside learn spans map to live read-after-write; 4. Linear readout losing 11/11 beside frozen MoE MLPs maps to racing linear vs nonlinear fast-weight banks at matched floats." font-family="'Fira Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+      <svg viewBox="0 0 1000 318" style="width: 100%; max-height: 325px;" role="img" aria-label="Four measured architectural walls in MemT-1.0 mapped directly to four design requirements: 1. Dense 256x256 matrix crowding (Write-SNR 1.00 to 0.06) maps to decorrelated keys plus exact 2nd-order RLS; 2. Cross-layer re-injection leaving ~99% of erased rules intact maps to a decoupled zero-write erase gate (g_t=0); 3. Turn-start snapshot reads blind inside learn spans map to live read-after-write; 4. Linear readout losing 11/11 beside frozen MoE MLPs maps to wiring fast weights into frozen pretrained copy-attention V/O." font-family="'Fira Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
         <defs>
           <marker id="d36-g" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#059669"/></marker>
         </defs>
@@ -2311,8 +2265,8 @@ aside.notes { display: none; }
         <text x="24" y="80" font-size="13" fill="#475569">Write-SNR drops 1.00 → 0.06; 48 uniform rules → chance</text>
         <path d="M464,64 L528,64" stroke="#059669" stroke-width="2.4" marker-end="url(#d36-g)"/>
         <rect x="544" y="34" width="448" height="60" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
-        <text x="560" y="58" font-size="14.5" font-weight="700" fill="#065f46">Sparse top-k routed memory banks</text>
-        <text x="560" y="80" font-size="13" fill="#1d1f21">Route each write to a few banks so old lessons stay isolated</text>
+        <text x="560" y="58" font-size="14.5" font-weight="700" fill="#065f46">Decorrelated keys + exact 2nd-order RLS</text>
+        <text x="560" y="80" font-size="13" fill="#1d1f21">Cancel cross-talk algebraically across stored associations</text>
 
         <!-- Row 2 -->
         <rect x="8" y="106" width="448" height="60" rx="8" fill="#fdf2f4" stroke="#f2c6ce" stroke-width="1.4"/>
@@ -2334,24 +2288,24 @@ aside.notes { display: none; }
 
         <!-- Row 4 -->
         <rect x="8" y="250" width="448" height="60" rx="8" fill="#fdf2f4" stroke="#f2c6ce" stroke-width="1.4"/>
-        <text x="24" y="274" font-size="14.5" font-weight="700" fill="#991b1b">4 · Linear readout beside frozen MoE MLPs</text>
+        <text x="24" y="274" font-size="14.5" font-weight="700" fill="#991b1b">4 · Unaligned readout beside frozen MoE MLPs</text>
         <text x="24" y="296" font-size="13" fill="#475569">Loses 11/11 to Full Context (47.0 vs. 66.3 avg) [1]</text>
         <path d="M464,280 L528,280" stroke="#059669" stroke-width="2.4" marker-end="url(#d36-g)"/>
         <rect x="544" y="250" width="448" height="60" rx="8" fill="#eef4fa" stroke="#174a7e" stroke-width="1.6"/>
-        <text x="560" y="274" font-size="14.5" font-weight="700" fill="#174a7e">Race linear vs. nonlinear fast-weight banks</text>
-        <text x="560" y="296" font-size="13" fill="#1d1f21">Compare linear matrices against 2-layer MLPs at matched floats</text>
+        <text x="560" y="274" font-size="14.5" font-weight="700" fill="#174a7e">Wire into frozen copy-attention V/O channel</text>
+        <text x="560" y="296" font-size="13" fill="#1d1f21">Reuse the backbone's open-vocabulary token-copying heads</text>
       </svg>
     </figure>
   </div>
   <p class="cite"><span>[1] <a href="https://arxiv.org/abs/2610.26825">MemT-1.0 (arXiv:2610.26825, Table 2)</a></span><span>MemT's training walls (thinking-OFF &amp; passive writes) are addressed in Section 6 (Training).</span></p>
   <aside class="notes">
-    Bridge cleanly from Findings into Our Design: give MemT full credit for proving forward-only memory works at scale, then map its four measured architectural walls directly onto our four design requirements — leaving MemT's training walls cleanly for Section 6 so we never repeat them.
+    Bridge cleanly from Findings into Our Design: give MemT full credit for proving forward-only memory works at scale, then map its four measured architectural walls directly onto our four design requirements — decorrelated 2nd-order RLS updates, zero-write physical erasure, live read-after-write, and frozen copy-attention V/O readout.
   </aside>
 </section>
 
-<!-- SLIDE 4.5: Synthetic proof (CCAM-500) -->
+<!-- SLIDE 5.2: Synthetic proof (CCAM-500) -->
 <section class="slide" data-section="Our Design">
-  <h2>Synthetic proof (CCAM-500): sparse routing shatters dense limits</h2>
+  <h2>Synthetic proof (CCAM-500): isolating keys shatters dense limits</h2>
   <div class="body" style="gap: 13px;">
     <div class="proto">
       <span class="p-lbl">Setup</span>
@@ -2410,308 +2364,319 @@ aside.notes { display: none; }
       </tbody>
     </table>
     <div class="box" style="padding: 11px 18px; font-size: 18px;">
-      <b>Proven at matched memory size:</b> Sparse top-<i>k</i> routing (1) <b>doubles 64-turn retention</b>, (2) cuts erase collateral on untouched items to near zero while sharply dropping the erased target, and (3) is the <b>only</b> family that improves with longer study.
+      <b>Synthetic lesson &amp; LLM surprise:</b> Key isolation doubles 64-turn recall and cuts erase collateral to near zero — but in real LLMs, learned routers collapsed onto 1 hub bank, leading us to <b>zero-router frozen circuits + 2nd-order RLS</b> (next slides).
     </div>
   </div>
   <p class="cite"><span>CCAM-500 synthetic continual-memory race: 8 forward-only architectures × 3 seeds (24/24 runs) at exact 32,768 plastic floats.</span></p>
   <aside class="notes">
-    Before committing GPU-days on an LLM, we raced 8 forward-only plasticity mechanisms at exact matched state size (32,768 floats) on CCAM-500 (trained on 32 writes, tested zero-shot out to 500 writes).
-    Sparse routed banks (with or without boundary norm capping) broke every dense-matrix wall: doubling 64-turn recall (75.3% / 60.2% vs 39.3%), keeping state norm bounded at 14.7 vs 114, cutting erase collateral on untouched items from -12.2 pp to 0/-3.2 pp while dropping the erased target to 26.2%, and scaling positively with multi-step study tokens (+8.3 / +9.5 pp) where dense matrices degrade from crowding.
+    Show the synthetic CCAM-500 validation that proved key isolation breaks dense-matrix walls (doubling 64-turn recall, cutting erase collateral to ~0, and scaling with study tokens), then transition straight to what happened when we ported learned routing into a real LLM: routers collapsed onto hub banks, driving our zero-router breakthrough.
   </aside>
 </section>
 
-<!-- SLIDE 4.6: Substrate decision matrix (code names, no Option A/B/C) -->
+<!-- SLIDE 5.3: Substrate Evolution & Decision Matrix (M4/M5 -> M10c -> M11 -> M12 -> RLS-CopyAttn) -->
 <section class="slide" data-section="Our Design">
-  <h2>Substrate decision matrix: exhausting forward-only plasticity first</h2>
-  <div class="body" style="gap: 14px;">
-    <table style="font-size: 16.8px;">
+  <h2>Substrate evolution: from learned routers to frozen copy-attention + RLS</h2>
+  <div class="body" style="gap: 12px;">
+    <table style="font-size: 15.2px; line-height: 1.32;">
       <thead>
         <tr>
-          <th style="width: 24%;">Architecture</th>
+          <th style="width: 24%;">Substrate</th>
           <th style="width: 14%;">Status</th>
-          <th style="width: 31%;">Key Strength</th>
-          <th style="width: 31%;">Main Trade-Off / Risk</th>
+          <th style="width: 31%;">Key Strength / Win</th>
+          <th style="width: 31%;">Measured Failure / Open Limit</th>
         </tr>
       </thead>
       <tbody>
+        <tr>
+          <td><b><code>M4</code> / <code>M5</code> Routed Banks</b><br><span style="font-size:13px; color:var(--muted);">Top-<i>k</i> linear &amp; 2-layer MLP · 2B</span></td>
+          <td><span class="pill">Superseded</span></td>
+          <td>Established 3-tier isolation, bitwise <code>M = 0</code> parity, and broad distillation pipeline.</td>
+          <td>Learned router collapsed onto 1 hub bank/layer (<i>K</i>=16 crowding <b>−0.91</b>); weak erase (~0.08).</td>
+        </tr>
+        <tr>
+          <td><b><code>M11</code> Suffix NTP Backprop</b><br><span style="font-size:13px; color:var(--muted);">Token-gated suffix <i>ΔW</i><sub>down</sub> · 2B</span></td>
+          <td><span class="pill" style="background:var(--pop-bg); color:var(--pop); border-color:#f2c6ce;">Falsified</span></td>
+          <td>2.14× faster outer step; strong long-range recall (<b>66.7%</b>) &amp; multi-step scaling.</td>
+          <td>Failed surgical erasure across all 4 arms (<b>≤ +0.02</b>): NTP writes onto shared syntax keys.</td>
+        </tr>
+        <tr>
+          <td><b><code>M10c</code> / <code>M10d</code> Frozen V/O</b><br><span style="font-size:13px; color:var(--muted);">Zero-router SwiGLU + attn V/O</span></td>
+          <td><span class="pill blue">Validated</span></td>
+          <td>Solves crowding (<b>+0.42</b>), open-vocab unseen rules (<b>40%</b>), ignore (<b>0.007</b>), and surgical erase (<b>+0.84–0.92</b>).</td>
+          <td>1st-order delta still plateaus at high <i>N</i> (16–64 correlated associations).</td>
+        </tr>
+        <tr>
+          <td><b><code>M12</code> Two-Key Delta</b><br><span style="font-size:13px; color:var(--muted);">Factored (topic, step) key · 36 MiB</span></td>
+          <td><span class="pill blue">Simplified</span></td>
+          <td>Deletes lookahead bridge, write-LoRA, and separate reader in a 3-line update; matches <code>M10d</code> ID gain by 10M tok.</td>
+          <td>Same 1st-order cross-talk ceiling as <code>M10c</code> under many correlated writes.</td>
+        </tr>
         <tr class="hl">
-          <td><b><code>M4-routed-delta</code></b><br><span style="font-size:14px; font-weight:400; color:var(--muted);">Sparse routed linear banks · 2B→9B</span></td>
-          <td><span class="pill accent">Active primary</span></td>
-          <td style="font-weight:400;">Full architectural control; sparse routing + physical erase + live read-after-write; fits 1× A100 up to 9B.</td>
-          <td style="font-weight:400;">Linear per-bank readout; general OOD readout depends on broad distillation token scale.</td>
+          <td><b><code>RLS-CopyAttn</code> (4B)</b><br><span style="font-size:13px; font-weight:400; color:#065f46;">Exact Block-Woodbury RLS · 40.7 MiB</span></td>
+          <td><span class="pill accent">Active frontier</span></td>
+          <td style="font-weight:400;"><b>&gt;5×</b> higher <i>N</i> = 16–32 retention than 35B <code>MemT</code> &amp; 1st-order delta; free leverage gating; 0 backprop.</td>
+          <td style="font-weight:400;">Key anisotropy caps occupied rank at <i>r</i><sub>eff</sub> ≈ 140/1200 (<i>N</i> = 64–128); integrate <code>&lt;learn&gt;</code> erase next.</td>
         </tr>
         <tr>
-          <td><b><code>M5-routed-mlp</code></b><br><span style="font-size:14px; color:var(--muted);">Sparse routed 2-layer SiLU MLPs</span></td>
-          <td><span class="pill blue">100M 2B race</span></td>
-          <td>Forward-only nonlinear fast weights at exact matched floats; copies attention Q/K/V like <code>M4</code>; tests nonlinear boundaries.</td>
-          <td>Orthogonal <i>W</i><sub>1</sub><sup>base</sup> (+786K outer params); dormancy &amp; 2-layer erase dynamics; eager-Python prototype needs kernel fusion before scale-up.</td>
-        </tr>
-        <tr>
-          <td><b>Warm-start <code>MemT-1.0</code></b><br><span style="font-size:14px; color:var(--muted);">Retrofit MemT-1.0-Nano</span></td>
-          <td><span class="pill warn">Fallback</span></td>
-          <td>Reuses 34B-token aligned 451M blocks; bypasses cold-start readout alignment.</td>
-          <td>Locked to dense 10-layer layout; 72 GB MoE backbone needs 2× A100 per replica (4–6× slower).</td>
-        </tr>
-        <tr>
-          <td><b>Explicit backprop (<code>M7-v6</code>)</b><br><span style="font-size:14px; color:var(--muted);">SEAL / SDFT-style LoRA</span></td>
+          <td><b>Explicit Backprop / Hypernets</b><br><span style="font-size:13px; color:var(--muted);"><code>M7-v6</code> · <code>Doc-to-LoRA</code> · <code>M6</code></span></td>
           <td><span class="pill">Paused</span></td>
-          <td>Works from Step 0 on pretrained MLPs without memory alignment pretraining.</td>
-          <td>Requires test-time backprop &amp; practice queries; heavy overlap with SEAL/SDFT; sequential interference.</td>
-        </tr>
-        <tr>
-          <td><b>Hypernets &amp; KV-slots</b><br><span style="font-size:14px; color:var(--muted);">Doc-to-LoRA · T2L · M6</span></td>
-          <td><span class="pill">Deferred</span></td>
-          <td>Single-pass weight generation or native attention lookup without backprop.</td>
-          <td>Weak continual-memory scores (30.9 vs. MemT 47.0); KV-slots act as non-parametric notepad.</td>
+          <td>Works from Step 0 without memory alignment pretraining.</td>
+          <td>Test-time backprop / weak continual scores (30.9 vs. 47.0); paused while forward-only advances.</td>
         </tr>
       </tbody>
     </table>
   </div>
-  <p class="cite"><span>Matched 100M-token race on <code>Qwen3.5-2B</code> settles <code>M4-routed-delta</code> vs. <code>M5-routed-mlp</code> before scaling to 4B/9B.</span></p>
+  <p class="cite"><span>All active forward-only designs keep base LLM weights 100% frozen with exact bitwise <code>M = 0</code> parity.</span></p>
   <aside class="notes">
-    Give the supervisor the complete decision space transparently using exact architectural names before zooming into the two active forward-only designs:
-    M4-routed-delta is our active primary, raced head-to-head on 2B against nonlinear forward-only M5-routed-mlp. Warm-starting MemT-1.0-Nano stays as a conditional fallback if cold-start 2B alignment stalls. Explicit test-time backprop (M7-v6) is paused so we exhaust forward-only plasticity first.
+    Give the full honest experimental trajectory in one table: learned routers (M4/M5) collapsed onto hub banks; suffix NTP backprop (M11) failed surgical erasure cleanly in a 5-arm probe; zero-router frozen SwiGLU + copy-attention (M10c/M10d) cracked crowding, open-vocab, and surgical erasure; M12 simplified it to 3 lines; and exact 2nd-order Block-Woodbury RLS (RLS-CopyAttn) broke the N=16-64 retention wall by >5x over 35B MemT.
   </aside>
 </section>
 
-<!-- SLIDE 4.7: Our custom forward-only substrate — M4-routed-delta -->
+<!-- SLIDE 5.4: Zero-router breakthrough — M10c / M12 + M11 falsification -->
 <section class="slide" data-section="Our Design">
-  <h2>Our custom substrate: <code>M4-routed-delta</code> (sparse routed linear banks)</h2>
-  <div class="body" style="gap: 14px;">
+  <h2>Zero-router breakthrough: wiring two frozen circuits inside Qwen3.5</h2>
+  <div class="body" style="gap: 13px;">
     <figure>
-      <svg viewBox="0 0 960 336" style="width: 100%; max-height: 365px;" role="img" aria-label="M4-routed-delta architecture on frozen Qwen3.5: native GDN and KV stay untouched as episode-reset task state F; parallel sparse top-k routed fast-weight banks sit beside full-attention layers with copied Q/K/V init and zero-init output gate, updating only inside learn spans via the convex 2-gate delta rule and live read-after-write." font-family="'Fira Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+      <svg viewBox="0 0 980 250" style="width: 100%; max-height: 256px;" role="img" aria-label="M10c-inplace-frozen-vo schematic: drops the learned router entirely and wires two frozen circuits already inside Qwen3.5 — frozen pretrained SwiGLU concept detectors (6,144-dim sparse keys) into a compact writable fast-weight matrix M_l (24 to 36 MiB with convex 2-gate physical erasure) whose readout feeds the frozen attention V/O token-copying channel (512-dim) with exact bitwise M=0 parity." font-family="'Fira Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
         <defs>
-          <marker id="oa-ink" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#475569"/></marker>
-          <marker id="oa-teal" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#059669"/></marker>
+          <marker id="m10-g" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#059669"/></marker>
+          <marker id="m10-b" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#174a7e"/></marker>
         </defs>
 
-        <!-- Outer frame -->
-        <rect x="8" y="8" width="944" height="320" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
-        <text x="26" y="34" font-size="15.5" font-weight="700" fill="#1d1f21">M4-routed-delta on frozen Qwen3.5 (2B → 4B → 9B · zero test-time backprop)</text>
+        <rect x="6" y="6" width="968" height="238" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4"/>
+        <text x="24" y="32" font-size="15" font-weight="700" fill="#1d1f21">M10c / M10d (Zero-router, E = 1) · 2–3 unsliced layers (24–36 MiB FP32) · exact bitwise M = 0 parity</text>
 
-        <!-- Left box: Frozen Qwen3.5 -->
-        <rect x="26" y="50" width="268" height="258" rx="8" fill="#eef4fa" stroke="#174a7e" stroke-width="1.5"/>
-        <text x="42" y="76" font-size="15" font-weight="700" fill="#174a7e">Frozen Qwen3.5 Backbone</text>
-        <rect x="42" y="92" width="236" height="58" rx="6" fill="#ffffff" stroke="#bfdbfe"/>
-        <text x="54" y="114" font-size="13.5" font-weight="700" fill="#D55E00">Native GDN + KV Cache (F)</text>
-        <text x="54" y="135" font-size="12.5" fill="#475569">Untouched · resets every episode</text>
+        <!-- Circuit 1: Frozen SwiGLU Keys -->
+        <rect x="24" y="50" width="248" height="128" rx="9" fill="#eef4fa" stroke="#174a7e" stroke-width="1.8"/>
+        <text x="148" y="76" text-anchor="middle" font-size="14.5" font-weight="700" fill="#174a7e">1 · Frozen SwiGLU Keys</text>
+        <text x="148" y="96" text-anchor="middle" font-size="12.5" fill="#475569">Pretrained MLP concept detectors</text>
+        <rect x="40" y="110" width="216" height="52" rx="6" fill="#ffffff" stroke="#bfdbfe"/>
+        <text x="148" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#1d1f21">6,144-dim sparse entity keys</text>
+        <text x="148" y="151" text-anchor="middle" font-size="11.5" fill="#5c6166">Naturally orthogonal · no router!</text>
 
-        <rect x="42" y="162" width="236" height="62" rx="6" fill="#ffffff" stroke="#174a7e"/>
-        <text x="54" y="185" font-size="13.5" font-weight="700" fill="#174a7e">Full-Attention Layers</text>
-        <text x="54" y="205" font-size="12.5" fill="#475569">Parallel M grafted here (copied Q/K/V)</text>
+        <path d="M272,114 L322,114" stroke="#059669" stroke-width="2.4" marker-end="url(#m10-g)"/>
+        <text x="297" y="104" text-anchor="middle" font-size="11.5" font-weight="700" fill="#059669">kₜ</text>
 
-        <text x="42" y="252" font-size="13" font-weight="600" fill="#174a7e">• 100% frozen base weights θ</text>
-        <text x="42" y="274" font-size="13" font-weight="600" fill="#174a7e">• Zero-init output gate → M=0 parity</text>
-        <text x="42" y="296" font-size="13" font-weight="600" fill="#174a7e">• Fits 1× A100 BF16 up to 9B</text>
+        <!-- Plastic Bridge: Writable Matrix M_l -->
+        <rect x="328" y="46" width="320" height="136" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="2.2"/>
+        <text x="488" y="72" text-anchor="middle" font-size="15" font-weight="700" fill="#065f46">2 · Writable Fast-Weight Matrix M<tspan dy="3" font-size="11">l</tspan></text>
+        <text x="488" y="92" text-anchor="middle" font-size="12.5" fill="#065f46">Updates strictly inside &lt;learn&gt; spans</text>
+        <rect x="344" y="104" width="288" height="32" rx="6" fill="#ffffff" stroke="#059669" stroke-width="1.3"/>
+        <text x="488" y="125" text-anchor="middle" font-family="Georgia, serif" font-size="14.5" fill="#1d1f21">M<tspan dy="3" font-size="10">t</tspan><tspan dy="-3"> = M</tspan><tspan dy="3" font-size="10">t−1</tspan><tspan dy="-3">(I − β</tspan><tspan dy="3" font-size="10">t</tspan><tspan dy="-3">k</tspan><tspan dy="3" font-size="10">t</tspan><tspan dy="-3">k</tspan><tspan dy="3" font-size="10">t</tspan><tspan dy="-7" font-size="9">⊤</tspan><tspan dy="4">) + β</tspan><tspan dy="3" font-size="10">t</tspan><tspan dy="-3">(g</tspan><tspan dy="3" font-size="10">t</tspan><tspan dy="-3">v</tspan><tspan dy="3" font-size="10">t</tspan><tspan dy="-3">)k</tspan><tspan dy="3" font-size="10">t</tspan><tspan dy="-7" font-size="9">⊤</tspan></text>
+        <text x="488" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">βₜ = 0 Ignore  ·  gₜ = 0 Physical Erase  ·  gₜ = 1 Write</text>
+        <text x="488" y="173" text-anchor="middle" font-size="11.5" fill="#475569">Exact chunk-parallel WY update · live read-after-write</text>
 
-        <!-- Bidirectional arrow -->
-        <path d="M294,193 L334,193" stroke="#059669" stroke-width="2.4" fill="none" marker-end="url(#oa-teal)"/>
+        <path d="M648,114 L698,114" stroke="#174a7e" stroke-width="2.4" marker-end="url(#m10-b)"/>
+        <text x="673" y="104" text-anchor="middle" font-size="11.5" font-weight="700" fill="#174a7e">yₜ</text>
 
-        <!-- Right box: Sparse routed banks & update rule -->
-        <rect x="338" y="50" width="596" height="258" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.7"/>
-        <text x="356" y="76" font-size="15" font-weight="700" fill="#065f46">Attention-Parallel Sparse Top-k Routed Lifetime Memory (M)</text>
+        <!-- Circuit 2: Frozen Attention V/O -->
+        <rect x="704" y="50" width="252" height="128" rx="9" fill="#eef4fa" stroke="#174a7e" stroke-width="1.8"/>
+        <text x="830" y="76" text-anchor="middle" font-size="14.5" font-weight="700" fill="#174a7e">3 · Frozen Attention V / O</text>
+        <text x="830" y="96" text-anchor="middle" font-size="12.5" fill="#475569">Pretrained token-copying channel</text>
+        <rect x="720" y="110" width="220" height="52" rx="6" fill="#ffffff" stroke="#bfdbfe"/>
+        <text x="830" y="132" text-anchor="middle" font-size="13" font-weight="700" fill="#1d1f21">512-dim unsliced V/O heads</text>
+        <text x="830" y="151" text-anchor="middle" font-size="11.5" fill="#5c6166">Open-vocab readout from Step 0</text>
 
-        <!-- Bank pills -->
-        <rect x="356" y="92" width="560" height="44" rx="6" fill="#ffffff" stroke="#a7f3d0"/>
-        <text x="370" y="119" font-size="13.5" font-weight="700" fill="#1d1f21">E compact banks / layer:</text>
-        <rect x="542" y="101" width="52" height="26" rx="5" fill="#059669"/><text x="568" y="119" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">M⁽¹⁾</text>
-        <rect x="602" y="101" width="52" height="26" rx="5" fill="#f3f4f6" stroke="#cbd5e1"/><text x="628" y="119" text-anchor="middle" font-size="12.5" fill="#64748b">M⁽²⁾</text>
-        <rect x="662" y="101" width="52" height="26" rx="5" fill="#059669"/><text x="688" y="119" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">M⁽³⁾</text>
-        <rect x="722" y="101" width="52" height="26" rx="5" fill="#f3f4f6" stroke="#cbd5e1"/><text x="748" y="119" text-anchor="middle" font-size="12.5" fill="#64748b">… M⁽ᴱ⁾</text>
-        <text x="786" y="119" font-size="12.5" font-weight="600" fill="#059669">top-k active</text>
-
-        <!-- Equation box -->
-        <rect x="356" y="148" width="560" height="54" rx="6" fill="#ffffff" stroke="#059669" stroke-width="1.4"/>
-        <text x="636" y="181" text-anchor="middle" font-family="Georgia, serif" font-size="19.5" fill="#1d1f21">
-          M<tspan dy="4" font-size="13">t</tspan><tspan dy="-10" font-size="12">(e)</tspan><tspan dy="6"> = M</tspan><tspan dy="4" font-size="13">t−1</tspan><tspan dy="-10" font-size="12">(e)</tspan><tspan dy="6">(I − β</tspan><tspan dy="4" font-size="13">t</tspan><tspan dy="-4"> k</tspan><tspan dy="4" font-size="13">t</tspan><tspan dy="-4">k</tspan><tspan dy="4" font-size="13">t</tspan><tspan dy="-10" font-size="12">⊤</tspan><tspan dy="6">) + β</tspan><tspan dy="4" font-size="13">t</tspan><tspan dy="-4">(g</tspan><tspan dy="4" font-size="13">t</tspan><tspan dy="-4"> v</tspan><tspan dy="4" font-size="13">t</tspan><tspan dy="-4">) k</tspan><tspan dy="4" font-size="13">t</tspan><tspan dy="-10" font-size="12">⊤</tspan>
-        </text>
-
-        <!-- Three gate modes -->
-        <rect x="356" y="214" width="176" height="78" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
-        <text x="368" y="236" font-size="13.5" font-weight="700" fill="#475569">β_t = 0  (Ignore)</text>
-        <text x="368" y="256" font-size="12.5" fill="#5c6166">Bitwise unchanged;</text>
-        <text x="368" y="274" font-size="12.5" fill="#5c6166">pure read / self-query</text>
-
-        <rect x="548" y="214" width="176" height="78" rx="6" fill="#fdf2f4" stroke="#f2c6ce"/>
-        <text x="560" y="236" font-size="13.5" font-weight="700" fill="#c8102e">β_t &gt; 0, g_t = 0 (Erase)</text>
-        <text x="560" y="256" font-size="12.5" fill="#5c6166">Strictly shrinks ‖M‖_F</text>
-        <text x="560" y="274" font-size="12.5" fill="#5c6166">along k_t (0 re-injection)</text>
-
-        <rect x="740" y="214" width="176" height="78" rx="6" fill="#ffffff" stroke="#a7f3d0"/>
-        <text x="752" y="236" font-size="13.5" font-weight="700" fill="#059669">β_t &gt; 0, g_t = 1 (Write)</text>
-        <text x="752" y="256" font-size="12.5" fill="#5c6166">Bounded delta overwrite</text>
-        <text x="752" y="274" font-size="12.5" fill="#5c6166">+ live read-after-write</text>
-      </svg>
-    </figure>
-    <div class="box" style="padding: 11px 18px; font-size: 18px;">
-      <b>Directly addresses the architectural walls:</b> Sparse routing breaks dense crowding, decoupled <i>g<sub>t</sub></i> enables provable norm-shrinking erasure (instead of leaving ~99% intact), and live read-after-write removes snapshot lag inside <code>&lt;learn&gt;</code>.
-    </div>
-  </div>
-  <p class="cite"><span>Activity-weighted Switch load balancing prevents router leakage on ignored spans (<code>β_t = 0</code>); centered/normalized keys prevent RoPE-sink collapse.</span></p>
-  <aside class="notes">
-    Walk through M4-routed-delta's convex 2-gate delta rule cleanly:
-    Unlike GDN v1 (which couples erase and write in one scalar β_t) and raw GDN-2 (whose asymmetric channel erase can amplify norm and allows unbounded addition), reparameterizing w_t = β_t g_t with β_t, g_t in [0, 1] guarantees symmetric contraction while letting erase zero out writes (g_t = 0) — blocking cross-layer v_t re-injection — all routed across sparse top-k banks with live read-after-write.
-  </aside>
-</section>
-
-<!-- SLIDE 4.7: Nonlinear forward-only variant — M5-routed-mlp -->
-<section class="slide" data-section="Our Design">
-  <h2>Nonlinear forward-only variant: <code>M5-routed-mlp</code></h2>
-  <div class="body" style="gap: 14px;">
-    <figure>
-      <svg viewBox="0 0 980 264" style="width: 100%; max-height: 270px;" role="img" aria-label="Side-by-side comparison inside one routed memory bank at exact matched 1.57M FP32 floats: Left (M4-routed-delta) reads query q through a single linear matrix M^(e) q. Right (M5-routed-mlp) passes q through a 2-layer SiLU fast-weight MLP W_2^(e) SiLU((W_1^base + Delta W_1^(e)) q), updated forward-only with zero LLM backprop." font-family="'Fira Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
-        <defs>
-          <marker id="m5-g" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#059669"/></marker>
-          <marker id="m5-b" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#174a7e"/></marker>
-        </defs>
-
-        <!-- Left: M4 bank -->
-        <rect x="8" y="8" width="430" height="248" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
-        <text x="26" y="36" font-size="15.5" font-weight="700" fill="#065f46">Inside one M4-routed-delta bank (linear)</text>
-        <text x="26" y="55" font-size="13" fill="#475569">Single fast-weight matrix · d_h × d_h floats / bank</text>
-
-        <rect x="26" y="88" width="66" height="44" rx="7" fill="#ffffff" stroke="#a7f3d0"/>
-        <text x="59" y="115" text-anchor="middle" font-size="15" font-weight="700" fill="#1d1f21">q</text>
-        <line x1="92" y1="110" x2="128" y2="110" stroke="#059669" stroke-width="2" marker-end="url(#m5-g)"/>
-
-        <rect x="134" y="76" width="176" height="68" rx="8" fill="#ffffff" stroke="#059669" stroke-width="2"/>
-        <text x="222" y="106" text-anchor="middle" font-size="16.5" font-weight="700" fill="#065f46">Matrix M<tspan dy="-6" font-size="11.5">(e)</tspan></text>
-        <text x="222" y="128" text-anchor="middle" font-size="12.5" fill="#475569">linear map · 2-gate delta</text>
-        <line x1="310" y1="110" x2="346" y2="110" stroke="#059669" stroke-width="2" marker-end="url(#m5-g)"/>
-
-        <rect x="352" y="88" width="68" height="44" rx="7" fill="#ffffff" stroke="#a7f3d0"/>
-        <text x="386" y="115" text-anchor="middle" font-size="15" font-weight="700" fill="#065f46">y_q</text>
-
-        <rect x="26" y="176" width="394" height="58" rx="7" fill="#ffffff" stroke="#a7f3d0"/>
-        <text x="223" y="201" text-anchor="middle" font-family="Georgia, serif" font-size="18.5" fill="#1d1f21">y<tspan dy="4" font-size="12.5">q</tspan><tspan dy="-9" font-size="11">(e)</tspan><tspan dy="5"> = M</tspan><tspan dy="-5" font-size="11">(e)</tspan><tspan dy="5"> q</tspan></text>
-        <text x="223" y="224" text-anchor="middle" font-size="12" fill="#475569">Simple, fast linear readout · 1.57M FP32 floats on 2B</text>
-
-        <!-- Center equals pill -->
-        <rect x="448" y="104" width="84" height="42" rx="21" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
-        <text x="490" y="122" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1d1f21">EXACT</text>
-        <text x="490" y="137" text-anchor="middle" font-size="11" fill="#475569">matched</text>
-
-        <!-- Right: M5 bank -->
-        <rect x="542" y="8" width="430" height="248" rx="10" fill="#eef4fa" stroke="#174a7e" stroke-width="1.8"/>
-        <text x="560" y="36" font-size="15.5" font-weight="700" fill="#174a7e">Inside one M5-routed-mlp bank (nonlinear)</text>
-        <text x="560" y="55" font-size="13" fill="#475569">2-layer SiLU fast-weight MLP · 2(d_h/2)d_h floats / bank</text>
-
-        <rect x="560" y="88" width="46" height="44" rx="7" fill="#ffffff" stroke="#bfdbfe"/>
-        <text x="583" y="115" text-anchor="middle" font-size="15" font-weight="700" fill="#1d1f21">q</text>
-        <line x1="606" y1="110" x2="626" y2="110" stroke="#174a7e" stroke-width="2" marker-end="url(#m5-b)"/>
-
-        <rect x="632" y="76" width="118" height="68" rx="8" fill="#ffffff" stroke="#174a7e" stroke-width="1.8"/>
-        <text x="691" y="103" text-anchor="middle" font-size="14" font-weight="700" fill="#174a7e">W₁ᵇᵃˢᵉ + ΔW₁</text>
-        <text x="691" y="125" text-anchor="middle" font-size="12" fill="#475569">+ SiLU gate</text>
-        <line x1="750" y1="110" x2="770" y2="110" stroke="#174a7e" stroke-width="2" marker-end="url(#m5-b)"/>
-
-        <rect x="776" y="76" width="96" height="68" rx="8" fill="#ffffff" stroke="#174a7e" stroke-width="1.8"/>
-        <text x="824" y="103" text-anchor="middle" font-size="14.5" font-weight="700" fill="#174a7e">W₂<tspan dy="-5" font-size="10.5">(e)</tspan></text>
-        <text x="824" y="125" text-anchor="middle" font-size="11.5" fill="#475569">W₂=0 ⇒ y=0</text>
-        <line x1="872" y1="110" x2="892" y2="110" stroke="#174a7e" stroke-width="2" marker-end="url(#m5-b)"/>
-
-        <rect x="898" y="88" width="56" height="44" rx="7" fill="#ffffff" stroke="#bfdbfe"/>
-        <text x="926" y="115" text-anchor="middle" font-size="15" font-weight="700" fill="#174a7e">y_q</text>
-
-        <rect x="560" y="176" width="394" height="58" rx="7" fill="#ffffff" stroke="#bfdbfe"/>
-        <text x="757" y="201" text-anchor="middle" font-family="Georgia, serif" font-size="17" fill="#1d1f21">y<tspan dy="4" font-size="12">q</tspan><tspan dy="-9" font-size="10.5">(e)</tspan><tspan dy="5"> = W</tspan><tspan dy="4" font-size="12">2</tspan><tspan dy="-9" font-size="10.5">(e)</tspan><tspan dy="5"> · SiLU((W</tspan><tspan dy="4" font-size="12">1</tspan><tspan dy="-9" font-size="10.5">base</tspan><tspan dy="5"> + ΔW</tspan><tspan dy="4" font-size="12">1</tspan><tspan dy="-9" font-size="10.5">(e)</tspan><tspan dy="5">) q)</tspan></text>
-        <text x="757" y="224" text-anchor="middle" font-size="12" fill="#475569">Layer-local analytic 2-gate update (0 LLM backprop) · 1.57M floats</text>
+        <!-- Bottom strip -->
+        <rect x="24" y="194" width="932" height="36" rx="6" fill="#ffffff" stroke="#e2e5e9"/>
+        <text x="490" y="217" text-anchor="middle" font-size="13" fill="#1d1f21"><tspan font-weight="700" fill="#065f46">Why two unsliced layers beat six sliced layers:</tspan> slicing attention heads breaks the pretrained V/O token-copying circuit.</text>
       </svg>
     </figure>
 
     <div class="cols-3" style="gap: 16px;">
       <div class="stat-item accent" style="padding: 11px 15px;">
-        <p class="label">What it tests</p>
-        <p style="font-size: 16.5px;">Whether <b>nonlinear</b> fast weights overcome frozen backbone MLPs on procedures &amp; exceptions.</p>
+        <p class="label">M10c / M10d wins (100M, 2B)</p>
+        <p style="font-size: 16px;">Surgical erase <b>+0.84 to +0.92</b>, ignore ratio <b>0.007</b>, <i>K</i>=16 crowding <b>+0.42</b>, unseen open-vocab rules <b>40%</b> (vs. 0% in <code>M5</code>).</p>
       </div>
       <div class="stat-item warn" style="padding: 11px 15px;">
-        <p class="label">Key risks</p>
-        <p style="font-size: 16.5px;">Hidden-unit dormancy &amp; 2-layer erase dynamics (eager-Python speed is <b>not</b> a selection veto).</p>
+        <p class="label">M11 falsified (5-arm probe)</p>
+        <p style="font-size: 16px;">Suffix NTP backprop (<i>ΔW</i><sub>down</sub>) failed surgical erase (<b>≤ +0.02</b>) — NTP gradients write onto shared syntax keys instead of entities.</p>
       </div>
       <div class="stat-item blue" style="padding: 11px 15px;">
-        <p class="label">Head-to-head race</p>
-        <p style="font-size: 16.5px;">Identical Q/K/V init &amp; <b>100M-tok 2B race</b> settle linear vs. nonlinear before 4B/9B scale-up.</p>
+        <p class="label">M12 simplification</p>
+        <p style="font-size: 16px;">Factored <code>(topic, step)</code> key drops lookahead bridge, write-LoRA, and separate reader into a 3-line update.</p>
       </div>
     </div>
   </div>
-  <p class="cite"><span>Same frozen Qwen3.5 backbone, top-<i>k</i> routing, live read-after-write, and <code>M = 0</code> parity; only <i>W</i><sub>1</sub><sup>base</sup> adds +786K outer params.</span></p>
+  <p class="cite"><span>Verified on frozen <code>Qwen3.5-2B</code> (layers L11/L15/L19): exact <code>M = 0</code> diff = 0.0; remaining ceiling is 1st-order cross-talk at <i>N</i> = 16–64.</span></p>
   <aside class="notes">
-    Visually contrast M4-routed-delta (linear matrix per bank) with M5-routed-mlp (2-layer SiLU fast-weight MLP per bank) at exact matched FP32 float count (1.57M on 2B). Both copy attention Q/K/V identically, update forward-only with zero LLM backprop, and preserve strict ignore and erase physics. A matched 100M-token race on 2B decides empirically before scaling to 4B/9B.
+    Explain our zero-router breakthrough visually: instead of training a fragile router from scratch, M10c connects two circuits Qwen3.5 already has — its sparse 6,144-dim SwiGLU concept detectors (keys) and its unsliced attention V/O token-copying heads (values/readout). This cracked crowding, unseen open-vocabulary rules, ignore selectivity, and surgical physical erasure (+0.84 to +0.92), while our 5-arm M11 probe falsified suffix NTP backprop on erasure and M12 showed the extra write adapters can be stripped away.
   </aside>
 </section>
 
-<!-- SLIDE 4.7: Write-only adapter diagram (moved from Section 3) -->
+<!-- SLIDE 5.5: RLS-CopyAttn Mechanism (Why 1st-order delta fails & how Block-Woodbury RLS fixes it) -->
 <section class="slide" data-section="Our Design">
-  <h2>Why a write-only adapter? Closing the memorization loophole</h2>
-  <div class="body" style="gap: 16px;">
+  <h2>Why 1st-order delta saturates — and how 2nd-order RLS fixes it</h2>
+  <div class="body" style="gap: 13px;">
     <figure>
-      <svg viewBox="0 0 960 320" style="width: 100%; max-height: 360px;" role="img" aria-label="Diagram comparing Write Mode and Read Mode with a write-only learn-LoRA adapter. In Write Mode inside learn spans, frozen backbone theta plus active learn-LoRA drive memory writes into M. In Read Mode during ordinary episodes, learn-LoRA is bypassed completely so frozen theta reads M directly with zero read-time drift." font-family="'Fira Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+      <svg viewBox="0 0 980 296" style="width: 100%; max-height: 306px;" role="img" aria-label="Comparison between 1st-order delta updates and exact 2nd-order Online Block-Woodbury RLS inside frozen copy-attention on Qwen3.5-4B (40.72 MiB FP32). Left: 1st-order delta updates suffer cross-talk between correlated keys even with causal entity pooling and English whitening, dropping N=16 retention to 11.2%. Right: RLS-CopyAttn maintains an inverse covariance matrix P_l alongside M_l, pre-multiplying each write by P_l to cancel cross-talk across all prior writes and yielding free leverage gating h_t = k_t^T P_l k_t with zero test-time backprop." font-family="'Fira Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
         <defs>
-          <marker id="wo-ink" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#475569"/></marker>
-          <marker id="wo-teal" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#059669"/></marker>
-          <marker id="wo-blue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#174a7e"/></marker>
+          <marker id="rls-r" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#c8102e"/></marker>
+          <marker id="rls-g" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#059669"/></marker>
         </defs>
 
-        <!-- Left panel: Write Mode -->
-        <rect x="8" y="10" width="434" height="296" rx="10" fill="#ecfdf5" stroke="#a7f3d0" stroke-width="1.6"/>
-        <text x="26" y="38" font-size="16" font-weight="700" fill="#065f46">WRITE MODE  ·  inside &lt;learn&gt; span</text>
+        <!-- Left panel: 1st-order Delta bottleneck -->
+        <rect x="6" y="6" width="430" height="284" rx="10" fill="#fdf2f4" stroke="#f2c6ce" stroke-width="1.6"/>
+        <text x="24" y="34" font-size="15.5" font-weight="700" fill="#991b1b">1st-Order Delta Rule (even w/ Frozen Copy-Attn)</text>
+        <text x="24" y="54" font-size="13" fill="#5c6166">Same 4B backbone · same causal pooling + English whitening</text>
 
-        <rect x="26" y="56" width="176" height="62" rx="7" fill="#ffffff" stroke="#174a7e" stroke-width="1.6"/>
-        <text x="114" y="82" text-anchor="middle" font-size="16" font-weight="700" fill="#174a7e">Frozen Backbone θ</text>
-        <text x="114" y="103" text-anchor="middle" font-size="13.5" fill="#5c6166">requires_grad = False</text>
+        <rect x="24" y="70" width="394" height="44" rx="7" fill="#ffffff" stroke="#f2c6ce"/>
+        <text x="221" y="97" text-anchor="middle" font-family="Georgia, serif" font-size="17" fill="#1d1f21">M ← M + β (v − M k) k<tspan dy="-6" font-size="11">⊤</tspan></text>
 
-        <text x="219" y="93" text-anchor="middle" font-size="22" font-weight="700" fill="#059669">+</text>
+        <!-- Correlated keys illustration -->
+        <rect x="24" y="128" width="394" height="86" rx="7" fill="#ffffff" stroke="#f2c6ce"/>
+        <text x="40" y="150" font-size="13.5" font-weight="700" fill="#991b1b">Correlated keys k₁, k₂, …, k_N bleed into each other</text>
+        <line x1="48" y1="196" x2="178" y2="164" stroke="#c8102e" stroke-width="2.4" marker-end="url(#rls-r)"/>
+        <line x1="48" y1="196" x2="188" y2="184" stroke="#94a3b8" stroke-width="2.2" marker-end="url(#rls-r)"/>
+        <text x="210" y="176" font-size="12.5" fill="#475569">k₁ᵀ k₂ ≠ 0 ⇒ writing k₂</text>
+        <text x="210" y="196" font-size="12.5" fill="#991b1b" font-weight="600">corrupts readout at k₁</text>
 
-        <rect x="236" y="56" width="188" height="62" rx="7" fill="#ffffff" stroke="#059669" stroke-width="2.2"/>
-        <text x="330" y="82" text-anchor="middle" font-size="16" font-weight="700" fill="#059669">&lt;learn&gt;-LoRA (ON)</text>
-        <text x="330" y="103" text-anchor="middle" font-size="13.5" fill="#065f46">steers write / ignore / erase</text>
+        <rect x="24" y="228" width="394" height="46" rx="7" fill="#ffffff" stroke="#f2c6ce"/>
+        <text x="221" y="256" text-anchor="middle" font-size="14" font-weight="700" fill="#c8102e">Result: N = 16 drops to 11.2% · N = 32 to 5.9%</text>
 
-        <path d="M219,118 L219,174" stroke="#059669" stroke-width="2.4" fill="none" marker-end="url(#wo-teal)"/>
-        <text x="231" y="152" font-size="13.5" font-weight="600" fill="#059669">update M_t via forward rule</text>
+        <!-- Center arrow -->
+        <path d="M442,148 L486,148" stroke="#059669" stroke-width="3" marker-end="url(#rls-g)"/>
 
-        <rect x="64" y="180" width="322" height="58" rx="8" fill="#ffffff" stroke="#059669" stroke-width="2"/>
-        <text x="225" y="206" text-anchor="middle" font-size="16.5" font-weight="700" fill="#1d1f21">Persistent Lifetime Memory M</text>
-        <text x="225" y="226" text-anchor="middle" font-size="13.5" fill="#5c6166">carries written lessons across episode reset</text>
+        <!-- Right panel: Exact Block-Woodbury RLS -->
+        <rect x="494" y="6" width="480" height="284" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+        <text x="514" y="34" font-size="15.5" font-weight="700" fill="#065f46">RLS-CopyAttn: Exact 2nd-Order Block-Woodbury RLS</text>
+        <text x="514" y="54" font-size="13" fill="#065f46">Exact online least squares · 40.72 MiB FP32 on Qwen3.5-4B</text>
 
-        <text x="26" y="266" font-size="14" fill="#065f46" font-weight="600">• Routes instruction semantics into memory gates</text>
-        <text x="26" y="288" font-size="14" fill="#065f46" font-weight="600">• Learns what to write and how to study in &lt;learn&gt;</text>
+        <!-- Equations box -->
+        <rect x="514" y="70" width="440" height="84" rx="7" fill="#ffffff" stroke="#059669" stroke-width="1.4"/>
+        <text x="734" y="96" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#1d1f21">G = P K (I + K<tspan dy="-6" font-size="10.5">⊤</tspan><tspan dy="6"> P K)</tspan><tspan dy="-6" font-size="10.5">−1</tspan><tspan dy="6">   (Kalman gain)</tspan></text>
+        <text x="734" y="122" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#065f46" font-weight="700">M ← M + (V − M K) G<tspan dy="-6" font-size="10.5">⊤</tspan></text>
+        <text x="734" y="145" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#475569">P ← P − G (K<tspan dy="-5" font-size="10">⊤</tspan><tspan dy="5"> P)   (inverse covariance)</tspan></text>
 
-        <!-- Right panel: Read Mode -->
-        <rect x="518" y="10" width="434" height="296" rx="10" fill="#eef4fa" stroke="#bfdbfe" stroke-width="1.6"/>
-        <text x="536" y="38" font-size="16" font-weight="700" fill="#174a7e">READ MODE  ·  ordinary task episodes</text>
-
-        <rect x="536" y="56" width="176" height="62" rx="7" fill="#ffffff" stroke="#174a7e" stroke-width="2"/>
-        <text x="624" y="82" text-anchor="middle" font-size="16" font-weight="700" fill="#174a7e">Frozen Backbone θ</text>
-        <text x="624" y="103" text-anchor="middle" font-size="13.5" fill="#5c6166">100% untouched reader</text>
-
-        <rect x="740" y="56" width="194" height="62" rx="7" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.4" stroke-dasharray="5 4"/>
-        <text x="837" y="82" text-anchor="middle" font-size="16" font-weight="700" fill="#6b7280">&lt;learn&gt;-LoRA (OFF)</text>
-        <text x="837" y="103" text-anchor="middle" font-size="13.5" fill="#6b7280">bypassed · 0.0 logit diff</text>
-
-        <path d="M624,180 L624,124" stroke="#174a7e" stroke-width="2.4" fill="none" marker-end="url(#wo-blue)"/>
-        <text x="636" y="156" font-size="13.5" font-weight="600" fill="#174a7e">read M (read-only)</text>
-
-        <rect x="564" y="180" width="342" height="58" rx="8" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
-        <text x="735" y="206" text-anchor="middle" font-size="16.5" font-weight="700" fill="#1d1f21">Same Persistent Memory M</text>
-        <text x="735" y="226" text-anchor="middle" font-size="13.5" fill="#5c6166">only channel connecting Episode k to k + 1</text>
-
-        <text x="536" y="266" font-size="14" fill="#174a7e" font-weight="600">• Bitwise base-model parity when M = 0 (zero forgetting)</text>
-        <text x="536" y="288" font-size="14" fill="#174a7e" font-weight="600">• Closes loophole: outer training cannot memorize answers</text>
-
-        <!-- Center divider & carry arrow -->
-        <line x1="480" y1="18" x2="480" y2="300" stroke="#9ca3af" stroke-width="2" stroke-dasharray="6 5"/>
-        <path d="M386,209 L560,209" stroke="#059669" stroke-width="2.4" fill="none" marker-end="url(#wo-teal)"/>
-        <rect x="444" y="164" width="72" height="24" rx="10" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2"/>
-        <text x="480" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="#5c6166">reset F</text>
+        <!-- 3 key architectural properties -->
+        <rect x="514" y="168" width="440" height="106" rx="7" fill="#ffffff" stroke="#a7f3d0"/>
+        <text x="530" y="191" font-size="13.5" fill="#1d1f21"><tspan font-weight="700" fill="#065f46">1. Exact cross-talk cancellation:</tspan> pre-multiplying by P</text>
+        <text x="546" y="209" font-size="12.5" fill="#475569">projects every write onto the orthogonal complement of prior keys.</text>
+        <text x="530" y="232" font-size="13.5" fill="#1d1f21"><tspan font-weight="700" fill="#065f46">2. Free leverage gating:</tspan> hₜ = kₜᵀ P kₜ detects unseen vs. stored.</text>
+        <text x="530" y="255" font-size="13.5" fill="#1d1f21"><tspan font-weight="700" fill="#065f46">3. Pure forward pass:</tspan> 0 test-time backprop · 0 replay buffer.</text>
       </svg>
     </figure>
-    <div class="box" style="padding: 11px 18px; font-size: 19px;">
-      <b>Two guarantees:</b> Keeping the reader 100% frozen preserves base skills at <code>M = 0</code> and proves that any post-severance gain came strictly through <i>M</i>, never from slow-weight memorization.
+    <div class="box" style="padding: 11px 18px; font-size: 18px;">
+      <b>Key insight:</b> Causal entity pooling + English whitening + frozen copy-attention alone still stall at ~11% — <b>exact 2nd-order decorrelation via <i>P<sub>l</sub></i></b> is what unlocks 5× continual retention at matched state bytes.
     </div>
   </div>
-  <p class="cite"><span>Write-only adaptation also breaks the frozen-backbone gating bottleneck (routing write vs. ignore instructions cleanly into memory gates).</span></p>
+  <p class="cite"><span><code>RLS-CopyAttn</code> on frozen <code>Qwen3.5-4B</code> ({L19, L23, L27, L31}, 40.72 MiB FP32 total for <i>M<sub>l</sub></i> + <i>P<sub>l</sub></i>): verified exact vs. offline ridge solver.</span></p>
   <aside class="notes">
-    On frozen Qwen3.5-2B, adding &lt;learn&gt;-LoRA strictly on write turns cut the ignore-to-admit write ratio from 0.904 down to 0.562 at exact 0.0 task-time drift.
+    Explain why 1st-order delta rules plateaued even after we fixed keys (causal entity pooling + English whitening) and readout (frozen copy-attention V/O): correlated keys still bleed into each other. Maintaining an exact online inverse covariance matrix P_l via Block-Woodbury RLS cancels cross-talk algebraically in one forward pass — with zero test-time backprop, zero replay buffer, and free leverage gating.
+  </aside>
+</section>
+
+<!-- SLIDE 5.6: RLS-CopyAttn Empirical Results (N=1..128 + Twins + Revision + Honest Limit) -->
+<section class="slide" data-section="Our Design">
+  <h2><code>RLS-CopyAttn</code> beats 35B <code>MemT</code> by &gt;5× at matched 41 MB state</h2>
+  <div class="rq-bar">
+    <p class="rq"><b>4B continual retention:</b> How well does exact 2nd-order RLS hold <i>N</i> = 1 → 128 sequential associations after context reset?</p>
+    <p class="setup"><b>Setup:</b> Frozen <code>Qwen3.5-4B</code> (40.72 MiB FP32) vs. 1st-order Delta (41.0 MiB) &amp; 35B <code>MemT-1.0-Nano</code> (41.9 MB) — exact free-form recall after reset.</p>
+  </div>
+  <div class="body" style="gap: 10px;">
+    <div style="display: grid; grid-template-columns: 1.24fr 0.76fr; gap: 22px; align-items: center;">
+      <figure>
+        <svg viewBox="0 0 650 326" style="width: 100%; max-height: 326px;" role="img" aria-label="Exact recall curve across N = 1, 8, 16, 32, 64, 128 sequential associations (L1 exact match): RLS (N=16) achieves 68.8%, 67.0%, 60.4%, 44.5%, 20.3%, 9.4%; RLS (Multi-N) achieves 87.5%, 61.6%, 50.8%, 36.3%, 21.1%, 9.4%; 1st-order Delta + whiten drops from 50.0% to 20.5%, 11.2%, 5.9%, 1.9%, 1.2%; 35B MemT-1.0-Nano drops from 87.5% to 30.4%, 10.8%, 7.8%, 0.0%, 0.8%. In-context 4B ceiling sits at 99-100%; swap control is 0.0-0.8%." font-family="'Fira Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
+          <text x="280" y="16" text-anchor="middle" font-size="14" font-weight="700" fill="#1d1f21">Exact Recall After Context Reset (N = 1 → 128)</text>
+
+          <!-- Grid & Axes: x from 62 to 482 (6 evenly spaced log2 ticks: 1,8,16,32,64,128 -> x=72, 152, 232, 312, 392, 472); y from 34 (100%) to 264 (0%) => 2.3 px/% -->
+          <g stroke="#e2e5e9" stroke-width="1">
+            <line x1="62" y1="34" x2="486" y2="34"/><line x1="62" y1="91.5" x2="486" y2="91.5"/>
+            <line x1="62" y1="149" x2="486" y2="149"/><line x1="62" y1="206.5" x2="486" y2="206.5"/>
+          </g>
+          <line x1="62" y1="264" x2="486" y2="264" stroke="#7d848c" stroke-width="1.6"/>
+          <line x1="62" y1="34" x2="62" y2="264" stroke="#7d848c" stroke-width="1.6"/>
+
+          <g font-size="12" fill="#5c6166" text-anchor="end">
+            <text x="53" y="38">100%</text><text x="53" y="95.5">75%</text>
+            <text x="53" y="153">50%</text><text x="53" y="210.5">25%</text><text x="53" y="268">0%</text>
+          </g>
+          <text x="15" y="149" text-anchor="middle" font-size="13.5" font-weight="600" fill="#5c6166" transform="rotate(-90 15,149)">L1 Exact Recall (%)</text>
+
+          <g font-size="12.5" fill="#5c6166" text-anchor="middle">
+            <text x="72" y="286">1</text><text x="152" y="286">8</text><text x="232" y="286">16</text>
+            <text x="312" y="286">32</text><text x="392" y="286">64</text><text x="472" y="286">128</text>
+          </g>
+          <text x="272" y="312" text-anchor="middle" font-size="13.5" font-weight="600" fill="#5c6166">Sequential associations stored in M (N)</text>
+
+          <!-- In-Context ceiling (~99.5%) -->
+          <line x1="62" y1="35.5" x2="486" y2="35.5" stroke="#475569" stroke-width="1.6" stroke-dasharray="5 4"/>
+          <text x="480" y="51" text-anchor="end" font-size="11" fill="#475569" font-weight="600">In-context 4B (~99–100%)</text>
+
+          <!-- 1st-order Delta + whiten: 50.0, 20.5, 11.2, 5.9, 1.9, 1.2 => y = 149.0, 216.9, 238.2, 250.4, 259.6, 261.2 -->
+          <polyline points="72,149.0 152,216.9 232,238.2 312,250.4 392,259.6 472,261.2" fill="none" stroke="#94a3b8" stroke-width="2.6"/>
+          <circle cx="72" cy="149.0" r="4" fill="#94a3b8"/><circle cx="152" cy="216.9" r="4" fill="#94a3b8"/>
+          <circle cx="232" cy="238.2" r="4" fill="#94a3b8"/><circle cx="312" cy="250.4" r="4" fill="#94a3b8"/>
+          <circle cx="392" cy="259.6" r="4" fill="#94a3b8"/><circle cx="472" cy="261.2" r="4" fill="#94a3b8"/>
+
+          <!-- MemT-1.0-Nano 35B: 87.5, 30.4, 10.8, 7.8, 0.0, 0.8 => y = 62.8, 194.1, 239.2, 246.1, 264.0, 262.2 -->
+          <polyline points="72,62.8 152,194.1 232,239.2 312,246.1 392,264.0 472,262.2" fill="none" stroke="#c8102e" stroke-width="2.8" stroke-dasharray="6 4"/>
+          <rect x="68" y="58.8" width="8" height="8" fill="#c8102e"/><rect x="148" y="190.1" width="8" height="8" fill="#c8102e"/>
+          <rect x="228" y="235.2" width="8" height="8" fill="#c8102e"/><rect x="308" y="242.1" width="8" height="8" fill="#c8102e"/>
+          <rect x="388" y="260.0" width="8" height="8" fill="#c8102e"/><rect x="468" y="258.2" width="8" height="8" fill="#c8102e"/>
+
+          <!-- RLS (Multi-N): 87.5, 61.6, 50.8, 36.3, 21.1, 9.4 => y = 62.8, 122.3, 147.2, 180.5, 215.5, 242.4 -->
+          <polyline points="72,62.8 152,122.3 232,147.2 312,180.5 392,215.5 472,242.4" fill="none" stroke="#174a7e" stroke-width="3"/>
+          <circle cx="72" cy="62.8" r="4.8" fill="#174a7e"/><circle cx="152" cy="122.3" r="4.8" fill="#174a7e"/>
+          <circle cx="232" cy="147.2" r="4.8" fill="#174a7e"/><circle cx="312" cy="180.5" r="4.8" fill="#174a7e"/>
+          <circle cx="392" cy="215.5" r="4.8" fill="#174a7e"/><circle cx="472" cy="242.4" r="4.8" fill="#174a7e"/>
+
+          <!-- RLS (N=16): 68.8, 67.0, 60.4, 44.5, 20.3, 9.4 => y = 105.8, 109.9, 125.1, 161.7, 217.3, 242.4 -->
+          <polyline points="72,105.8 152,109.9 232,125.1 312,161.7 392,217.3 472,242.4" fill="none" stroke="#059669" stroke-width="4"/>
+          <circle cx="72" cy="105.8" r="5.5" fill="#059669"/><circle cx="152" cy="109.9" r="5.5" fill="#059669"/>
+          <circle cx="232" cy="125.1" r="5.5" fill="#059669"/><circle cx="312" cy="161.7" r="5.5" fill="#059669"/>
+          <circle cx="392" cy="217.3" r="5.5" fill="#059669"/><circle cx="472" cy="242.4" r="5.5" fill="#059669"/>
+
+          <!-- Highlight callouts at N=16 and N=32 -->
+          <text x="232" y="112" text-anchor="middle" font-size="13.5" font-weight="700" fill="#065f46">60.4%</text>
+          <text x="312" y="149" text-anchor="middle" font-size="13.5" font-weight="700" fill="#065f46">44.5%</text>
+          <text x="392" y="202" text-anchor="middle" font-size="12.5" font-weight="700" fill="#174a7e">21.1%</text>
+          <text x="232" y="257" text-anchor="middle" font-size="11.5" font-weight="700" fill="#c8102e">10.8%</text>
+
+          <!-- Legend on right -->
+          <g transform="translate(502, 74)">
+            <line x1="0" y1="0" x2="24" y2="0" stroke="#059669" stroke-width="4"/>
+            <circle cx="12" cy="0" r="4.5" fill="#059669"/>
+            <text x="30" y="4" font-size="12.5" font-weight="700" fill="#065f46">RLS (N=16)</text>
+            <text x="30" y="18" font-size="10.5" fill="#5c6166">4B · 40.7 MiB</text>
+
+            <line x1="0" y1="46" x2="24" y2="46" stroke="#174a7e" stroke-width="3"/>
+            <circle cx="12" cy="46" r="4" fill="#174a7e"/>
+            <text x="30" y="50" font-size="12.5" font-weight="700" fill="#174a7e">RLS (Multi-N)</text>
+            <text x="30" y="64" font-size="10.5" fill="#5c6166">4B · 40.7 MiB</text>
+
+            <line x1="0" y1="92" x2="24" y2="92" stroke="#c8102e" stroke-width="2.6" stroke-dasharray="5 3"/>
+            <rect x="8" y="88" width="8" height="8" fill="#c8102e"/>
+            <text x="30" y="96" font-size="12.5" font-weight="700" fill="#c8102e">MemT-1.0-Nano</text>
+            <text x="30" y="110" font-size="10.5" fill="#5c6166">35B · 41.9 MB</text>
+
+            <line x1="0" y1="138" x2="24" y2="138" stroke="#94a3b8" stroke-width="2.6"/>
+            <circle cx="12" cy="138" r="3.5" fill="#94a3b8"/>
+            <text x="30" y="142" font-size="12.5" font-weight="600" fill="#475569">1st-order Delta</text>
+            <text x="30" y="156" font-size="10.5" fill="#5c6166">4B · 41.0 MiB</text>
+          </g>
+        </svg>
+      </figure>
+
+      <div class="stat-list" style="gap: 11px;">
+        <div class="stat-item accent" style="padding: 11px 15px;">
+          <p class="label">Confusable twins (N = 16)</p>
+          <p style="font-size: 16px;">8 near-duplicate pairs: <b>28.9%</b> (RLS Multi-N) &amp; <b>27.3%</b> (RLS N=16) vs. <b>10.9%</b> MemT 35B and <b>2.3%</b> 1st-order Delta.</p>
+        </div>
+        <div class="stat-item blue" style="padding: 11px 15px;">
+          <p class="label">Behavioral revision (16 → rev. 4)</p>
+          <p style="font-size: 16px;"><b>68.8%</b> new flip (<b>0%</b> old persist) while keeping <b>37.5–57.3%</b> on 12 unrevised items (vs. <b>0.0–7.3%</b> MemT).</p>
+        </div>
+        <div class="stat-item warn" style="padding: 11px 15px;">
+          <p class="label">Honest limit (N = 64–128)</p>
+          <p style="font-size: 16px;">Key anisotropy leaves ~88% of key space unused (<i>r</i><sub>eff</sub> ≈ 140/1200); 3× repetition hurts by consuming rank.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="cite"><span>Swap controls stay at 0.0–0.8% across all N = 16–128 (zero memorization); L2 paraphrase probes closely track L1 (57.9% at N = 16, 41.0% at N = 32).</span></p>
+  <aside class="notes">
+    Headline empirical result of our new substrate: at matched ~41 MB state, exact Block-Woodbury RLS on a frozen 4B model beats both 1st-order delta and 35B MemT-1.0-Nano by >5x at N=16 and N=32, holds ~21% at N=64 where 35B MemT hits 0%, beats MemT nearly 3x on confusable twins, and revises 4 of 16 facts cleanly without wiping out the other 12. Be completely transparent about the measured ceiling: key anisotropy leaves ~88% of the 1,200-dim key space unused at N=64-128, which is our immediate next target.
   </aside>
 </section>
 
@@ -2899,12 +2864,12 @@ aside.notes { display: none; }
   </aside>
 </section>
 
-<!-- SLIDE 6.3a: Early v1 Qwen3.5-2B pilot — KL alignment & M4 vs M5 50M race -->
+<!-- SLIDE 6.3a: Early v1 Qwen3.5-2B pilot — Cold-start KL alignment -->
 <section class="slide" data-section="Training">
-  <h2>Early <code>Qwen3.5-2B</code> v1 pilot: cold-start alignment works &amp; <code>M5</code> edges <code>M4</code></h2>
+  <h2>Early 2B distillation pilot: cold-start alignment works, routers don't</h2>
   <div class="rq-bar">
-    <p class="rq"><b>v1 2B smoke (1/2):</b> Can cold-start context distillation align sparse routed memory from scratch — and how does nonlinear <code>M5</code> compare to linear <code>M4</code>?</p>
-    <p class="setup"><b>Setup:</b> Frozen <code>Qwen3.5-2B</code> (<i>E</i>=8, <i>k</i>=2, 1.57M FP32 floats, <code>&lt;learn&gt;</code>-LoRA <i>r</i>=16) on <code>lol-implicit-plasticity-v1</code> (consistent validation mix: 25% raw / 75% think).</p>
+    <p class="rq"><b>2B pilot (1/2):</b> Can cold-start context distillation align a forward-only memory substrate without 20B-token continued pretraining?</p>
+    <p class="setup"><b>Setup:</b> Frozen <code>Qwen3.5-2B</code> early routed-bank pilot (<code>M4</code>/<code>M5</code>, 1.57M FP32 floats) on <code>lol-implicit-plasticity-v1</code> (25% raw / 75% think).</p>
   </div>
   <div class="body" style="gap: 10px;">
     <div style="display: grid; grid-template-columns: 1.24fr 0.96fr; gap: 24px; align-items: center;">
@@ -2964,8 +2929,8 @@ aside.notes { display: none; }
           <p style="font-size: 16.8px;">KL falls monotonically across both general and control validation with near-zero ignore drift (<b>0.0007</b>) and a <b>43×</b> admit/ignore gate ratio.</p>
         </div>
         <div class="stat-item blue" style="padding: 13px 16px;">
-          <p class="label">Nonlinear M5 edges M4 at 50M</p>
-          <p style="font-size: 16.8px;"><code>M5-routed-mlp</code> beat <code>M4-routed-delta</code> on <b>every KL slice</b> at matched tokens — prototype Python speed (~30% GPU util) must <b>not</b> veto <code>M5</code>.</p>
+          <p class="label">Why we pivoted past routed banks</p>
+          <p style="font-size: 16.8px;">Both <code>M4</code> and <code>M5</code> aligned cleanly on single-span KL — yet learned routers collapsed onto 1 hub bank under crowding, motivating our zero-router <code>M10c</code> &amp; <code>RLS-CopyAttn</code> pivot.</p>
         </div>
         <div class="stat-item" style="padding: 12px 16px;">
           <p class="label">Strict honesty check</p>
@@ -2974,7 +2939,7 @@ aside.notes { display: none; }
       </div>
     </div>
   </div>
-  <p class="cite"><span>v1 <code>M5-routed-mlp</code> paused cleanly at 50M tokens so both architectures race under v2 multi-turn fixes.</span></p>
+  <p class="cite"><span>This early 2B pilot proved cold-start distillation works in &lt;100M tokens — before behavioral probes revealed why learned routers fail under crowding.</span></p>
   <aside class="notes">
     Step 1 of the v1 pilot story: cold-start context distillation aligns sparse routed memory smoothly on Qwen3.5-2B, and at matched 50M tokens nonlinear M5 slightly beat linear M4 on every KL slice (0.3701 vs 0.3784), confirming prototype Python speed (~30% GPU util) is not a selection veto. Be completely transparent that v1 splits are held-out ID, not OOD — setting up the behavioral reality check on the next slide.
   </aside>
@@ -3118,24 +3083,24 @@ aside.notes { display: none; }
 
         <!-- Gate 1 -->
         <rect x="6" y="6" width="302" height="202" rx="10" fill="#eef4fa" stroke="#174a7e" stroke-width="1.8"/>
-        <text x="22" y="32" font-size="14" font-weight="700" fill="#174a7e">GATE 1 · 2B · 100M TOK</text>
-        <text x="22" y="51" font-size="12.5" fill="#5c6166">Fast M4 vs. M5 matched-token race</text>
+        <text x="22" y="32" font-size="14" font-weight="700" fill="#174a7e">GATE 1 · 100M TOK</text>
+        <text x="22" y="51" font-size="12.5" fill="#5c6166">Fast substrate screen (M10c / M12 / RLS)</text>
         <line x1="22" y1="62" x2="292" y2="62" stroke="#bfdbfe" stroke-width="1.2"/>
         <text x="22" y="86" font-size="13.5" fill="#1d1f21">• Exact M = 0 &amp; cache parity</text>
         <text x="22" y="112" font-size="13.5" fill="#1d1f21">• Loaded ignore &amp; surgical erase</text>
         <text x="22" y="138" font-size="13.5" fill="#1d1f21">• 48-probe thinking-ON smoke</text>
-        <text x="22" y="164" font-size="13.5" fill="#1d1f21">• K = 1..16 crowding preview</text>
-        <text x="22" y="190" font-size="12.5" font-weight="600" fill="#174a7e">• Algorithmic FLOPs &amp; state sheet</text>
+        <text x="22" y="164" font-size="13.5" fill="#1d1f21">• K = 1..16 crowding &amp; swap check</text>
+        <text x="22" y="190" font-size="12.5" font-weight="600" fill="#174a7e">• Algorithmic FLOPs &amp; rank telemetry</text>
 
         <path d="M308,107 L336,107" stroke="#059669" stroke-width="2.4" fill="none" marker-end="url(#tr2-g)"/>
 
         <!-- Gate 2 -->
         <rect x="342" y="6" width="322" height="202" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
-        <text x="358" y="32" font-size="14" font-weight="700" fill="#065f46">GATE 2 · 2B · 500M TOK</text>
+        <text x="358" y="32" font-size="14" font-weight="700" fill="#065f46">GATE 2 · 500M TOK</text>
         <text x="358" y="51" font-size="12.5" fill="#5c6166">Decision-grade behavioral suite (95% CIs)</text>
         <line x1="358" y1="62" x2="648" y2="62" stroke="#a7f3d0" stroke-width="1.2"/>
         <text x="358" y="86" font-size="13.5" fill="#1d1f21">• OOD preferences &amp; scoped rules</text>
-        <text x="358" y="112" font-size="13.5" fill="#1d1f21">• K = 1..32 crowding &amp; ΔP_recover</text>
+        <text x="358" y="112" font-size="13.5" fill="#1d1f21">• N = 1..128 retention, twins &amp; revision</text>
         <text x="358" y="138" font-size="13.5" fill="#1d1f21">• Live vs. snapshot study scaling</text>
         <text x="358" y="164" font-size="13.5" fill="#1d1f21">• IFEval &amp; MMLU-Pro base guards</text>
         <text x="358" y="190" font-size="12.5" font-weight="600" fill="#065f46">• RAG, passive &amp; prompt-ceiling bars</text>
@@ -3145,10 +3110,10 @@ aside.notes { display: none; }
         <!-- Gate 3 -->
         <rect x="698" y="6" width="276" height="202" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="1.6"/>
         <text x="714" y="32" font-size="14" font-weight="700" fill="#065f46">GATE 3 · 4B → 9B</text>
-        <text x="714" y="51" font-size="12.5" fill="#5c6166">Scale winner + Write-only RL</text>
+        <text x="714" y="51" font-size="12.5" fill="#5c6166">Unified RLS + erasure + Write RL</text>
         <line x1="714" y1="62" x2="958" y2="62" stroke="#a7f3d0" stroke-width="1.2"/>
-        <text x="714" y="88" font-size="13.5" fill="#1d1f21">• Fuse winning substrate kernel</text>
-        <text x="714" y="116" font-size="13.5" fill="#1d1f21">• Scale to Qwen3.5-4B → 9B</text>
+        <text x="714" y="88" font-size="13.5" fill="#1d1f21">• Fuse Block-Woodbury RLS kernel</text>
+        <text x="714" y="116" font-size="13.5" fill="#1d1f21">• Scale on Qwen3.5-4B → 9B</text>
         <text x="714" y="144" font-size="13.5" fill="#1d1f21">• Autonomous &lt;learn&gt; (ReST → RLVR)</text>
         <text x="714" y="172" font-size="13.5" font-weight="700" fill="#065f46">• Full 4-pillar acceptance suite</text>
 
@@ -3165,7 +3130,7 @@ aside.notes { display: none; }
         <b>5 paired control arms:</b> empty <code>M = 0</code>, wrong-stream memory, right-stream memory, active-rules prompt ceiling, and raw-stream prompt ceiling — all under thinking-ON sampling.
       </div>
       <div class="box blue" style="font-size: 16.5px; padding: 10px 15px; border-left-width: 5px;">
-        <b>Non-veto efficiency rule:</b> Prototype eager-Python speed never vetoes a stronger architecture (<code>M4</code> vs. <code>M5</code> compete at matched tokens); FLOPs sheets guide kernel fusion before 4B/9B.
+        <b>Non-veto efficiency rule:</b> Prototype eager-Python speed never vetoes a stronger architecture; algorithmic FLOPs &amp; rank telemetry guide kernel fusion before 4B/9B scale-up.
       </div>
     </div>
   </div>
@@ -3184,18 +3149,18 @@ aside.notes { display: none; }
 
 <!-- SLIDE 7.1: Execution Roadmap (visual timeline + concise milestones) -->
 <section class="slide" data-section="Roadmap">
-  <h2>Execution roadmap: from v2 substrate validation to autonomous <code>&lt;learn&gt;</code></h2>
+  <h2>Execution roadmap: from RLS validation to autonomous <code>&lt;learn&gt;</code></h2>
   <div class="body" style="gap: 14px;">
     <!-- Visual 3-phase timeline chevron bar -->
     <figure>
       <svg viewBox="0 0 980 68" style="width: 100%; max-height: 68px;" role="img" aria-label="Three-phase execution timeline: Phase 1 Done (Foundations and v1 pilot), Phase 2 Active Now (2B v2 multi-turn race and behavioral gates), Phase 3 Next (4B to 9B scale-up and write-only RL)." font-family="'Fira Sans', system-ui, -apple-system, 'Segoe UI', sans-serif">
         <polygon points="4,8 308,8 328,34 308,60 4,60" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
         <text x="156" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">PHASE 1 · DONE</text>
-        <text x="156" y="49" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1d1f21">Foundations &amp; v1 Audit</text>
+        <text x="156" y="49" text-anchor="middle" font-size="14.5" font-weight="700" fill="#1d1f21">Foundations &amp; RLS Proof</text>
 
         <polygon points="322,8 646,8 666,34 646,60 322,60 342,34" fill="#059669"/>
         <text x="494" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#d1fae5">PHASE 2 · ACTIVE NOW</text>
-        <text x="494" y="49" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">2B v2 Race &amp; Gates</text>
+        <text x="494" y="49" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">RLS Key-Rank &amp; Erasure</text>
 
         <polygon points="660,8 976,8 976,60 660,60 680,34" fill="#eef4fa" stroke="#174a7e" stroke-width="1.6"/>
         <text x="822" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#174a7e">PHASE 3 · NEXT</text>
@@ -3207,22 +3172,22 @@ aside.notes { display: none; }
       <div class="card" style="padding: 16px 20px; gap: 8px;">
         <ul style="font-size: 16.8px; margin: 0;">
           <li>Position paper (<a href="https://doi.org/10.2139/ssrn.7552418">LoL, 2026</a>) &amp; 95k-episode open dataset on Hugging Face.</li>
-          <li>Empirical RQ1–RQ4 findings on frozen forward memory &amp; inspectability vs. SDFT.</li>
-          <li>Synthetic proof (<code>CCAM-500</code>) &amp; 2B v1 audit locking v2 fixes.</li>
+          <li>Empirical findings on semantic control &amp; sequential accumulation in forward memory.</li>
+          <li>Falsified routers (<code>M4</code>/<code>M5</code>) &amp; <code>M11</code>; validated <code>M10c</code> erasure &amp; <code>RLS-CopyAttn</code> (&gt;5× vs. 35B <code>MemT</code>).</li>
         </ul>
       </div>
 
       <div class="card accent" style="padding: 16px 20px; gap: 8px;">
         <ul style="font-size: 16.8px; margin: 0;">
-          <li>Land the 5 v2 multi-turn training fixes on <code>Qwen3.5-2B</code>.</li>
-          <li>Settle linear <code>M4</code> vs. nonlinear <code>M5</code> on matched 100M Gate 1 checks.</li>
-          <li>Validate OOD preferences, crowding, and capacity recovery at 500M Gate 2.</li>
+          <li>Fix key anisotropy (<i>r</i><sub>eff</sub> ≈ 140 → 1,200) to lift <code>RLS-CopyAttn</code> at <i>N</i> = 64–128.</li>
+          <li>Unify 2nd-order RLS retention with <code>&lt;learn&gt;</code>-steered surgical erasure &amp; ignore gating.</li>
+          <li>Pass Gate 2 OOD preferences, confusable twins, and base-skill guards on <code>Qwen3.5-4B</code>.</li>
         </ul>
       </div>
 
       <div class="card blue" style="padding: 16px 20px; gap: 8px;">
         <ul style="font-size: 16.8px; margin: 0;">
-          <li>Fuse the winning kernel and scale to <code>Qwen3.5-4B → 9B</code> (or warm-start fallback).</li>
+          <li>Fuse Block-Woodbury RLS kernel and scale on <code>Qwen3.5-4B → 9B</code>.</li>
           <li>Train autonomous <code>&lt;learn&gt;</code> authorship via ReST-EM → write-only RLVR.</li>
           <li>Complete full 4-pillar acceptance on skills, agents, and sealed preferences.</li>
         </ul>
@@ -3230,12 +3195,12 @@ aside.notes { display: none; }
     </div>
 
     <div class="box" style="padding: 11px 18px; font-size: 18px;">
-      <b>Immediate milestone:</b> Land the v2 multi-turn recipe and settle <code>M4-routed-delta</code> vs. <code>M5-routed-mlp</code> on uncontaminated behavioral gates before committing multi-day 4B/9B compute.
+      <b>Immediate milestone:</b> Expand effective key rank in <code>RLS-CopyAttn</code> and combine 2nd-order retention with <code>&lt;learn&gt;</code>-steered physical erasure before scaling to 9B and write-only RL.
     </div>
   </div>
   <p class="cite"><span>Every phase transition requires passing paired-control behavioral gates with 95% confidence intervals rather than single-run proxies.</span></p>
   <aside class="notes">
-    Summarize our execution roadmap at milestone altitude without repeating internal IDs: Phase 1 (paper, dataset, RQ1-RQ4, CCAM-500, v1 audit), Phase 2 (active v2 multi-turn race settling M4 vs M5 on Gate 1 and Gate 2), and Phase 3 (kernel fusion, 4B->9B scale-up or warm-start fallback, write-only RLVR, and full 4-pillar acceptance).
+    Summarize our execution roadmap at milestone altitude without repeating internal IDs: Phase 1 (paper, dataset, semantic control & sequential accumulation findings, CCAM-500, v1 audit), Phase 2 (active v2 multi-turn race settling M4 vs M5 on Gate 1 and Gate 2), and Phase 3 (kernel fusion, 4B->9B scale-up or warm-start fallback, write-only RLVR, and full 4-pillar acceptance).
   </aside>
 </section>
 
@@ -3287,7 +3252,7 @@ aside.notes { display: none; }
 <section class="slide appendix" data-section="Appendix">
   <h2>Backup: written retraction eliminates order bias (<code>A→B</code> vs. <code>B→A</code>)</h2>
   <div class="rq-bar">
-    <p class="rq"><b>Backup detail (RQ1):</b> Does a written retraction naming the old rule override it symmetrically across both write orders?</p>
+    <p class="rq"><b>Backup detail (Sequential Accumulation):</b> Does a written retraction naming the old rule override it symmetrically across both write orders?</p>
     <p class="setup"><b>Setup:</b> 48 balanced tool-call rule pairs on frozen <code>MemT-1.0-Nano</code> (<i>k</i> = 1 single write; <i>k</i> = 2 plain overwrite vs. retraction, no fillers), tested in both <i>A → B</i> and <i>B → A</i> orders after context reset.</p>
   </div>
   <div class="body" style="gap: 12px;">
@@ -3359,7 +3324,7 @@ aside.notes { display: none; }
       </figure>
     </div>
     <div class="ans-bar">
-      <b>Finding:</b> Naming and discarding the old rule eliminates order bias and old-rule leakage (<b>0%</b> old rule, +36.5 pp over plain overwrite) — note this is logical override in frozen MemT (physical norm-shrinking erasure is targeted in <code>M4</code>/<code>M5</code>).
+      <b>Finding:</b> Naming and discarding the old rule eliminates order bias and old-rule leakage (<b>0%</b> old rule, +36.5 pp over plain overwrite) — note this is logical override in frozen MemT (physical norm-shrinking erasure is validated in <code>M10c</code>/<code>M10d</code>).
     </div>
   </div>
   <p class="cite"><span>Frozen MemT-1.0-Nano (thinking-on, paired N = 48 rule pairs, 95% paired bootstrap CIs).</span></p>
