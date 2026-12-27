@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#eceeed">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Workout">
+<title>Mobile strength workout</title>
+<style>
+/* Phase colours come from Olympic plates: yellow = work, blue = rest, black rubber = video. */
+:root{
+  --chalk:#eceeed;--rubber:#17191b;--yellow:#f7c600;--blue:#1b53b0;--red:#c8262c;
+  --bg:var(--chalk);--ink:var(--rubber);--mute:#565d61;--line:#c9cecd;--card:#fff;
+  --display:"Avenir Next Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif
+}
+@media (prefers-color-scheme:dark){:root{--bg:#17191b;--ink:#eceeed;--mute:#a7afb2;--line:#3a4044;--card:#22262a}}
+body[data-phase=video]{--bg:#17191b;--ink:#fff;--mute:#b4bbbe;--line:#454c50;--card:#2a2f33}
+body[data-phase=work]{--bg:var(--yellow);--ink:#17191b;--mute:#4a3f0a;--line:#b99400;--card:#ffdc4d}
+body[data-phase=rest]{--bg:var(--blue);--ink:#fff;--mute:#d3e0f8;--line:#6f97da;--card:#2a63c2}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,sans-serif}
+h1,h2{font-family:var(--display);font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0}
+.mute{color:var(--mute)}
+button,.btn{font:600 1.05rem/1.2 system-ui,sans-serif;color:var(--ink);background:var(--card);border:0;border-radius:14px;min-height:56px;padding:0 18px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;touch-action:manipulation}
+button:active,.btn:active{transform:scale(.98)}
+button:disabled{opacity:.35}
+:is(button,.btn):focus-visible,label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.go{background:var(--ink);color:var(--bg)}
+
+/* Start screen */
+#home,#done{max-width:600px;margin:auto;padding:calc(28px + env(safe-area-inset-top)) 20px calc(120px + env(safe-area-inset-bottom))}
+#home h1,#done h1{font-size:clamp(2.7rem,13vw,4.2rem)}
+#home h1+p{margin-top:12px}
+fieldset{border:0;padding:0;margin:30px 0 0;min-width:0}
+legend{font-weight:650;padding:0;margin-bottom:10px}
+input[type=radio]{position:absolute;opacity:0;pointer-events:none}
+.weeks{display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border-radius:14px;padding:4px}
+.weeks label{text-align:center;border-radius:11px;padding:9px 4px;cursor:pointer}
+.weeks b{display:block;font:700 1.35rem/1.15 var(--display)}
+.weeks span{font-size:.88rem;color:var(--mute)}
+.weeks label:has(:checked){background:var(--ink);color:var(--bg)}
+.weeks label:has(:checked) span{color:inherit}
+.days{display:grid;gap:10px}
+.days label{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;background:var(--card);border-radius:16px;padding:14px;cursor:pointer;box-shadow:inset 0 0 0 2px transparent}
+.days label:has(:checked){box-shadow:inset 0 0 0 3px var(--ink)}
+.days b{display:block;font:700 1.35rem/1.15 var(--display)}
+.days span{font-size:.95rem;color:var(--mute)}
+.plate{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,var(--card) 0 5px,var(--p) 5.5px 12px,color-mix(in srgb,var(--p),#000 22%) 12.5px 14px,var(--p) 14.5px)}
+#preview{list-style:none;margin:0;padding:0}
+#preview li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+#preview li span:last-child{color:var(--mute);white-space:nowrap}
+.sub{font-size:1.5rem;margin:32px 0 6px;display:flex;justify-content:space-between;align-items:baseline}
+.sub span{font:400 1rem system-ui,sans-serif;color:var(--mute)}
+.safety{margin-top:18px;font-size:.98rem}
+.dock{position:fixed;left:0;right:0;bottom:0;padding:14px 20px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 26%)}
+.dock button{width:100%;max-width:560px;margin:auto;display:flex;min-height:62px;font-size:1.2rem}
+
+/* Training screen */
+#run{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-width:980px;margin:auto;padding:calc(10px + env(safe-area-inset-top)) 0 calc(14px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:14px;padding:0 16px}
+#blocks{display:flex;gap:5px;flex:1}
+#blocks i{flex:1;height:7px;border-radius:4px;background:var(--line);overflow:hidden}
+#blocks i::after{content:"";display:block;height:100%;width:var(--w,0%);background:var(--ink)}
+#quit{min-height:44px;padding:0 14px;font-size:.98rem}
+#stage{overflow:auto;display:flex;flex-direction:column;justify-content:safe center;padding:12px 0}
+.words{padding:0 20px;text-align:center}
+#title{font-size:clamp(2.1rem,9.5vw,3.6rem);outline:0}
+#set{font-size:1.25rem;font-weight:650;margin-top:8px}
+#cue{margin-top:8px;font-size:1.1rem;text-wrap:balance}
+#dial{position:relative;width:min(74vw,43dvh,430px);aspect-ratio:1;margin:18px auto 0;flex:none}
+#dial svg{width:100%;height:100%;display:block;transform:rotate(-90deg)}
+#dial circle{fill:none;stroke-width:9}
+#track{stroke:var(--line)}
+#arc{stroke:var(--ink)}
+#clock{position:absolute;inset:0;display:grid;place-items:center;font:700 min(33vw,19dvh,190px)/1 var(--display);font-variant-numeric:tabular-nums}
+#clock.long{font-size:min(26vw,15dvh,150px)}
+#video{margin-top:16px}
+.frame{aspect-ratio:16/9;background:#000;max-height:62dvh;margin:auto;max-width:100%}
+.frame iframe{width:100%;height:100%;border:0;display:block}
+#notice{margin:0 20px;padding:16px;border-radius:14px;background:var(--card);text-align:center}
+#notice .btn{margin-top:14px}
+.links{display:flex;justify-content:center;margin-top:14px}
+.links .btn{min-height:48px;font-size:1rem}
+.controls{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:10px;padding:0 16px}
+.controls:has(#pause[hidden]){grid-template-columns:1fr 2.6fr}
+.controls button{min-height:64px;font-size:1.12rem}
+#done{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;gap:16px}
+
+@media (orientation:landscape) and (max-height:520px){
+  #stage:not(.is-video){display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;padding:4px 20px}
+  .words{text-align:left;padding:0}
+  #dial{width:46dvh;margin:0;grid-row:1/3;grid-column:2}
+  #clock{font-size:20dvh}#clock.long{font-size:16dvh}
+  .links{justify-content:flex-start}
+  .is-video .words,.is-video .links{display:none}
+  #video{margin:0}
+  .frame{max-height:none;height:58dvh;width:auto}
+  .controls button{min-height:50px}
+}
+@media (min-width:760px){.frame{border-radius:14px;overflow:hidden;width:min(100% - 32px,110dvh)}}
+@media (orientation:portrait) and (max-height:640px){#dial{width:min(66vw,34dvh);margin-top:12px}#clock{font-size:17dvh}#clock.long{font-size:13dvh}.links{margin-top:10px}}
+</style>
+</head>
+<body>
+<main>
+<section id="home">
+  <h1>Mobile strength workout</h1>
+  <p class="mute">Two sessions a week alongside your lifting, at least a day apart.</p>
+  <form id="setup">
+    <fieldset><legend>Which week are you in?</legend><div class="weeks">
+      <label><input type="radio" name="week" value="1" checked><b>1–2</b><span>Learn</span></label>
+      <label><input type="radio" name="week" value="2"><b>3–4</b><span>Build</span></label>
+      <label><input type="radio" name="week" value="3"><b>5–6</b><span>Push</span></label>
+    </div></fieldset>
+    <fieldset><legend>Today's session</legend><div class="days">
+      <label><input type="radio" name="day" value="one" checked><i class="plate" style="--p:var(--yellow)"></i><div><b>Day 1: Loaded mobility</b><span>One kettlebell or dumbbell</span></div></label>
+      <label><input type="radio" name="day" value="two"><i class="plate" style="--p:var(--blue)"></i><div><b>Day 2: Ground movement</b><span>Floor space, a cable and a bar</span></div></label>
+      <label><input type="radio" name="day" value="single"><i class="plate" style="--p:var(--red)"></i><div><b>One video only</b><span>One or two dumbbells or kettlebells</span></div></label>
+    </div></fieldset>
+    <div class="dock"><button class="go">Start workout</button></div>
+  </form>
+  <h2 class="sub">What you'll do <span id="total"></span></h2>
+  <ul id="preview"></ul>
+  <p class="safety mute">Finish each set feeling you could do about three more good reps. Stop if you feel sharp pain, numbness or tingling.</p>
+</section>
+
+<section id="run" hidden>
+  <div class="top"><div id="blocks" role="progressbar" aria-label="Workout progress" aria-valuemin="0"></div><button id="quit">End</button></div>
+  <div id="stage">
+    <div class="words">
+      <h2 id="title" tabindex="-1"></h2>
+      <p id="set"></p>
+      <p id="cue"></p>
+    </div>
+    <div id="dial"><svg viewBox="0 0 100 100" aria-hidden="true"><circle id="track" cx="50" cy="50" r="45"/><circle id="arc" cx="50" cy="50" r="45" pathLength="100" stroke-dasharray="100"/></svg><div id="clock" role="timer"></div></div>
+    <div id="video">
+      <div class="frame" id="frame"><div id="player"></div></div>
+      <div id="notice" hidden><p></p><a class="btn go" id="open" target="_blank" rel="noopener">Watch on YouTube</a></div>
+    </div>
+    <div class="links" id="tech"><a class="btn" id="howto" target="_blank" rel="noopener">See technique</a></div>
+  </div>
+  <div>
+    <div class="controls">
+      <button id="back">Back</button>
+      <button id="pause">Pause</button>
+      <button id="skip" class="go">Next</button>
+    </div>
+  </div>
+</section>
+
+<section id="done" hidden>
+  <h1>Workout done</h1>
+  <p>Leave at least a day before the next session.</p>
+  <button class="go" id="again">Back to start</button>
+</section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const local = location.protocol === 'file:';
+const watch = id => 'https://www.youtube.com/watch?v=' + id;
+const vid = (name, id, mins, cue, by) => ({type:'video', name, set:by, id, mins, cue});
+const work = (name, set, secs, cue, howto) => ({type:'work', name, set, secs, cue, howto});
+const rest = secs => ({type:'rest', name:'Rest', set:'', secs, cue:''});
+
+function sided(name, secs, cue, howto, between, after) {
+  const out = [];
+  for (let s = 1; s <= 3; s++) for (const side of ['Left','Right']) {
+    out.push(work(name, `${side} side, set ${s} of 3`, secs, cue, howto));
+    out.push(rest(side === 'Left' ? between : after));
+  }
+  return out;
+}
+
+function build(day, week) {
+  const warm = vid('Warm-up', 'xyCtZm8Rccw', 6, 'Bear, monkey, frogger and crab. Move easily.', 'GMB Fitness');
+  let s;
+  if (day === 'single') return [vid('Strength x Mobility', 'CXC4Uowhh_o', 32, 'Warm-up and cool-down included. Start light.', 'Julia Reppel')];
+  if (day === 'one') s = [
+    warm,
+    vid('Kettlebell mobility', 'm4W7SZTMDzY', 16, [
+      'Use 4–8 kg. Stop after round two, then press Next.',
+      'All three rounds with the same light weight.',
+      'All three rounds. Add 2–4 kg if every rep is controlled.'][week-1], 'Samuel Jordan'),
+    rest(60),
+    ...sided('Turkish get-up', 60, 'One slow rep, up and down. ' + (week === 1 ? 'No weight yet.' : 'Light weight, arm straight up.'), 'jFK8FOiLa_M', 20, 45),
+    ...sided('Suitcase carry', 40, 'Weight in this hand. Walk about 30 m, tall and level.', '4y8EFpPn1rk', 10, 45)
+  ];
+  else s = [
+    ...(week === 3
+      ? [warm, vid('Ground movement, harder', 'q4TMFIm9LIc', 23, 'One minute per movement. Rest when you need to.', 'GMB Fitness')]
+      : [vid('Ground movement', 'k1zoggpm_lo', 27, week === 1 ? 'Warm-up included. Rest when you need to.' : 'Warm-up included. Go deeper and slower.', 'GMB Fitness')]),
+    rest(60),
+    ...sided('Low-to-high chop', 40, '10 controlled reps. Let your hips and torso turn.', 'I1gVhQ0kOEY', 10, 45),
+    ...[1,2,3].flatMap(n => [work('Bar hang', `Set ${n} of 3`, [20,25,30][week-1], 'Hang relaxed. Keep your feet on a box if you need to.'), rest(45)])
+  ];
+  if (s[s.length-1].type === 'rest') s.pop();
+  return s;
+}
+
+const blockedMsg = "This video can't play here. Watch it on YouTube, then come back and press Next.";
+let blocked = false, wanted = '', steps = [], names = [], i = 0, left = 0, endAt = 0, tick = null, paused = false, player = null, ready = false, audio = null, lock = null, lastBeep = 0;
+
+const choice = n => new FormData($('setup')).get(n);
+const plan = () => build(choice('day'), +choice('week'));
+
+function preview() {
+  const p = plan(), seen = new Map();
+  for (const s of p) if (s.type !== 'rest') seen.set(s.name, s.type === 'video' ? `${s.mins} min` : s.name === 'Bar hang' ? `3 × ${s.secs} s` : '3 sets each side');
+  $('preview').replaceChildren(...[...seen].map(row => { const li = document.createElement('li'); li.append(...row.map(t => { const x = document.createElement('span'); x.textContent = t; return x; })); return li; }));
+  $('total').textContent = 'about ' + Math.round(p.reduce((a, s) => a + (s.secs || s.mins * 60), 0) / 60) + ' min';
+}
+
+function beep(f = 660, d = .15) {
+  if (!audio) return;
+  const o = audio.createOscillator(), g = audio.createGain();
+  o.frequency.value = f; g.gain.value = .15;
+  o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime + d);
+}
+async function stayAwake() { try { lock = await navigator.wakeLock.request('screen'); } catch {} }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('run').hidden) stayAwake(); });
+
+function notice(msg) { $('notice').firstElementChild.textContent = msg; $('notice').hidden = !msg; $('frame').hidden = !!msg; }
+function playVideo(id) {
+  if (local) return notice('Watch this one, then come back and press Next.');
+  notice(''); wanted = id;
+  if (player && ready) return player.loadVideoById(id);
+  if (player) return;
+  if (blocked) return notice(blockedMsg);
+  if (!window.YT || !YT.Player) return;
+  player = new YT.Player('player', {
+    videoId: id, playerVars: {autoplay:1, playsinline:1, rel:0},
+    events: {
+      onReady: () => { ready = true; if ($('video').hidden || $('run').hidden) player.stopVideo(); else player.loadVideoById(wanted); },
+      onStateChange: e => { if (e.data === 0 && steps[i] && steps[i].type === 'video' && !$('run').hidden) go(i + 1); },
+      onError: () => notice(blockedMsg)
+    }
+  });
+}
+window.onYouTubeIframeAPIReady = () => { if (wanted && !$('video').hidden && !$('run').hidden) playVideo(wanted); };
+
+/* One progress segment per exercise, rests counted with the exercise before them. */
+function blockOf(n) { while (steps[n].type === 'rest') n--; return names.indexOf(steps[n].name); }
+function drawBlocks() {
+  const b = blockOf(i), idx = steps.map((_, n) => n).filter(n => blockOf(n) === b);
+  [...$('blocks').children].forEach((el, n) => el.style.setProperty('--w', n < b ? '100%' : n > b ? '0%' : (idx.indexOf(i) + 1) / (idx.length + 1) * 100 + '%'));
+  $('blocks').setAttribute('aria-valuemax', steps.length); $('blocks').setAttribute('aria-valuenow', i);
+}
+function phase(p) {
+  if (p) document.body.dataset.phase = p; else delete document.body.dataset.phase;
+  document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.body).getPropertyValue('--bg').trim();
+}
+const label = s => s.name + (s.type === 'work' ? ', ' + s.set[0].toLowerCase() + s.set.slice(1) : '');
+const fmt = s => s >= 60 ? `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}` : String(s);
+function drawClock() {
+  $('clock').textContent = fmt(left); $('clock').className = left >= 60 ? 'long' : '';
+  $('arc').style.strokeDashoffset = 100 - 100 * left / steps[i].secs;
+}
+function showVideo(on) { $('video').hidden = !on; $('dial').hidden = on; $('stage').className = on ? 'is-video' : ''; }
+
+function go(n) {
+  clearInterval(tick);
+  if (n < 0) return;
+  if (n >= steps.length) return finish();
+  i = n; paused = false; lastBeep = 0;
+  const s = steps[i], after = steps[i+1], video = s.type === 'video';
+  phase(s.type); drawBlocks(); showVideo(video);
+  $('title').textContent = s.name;
+  $('set').textContent = s.set; $('set').hidden = !s.set;
+  $('cue').textContent = s.type === 'rest' ? 'Next: ' + label(after) : s.cue;
+  $('pause').hidden = video; $('pause').textContent = 'Pause';
+  $('tech').hidden = !s.howto;
+  if (s.howto) $('howto').href = watch(s.howto);
+  $('back').disabled = i === 0;
+  $('title').focus({preventScroll:true}); $('stage').scrollTop = 0;
+  if (video) { $('open').href = watch(s.id); playVideo(s.id); }
+  else {
+    if (player && ready) player.stopVideo();
+    left = s.secs; startClock(); beep(s.type === 'work' ? 880 : 440, .35);
+  }
+}
+function startClock() {
+  endAt = Date.now() + left * 1000; drawClock();
+  clearInterval(tick);
+  tick = setInterval(() => {
+    left = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
+    drawClock();
+    if (left > 0 && left <= 3 && left !== lastBeep) { lastBeep = left; beep(); }
+    if (left === 0) go(i + 1);
+  }, 200);
+}
+function togglePause() {
+  if ($('pause').hidden) return;
+  paused = !paused; $('pause').textContent = paused ? 'Resume' : 'Pause';
+  if (paused) return clearInterval(tick);
+  if (!$('video').hidden) { showVideo(false); $('tech').hidden = false; if (player && ready) player.stopVideo(); }
+  startClock();
+}
+function show(id) { for (const s of ['home','run','done']) $(s).hidden = s !== id; if (id !== 'run') phase(''); scrollTo(0,0); }
+function stop() { clearInterval(tick); wanted = ''; if (player && ready) player.stopVideo(); if (lock) { lock.release().catch(()=>{}); lock = null; } }
+function finish() { stop(); beep(880, .6); show('done'); }
+
+$('setup').addEventListener('change', preview);
+$('setup').addEventListener('submit', e => {
+  e.preventDefault();
+  try { audio = audio || new AudioContext(); audio.resume(); } catch {}
+  stayAwake(); steps = plan();
+  names = [...new Set(steps.filter(s => s.type !== 'rest').map(s => s.name))];
+  $('blocks').replaceChildren(...names.map(() => document.createElement('i')));
+  show('run'); go(0);
+});
+$('skip').onclick = () => go(i + 1);
+$('back').onclick = () => go(i - 1);
+$('pause').onclick = togglePause;
+$('howto').onclick = e => {
+  if (!paused) togglePause();
+  if (local) return;
+  e.preventDefault();
+  $('open').href = $('howto').href; $('tech').hidden = true; showVideo(true);
+  playVideo(steps[i].howto);
+};
+$('quit').onclick = () => { if (confirm('End this workout?')) { stop(); show('home'); } };
+$('again').onclick = () => show('home');
+preview(); phase('');
+if (!local) {
+  const t = document.createElement('script'); t.src = 'https://www.youtube.com/iframe_api';
+  const fail = () => { if (ready || blocked) return; blocked = true; if (!$('run').hidden && !$('video').hidden) notice(blockedMsg); };
+  t.onerror = fail; setTimeout(() => { if (!window.YT || !YT.Player) fail(); }, 10000);
+  document.head.append(t);
+}
+</script>
+</body>
+</html>
